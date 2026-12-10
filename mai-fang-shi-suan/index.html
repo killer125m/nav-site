@@ -186,7 +186,16 @@
       .num { font-variant-numeric: tabular-nums; }
       .right { text-align: right; }
     </style>
-  </head>
+  <style>/* 手機自適應修整 2026-12-11 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,canvas,video,svg{max-width:100%}
+@media(max-width:640px){
+ html,body{overflow-x:clip;max-width:100%}
+ input,select,textarea{font-size:16px!important}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+</style>
+</head>
   <body>
   <a href="/" style="position:fixed;top:16px;left:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#0F766E;color:#fff;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15);font-family:inherit;">← 回首頁</a>
     <div class="wrap">
