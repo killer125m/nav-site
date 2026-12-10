@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>瀏覽器與裝置 - 網路工具箱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<link rel="stylesheet" href="/tools/assets/style.css" />
+</head>
+<body>
+<a class="back-link" href="/tools/">← 回工具總覽</a>
+<a class="nav-link-btn nav-link-fixed" href="https://iiuume.com/" target="_blank" rel="noopener" title="回導航站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>導航站</a>
+<div class="wrap">
+
+  <header class="tool-head">
+    <span class="icon" style="--c:#0369A1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="11" rx="2"/><path d="M2 20h12"/><rect x="17.5" y="9" width="4" height="11" rx="1.6"/><path d="M19.5 17.5h.01"/></svg></span>
+    <div>
+      <h1>06 瀏覽器與裝置</h1>
+      <p>查看裝置公開資訊，評估會不會被認成機器人</p>
+    </div>
+  </header>
+
+  <div class="tool-body tool-page-body" id="tool-root"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已複製</div>
+
+<script src="/tools/assets/tools.js"></script>
+<script>INIT["device"](document.getElementById("tool-root"));</script>
+
+<footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
+</body>
+</html>
