@@ -1209,7 +1209,7 @@ for(let lat=-58;lat<=82;lat+=1.7){
   else if(((lat*7+lon*13)%9+9)%9<1)ocean.push(pt);
  }
 }
-let rot=2.25;const tilt=0.40,ct=Math.cos(tilt),st=Math.sin(tilt);
+let rot=2.25,orbitRot=2.25;const tilt=0.40,ct=Math.cos(tilt),st=Math.sin(tilt);
 // 捲動跟隨：fixed 已跟著視窗，再加緩慢視差漂移＋淡出＋右移縮小，捲到卡片區不搶資訊
 const gBox=cv.parentElement;let gCur=0;
 function globeFollow(){
@@ -1244,7 +1244,7 @@ const ORBITS=[
  {rx:1.30,ry:0.28,tilt:0.10,alpha:.14,w:1.4,sats:[{sp:0.72,ph:5.6,size:3.8,col:'#c4b5fd'},{sp:0.72,ph:2.2,size:3.0,col:'#a5b4fc'}]}
 ];
 function satPos(o,sat){
- const a=rot*sat.sp+sat.ph, ex=Math.cos(a)*R*o.rx, ey=Math.sin(a)*R*o.ry;
+ const a=orbitRot*sat.sp+sat.ph, ex=Math.cos(a)*R*o.rx, ey=Math.sin(a)*R*o.ry;
  const c=Math.cos(o.tilt),sn=Math.sin(o.tilt);
  return {a:a,x:cx+ex*c-ey*sn,y:cy+ex*sn+ey*c,front:Math.sin(a)>0,depth:(Math.sin(a)+1)/2};
 }
@@ -1340,7 +1340,7 @@ function frame(){
   ctx.fillStyle='rgba(190,230,255,'+(0.12+tw*0.5)+')';
   ctx.beginPath();ctx.arc(sx2,sy2,1.1+((i*13)%10)/6,0,Math.PI*2);ctx.fill();
  }
- rot+=0.0038;
+ rot+=0.0019;orbitRot+=0.0038; // 地球自轉放慢為原來一半，衛星軌道速度維持
  if(!reduce)requestAnimationFrame(frame);
  else if(Math.abs(Math.min(1,(window.scrollY||0)/900)-gCur)>0.001)requestAnimationFrame(frame);
 }
