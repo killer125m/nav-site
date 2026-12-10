@@ -354,11 +354,19 @@
   @keyframes twinkle{from{opacity:.25}to{opacity:1}}
   @media(max-width:760px){.sunMoon{width:120px;height:120px;left:-24px;top:12vh}}
   @media(prefers-reduced-motion:reduce){.sunMoon .stars,.sunMoon .stars::before,.sunMoon .stars::after,.sunMoon .sun::after{animation:none}}
+
+  /* 日月再升級 2026-12-10：canvas 細緻渲染（太陽米粒組織/日冕絲、月面紋理）、光暈大範圍發散、捲動沿弧線日落月升 */
+  .sunMoon{width:420px;height:420px;left:max(-118px,calc(50% - 758px));top:calc(14vh - 115px)}
+  .sunMoon .sun{transform:translate3d(var(--sun-x,0px),var(--sun-y,0px),0) scale(var(--sun-s,1))}
+  .sunMoon .moon{transform:translate3d(var(--moon-x,-120px),var(--moon-y,200px),0) scale(var(--moon-s,.82))}
+  .sunMoon canvas{width:100%;height:100%;display:block}
+  .sunMoon .stars{inset:60px 40px}
+  @media(max-width:760px){.sunMoon{width:260px;height:260px;left:-92px;top:calc(12vh - 70px);opacity:.8}}
 </style>
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"></div><div id="wallpaper-shade" aria-hidden="true"></div>
-<div class="sunMoon" id="sunMoon" aria-hidden="true"><div class="stars"></div><div class="sun"><div class="sun-rays"></div><div class="sun-core"></div></div><div class="moon"><div class="moon-core"></div></div></div>
+<div class="sunMoon" id="sunMoon" aria-hidden="true"><div class="stars"></div><div class="sun"><canvas id="sunCv" width="840" height="840"></canvas></div><div class="moon"><canvas id="moonCv" width="840" height="840"></canvas></div></div>
 <div class="globeBox" aria-hidden="true"><canvas id="globe" width="1080" height="1080"></canvas></div>
 <div class="wrap">
 
@@ -1213,12 +1221,16 @@ function globeFollow(){
  // 日月切換：頂部太陽、捲下月亮升起（同 smoothstep 進度）
  const sm=document.getElementById('sunMoon');
  if(sm){
+  // 沿弧線移動：太陽往左下沉落（x 漸退、y 加速下墜），月亮自左下沿弧升起至偏高位置
   sm.style.setProperty('--sun-o',(1-e).toFixed(3));
-  sm.style.setProperty('--sun-y',(e*90).toFixed(1)+'px');
-  sm.style.setProperty('--sun-s',(1-e*0.25).toFixed(3));
+  sm.style.setProperty('--sun-x',(-150*Math.pow(e,1.35)).toFixed(1)+'px');
+  sm.style.setProperty('--sun-y',(210*e*e).toFixed(1)+'px');
+  sm.style.setProperty('--sun-s',(1-e*0.22).toFixed(3));
   sm.style.setProperty('--moon-o',e.toFixed(3));
-  sm.style.setProperty('--moon-y',((1-e)*80).toFixed(1)+'px');
-  sm.style.setProperty('--moon-s',(0.8+e*0.2).toFixed(3));
+  sm.style.setProperty('--moon-x',(-130*(1-e)+26*e).toFixed(1)+'px');
+  sm.style.setProperty('--moon-y',(215*Math.pow(1-e,2)-34*e).toFixed(1)+'px');
+  sm.style.setProperty('--moon-s',(0.82+e*0.18).toFixed(3));
+  window.__smE=e;
  }
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1331,6 +1343,137 @@ function frame(){
  else if(Math.abs(Math.min(1,(window.scrollY||0)/900)-gCur)>0.001)requestAnimationFrame(frame);
 }
 frame();
+})();
+</script>
+<script>
+/* 日月 canvas 細緻渲染：太陽米粒組織＋日冕絲狀流、月面月海/隕石坑紋理（預渲染紋理＋即時光暈） */
+(function(){
+ const sunCv=document.getElementById('sunCv'),moonCv=document.getElementById('moonCv');
+ if(!sunCv||!moonCv)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ // --- 太陽紋理：米粒組織 granulation ---
+ function sunTexture(){
+  const c=document.createElement('canvas');c.width=c.height=440;const x=c.getContext('2d'),R=rng(20261210),C=220,rad=208;
+  let g=x.createRadialGradient(C-60,C-70,20,C,C,rad);
+  g.addColorStop(0,'#fffbe8');g.addColorStop(.35,'#ffe98a');g.addColorStop(.62,'#ffc93e');g.addColorStop(.85,'#ff941f');g.addColorStop(1,'#f96d0d');
+  x.fillStyle=g;x.beginPath();x.arc(C,C,rad,0,7);x.fill();
+  x.save();x.beginPath();x.arc(C,C,rad,0,7);x.clip();
+  // 米粒：上千顆不規則亮胞＋暗色胞間邊界
+  for(let i=0;i<2600;i++){
+   const a=R()*Math.PI*2,d=Math.sqrt(R())*rad,px=C+Math.cos(a)*d,py=C+Math.sin(a)*d,s=3+R()*9;
+   const edge=d/rad, bright=R();
+   x.fillStyle=bright>.55?'rgba(255,246,190,'+(.10+R()*.22)*(1-edge*.5)+')':'rgba(230,110,10,'+(.08+R()*.18)+')';
+   x.beginPath();x.ellipse(px,py,s,s*(.55+R()*.6),R()*Math.PI,0,7);x.fill();
+  }
+  // 太陽黑子群
+  [[300,268,17],[326,282,10],[150,150,12],[172,138,7],[262,128,8]].forEach(function(s){
+   let sg=x.createRadialGradient(s[0],s[1],1,s[0],s[1],s[2]);
+   sg.addColorStop(0,'rgba(90,35,0,.75)');sg.addColorStop(.55,'rgba(150,70,5,.45)');sg.addColorStop(1,'rgba(150,70,5,0)');
+   x.fillStyle=sg;x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill();
+  });
+  // 邊緣暗化 limb darkening
+  g=x.createRadialGradient(C,C,rad*.55,C,C,rad);
+  g.addColorStop(0,'rgba(180,70,0,0)');g.addColorStop(.82,'rgba(190,75,0,.10)');g.addColorStop(1,'rgba(160,55,0,.42)');
+  x.fillStyle=g;x.fillRect(0,0,440,440);x.restore();
+  return c;
+ }
+ // --- 月亮紋理：月海＋隕石坑＋噪點 ---
+ function moonTexture(){
+  const c=document.createElement('canvas');c.width=c.height=440;const x=c.getContext('2d'),R=rng(19690720),C=220,rad=208;
+  let g=x.createRadialGradient(C-70,C-80,30,C,C,rad);
+  g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#e9f0f8');g.addColorStop(.72,'#c3d2e4');g.addColorStop(.92,'#93a9c4');g.addColorStop(1,'#748ca9');
+  x.fillStyle=g;x.beginPath();x.arc(C,C,rad,0,7);x.fill();
+  x.save();x.beginPath();x.arc(C,C,rad,0,7);x.clip();
+  // 月海（mare）大片暗區，邊緣柔焦
+  const maria=[[168,150,86,64],[268,205,72,92],[205,292,58,44],[308,128,44,34],[128,248,40,52],[250,322,52,30],[330,268,36,44]];
+  maria.forEach(function(m){
+   let mg=x.createRadialGradient(m[0],m[1],4,m[0],m[1],Math.max(m[2],m[3]));
+   mg.addColorStop(0,'rgba(96,118,148,.62)');mg.addColorStop(.7,'rgba(105,128,158,.38)');mg.addColorStop(1,'rgba(105,128,158,0)');
+   x.save();x.translate(m[0],m[1]);x.scale(m[2]/Math.max(m[2],m[3]),m[3]/Math.max(m[2],m[3]));x.translate(-m[0],-m[1]);
+   x.fillStyle=mg;x.beginPath();x.arc(m[0],m[1],Math.max(m[2],m[3]),0,7);x.fill();x.restore();
+  });
+  // 細噪點
+  for(let i=0;i<5200;i++){
+   const a=R()*Math.PI*2,d=Math.sqrt(R())*rad,px=C+Math.cos(a)*d,py=C+Math.sin(a)*d;
+   x.fillStyle=R()>.5?'rgba(255,255,255,'+(R()*.16)+')':'rgba(80,100,130,'+(R()*.18)+')';
+   x.fillRect(px,py,1.6,1.6);
+  }
+  // 隕石坑：暗底＋亮邊（光從左上）
+  for(let i=0;i<110;i++){
+   const a=R()*Math.PI*2,d=Math.sqrt(R())*(rad-16),px=C+Math.cos(a)*d,py=C+Math.sin(a)*d,r=2.5+Math.pow(R(),2.2)*17;
+   let cg=x.createRadialGradient(px-r*.3,py-r*.3,1,px,py,r);
+   cg.addColorStop(0,'rgba(70,92,122,.55)');cg.addColorStop(.75,'rgba(90,112,142,.35)');cg.addColorStop(1,'rgba(90,112,142,0)');
+   x.fillStyle=cg;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+   x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=Math.max(1,r*.14);
+   x.beginPath();x.arc(px,py,r*.92,Math.PI*.95,Math.PI*1.75);x.stroke();
+   x.strokeStyle='rgba(60,80,110,.4)';
+   x.beginPath();x.arc(px,py,r*.92,Math.PI*-.05,Math.PI*.7);x.stroke();
+  }
+  // 邊緣陰影
+  g=x.createRadialGradient(C,C,rad*.6,C,C,rad);
+  g.addColorStop(0,'rgba(30,46,72,0)');g.addColorStop(1,'rgba(30,46,72,.38)');
+  x.fillStyle=g;x.fillRect(0,0,440,440);x.restore();
+  return c;
+ }
+ const sunTex=sunTexture(),moonTex=moonTexture();
+ const sx=sunCv.getContext('2d'),mx=moonCv.getContext('2d'),C=420,coreR=104;
+ function halo(x,stops,r){
+  const g=x.createRadialGradient(C,C,coreR*.4,C,C,r);
+  stops.forEach(function(s){g.addColorStop(s[0],s[1])});
+  x.fillStyle=g;x.fillRect(0,0,840,840);
+ }
+ function drawSun(t){
+  sx.clearRect(0,0,840,840);
+  // 大範圍發散光暈（多層柔光，延伸到畫布邊緣）
+  halo(sx,[[0,'rgba(255,205,95,.50)'],[.28,'rgba(255,165,60,.26)'],[.55,'rgba(249,125,30,.12)'],[.8,'rgba(249,115,22,.045)'],[1,'rgba(249,115,22,0)']],418);
+  halo(sx,[[0,'rgba(255,225,150,.55)'],[.5,'rgba(255,180,80,.20)'],[1,'rgba(255,150,50,0)']],240);
+  // 日冕絲狀流：沿徑向的彎曲細絲，長短隨角度與時間緩變
+  sx.save();sx.translate(C,C);sx.globalCompositeOperation='lighter';
+  for(let i=0;i<130;i++){
+   const a=i/130*Math.PI*2+Math.sin(i*12.9898)*.03;
+   const len=150+95*(0.5+0.5*Math.sin(a*3+t*.00022+i))*(0.55+0.45*Math.sin(i*78.233));
+   const bend=Math.sin(a*2+t*.0003)*26;
+   const g=sx.createLinearGradient(Math.cos(a)*coreR,Math.sin(a)*coreR,Math.cos(a)*(coreR+len),Math.sin(a)*(coreR+len));
+   g.addColorStop(0,'rgba(255,205,105,.34)');g.addColorStop(1,'rgba(255,140,40,0)');
+   sx.strokeStyle=g;sx.lineWidth=2.6;
+   sx.beginPath();sx.moveTo(Math.cos(a)*(coreR-4),Math.sin(a)*(coreR-4));
+   sx.quadraticCurveTo(Math.cos(a+.12)*(coreR+len*.55)-Math.sin(a)*bend*.3,Math.sin(a+.12)*(coreR+len*.55)+Math.cos(a)*bend*.3,Math.cos(a+.2)*(coreR+len),Math.sin(a+.2)*(coreR+len));
+   sx.stroke();
+  }
+  sx.restore();
+  // 日面（緩慢自轉紋理）
+  sx.save();sx.translate(C,C);sx.rotate(t*.000008);
+  sx.drawImage(sunTex,-coreR,-coreR,coreR*2,coreR*2);sx.restore();
+  // 色球邊緣亮環
+  sx.strokeStyle='rgba(255,220,140,.75)';sx.lineWidth=3;
+  sx.beginPath();sx.arc(C,C,coreR-1,0,7);sx.stroke();
+ }
+ function drawMoon(){
+  mx.clearRect(0,0,840,840);
+  halo(mx,[[0,'rgba(200,225,255,.34)'],[.4,'rgba(160,200,250,.16)'],[.72,'rgba(140,185,245,.06)'],[1,'rgba(140,185,245,0)']],400);
+  mx.drawImage(moonTex,C-coreR,C-coreR,coreR*2,coreR*2);
+  // 明暗界線 terminator：右側漸暗
+  mx.save();mx.beginPath();mx.arc(C,C,coreR,0,7);mx.clip();
+  const g=mx.createLinearGradient(C-coreR*.25,0,C+coreR,0);
+  g.addColorStop(0,'rgba(16,28,50,0)');g.addColorStop(.72,'rgba(16,28,50,.20)');g.addColorStop(1,'rgba(12,22,42,.58)');
+  mx.fillStyle=g;mx.fillRect(C-coreR,C-coreR,coreR*2,coreR*2);mx.restore();
+  // 左側 rim light
+  mx.strokeStyle='rgba(230,242,255,.8)';mx.lineWidth=2.6;
+  mx.beginPath();mx.arc(C,C,coreR-1,Math.PI*.62,Math.PI*1.45);mx.stroke();
+ }
+ let lastE=-1;
+ function loop(t){
+  const e=window.__smE||0;
+  if(!reduce||Math.abs(e-lastE)>.002){
+   if(e<.985)drawSun(t||0);
+   if(e>.015)drawMoon();
+   lastE=e;
+  }
+  requestAnimationFrame(loop);
+ }
+ drawSun(0);drawMoon();
+ requestAnimationFrame(loop);
 })();
 </script>
 </body>
