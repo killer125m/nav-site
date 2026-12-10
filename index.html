@@ -277,15 +277,16 @@
   .hitokoto::after{content:"」";color:var(--accent)}
   .hitokoto-src{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:#5b6f86;margin-left:10px}
 
-  /* 地球動畫（移植 share.iiuume.com）2026-12-10 */
-  .hero>*:not(.globeBox){position:relative;z-index:2}
-  .globeBox{position:absolute;right:-150px;top:50%;transform:translateY(-54%);width:540px;height:540px;z-index:0;pointer-events:none;opacity:.92}
+  /* 地球動畫：fixed 背景層跟隨捲動（2026-12-10 Chuang 要求往下拉跟著走、不蓋資訊）
+     z-index 0 在桌布遮罩(-1)之上、內容 .wrap(1) 之下；卡片底不透明，地球只在邊距與間隙透出 */
+  .globeBox{position:fixed;right:-170px;top:11vh;width:540px;height:540px;z-index:0;pointer-events:none;opacity:var(--go,.95);transform:translate3d(var(--gx,0px),var(--gy,0px),0) scale(var(--gs,1));will-change:transform,opacity}
   #globe{width:100%;height:100%;display:block}
-  @media(max-width:760px){.globeBox{width:400px;height:400px;right:-190px;opacity:.45}}
+  @media(max-width:760px){.globeBox{width:400px;height:400px;right:-235px;opacity:calc(var(--go,.95)*.5)}}
 </style>
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"></div><div id="wallpaper-shade" aria-hidden="true"></div>
+<div class="globeBox" aria-hidden="true"><canvas id="globe" width="1080" height="1080"></canvas></div>
 <div class="wrap">
 
   <header class="topbar">
@@ -304,7 +305,6 @@
   </header>
 
   <section class="hero">
-    <div class="globeBox" aria-hidden="true"><canvas id="globe" width="1080" height="1080"></canvas></div>
     <p class="eyebrow">ONLINE TOOLS</p>
     <h1><span class="solid">實用工具</span><br><em>一站搞定。</em></h1>
     <p class="hero-sub">檔案分享、IP 查詢、地址生成，<b>點了就用。</b></p>
@@ -1161,6 +1161,17 @@ for(let lat=-58;lat<=82;lat+=1.7){
  }
 }
 let rot=2.25;const tilt=0.40,ct=Math.cos(tilt),st=Math.sin(tilt);
+// 捲動跟隨：fixed 已跟著視窗，再加緩慢視差漂移＋淡出＋右移縮小，捲到卡片區不搶資訊
+const gBox=cv.parentElement;let gCur=0;
+function globeFollow(){
+ const t=Math.min(1,(window.scrollY||0)/900); // 捲 900px 內完成過渡
+ gCur+=(t-gCur)*0.06; if(Math.abs(t-gCur)<0.0005)gCur=t;
+ const e=gCur*gCur*(3-2*gCur); // smoothstep
+ gBox.style.setProperty('--gy',(e*150).toFixed(1)+'px');   // 緩慢往下漂
+ gBox.style.setProperty('--gx',(e*70).toFixed(1)+'px');    // 往右退，讓出內容
+ gBox.style.setProperty('--gs',(1-e*0.14).toFixed(3));     // 略縮小
+ gBox.style.setProperty('--go',(0.95-e*0.63).toFixed(3));  // 淡到 .32 背景感
+}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function project(p,cr,sr){
  const x=p[0]*cr+p[2]*sr,z=-p[0]*sr+p[2]*cr;
@@ -1168,6 +1179,7 @@ function project(p,cr,sr){
  return [cx+x*R,cy-y*R,zz,x];
 }
 function frame(){
+ globeFollow();
  ctx.clearRect(0,0,W,H);
  // atmosphere glow
  let g=ctx.createRadialGradient(cx,cy,R*0.72,cx,cy,R*1.28);
@@ -1218,6 +1230,7 @@ function frame(){
  ctx.beginPath();ctx.arc(sx,sy,6.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
  rot+=0.0038;
  if(!reduce)requestAnimationFrame(frame);
+ else if(Math.abs(Math.min(1,(window.scrollY||0)/900)-gCur)>0.001)requestAnimationFrame(frame);
 }
 frame();
 })();
