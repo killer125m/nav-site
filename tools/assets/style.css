@@ -365,3 +365,122 @@ body.compact .card-info{align-self:stretch;min-width:0}
 body.compact .card-info h2{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.compact .icon{width:44px;height:44px}
 body.compact .icon svg{width:22px;height:22px}
+
+/* ===== 質感統一 2026-12-10：與導航站 iiuume.com 同深色科技風 ===== */
+:root{
+  --bg:#0a0e14;--surface:#0e141d;--surface-2:#111a26;--ink:#dbe4f0;--muted:#7d8ea3;
+  --line:#1e2a3a;--accent:#22d3ee;--accent-ink:#67e8f9;--danger:#fda4af;
+  --shadow:none;--radius:4px;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+html{background:#0a0e14}
+body{background:transparent;position:relative;overflow-x:hidden;
+  font-family:"Noto Sans TC","Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
+  background:radial-gradient(560px 380px at 18% 8%,rgba(34,211,238,.10),transparent 65%),
+  radial-gradient(640px 420px at 88% 22%,rgba(129,140,248,.08),transparent 65%),
+  radial-gradient(520px 360px at 55% 95%,rgba(45,212,191,.06),transparent 65%),
+  linear-gradient(160deg,#0d1622,#0a0e14 55%,#070b10)}
+.wrap{position:relative;z-index:1;max-width:1020px;padding:28px 20px 40px}
+@media(max-width:640px){.wrap{padding:20px 16px 32px}}
+::selection{background:rgba(34,211,238,.35)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 頂欄與導航站同款 */
+.topbar{border:1px solid var(--line);background:var(--surface);padding:12px 16px;margin-bottom:28px;flex-wrap:wrap}
+.brand-mark{width:44px;height:44px;border-radius:4px;background:var(--surface);color:var(--accent);
+  border:1px solid var(--accent);box-shadow:0 0 18px rgba(34,211,238,.25)}
+.brand-text strong{font-size:15px;letter-spacing:.02em}
+.brand-text span{font-size:11px;color:var(--accent);font-weight:700;font-family:var(--mono);letter-spacing:.28em}
+.count-badge,.compact-btn,.nav-link-btn{border-radius:3px;background:var(--surface);border:1px solid var(--line);
+  height:38px;display:inline-flex;align-items:center;font-size:13px}
+.compact-btn.active{background:var(--accent);color:#06202a;border-color:var(--accent)}
+.nav-link-btn:hover,.compact-btn:hover{border-color:rgba(34,211,238,.5);color:var(--accent)}
+
+/* Hero 與搜尋 */
+.hero{margin:10px 0 20px;position:relative;padding-left:22px}
+.hero::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;
+  background:linear-gradient(180deg,var(--accent),transparent)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:.03em}
+.hero h1 em{display:block;background:linear-gradient(100deg,#38bdf8,#22d3ee 40%,#a5f3fc 55%,#2dd4bf 75%,#38bdf8);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14px;line-height:1.7;letter-spacing:.04em}
+.search-box{background:var(--surface);border-radius:4px;height:52px}
+.search-box kbd{border-radius:2px;font-family:var(--mono)}
+.chip{border-radius:3px;background:var(--surface);transition:all .2s ease}
+.chip:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.5);color:var(--ink)}
+.chip.active{background:var(--accent);color:#06202a;border-color:var(--accent)}
+.chip .n{border-radius:3px;font-family:var(--mono)}
+
+/* 卡片與導航站同款 */
+.grid{gap:12px}
+.card{background:linear-gradient(160deg,#101927,#0c1320 60%);border-radius:4px;box-shadow:none;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card::before{width:3px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 35%,transparent))}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--c) 14%,transparent) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s ease}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 60%,transparent);
+  box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}
+.card:hover::after{transform:translateX(120%)}
+.card-head{gap:12px;padding:14px 16px}
+.icon{width:44px;height:44px;border-radius:4px}
+.icon svg{width:22px;height:22px}
+.card-info h2{font-size:15.5px;line-height:1.25}
+.card-info p{margin-top:5px;font-size:13px;line-height:1.5}
+.tags{gap:5px;margin-top:8px}
+.tag{font-size:11px;padding:3px 7px;border-radius:3px}
+body.compact .card-head{padding:12px 8px;min-height:104px}
+body.compact .icon{width:40px;height:40px}
+
+/* 工具頁 */
+.back-link{top:14px;left:14px;padding:8px 13px;border-radius:3px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:none;font-size:13px;font-weight:800;transition:all .2s ease}
+.back-link:hover{border-color:rgba(34,211,238,.55);color:var(--accent);box-shadow:0 0 16px rgba(34,211,238,.25)}
+.tool-head{gap:12px;margin:34px 0 18px}
+.tool-head h1{font-size:26px;font-weight:900;letter-spacing:.02em}
+.tool-head p{font-size:13.5px;line-height:1.6;letter-spacing:.03em}
+.tool-page-body{background:linear-gradient(160deg,#101927,#0c1320 60%);border-radius:4px;
+  padding:20px;box-shadow:0 10px 32px rgba(0,0,0,.35)}
+@media(max-width:640px){.tool-page-body{padding:16px}.tool-head h1{font-size:22px}}
+.tool-section + .tool-section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.tool-section-title{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;font-weight:900;letter-spacing:.02em}
+.tool-section-title span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.24em;
+  color:var(--accent);border:1px solid rgba(34,211,238,.45);border-radius:3px;padding:3px 7px 3px 9px}
+.tool-section-desc{margin:6px 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* 控制項統一 */
+.field label{font-size:12.5px;letter-spacing:.04em}
+.input,.select,textarea.input{border-radius:4px;background:#0a0f16;border:1.5px solid var(--line);font-size:15px}
+.input:focus,.select:focus,textarea.input:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.btn{border-radius:3px;background:transparent;border:1px solid var(--accent);color:var(--accent);
+  font-size:13.5px;font-weight:800;transition:all .2s ease}
+.btn:hover:not(:disabled){background:rgba(34,211,238,.12);box-shadow:0 0 16px rgba(34,211,238,.3)}
+.btn-ghost{border-radius:3px;background:var(--surface);font-size:13.5px;transition:all .2s ease}
+.btn-ghost:hover:not(:disabled){border-color:rgba(34,211,238,.5);color:var(--accent)}
+.seg button,.check{border-radius:3px;background:var(--surface)}
+.seg button.active{background:var(--accent);border-color:var(--accent);color:#06202a}
+.check:has(input:checked){border-color:var(--accent);color:var(--accent-ink)}
+input[type="range"],.check input{accent-color:var(--accent)}
+.subhead{font-size:14px;letter-spacing:.03em}
+.note,.status-line{font-size:12.5px;line-height:1.6}
+.status-line.ok{color:var(--accent-ink)}
+.mono,.rec .data,.pw-out code{font-family:var(--mono)}
+.rec,.stat,.clock-tile,.verdict,.scan-result,.pw-out,.msg-item,.fx-stat{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:4px}
+.verdict{border-left:3px solid var(--accent)}
+.verdict.warn{border-left-color:#fbbf24}
+.fx-table,.pick-list,.qr-box{border-radius:4px}
+.fx-table{background:var(--surface)}
+.fx-card{border-radius:4px;background:var(--surface)}
+.fx-card:hover{border-color:rgba(34,211,238,.55)}
+.fx-card .code{border-radius:3px;font-family:var(--mono)}
+.idg-row .btn-ghost{border-radius:3px}
+video.scan-video{border-radius:4px}
+.empty{border-radius:4px;background:var(--surface)}
+.empty button{border-radius:3px;background:transparent;color:var(--accent);border-color:var(--accent)}
+.foot-note kbd{border-radius:2px;font-family:var(--mono)}
+.toast{background:var(--surface);color:var(--ink);border:1px solid rgba(34,211,238,.5);
+  border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+footer{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
