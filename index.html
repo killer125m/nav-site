@@ -296,6 +296,64 @@
   .sunMoon .stars{position:absolute;inset:-70px -90px;opacity:var(--moon-o,0);background-image:radial-gradient(2px 2px at 18% 24%,#fff,transparent),radial-gradient(1.6px 1.6px at 78% 16%,#dbeafe,transparent),radial-gradient(2.2px 2.2px at 88% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#bfdbfe,transparent),radial-gradient(1.8px 1.8px at 52% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 34% 88%,#dbeafe,transparent),radial-gradient(2px 2px at 66% 86%,#fff,transparent)}
   @media(max-width:760px){.sunMoon{width:110px;height:110px;left:-18px;top:12vh;opacity:.75}}
   @media(prefers-reduced-motion:reduce){.sunMoon .sun-rays{animation:none}}
+
+  /* 主視覺再升級 2026-12-10：日月質感、hero 填空構圖 */
+  .globeBox{right:-28px;top:7vh;width:640px;height:640px}
+  @media(max-width:760px){.globeBox{width:420px;height:420px;right:-190px}}
+  .hero{margin:6px 0 26px;padding:16px 0 10px 26px;min-height:318px}
+  .hero::after{content:"";position:absolute;left:26px;bottom:-4px;width:min(620px,64%);height:1px;background:linear-gradient(90deg,rgba(34,211,238,.65),rgba(34,211,238,.12) 70%,transparent)}
+  .eyebrow::after{flex:0 1 240px}
+  .hero h1{font-size:clamp(52px,8vw,88px);line-height:1.08}
+  .hero-sub{font-size:15px;margin-top:20px}
+  .hero-stats{display:flex;gap:0;margin-top:26px;max-width:580px;border-top:1px solid rgba(125,180,220,.18)}
+  .hero-stats div{flex:1;padding:12px 16px 2px 0}
+  .hero-stats div+div{padding-left:16px;border-left:1px solid rgba(125,180,220,.14)}
+  .hero-stats b{display:block;font-family:var(--mono);font-size:24px;font-weight:800;letter-spacing:.06em;color:#e8f4ff;text-shadow:0 0 18px rgba(34,211,238,.35)}
+  .hero-stats b i{font-style:normal;color:var(--accent);font-size:15px}
+  .hero-stats span{display:block;margin-top:3px;font-size:11px;letter-spacing:.22em;color:#6d8299;font-weight:700}
+  .hero-telemetry{position:absolute;right:31%;top:2px;writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.42em;color:rgba(125,180,220,.42);pointer-events:none;user-select:none}
+  .hero-telemetry::after{content:"";display:block;width:1px;height:110px;margin:14px auto 0;background:linear-gradient(180deg,rgba(34,211,238,.5),transparent)}
+  .hero-coords{position:absolute;right:36%;bottom:34px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(125,180,220,.4);pointer-events:none;user-select:none}
+  @media(max-width:980px){.hero-telemetry,.hero-coords{display:none}.hero{min-height:0}}
+  @media(max-width:640px){.hero{padding-left:16px}.hero h1{font-size:44px}.hero-stats b{font-size:19px}}
+
+  /* 太陽：寫實光暈＋日冕，不要卡通光芒 */
+  .sunMoon{left:max(10px,calc(50% - 640px));top:14vh;width:190px;height:190px}
+  .sunMoon .sun::before{content:"";position:absolute;inset:-58px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,80,.34) 0%,rgba(255,150,50,.16) 42%,rgba(249,115,22,.05) 68%,transparent 74%);filter:blur(6px)}
+  .sunMoon .sun::after{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(255,190,90,.28) 66%,rgba(255,140,40,.10) 78%,transparent 86%);filter:blur(3px);animation:coronaPulse 7s ease-in-out infinite alternate}
+  @keyframes coronaPulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.07);opacity:1}}
+  .sunMoon .sun-rays{opacity:.38;filter:blur(3px);background:repeating-conic-gradient(from 0deg,rgba(255,205,100,.55) 0deg 2.5deg,transparent 2.5deg 11deg);-webkit-mask:radial-gradient(circle,transparent 50px,#000 58px,#000 86px,transparent 95px);mask:radial-gradient(circle,transparent 50px,#000 58px,#000 86px,transparent 95px);animation:sunSpin 90s linear infinite}
+  .sunMoon .sun-core{inset:44px;background:
+    radial-gradient(circle at 34% 30%,rgba(255,255,240,.95),transparent 42%),
+    radial-gradient(circle at 68% 62%,rgba(255,120,20,.35),transparent 46%),
+    radial-gradient(circle at 52% 78%,rgba(255,90,10,.28),transparent 40%),
+    radial-gradient(circle at 42% 38%,#fffbe8 0%,#ffe98a 30%,#ffc93e 55%,#ff941f 82%,#f96d0d 100%);
+    box-shadow:0 0 34px 8px rgba(255,190,70,.65),0 0 90px 34px rgba(255,140,40,.32),0 0 170px 70px rgba(249,115,22,.14),inset -10px -12px 26px rgba(200,80,0,.35),inset 8px 10px 22px rgba(255,255,230,.55)}
+  /* 月亮：月海紋理＋隕石坑＋明暗界線 */
+  .sunMoon .moon::before{content:"";position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(circle,rgba(190,220,255,.22) 0%,rgba(147,197,253,.10) 46%,transparent 70%);filter:blur(6px)}
+  .sunMoon .moon-core{inset:40px;background:
+    radial-gradient(ellipse 34% 26% at 38% 34%,rgba(105,128,158,.55),transparent 70%),
+    radial-gradient(ellipse 26% 34% at 62% 52%,rgba(95,118,150,.48),transparent 70%),
+    radial-gradient(ellipse 20% 16% at 46% 66%,rgba(110,132,162,.42),transparent 70%),
+    radial-gradient(ellipse 15% 12% at 70% 30%,rgba(100,124,156,.4),transparent 70%),
+    radial-gradient(circle at 36% 30%,#ffffff 0%,#eef4fb 34%,#c9d8ea 62%,#93a9c4 86%,#748ca9 100%);
+    box-shadow:0 0 30px 7px rgba(191,219,254,.5),0 0 84px 30px rgba(147,197,253,.22),0 0 150px 58px rgba(125,180,240,.10),inset -26px -14px 42px rgba(38,56,82,.62),inset 10px 12px 26px rgba(255,255,255,.65)}
+  .sunMoon .moon-core::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(102deg,transparent 52%,rgba(30,46,72,.34) 82%,rgba(18,30,52,.55) 100%)}
+  .sunMoon .moon-core::after{background:
+    radial-gradient(circle at 60% 60%,rgba(90,112,142,.55) 0 7px,rgba(255,255,255,.35) 8px,transparent 10px),
+    radial-gradient(circle at 40% 72%,rgba(90,112,142,.5) 0 5px,rgba(255,255,255,.3) 6px,transparent 8px),
+    radial-gradient(circle at 72% 36%,rgba(90,112,142,.45) 0 4px,rgba(255,255,255,.28) 5px,transparent 7px),
+    radial-gradient(circle at 30% 48%,rgba(90,112,142,.4) 0 3.5px,transparent 6px),
+    radial-gradient(circle at 54% 24%,rgba(90,112,142,.38) 0 3px,transparent 5px),
+    radial-gradient(circle at 80% 66%,rgba(90,112,142,.4) 0 4.5px,transparent 7px)}
+  /* 星星閃爍：三層不同節奏 */
+  .sunMoon .stars{animation:twinkle 3.4s ease-in-out infinite alternate}
+  .sunMoon .stars::before,.sunMoon .stars::after{content:"";position:absolute;inset:0}
+  .sunMoon .stars::before{background-image:radial-gradient(1.8px 1.8px at 26% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 64% 30%,#dbeafe,transparent),radial-gradient(2px 2px at 92% 80%,#fff,transparent),radial-gradient(1.3px 1.3px at 14% 52%,#bfdbfe,transparent),radial-gradient(1.6px 1.6px at 44% 94%,#fff,transparent);animation:twinkle 2.3s ease-in-out infinite alternate-reverse}
+  .sunMoon .stars::after{background-image:radial-gradient(1.2px 1.2px at 36% 40%,#e0f2fe,transparent),radial-gradient(1.5px 1.5px at 84% 8%,#fff,transparent),radial-gradient(1.2px 1.2px at 4% 90%,#dbeafe,transparent),radial-gradient(1.7px 1.7px at 58% 72%,#fff,transparent);animation:twinkle 4.6s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.25}to{opacity:1}}
+  @media(max-width:760px){.sunMoon{width:120px;height:120px;left:-24px;top:12vh}}
+  @media(prefers-reduced-motion:reduce){.sunMoon .stars,.sunMoon .stars::before,.sunMoon .stars::after,.sunMoon .sun::after{animation:none}}
 </style>
 </head>
 <body>
@@ -324,7 +382,14 @@
     <h1><span class="solid">實用工具</span><br><em>一站搞定</em></h1>
     <p class="hero-sub">檔案分享、IP 查詢、地址生成，<b>點了就用。</b></p>
     <p class="hero-meta">FAST <span>·</span> SIMPLE <span>·</span> EVERYDAY TOOLS</p>
+    <div class="hero-stats" aria-hidden="true">
+      <div><b><span id="statTools">24</span><i>+</i></b><span>實用工具 TOOLS</span></div>
+      <div><b>12</b><span>網路小工具 WEB</span></div>
+      <div><b>24<i>H</i></b><span>隨開隨用 ONLINE</span></div>
+    </div>
     <p class="hitokoto" id="hitokoto"></p>
+    <div class="hero-telemetry" aria-hidden="true">ORBITAL LINK · IIUUME.COM · EST.2026</div>
+    <div class="hero-coords" aria-hidden="true">25.03°N — 121.56°E</div>
   </section>
 
   <div class="search-row">
@@ -1105,6 +1170,7 @@
   var q=quotes[dayNum%quotes.length];
   var el=document.getElementById("hitokoto");
   el.textContent=q[0];
+  var st=document.getElementById("statTools"); if(st&&typeof SITES!=="undefined")st.textContent=SITES.length;
   var src=document.createElement("span");src.className="hitokoto-src";src.textContent="— "+q[1];el.appendChild(src);
 })();
 </script>
@@ -1159,6 +1225,54 @@ function globeFollow(){
  }
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 多衛星交錯軌道：不同傾角/半徑/速度/大小，前後遮擋（sin(a)>0 為前方）
+const ORBITS=[
+ {rx:1.16,ry:0.34,tilt:-0.30,alpha:.40,w:2.0,sats:[{sp:1.55,ph:0.4,size:6.5,col:'#a5f3fc'},{sp:1.55,ph:3.6,size:4.2,col:'#67e8f9'}]},
+ {rx:1.24,ry:0.52,tilt:0.44,alpha:.26,w:1.7,sats:[{sp:-1.05,ph:1.8,size:5.4,col:'#bae6fd'},{sp:-1.05,ph:5.1,size:3.6,col:'#7dd3fc'}]},
+ {rx:1.10,ry:0.78,tilt:-0.92,alpha:.20,w:1.5,sats:[{sp:2.15,ph:2.6,size:4.8,col:'#99f6e4'}]},
+ {rx:1.30,ry:0.28,tilt:0.10,alpha:.14,w:1.4,sats:[{sp:0.72,ph:5.6,size:3.8,col:'#c4b5fd'},{sp:0.72,ph:2.2,size:3.0,col:'#a5b4fc'}]}
+];
+function satPos(o,sat){
+ const a=rot*sat.sp+sat.ph, ex=Math.cos(a)*R*o.rx, ey=Math.sin(a)*R*o.ry;
+ const c=Math.cos(o.tilt),sn=Math.sin(o.tilt);
+ return {a:a,x:cx+ex*c-ey*sn,y:cy+ex*sn+ey*c,front:Math.sin(a)>0,depth:(Math.sin(a)+1)/2};
+}
+function drawOrbitLayer(front){
+ for(const o of ORBITS){
+  // 軌道線：只畫該側半圈（前方實、後方淡），形成穿地球的虛實感
+  ctx.strokeStyle='rgba(56,205,240,'+(front?o.alpha:o.alpha*0.38)+')';
+  ctx.lineWidth=o.w; ctx.setLineDash(front?[]:[7,9]);
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,R*o.rx,R*o.ry,o.tilt,front?0:Math.PI,front?Math.PI:Math.PI*2);
+  ctx.stroke(); ctx.setLineDash([]);
+  for(const sat of o.sats){
+   const q=satPos(o,sat); if(q.front!==front)continue;
+   const sc=0.55+q.depth*0.75, alpha=0.35+q.depth*0.65, sz=sat.size*sc;
+   // 尾跡：沿軌道往回一段漸淡弧
+   for(let k=1;k<=7;k++){
+    const tq=satPos(o,{sp:sat.sp,ph:sat.ph-k*0.045*Math.sign(sat.sp)});
+    ctx.fillStyle='rgba(103,232,249,'+(alpha*(0.34-k*0.04))+')';
+    ctx.beginPath();ctx.arc(tq.x,tq.y,Math.max(1,sz*(0.62-k*0.07)),0,Math.PI*2);ctx.fill();
+   }
+   // 衛星本體：機身＋太陽能板，依軌道切線方向旋轉
+   const a2=q.a+0.02*Math.sign(sat.sp);
+   const ex2=Math.cos(a2)*R*o.rx,ey2=Math.sin(a2)*R*o.ry,c2=Math.cos(o.tilt),s2=Math.sin(o.tilt);
+   const ang=Math.atan2((cy+ex2*s2+ey2*c2)-q.y,(cx+ex2*c2-ey2*s2)-q.x);
+   ctx.save();ctx.translate(q.x,q.y);ctx.rotate(ang);ctx.globalAlpha=alpha;
+   ctx.shadowColor='#22d3ee';ctx.shadowBlur=front?22:8;
+   ctx.fillStyle=sat.col;
+   ctx.fillRect(-sz*0.55,-sz*0.34,sz*1.1,sz*0.68);
+   ctx.shadowBlur=0;
+   ctx.fillStyle='rgba(56,150,220,'+(0.55+q.depth*0.45)+')';
+   ctx.fillRect(-sz*0.32,-sz*1.65,sz*0.64,sz*1.15);
+   ctx.fillRect(-sz*0.32,sz*0.5,sz*0.64,sz*1.15);
+   ctx.strokeStyle='rgba(165,243,252,.8)';ctx.lineWidth=1;
+   ctx.strokeRect(-sz*0.32,-sz*1.65,sz*0.64,sz*1.15);
+   ctx.strokeRect(-sz*0.32,sz*0.5,sz*0.64,sz*1.15);
+   ctx.restore();ctx.globalAlpha=1;
+  }
+ }
+}
 function project(p,cr,sr){
  const x=p[0]*cr+p[2]*sr,z=-p[0]*sr+p[2]*cr;
  const y=p[1]*ct-z*st,zz=p[1]*st+z*ct;
@@ -1171,6 +1285,7 @@ function frame(){
  let g=ctx.createRadialGradient(cx,cy,R*0.72,cx,cy,R*1.28);
  g.addColorStop(0,'rgba(34,211,238,0)');g.addColorStop(.78,'rgba(34,211,238,.10)');g.addColorStop(.92,'rgba(56,189,248,.20)');g.addColorStop(1,'rgba(34,211,238,0)');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.28,0,Math.PI*2);ctx.fill();
+ drawOrbitLayer(false); // 後方軌道與衛星先畫，被地球遮擋
  // sphere body with light from upper-left
  g=ctx.createRadialGradient(cx-R*0.45,cy-R*0.5,R*0.1,cx,cy,R*1.05);
  g.addColorStop(0,'#17344d');g.addColorStop(.45,'#0d2036');g.addColorStop(.8,'#081426');g.addColorStop(1,'#050b16');
@@ -1204,16 +1319,16 @@ function frame(){
  ctx.beginPath();ctx.arc(cx,cy,R-1,Math.PI*0.72,Math.PI*1.62);ctx.stroke();
  ctx.strokeStyle='rgba(56,150,200,.30)';ctx.lineWidth=1.6;
  ctx.beginPath();ctx.arc(cx,cy,R-1,0,Math.PI*2);ctx.stroke();
- // orbit rings + satellite
- for(const [rx,ry,tiltA,alpha] of [[1.22,0.36,-0.30,.34],[1.34,0.44,-0.30,.15]]){
-  ctx.strokeStyle='rgba(34,211,238,'+alpha+')';ctx.lineWidth=1.8;
-  ctx.beginPath();ctx.ellipse(cx,cy,R*rx,R*ry,tiltA,0,Math.PI*2);ctx.stroke();
+ // 前方軌道與衛星（蓋在地球前，虛實遠近）
+ drawOrbitLayer(true);
+ // 地球周邊星塵閃爍
+ for(let i=0;i<46;i++){
+  const sa=i*2.39996, sr2=R*(1.08+((i*37)%40)/100);
+  const sx2=cx+Math.cos(sa)*sr2, sy2=cy+Math.sin(sa)*sr2*0.94;
+  const tw=0.25+0.75*Math.abs(Math.sin(rot*3.2+i*1.7));
+  ctx.fillStyle='rgba(190,230,255,'+(0.12+tw*0.5)+')';
+  ctx.beginPath();ctx.arc(sx2,sy2,1.1+((i*13)%10)/6,0,Math.PI*2);ctx.fill();
  }
- const a=rot*1.55,ex=Math.cos(a)*R*1.22,ey=Math.sin(a)*R*0.36;
- const sx=cx+ex*Math.cos(-0.30)-ey*Math.sin(-0.30);
- const sy=cy+ex*Math.sin(-0.30)+ey*Math.cos(-0.30);
- ctx.fillStyle='#a5f3fc';ctx.shadowColor='#22d3ee';ctx.shadowBlur=26;
- ctx.beginPath();ctx.arc(sx,sy,6.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
  rot+=0.0038;
  if(!reduce)requestAnimationFrame(frame);
  else if(Math.abs(Math.min(1,(window.scrollY||0)/900)-gCur)>0.001)requestAnimationFrame(frame);
