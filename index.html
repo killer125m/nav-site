@@ -254,6 +254,23 @@
   .zone-title{position:relative}
   @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 
+
+  /* van-nav 參考優化 2026-12-10：即時時鐘、黏性搜尋列、狀態點、搜尋數字徽章、最近使用 */
+  .clock{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);text-align:right;line-height:1.5;white-space:nowrap}
+  .clock b{color:var(--accent-ink);font-size:15px;letter-spacing:.18em}
+  @media(max-width:640px){.clock{display:none}}
+  .search-row{position:sticky;top:10px;z-index:15;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px;border:1px solid var(--line);border-radius:6px}
+  .num-badge{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 5px;display:none;place-items:center;font-family:var(--mono);font-size:11px;font-weight:800;color:#06202a;background:var(--accent);border-radius:3px;z-index:2;box-shadow:0 0 12px rgba(34,211,238,.5)}
+  body.searching .num-badge{display:grid}
+  .st-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#475569;margin-right:7px;vertical-align:1px;transition:background .3s,box-shadow .3s}
+  .st-dot.ok{background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.7)}
+  .st-dot.bad{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.7)}
+  .recent{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 20px}
+  .recent.show{display:flex}
+  .recent-label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.24em;color:#5b6f86}
+  .recent-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;font-weight:700;color:var(--muted);transition:all .2s ease}
+  .recent-chip:hover{color:var(--ink);border-color:rgba(34,211,238,.55);transform:translateY(-1px);box-shadow:0 0 14px rgba(34,211,238,.18)}
+  .recent-chip img{width:16px;height:16px;object-fit:contain;border-radius:2px}
 </style>
 </head>
 <body>
@@ -269,6 +286,7 @@
         <span>PERSONAL LAUNCHPAD</span>
       </div>
     </div>
+    <div class="clock" id="clock" aria-hidden="true"></div>
     <div class="status"><span class="dot"></span>SYSTEM ONLINE<span class="status-host">IIUUME.COM</span></div>
   </header>
 
@@ -294,6 +312,7 @@
   </div>
 
   <nav class="filters" id="filters" aria-label="分類篩選"></nav>
+  <div class="recent" id="recentRow" aria-label="最近使用"></div>
 
   <main>
     <section class="zone zone-feature" id="featureZone" aria-label="今日推薦">
@@ -839,25 +858,26 @@
     return '<a class="btn-open" href="' + s.url + '" target="_blank" rel="noopener noreferrer">開啟<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>';
   }
   function cardInner(s, num, opts){
+    var badge = (opts && opts.pos && opts.pos <= 9) ? '<span class="num-badge" title="Ctrl+' + opts.pos + ' 開啟">' + opts.pos + "</span>" : "";
     var isNewNow = isNew(s, todayStart());
     var newBadge = (isNewNow && !(opts && opts.feature)) ? ' <span class="new-badge">最新上線</span>' : "";
-    return '<div class="card-main">' +
+    return badge + '<div class="card-main">' +
       '<div class="icon" aria-hidden="true">' + iconHtml(s) + "</div>" +
       '<div class="card-info"><h2>' + num + ". " + s.name + newBadge + "</h2><p>" + s.desc + "</p></div>" +
     "</div>" +
     '<div class="card-foot">' +
-      '<span class="domain" title="' + s.url + '">' + s.display + "</span>" +
+      '<span class="domain" title="' + s.url + '"><span class="st-dot" data-st="' + s.id + '"></span>' + s.display + "</span>" +
       '<div class="actions">' + copyBtnHtml(s) + openBtnHtml(s) + "</div>" +
     "</div>";
   }
-  function buildCard(s){
+  function buildCard(s, pos){
     var num = SITES.indexOf(s) + 1;
     var card = document.createElement("article");
     card.className = "card";
     card.style.setProperty("--c", s.color);
     card.style.setProperty("--i", SITES.indexOf(s));
     card.setAttribute("data-site", s.id);
-    card.innerHTML = cardInner(s, num, {});
+    card.innerHTML = cardInner(s, num, { pos: pos });
     card.querySelector(".btn-copy").addEventListener("click", function(){ copyUrl(s.url); });
     return card;
   }
@@ -909,7 +929,7 @@
   function renderZone(grid, section, list, zone){
     var items = list.filter(function(s){ return s.zone === zone; });
     grid.innerHTML = "";
-    items.forEach(function(s){ grid.appendChild(buildCard(s)); });
+    items.forEach(function(s){ grid.appendChild(buildCard(s, list.indexOf(s) + 1)); });
     section.style.display = items.length ? "" : "none";
   }
 
@@ -921,6 +941,8 @@
     renderZone(gridExternal, zoneExternal, list, "external");
     emptyState.classList.toggle("show", list.length === 0);
     resultHint.textContent = list.length === SITES.length ? "" : ("目前顯示 " + list.length + " / " + SITES.length + " 個");
+    document.body.classList.toggle("searching", state.q.trim() !== "");
+    paintStatus();
   }
 
   searchInput.addEventListener("input", function(){ state.q = searchInput.value; render(); });
@@ -931,7 +953,7 @@
       if (searchEngine === "google") { window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener"); return; }
       if (searchEngine === "bing") { window.open("https://www.bing.com/search?q=" + encodeURIComponent(q), "_blank", "noopener"); return; }
       state.q = q; var list = filtered();
-      if (list.length) window.open(list[0].url, "_blank", "noopener");
+      if (list.length) openSite(list[0]);
     }
   });
   document.querySelectorAll(".engine-switch button").forEach(function(b){
@@ -962,7 +984,7 @@
   var numTimer = null;
   function openByNumber(n){
     var s = SITES[n - 1];
-    if (s) window.open(s.url, "_blank", "noopener");
+    if (s) openSite(s);
   }
   function flushNumBuf(){
     if (!numBuf) return;
@@ -973,7 +995,18 @@
   document.addEventListener("keydown", function(e){
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     var typing = tag === "INPUT" || tag === "TEXTAREA";
+    if ((e.ctrlKey || e.metaKey) && /^[1-9]$/.test(e.key)) {
+      var list = filtered(); var target = list[+e.key - 1];
+      if (target) { e.preventDefault(); openSite(target); }
+      return;
+    }
+    if (e.key === "Escape" && (typing || state.q)) {
+      state.q = ""; searchInput.value = ""; render(); searchInput.blur(); return;
+    }
     if (e.key === "/" && !typing) { e.preventDefault(); searchInput.focus(); return; }
+    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && /^[a-zA-Z]$/.test(e.key)) {
+      searchInput.focus(); return; // 直接打字就進搜尋框（van-nav 式），字元會自然輸入
+    }
     if (typing || !/^[0-9]$/.test(e.key)) return;
     clearTimeout(numTimer);
     if (numBuf === "") {
@@ -992,12 +1025,90 @@
     var n = SITES.length;
     var t = "提示：按數字鍵 1–" + n + " 開啟對應網站";
     if (n > 9) t += "（10 號以上連按兩下，例如先按 1 再按 0 是 10 號）";
-    return t + "，按 <kbd>/</kbd> 快速搜尋，<kbd>Enter</kbd> 開啟第一個結果。";
+    return t + "，直接打字就搜尋，<kbd>Enter</kbd> 開第一個結果，搜尋時 <kbd>Ctrl</kbd>+數字開對應卡片，<kbd>Esc</kbd> 清除。";
   }
   document.getElementById("keyHint").innerHTML = keyHintText();
 
+
+  // === van-nav 參考：即時時鐘 ===
+  function tickClock(){
+    var d = new Date();
+    var week = ["日","一","二","三","四","五","六"][d.getDay()];
+    var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2), ss = ("0" + d.getSeconds()).slice(-2);
+    document.getElementById("clock").innerHTML =
+      "<b>" + hh + ":" + mm + ":" + ss + "</b><br>" + d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate() + "（" + week + "）";
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  // === van-nav 參考：最近使用 ===
+  function recentIds(){
+    try { return JSON.parse(localStorage.getItem("nav-recent") || "[]"); } catch(e){ return []; }
+  }
+  function openSite(s){
+    var ids = recentIds().filter(function(id){ return id !== s.id; });
+    ids.unshift(s.id);
+    try { localStorage.setItem("nav-recent", JSON.stringify(ids.slice(0, 6))); } catch(e){}
+    renderRecent();
+    window.open(s.url, "_blank", "noopener");
+  }
+  function renderRecent(){
+    var row = document.getElementById("recentRow");
+    var ids = recentIds();
+    var items = ids.map(function(id){
+      var found = null;
+      SITES.forEach(function(s){ if (s.id === id) found = s; });
+      return found;
+    }).filter(Boolean);
+    row.classList.toggle("show", items.length > 0);
+    row.innerHTML = '<span class="recent-label">RECENT · 最近使用</span>' + items.map(function(s){
+      var img = s.favicon ? '<img src="' + s.favicon + '" alt="" loading="lazy" />' : "";
+      return '<a class="recent-chip" href="' + s.url + '" target="_blank" rel="noopener noreferrer" data-recent="' + s.id + '">' + img + s.name + "</a>";
+    }).join("");
+    row.querySelectorAll("[data-recent]").forEach(function(a){
+      a.addEventListener("click", function(){
+        var ids2 = recentIds().filter(function(id){ return id !== a.getAttribute("data-recent"); });
+        ids2.unshift(a.getAttribute("data-recent"));
+        try { localStorage.setItem("nav-recent", JSON.stringify(ids2.slice(0, 6))); } catch(e){}
+      });
+    });
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest(".btn-open") : null;
+    if (!a) return;
+    var card = a.closest("[data-site]");
+    if (!card) return;
+    var ids = recentIds().filter(function(id){ return id !== card.getAttribute("data-site"); });
+    ids.unshift(card.getAttribute("data-site"));
+    try { localStorage.setItem("nav-recent", JSON.stringify(ids.slice(0, 6))); } catch(e){}
+    setTimeout(renderRecent, 300);
+  });
+
+  // === van-nav 參考：網站狀態檢測（綠點=連得上） ===
+  var statusCache = {};
+  function paintStatus(){
+    document.querySelectorAll(".st-dot[data-st]").forEach(function(dot){
+      var st = statusCache[dot.getAttribute("data-st")];
+      dot.className = "st-dot" + (st === "ok" ? " ok" : st === "bad" ? " bad" : "");
+      dot.title = st === "ok" ? "連線正常" : st === "bad" ? "目前連不上" : "檢測中…";
+    });
+  }
+  function checkStatus(){
+    SITES.forEach(function(s){
+      var origin;
+      try { origin = new URL(s.url).origin; } catch(e){ return; }
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
+      fetch(origin + "/", { mode: "no-cors", cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+        .then(function(){ statusCache[s.id] = "ok"; })
+        .catch(function(){ statusCache[s.id] = "bad"; })
+        .then(function(){ if (timer) clearTimeout(timer); paintStatus(); });
+    });
+  }
+
   renderFeature();
   render();
+  renderRecent();
+  checkStatus();
 </script>
 </body>
 </html>
