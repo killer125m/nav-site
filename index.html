@@ -166,13 +166,13 @@
   /* 自製 / 外部標記、最新上線 */
   .tag-own{background:rgba(34,211,238,.14);color:var(--accent);border:1px solid rgba(34,211,238,.4)}
   .tag-ext{background:transparent;border:1px solid var(--line);color:var(--muted)}
-  .new-badge{font-size:11px;font-weight:800;color:#fff;background:#DC2626;border-radius:3px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+  .new-badge{font-size:11px;font-weight:800;color:#fff;background:#E11D48;border-radius:3px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
 
   /* 今日推薦大卡 */
   .card.feature{padding:18px 20px}
   .feature-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .feature-badge{font-size:11.5px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:3px;background:var(--accent);color:#06202a;font-family:var(--mono)}
-  .feature-badge.new{background:#DC2626;color:#fff}
+  .feature-badge.new{background:#E11D48;color:#fff}
   .feature .icon{width:56px;height:56px;border-radius:4px}
   .feature .icon svg{width:28px;height:28px}
   .feature .icon img{width:36px;height:36px}
@@ -228,6 +228,32 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  /* 動畫與配色優化 2026-12-10 */
+  body{position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
+    background:radial-gradient(560px 380px at 18% 8%,rgba(34,211,238,.10),transparent 65%),radial-gradient(640px 420px at 88% 22%,rgba(129,140,248,.08),transparent 65%),radial-gradient(520px 360px at 55% 95%,rgba(45,212,191,.06),transparent 65%);
+    animation:glowDrift 26s ease-in-out infinite alternate}
+  @keyframes glowDrift{from{transform:translate3d(-1.5%,-1%,0)}to{transform:translate3d(1.5%,1.5%,0)}}
+  .wrap{position:relative;z-index:1}
+  .topbar,.hero,.search-row,.filters{animation:fadeUp .55s ease both}
+  .hero{animation-delay:.06s}.search-row{animation-delay:.12s}.filters{animation-delay:.18s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero h1 em{background:linear-gradient(100deg,#22d3ee,#67e8f9 45%,#2dd4bf 70%,#22d3ee);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+  @keyframes shine{to{background-position:220% 0}}
+  .card{background:linear-gradient(160deg,#101927,#0c1320 60%);animation:cardIn .5s ease both;animation-delay:calc(var(--i,0)*55ms);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--c) 14%,transparent) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}
+  .card:hover::after{transform:translateX(120%)}
+  .card::before{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 35%,transparent))}
+  .icon{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover .icon{transform:translateY(-2px) scale(1.06);box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}
+  .chip,.btn-copy,.btn-open,.engine-switch button,.compact-btn{transition:all .2s ease}
+  .chip:hover,.btn-copy:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.5);color:var(--ink)}
+  .btn-open:hover{background:rgba(34,211,238,.12);box-shadow:0 0 16px rgba(34,211,238,.3)}
+  .zone-title{position:relative}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -341,7 +367,7 @@
       zone: "made",
       scenario: "focus",
       tags: ["短網址"],
-      color: "#0E7490",
+      color: "#38BDF8",
       icon: "link"
     },
     {
@@ -355,7 +381,7 @@
       zone: "made",
       scenario: "urgent",
       tags: ["臨時信箱", "隱私"],
-      color: "#B45309",
+      color: "#F59E0B",
       icon: "mail"
     },
     {
@@ -368,7 +394,7 @@
       zone: "made",
       scenario: "eat",
       tags: ["美食", "我的收藏"],
-      color: "#BE185D",
+      color: "#FB7185",
       icon: "utensils"
     },
     {
@@ -381,7 +407,7 @@
       zone: "made",
       scenario: "money",
       tags: ["買房", "僅供參考"],
-      color: "#1D4ED8",
+      color: "#60A5FA",
       icon: "home"
     },
     {
@@ -394,7 +420,7 @@
       zone: "made",
       scenario: "urgent",
       tags: ["安全", "照片不上傳"],
-      color: "#7C3AED",
+      color: "#A78BFA",
       icon: "qr"
     },
     {
@@ -407,7 +433,7 @@
       zone: "made",
       scenario: "eat",
       tags: ["隨機抽", "吃飯"],
-      color: "#EA580C",
+      color: "#FB923C",
       icon: "dices"
     },
     {
@@ -420,7 +446,7 @@
       zone: "made",
       scenario: "focus",
       tags: ["專注", "計時"],
-      color: "#DC2626",
+      color: "#F87171",
       icon: "timer"
     },
     {
@@ -433,7 +459,7 @@
       zone: "made",
       scenario: "focus",
       tags: ["直播", "抽獎"],
-      color: "#CA8A04",
+      color: "#FACC15",
       icon: "gift"
     },
     {
@@ -446,7 +472,7 @@
       zone: "made",
       scenario: "money",
       tags: ["匯率", "僅供參考"],
-      color: "#0F766E",
+      color: "#2DD4BF",
       icon: "coins"
     },
     {
@@ -459,7 +485,7 @@
       zone: "made",
       scenario: "focus",
       tags: ["私人", "多帳號", "自架"],
-      color: "#4F46E5",
+      color: "#818CF8",
       icon: "inbox",
       newFrom: "2026-11-19",
       newUntil: "2026-11-26"
@@ -474,7 +500,7 @@
       zone: "made",
       scenario: "focus",
       tags: ["網域", "我的收藏"],
-      color: "#6D28D9",
+      color: "#C084FC",
       icon: "link",
       newFrom: "2026-11-28",
       newUntil: "2026-12-05"
@@ -489,7 +515,7 @@
       zone: "toolbox",
       scenario: "urgent",
       tags: ["工具箱", "12 個工具"],
-      color: "#2563EB",
+      color: "#38BDF8",
       icon: "wrench",
       newFrom: "2026-11-19",
       newUntil: "2026-11-26"
@@ -505,7 +531,7 @@
       zone: "external",
       scenario: "relax",
       tags: ["外部網站", "影音"],
-      color: "#C2410C",
+      color: "#FB923C",
       icon: "play"
     },
     {
@@ -518,7 +544,7 @@
       zone: "external",
       scenario: "relax",
       tags: ["外部網站", "音樂"],
-      color: "#15803D",
+      color: "#4ADE80",
       icon: "music"
     }
   ];
@@ -650,7 +676,7 @@
     var newBadge = (isNewNow && !(opts && opts.feature)) ? ' <span class="new-badge">最新上線</span>' : "";
     return '<div class="card-main">' +
       '<div class="icon" aria-hidden="true">' + iconHtml(s) + "</div>" +
-      '<div class="card-info"><h2>' + num + ". " + s.name + newBadge + "</h2><p>" + s.desc + "</p>" + noteHtml(s) + '<div class="tags">' + tagsHtml(s) + "</div></div>" +
+      '<div class="card-info"><h2>' + num + ". " + s.name + newBadge + "</h2><p>" + s.desc + "</p></div>" +
     "</div>" +
     '<div class="card-foot">' +
       '<span class="domain" title="' + s.url + '">' + s.display + "</span>" +
@@ -662,6 +688,7 @@
     var card = document.createElement("article");
     card.className = "card";
     card.style.setProperty("--c", s.color);
+    card.style.setProperty("--i", SITES.indexOf(s));
     card.setAttribute("data-site", s.id);
     card.innerHTML = cardInner(s, num, {});
     card.querySelector(".btn-copy").addEventListener("click", function(){ copyUrl(s.url); });
