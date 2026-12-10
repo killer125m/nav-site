@@ -309,7 +309,7 @@
 
     <section class="zone" id="zoneToolbox" aria-label="網路工具箱">
       <h2 class="zone-title">網路工具箱 <span class="zone-date">WEB TOOLBOX</span></h2>
-      <p class="zone-sub">匯率與 QR 在工具箱裡也有快速版，完整版在上面。</p>
+      <p class="zone-sub">12 個小工具直接放首頁，點了就用，不用再開一頁。</p>
       <div class="grid" id="gridToolbox"></div>
     </section>
 
@@ -480,19 +480,6 @@
       icon: "timer"
     },
     {
-      id: "giveaway",
-      name: "直播抽獎小幫手",
-      desc: "名單貼上就能抽，直播抽獎不用再手忙腳亂。",
-      note: "開播前先把名單準備好。",
-      url: "/zhi-bo-chou-jiang-xiao-bang-shou/",
-      display: "iiuume.com/zhi-bo-chou-jiang-xiao-bang-shou",
-      zone: "made",
-      scenario: "focus",
-      tags: ["直播", "抽獎"],
-      color: "#FACC15",
-      icon: "gift"
-    },
-    {
       id: "currency",
       name: "匯率換算",
       desc: "出國或網購前先換算：美金、歐元、日圓對台幣多少。",
@@ -536,19 +523,160 @@
       newUntil: "2026-12-05"
     },
     {
-      id: "toolbox",
-      name: "網路工具箱",
-      desc: "12 個小工具一次到位：密碼產生、JSON、Base64、時間戳。",
-      note: "12 個工具都在這裡。",
-      url: "https://iiuume.com/tools/",
-      display: "iiuume.com/tools",
+      id: "tool-fx",
+      name: "匯率換算",
+      desc: "即時參考匯率，附走勢、提醒、旅遊試算與分帳。",
+      note: "匯率換算。",
+      url: "/tools/fx/",
+      display: "iiuume.com/tools/fx",
+      zone: "toolbox",
+      scenario: "money",
+      tags: ["匯率", "換算", "外幣"],
+      color: "#2DD4BF",
+      icon: "coins"
+    },
+    {
+      id: "tool-ip",
+      name: "IP 查詢",
+      desc: "查公開 IP、位置與 ASN，附測速、測洩漏與 Whois。",
+      note: "IP 查詢。",
+      url: "https://ip.iiuume.com/",
+      display: "ip.iiuume.com",
       zone: "toolbox",
       scenario: "urgent",
-      tags: ["工具箱", "12 個工具"],
+      tags: ["IP", "位置", "ASN"],
+      color: "#34D399",
+      icon: "globe"
+    },
+    {
+      id: "tool-speed",
+      name: "網速測試",
+      desc: "測量連線速度，測台灣節點並判斷夠不夠用。",
+      note: "網速測試。",
+      url: "/tools/speed/",
+      display: "iiuume.com/tools/speed",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["網速", "下載", "上傳"],
+      color: "#FB923C",
+      icon: "speed"
+    },
+    {
+      id: "tool-dns",
+      name: "DNS 查詢",
+      desc: "檢查網域解析，判斷能不能掛站。",
+      note: "DNS 查詢。",
+      url: "/tools/dns/",
+      display: "iiuume.com/tools/dns",
+      zone: "toolbox",
+      scenario: "focus",
+      tags: ["DNS", "網域", "解析"],
+      color: "#4ADE80",
+      icon: "dns"
+    },
+    {
+      id: "tool-domain",
+      name: "網域與 SSL",
+      desc: "查註冊狀態、憑證到期倒數，支援多網域。",
+      note: "網域與 SSL。",
+      url: "/tools/domain/",
+      display: "iiuume.com/tools/domain",
+      zone: "toolbox",
+      scenario: "focus",
+      tags: ["網域", "SSL", "憑證"],
+      color: "#FBBF24",
+      icon: "lock"
+    },
+    {
+      id: "tool-device",
+      name: "瀏覽器與裝置",
+      desc: "查看裝置公開資訊，評估會不會被認成機器人。",
+      note: "瀏覽器與裝置。",
+      url: "/tools/device/",
+      display: "iiuume.com/tools/device",
+      zone: "toolbox",
+      scenario: "focus",
+      tags: ["瀏覽器", "裝置", "螢幕"],
       color: "#38BDF8",
-      icon: "wrench",
-      newFrom: "2026-11-19",
-      newUntil: "2026-11-26"
+      icon: "device"
+    },
+    {
+      id: "tool-qrgen",
+      name: "QR Code 產生器",
+      desc: "建立 Wi-Fi、LINE、名片或文字 QR Code。",
+      note: "QR Code 產生器。",
+      url: "/tools/qrgen/",
+      display: "iiuume.com/tools/qrgen",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["QR Code", "Wi-Fi", "產生"],
+      color: "#FB7185",
+      icon: "qr"
+    },
+    {
+      id: "tool-qrscan",
+      name: "QR Code 掃描",
+      desc: "從相機或圖片讀取 QR Code，判斷連結安全。",
+      note: "QR Code 掃描。",
+      url: "/tools/qrscan/",
+      display: "iiuume.com/tools/qrscan",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["QR Code", "掃描", "相機"],
+      color: "#A78BFA",
+      icon: "qrscan"
+    },
+    {
+      id: "tool-pw",
+      name: "強密碼產生器",
+      desc: "在本機產生強密碼，也能檢查密碼強度。",
+      note: "強密碼產生器。",
+      url: "/tools/pw/",
+      display: "iiuume.com/tools/pw",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["密碼", "產生器", "安全"],
+      color: "#FACC15",
+      icon: "key"
+    },
+    {
+      id: "tool-clock",
+      name: "世界時鐘",
+      desc: "比較城市時間，看對方上班沒、股市開盤沒。",
+      note: "世界時鐘。",
+      url: "/tools/clock/",
+      display: "iiuume.com/tools/clock",
+      zone: "toolbox",
+      scenario: "focus",
+      tags: ["時間", "時區", "世界"],
+      color: "#2DD4BF",
+      icon: "timer"
+    },
+    {
+      id: "tool-wx",
+      name: "天氣與空氣品質",
+      desc: "即時天氣、降雨、紫外線與 AQI，判斷適不適合出門。",
+      note: "天氣與空氣品質。",
+      url: "/tools/wx/",
+      display: "iiuume.com/tools/wx",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["天氣", "AQI", "降雨"],
+      color: "#38BDF8",
+      icon: "weather"
+    },
+    {
+      id: "tool-idgen",
+      name: "世界各國資料生成器",
+      desc: "產生各國虛構測試資料，附臨時信箱收信。",
+      note: "世界各國資料生成器。",
+      url: "/tools/idgen/",
+      display: "iiuume.com/tools/idgen",
+      zone: "toolbox",
+      scenario: "urgent",
+      tags: ["假資料", "測試", "臨時信箱"],
+      color: "#E879F9",
+      icon: "idgen"
     },
     {
       id: "kvideo",
@@ -594,6 +722,14 @@
     timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>',
     gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
     coins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>',
+    speed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5l4.2-5.7"/><path d="M4.6 19.5a9.5 9.5 0 1 1 14.8 0"/><circle cx="12" cy="14.5" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    dns: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="19" height="7" rx="2"/><path d="M6.5 6.5h.01M6.5 17.5h.01"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.6"/></svg>',
+    device: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="11" rx="2"/><path d="M2 20h12"/><rect x="17.5" y="9" width="4" height="11" rx="1.6"/></svg>',
+    qrscan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M3 12h18"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/><path d="M13.8 9.7l2.4 2.4"/></svg>',
+    weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18.5a4.2 4.2 0 0 0 .8-8.3 6 6 0 0 0-11.5 1.2A3.8 3.8 0 0 0 7 18.5h10z"/></svg>',
+    idgen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M14.5 9.5H19M14.5 13H19"/></svg>',
     wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
   };
 
