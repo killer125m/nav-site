@@ -665,6 +665,7 @@
     },
     {
       id: "domains",
+      hidden: true,
       name: "我的網域",
       desc: "10 個網域都在這裡：到期日、用途一次看清楚。",
       note: "忘記網域就來這裡查。",
@@ -823,6 +824,7 @@
       icon: "music"
     }
   ];
+  var VISIBLE_SITES = SITES.filter(function(s){ return !s.hidden; });
 
   var ICONS = {
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
@@ -967,11 +969,11 @@
     });
   }
   function buildCard(s, pos){
-    var num = SITES.indexOf(s) + 1;
+    var num = VISIBLE_SITES.indexOf(s) + 1;
     var card = document.createElement("article");
     card.className = "card";
     card.style.setProperty("--c", s.color);
-    card.style.setProperty("--i", SITES.indexOf(s));
+    card.style.setProperty("--i", VISIBLE_SITES.indexOf(s));
     card.setAttribute("data-site", s.id);
     card.innerHTML = cardInner(s, num, { pos: pos });
     wireCard(card, s);
@@ -980,7 +982,7 @@
   function renderFilters(){
     filtersEl.innerHTML = "";
     CATEGORIES.forEach(function(c){
-      var n = c.key === "all" ? SITES.length : SITES.filter(function(s){ return s.scenario === c.key; }).length;
+      var n = c.key === "all" ? VISIBLE_SITES.length : VISIBLE_SITES.filter(function(s){ return s.scenario === c.key; }).length;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip" + (state.cat === c.key ? " active" : "");
@@ -993,7 +995,7 @@
 
   function filtered(){
     var q = state.q.trim().toLowerCase();
-    return SITES.filter(function(s){
+    return VISIBLE_SITES.filter(function(s){
       if (state.cat !== "all" && s.scenario !== state.cat) return false;
       if (!q) return true;
       var hay = (s.name + " " + s.desc + " " + s.note + " " + s.display + " " + scenarioLabel(s.scenario) + " " + s.tags.join(" ")).toLowerCase();
@@ -1015,7 +1017,7 @@
     renderZone(gridToolbox, zoneToolbox, list, "toolbox");
     renderZone(gridExternal, zoneExternal, list, "external");
     emptyState.classList.toggle("show", list.length === 0);
-    resultHint.textContent = list.length === SITES.length ? "" : ("目前顯示 " + list.length + " / " + SITES.length + " 個");
+    resultHint.textContent = list.length === VISIBLE_SITES.length ? "" : ("目前顯示 " + list.length + " / " + VISIBLE_SITES.length + " 個");
     document.body.classList.toggle("searching", state.q.trim() !== "");
     paintStatus();
   }
@@ -1058,14 +1060,14 @@
   var numBuf = "";
   var numTimer = null;
   function openByNumber(n){
-    var s = SITES[n - 1];
+    var s = VISIBLE_SITES[n - 1];
     if (s) openSite(s);
   }
   function flushNumBuf(){
     if (!numBuf) return;
     var n = parseInt(numBuf, 10);
     numBuf = "";
-    if (n >= 1 && n <= SITES.length) openByNumber(n);
+    if (n >= 1 && n <= VISIBLE_SITES.length) openByNumber(n);
   }
   document.addEventListener("keydown", function(e){
     var tag = (document.activeElement && document.activeElement.tagName) || "";
@@ -1091,13 +1093,13 @@
       var n = parseInt(numBuf + e.key, 10);
       var first = parseInt(numBuf, 10);
       numBuf = "";
-      if (n >= 1 && n <= SITES.length) { openByNumber(n); }
-      else if (first >= 1 && first <= SITES.length) { openByNumber(first); }
+      if (n >= 1 && n <= VISIBLE_SITES.length) { openByNumber(n); }
+      else if (first >= 1 && first <= VISIBLE_SITES.length) { openByNumber(first); }
     }
   });
 
   function keyHintText(){
-    var n = SITES.length;
+    var n = VISIBLE_SITES.length;
     var t = "提示：按數字鍵 1–" + n + " 開啟對應網站";
     if (n > 9) t += "（10 號以上連按兩下，例如先按 1 再按 0 是 10 號）";
     return t + "，直接打字就搜尋，<kbd>Enter</kbd> 開第一個結果，搜尋時 <kbd>Ctrl</kbd>+數字開對應卡片，<kbd>Esc</kbd> 清除。";
@@ -1131,7 +1133,7 @@
     var ids = recentIds();
     var items = ids.map(function(id){
       var found = null;
-      SITES.forEach(function(s){ if (s.id === id) found = s; });
+      VISIBLE_SITES.forEach(function(s){ if (s.id === id) found = s; });
       return found;
     }).filter(Boolean);
     row.classList.toggle("show", items.length > 0);
@@ -1168,7 +1170,7 @@
     });
   }
   function checkStatus(){
-    SITES.forEach(function(s){
+    VISIBLE_SITES.forEach(function(s){
       var origin;
       try { origin = new URL(s.url).origin; } catch(e){ return; }
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -1217,7 +1219,7 @@
   var q=quotes[dayNum%quotes.length];
   var el=document.getElementById("hitokoto");
   el.textContent=q[0];
-  var st=document.getElementById("statTools"); if(st&&typeof SITES!=="undefined")st.textContent=SITES.length;
+  var st=document.getElementById("statTools"); if(st&&typeof VISIBLE_SITES!=="undefined")st.textContent=VISIBLE_SITES.length;
   var src=document.createElement("span");src.className="hitokoto-src";src.textContent="— "+q[1];el.appendChild(src);
 })();
 </script>
