@@ -447,6 +447,22 @@
     .hero h1{font-size:39px}
     .brand-text span{letter-spacing:.14em}
   }
+  /* 自動適配解析度 2026-12-11：流體尺寸隨螢幕寬度縮放，不靠固定 px */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  img,canvas,video{max-width:100%}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  body.compact .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  .hero h1{font-size:clamp(38px,9vw,64px)}
+  @media(max-width:760px){
+    .hero h1{font-size:clamp(34px,11vw,44px)}
+    .globeBox{width:min(88vw,360px);height:min(88vw,360px);right:calc(min(88vw,360px)*-.52)}
+    .sunMoon{width:min(46vw,190px);height:min(46vw,190px);left:calc(min(46vw,190px)*-.42)}
+    .search-box input{font-size:16px} /* iOS Safari 小於 16px 聚焦會自動放大畫面 */
+    .hero-stats div{flex:1 1 0;min-width:0}
+    .filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto}
+  }
 </style>
 </head>
 <body>
