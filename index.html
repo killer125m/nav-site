@@ -93,8 +93,6 @@
   body.compact .card-info .note{display:none}
   body.compact .card-info h2{font-size:13px}
   body.compact .icon{width:40px;height:40px}
-  body.compact .feature .icon{width:40px;height:40px}
-  body.compact .feature .icon svg{width:22px;height:22px}
 
   /* Search */
   .search-row{display:flex;gap:10px;margin:22px 0 14px}
@@ -173,15 +171,6 @@
   .tag-ext{background:transparent;border:1px solid var(--line);color:var(--muted)}
   .new-badge{font-size:11px;font-weight:800;color:#fff;background:#E11D48;border-radius:3px;padding:2px 8px;vertical-align:2px;white-space:nowrap}
 
-  /* 今日推薦大卡 */
-  .card.feature{padding:18px 20px}
-  .feature-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-  .feature-badge{font-size:11.5px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:3px;background:var(--accent);color:#06202a;font-family:var(--mono)}
-  .feature-badge.new{background:#E11D48;color:#fff}
-  .feature .icon{width:56px;height:56px;border-radius:4px}
-  .feature .icon svg{width:28px;height:28px}
-  .feature .icon img{width:36px;height:36px}
-  .feature .card-info h2{font-size:18px}
 
   .card-foot{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -335,11 +324,6 @@
   <div class="recent" id="recentRow" aria-label="最近使用"></div>
 
   <main>
-    <section class="zone zone-feature" id="featureZone" aria-label="今日推薦">
-      <h2 class="zone-title"><span>今日推薦</span><span class="zone-date" id="featureDate"></span></h2>
-      <div id="featureCard"></div>
-    </section>
-
     <section class="zone" id="zoneMade" aria-label="自製工具">
       <h2 class="zone-title">自製工具 <span class="zone-date">SELF-BUILT TOOLS</span></h2>
       <p class="zone-sub">我自己做、自己每天在用的工具。</p>
@@ -378,7 +362,7 @@
   // === 網站清單：之後新增功能網站，只要在這裡加一筆就會自動出現在頁面上 ===
   // zone: made（HILL 自製工具）/ toolbox（網路工具箱）/ external（外部收藏）
   // scenario: eat 吃飯決定 / money 錢與買房 / focus 專注與工作 / urgent 臨時急用 / relax 影音放鬆
-  // newFrom/newUntil: 新工具上線 7 天內顯示「最新上線」，並搶佔當日的今日推薦
+  // newFrom/newUntil: 新工具上線 7 天內顯示「最新上線」
   var SITES = [
     {
       id: "file-share",
@@ -781,10 +765,6 @@
     { key: "relax", label: "影音放鬆" }
   ];
 
-  // 今日推薦輪播：週一 番茄鐘、週二 今天吃什麼、週三 買房試算、週四 QR 檢查、
-  // 週五 口袋名單、週六 音樂播放器、週日 KVideo；有新工具時當天直接換成新工具。
-  var FEATURE_SCHEDULE = { 1: "pomodoro", 2: "what-to-eat", 3: "mai-fang", 4: "qr-check", 5: "pocket-list", 6: "music", 0: "kvideo" };
-
   function todayStart(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function parseDay(str){ var p = str.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function isNew(s, today){ if (!s.newFrom || !s.newUntil) return false; return today >= parseDay(s.newFrom) && today <= parseDay(s.newUntil); }
@@ -793,19 +773,6 @@
     CATEGORIES.forEach(function(c){ if (c.key === key) found = c.label; });
     return found;
   }
-  function pickFeature(){
-    var today = todayStart();
-    var fresh = SITES.filter(function(s){ return isNew(s, today); });
-    if (fresh.length) {
-      fresh.sort(function(a, b){ return parseDay(b.newFrom) - parseDay(a.newFrom); });
-      return { site: fresh[0], isNew: true };
-    }
-    var id = FEATURE_SCHEDULE[today.getDay()];
-    var site = null;
-    SITES.forEach(function(s){ if (s.id === id) site = s; });
-    return { site: site, isNew: false };
-  }
-
   var searchEngine = "site";
   function iconHtml(s){
     if (!s.favicon) return ICONS[s.icon] || ICONS.link;
@@ -880,7 +847,7 @@
   function cardInner(s, num, opts){
     var badge = (opts && opts.pos && opts.pos <= 9) ? '<span class="num-badge" title="Ctrl+' + opts.pos + ' 開啟">' + opts.pos + "</span>" : "";
     var isNewNow = isNew(s, todayStart());
-    var newBadge = (isNewNow && !(opts && opts.feature)) ? ' <span class="new-badge">最新上線</span>' : "";
+    var newBadge = isNewNow ? ' <span class="new-badge">最新上線</span>' : "";
     return badge + '<div class="card-main">' +
       '<div class="icon" aria-hidden="true">' + iconHtml(s) + "</div>" +
       '<div class="card-info"><h2>' + num + ". " + s.name + newBadge + "</h2><p>" + s.desc + "</p></div>" +
@@ -916,27 +883,6 @@
     wireCard(card, s);
     return card;
   }
-  function renderFeature(){
-    var pick = pickFeature();
-    var s = pick.site;
-    if (!s) return;
-    var num = SITES.indexOf(s) + 1;
-    var badges = '<span class="feature-badge">今日推薦</span>';
-    if (pick.isNew) badges += '<span class="feature-badge new">最新上線</span>';
-    var card = document.createElement("article");
-    card.className = "card feature";
-    card.style.setProperty("--c", s.color);
-    card.setAttribute("data-site", s.id);
-    card.innerHTML = '<div class="feature-badges">' + badges + "</div>" + cardInner(s, num, { feature: true });
-    wireCard(card, s);
-    var el = document.getElementById("featureCard");
-    el.innerHTML = "";
-    el.appendChild(card);
-    var d = new Date();
-    var week = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
-    document.getElementById("featureDate").textContent = (d.getMonth() + 1) + "/" + d.getDate() + "（" + week + "）";
-  }
-
   function renderFilters(){
     filtersEl.innerHTML = "";
     CATEGORIES.forEach(function(c){
@@ -1140,7 +1086,6 @@
     });
   }
 
-  renderFeature();
   render();
   renderRecent();
   checkStatus();
