@@ -404,6 +404,49 @@
     .chip{height:36px;padding:0 13px}
     .card-info p{min-height:0}
   }
+
+  /* 手機版優化 2026-12-11：借 taste-skill 原則（左右邊界一致、390px 對比檢查、手機特效降級）
+     桌布遮罩加深、地球太陽縮小淡化不擋字、搜尋列不溢出、頂欄不擁擠 */
+  @media(max-width:760px){
+    html,body{overflow-x:hidden;max-width:100%}
+    .wrap{padding:14px 14px 32px;max-width:100%}
+    #daily-wallpaper{opacity:.55}
+    #daily-wallpaper.on{opacity:.55}
+    #wallpaper-shade{background:linear-gradient(180deg,rgba(7,11,16,.66),rgba(10,14,20,.80) 42%,rgba(10,14,20,.92))}
+    .globeBox{width:330px;height:330px;right:-168px;top:9vh;opacity:calc(var(--go,.95)*.34)}
+    .sunMoon{width:176px;height:176px;left:-72px;top:calc(11vh - 52px);opacity:.52}
+    .topbar{flex-wrap:nowrap;gap:10px;padding:10px 12px;margin-bottom:20px}
+    .brand{gap:9px;min-width:0}
+    .brand-mark{width:36px;height:36px}
+    .brand-text strong{font-size:14px;white-space:nowrap}
+    .brand-text span{font-size:9px;letter-spacing:.18em}
+    .status{order:0;margin-left:auto;font-size:10px;letter-spacing:.1em}
+    .wallpaper-btn{order:0;margin-left:0;height:32px;padding:0 9px;font-size:10px}
+    .hero{padding:8px 0 6px 16px;margin:2px 0 18px}
+    .eyebrow{font-size:10.5px;letter-spacing:.3em;white-space:nowrap;margin-bottom:14px}
+    .eyebrow::after{flex:0 1 44px}
+    .hero h1{font-size:42px;line-height:1.14;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+    .hero-sub{color:#c7d6e6;font-size:14px;margin-top:14px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+    .hero-meta{color:#93a9bf;letter-spacing:.22em;line-height:1.9}
+    .hero-stats{margin-top:20px}
+    .hero-stats b{font-size:20px}
+    .hero-stats div>span{color:#9db2c7;letter-spacing:.1em}
+    .hitokoto{color:#c7d6e6;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+    .hitokoto-src{color:#93a9bf}
+    .search-row{flex-wrap:wrap;max-width:100%;box-sizing:border-box}
+    .compact-btn{flex:0 0 auto}
+    .search-box{flex:1 1 0;min-width:0;padding:0 12px}
+    .search-box input{min-width:0;width:100%;font-size:15px}
+    .engine-switch{order:3;flex:1 1 100%;display:flex}
+    .engine-switch button{flex:1;padding:0 6px}
+    .filters{max-width:100%}
+    .chip{padding:0 12px}
+  }
+  @media(max-width:400px){
+    .status{display:none}
+    .hero h1{font-size:39px}
+    .brand-text span{letter-spacing:.14em}
+  }
 </style>
 </head>
 <body>
