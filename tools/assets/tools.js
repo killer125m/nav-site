@@ -68,17 +68,17 @@ var GROUPS = [
 var GROUP_LABEL = { core: "常用工具", network: "網路診斷", privacy: "隱私與分享", daily: "日常資訊" };
 
 var TOOLS = [
-  { id: "fx",     num: "01", name: "匯率換算",       desc: "即時參考匯率，附走勢、提醒、旅遊試算與分帳",                 group: "core",    color: "#0F766E", icon: "fx",      tags: ["匯率", "換算", "外幣"] },
-  { id: "ip",     num: "02", name: "IP 查詢",        desc: "查公開 IP、位置與 ASN，附測速、測洩漏與 Whois 的完整工具箱", group: "core",    color: "#0E7490", icon: "ip",      tags: ["IP", "位置", "ASN", "測洩漏"], href: "https://ip.iiuume.com" },
-  { id: "speed",  num: "03", name: "網速測試",       desc: "測量連線速度，測台灣節點並判斷夠不夠用",               group: "core",    color: "#C2410C", icon: "speed",   tags: ["網速", "下載", "上傳", "Ping"] },
+  { id: "fx",     num: "01", name: "匯率換算",       desc: "即時參考匯率，附走勢、提醒、旅遊試算與分帳",                 group: "core",    color: "#2DD4BF", icon: "fx",      tags: ["匯率", "換算", "外幣"] },
+  { id: "ip",     num: "02", name: "IP 查詢",        desc: "查公開 IP、位置與 ASN，附測速、測洩漏與 Whois 的完整工具箱", group: "core",    color: "#22D3EE", icon: "ip",      tags: ["IP", "位置", "ASN", "測洩漏"], href: "https://ip.iiuume.com" },
+  { id: "speed",  num: "03", name: "網速測試",       desc: "測量連線速度，測台灣節點並判斷夠不夠用",               group: "core",    color: "#FB923C", icon: "speed",   tags: ["網速", "下載", "上傳", "Ping"] },
   { id: "dns",    num: "04", name: "DNS 與網域 SSL", desc: "查解析、註冊狀態與憑證到期，一頁搞定",          group: "network", color: "#4ADE80", icon: "dns",     tags: ["DNS", "網域", "SSL", "憑證", "到期"] },
-  { id: "device", num: "05", name: "瀏覽器與裝置",   desc: "查看裝置公開資訊，評估會不會被認成機器人",             group: "network", color: "#0369A1", icon: "device",  tags: ["瀏覽器", "裝置", "螢幕"] },
-  { id: "qrgen",  num: "06", name: "QR Code 產生器", desc: "建立 Wi-Fi、LINE、名片或文字 QR Code",           group: "privacy", color: "#BE185D", icon: "qrgen",   tags: ["QR Code", "Wi-Fi", "產生"] },
-  { id: "qrscan", num: "07", name: "QR Code 掃描",   desc: "從相機或圖片讀取 QR Code，判斷連結安全",               group: "privacy", color: "#7C3AED", icon: "qrscan",  tags: ["QR Code", "掃描", "相機"] },
-  { id: "pw",     num: "08", name: "強密碼產生器",   desc: "在本機產生強密碼，也能檢查密碼強度",               group: "privacy", color: "#A16207", icon: "key",     tags: ["密碼", "產生器", "安全"] },
-  { id: "clock",  num: "09", name: "世界時鐘",       desc: "比較城市時間，看對方上班沒、股市開盤沒",                   group: "daily",   color: "#0F766E", icon: "clock",   tags: ["時間", "時區", "世界"] },
-  { id: "wx",     num: "10", name: "天氣與空氣品質", desc: "即時天氣、降雨、紫外線與 AQI，判斷適不適合出門",             group: "daily",   color: "#0284C7", icon: "weather", tags: ["天氣", "AQI", "空氣品質", "降雨"] },
-  { id: "idgen",  num: "11", name: "世界各國資料生成器", desc: "產生各國虛構測試資料，附臨時信箱收信", group: "privacy", color: "#C026D3", icon: "idgen",   tags: ["假資料", "測試", "臨時信箱", "身分證"] }
+  { id: "device", num: "05", name: "瀏覽器與裝置",   desc: "查看裝置公開資訊，評估會不會被認成機器人",             group: "network", color: "#38BDF8", icon: "device",  tags: ["瀏覽器", "裝置", "螢幕"] },
+  { id: "qrgen",  num: "06", name: "QR Code 產生器", desc: "建立 Wi-Fi、LINE、名片或文字 QR Code",           group: "privacy", color: "#FB7185", icon: "qrgen",   tags: ["QR Code", "Wi-Fi", "產生"] },
+  { id: "qrscan", num: "07", name: "QR Code 掃描",   desc: "從相機或圖片讀取 QR Code，判斷連結安全",               group: "privacy", color: "#A78BFA", icon: "qrscan",  tags: ["QR Code", "掃描", "相機"] },
+  { id: "pw",     num: "08", name: "強密碼產生器",   desc: "在本機產生強密碼，也能檢查密碼強度",               group: "privacy", color: "#FACC15", icon: "key",     tags: ["密碼", "產生器", "安全"] },
+  { id: "clock",  num: "09", name: "世界時鐘",       desc: "比較城市時間，看對方上班沒、股市開盤沒",                   group: "daily",   color: "#2DD4BF", icon: "clock",   tags: ["時間", "時區", "世界"] },
+  { id: "wx",     num: "10", name: "天氣與空氣品質", desc: "即時天氣、降雨、紫外線與 AQI，判斷適不適合出門",             group: "daily",   color: "#38BDF8", icon: "weather", tags: ["天氣", "AQI", "空氣品質", "降雨"] },
+  { id: "idgen",  num: "11", name: "世界各國資料生成器", desc: "產生各國虛構測試資料，附臨時信箱收信", group: "privacy", color: "#E879F9", icon: "idgen",   tags: ["假資料", "測試", "臨時信箱", "身分證"] }
 ];
 
 /* ============ card rendering / accordion / filter ============ */
