@@ -565,5 +565,26 @@
     "note": "忠孝夜市 40 年三代傳承老店，臭豆腐比麵線更受歡迎，假日人多要排隊。",
     "rateLabel": null,
     "addressShort": "合作街 70 之 2 號"
+  },
+  {
+    "name": "擄胃專家",
+    "search": "擄胃專家 luwei 便當 西屯 文化路",
+    "tags": "便當 台式料理 小吃 西屯 文化路 雞排飯 滷肉飯 排骨 台中",
+    "category": "便當",
+    "tag": "台式便當",
+    "area": "台中・西屯",
+    "areaShort": "台中西屯",
+    "address": "台中市西屯區文化路 127 巷 22 號",
+    "info": "台式便當小吃，雞排飯、滷肉飯、排骨等 · 04-2451-9878",
+    "rating": null,
+    "reviews": null,
+    "photo": "photos/luwei-zhuanjia.jpg",
+    "mapsQuery": "擄胃專家 台中市西屯區文化路127巷22號",
+    "type": "台式便當・小吃",
+    "hours": "週一至週五 10:30 – 14:00、16:15 – 19:45",
+    "extra": "用心做料理，樸實在地好味道",
+    "note": "西屯文化路巷內的台式便當店，雞排飯、滷肉飯、排骨是招牌，平日午晚餐時段營業。",
+    "rateLabel": null,
+    "addressShort": "文化路 127 巷 22 號"
   }
 ]
