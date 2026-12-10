@@ -493,6 +493,59 @@
     .card-info p{font-size:11px}
     .btn-copy,.btn-open{font-size:11.5px}
   }
+  /* 全頁自適應檢查 2026-12-11：任何寬度不溢出、不切斷（逐區） */
+  html,body{overflow-x:clip;max-width:100%}
+  .wrap{width:100%}
+  /* 頂欄：中間寬度先收時鐘與網域字，避免品牌＋狀態＋按鈕擠爆 */
+  .topbar{max-width:100%}
+  .brand{min-width:0}
+  .brand-text{min-width:0}
+  @media(max-width:920px){.clock{display:none}}
+  @media(max-width:860px){.status-host{display:none}}
+  /* Hero：眉標/副文/數據標籤允許收縮換行，不硬撐 */
+  .eyebrow{max-width:100%}
+  .eyebrow::after{min-width:0}
+  .hero-sub,.hero-meta,.hitokoto{overflow-wrap:anywhere}
+  .hero-stats div{min-width:0}
+  .hero-stats div>span{white-space:normal;overflow-wrap:anywhere}
+  /* 搜尋列：搜尋框可收縮到 0，不被 placeholder 撐爆 */
+  .search-row{max-width:100%}
+  .search-box{min-width:0}
+  .engine-switch{min-width:0}
+  .engine-switch button{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  /* 分類列：改換行，不橫滑切字 */
+  .filters{flex-wrap:wrap;overflow-x:visible}
+  .chip{max-width:100%}
+  /* 最近使用：長名稱不溢出 */
+  .recent{max-width:100%}
+  .recent-chip{max-width:100%;overflow:hidden;overflow-wrap:anywhere}
+  /* 區段標題與卡片：長字換行 */
+  .zone-title,.zone-date{overflow-wrap:anywhere}
+  .card{min-width:0}
+  .card-info h2,.card-info p,.note{overflow-wrap:anywhere}
+  .domain{min-width:0}
+  /* 頁尾：英文一行改可換行置中，不再被切斷；鍵盤提示手機隱藏 */
+  .foot-note{max-width:100%}
+  .foot-note span{min-width:0;overflow-wrap:anywhere}
+  .foot-copy{white-space:normal;overflow-wrap:anywhere;max-width:100%;padding-left:4px;padding-right:4px}
+  @media(max-width:760px){
+    #keyHint{display:none}
+    .foot-note{justify-content:center;text-align:center}
+    .foot-copy{font-size:10px;letter-spacing:.08em;line-height:1.9}
+    .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  }
+  /* Toast：窄螢幕不超出畫面 */
+  .toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+  /* 極窄螢幕再收一級 */
+  @media(max-width:340px){
+    .brand-text span{font-size:8.5px;letter-spacing:.1em}
+    .wallpaper-btn{padding:0 7px}
+    .eyebrow{letter-spacing:.22em}
+    .hero-meta{letter-spacing:.16em}
+    .hero-stats div>span{font-size:9px;letter-spacing:.04em}
+    .chip{padding:0 10px;font-size:12.5px}
+    .zone-date{letter-spacing:.12em}
+  }
 </style>
 </head>
 <body>
