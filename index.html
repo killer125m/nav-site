@@ -29,11 +29,10 @@
     --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:#0a0e14}
   body{
     margin:0;
-    background:var(--bg);
-    background-image:linear-gradient(rgba(56,89,130,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(56,89,130,.13) 1px,transparent 1px);
+    background:transparent;
     background-size:44px 44px;
     color:var(--ink);
     font-family:"Noto Sans TC","Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -269,7 +268,7 @@
   /* 每日桌布＋一言 2026-12-10 */
   #daily-wallpaper{position:fixed;inset:0;z-index:-2;background:radial-gradient(1000px 600px at 80% -10%,rgba(34,211,238,.18),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(45,212,191,.12),transparent 60%),linear-gradient(160deg,#0d1622,#0a0e14 55%,#070b10);background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
   #daily-wallpaper.on{opacity:1}
-  #wallpaper-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,16,.72),rgba(10,14,20,.86) 45%,rgba(10,14,20,.94)),repeating-linear-gradient(0deg,rgba(56,89,130,.10) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(56,89,130,.10) 0 1px,transparent 1px 44px);pointer-events:none}
+  #wallpaper-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,16,.28),rgba(10,14,20,.48) 45%,rgba(10,14,20,.72)),repeating-linear-gradient(0deg,rgba(56,89,130,.10) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(56,89,130,.10) 0 1px,transparent 1px 44px);pointer-events:none}
   body.no-wallpaper #daily-wallpaper{display:none}
   .wallpaper-btn{height:34px;padding:0 11px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer;white-space:nowrap}
   .wallpaper-btn:hover{color:var(--accent-ink);border-color:rgba(34,211,238,.55)}
@@ -1112,9 +1111,7 @@
   btn.addEventListener("click",function(){setWall(document.body.classList.contains("no-wallpaper"));});
   var d=new Date(), seed=d.getFullYear()+""+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
   function show(url){var img=new Image();img.onload=function(){layer.style.backgroundImage="url('"+url+"')";layer.classList.add("on");};img.onerror=function(){if(url.indexOf("picsum")<0)show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");};img.src=url;}
-  fetch("https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-TW").then(function(r){return r.json();}).then(function(j){
-    var u=j&&j.images&&j.images[0]&&j.images[0].url; if(u)show("https://www.bing.com"+u); else show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");
-  }).catch(function(){show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");});
+  show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");
   /* 一言：繁體句庫每日輪替（避免簡體來源） */
   var quotes=[
     ["把簡單的事做好，就是不簡單。","每日一言"],["慢慢來，比較快。","每日一言"],["今天的努力，是明天的底氣。","每日一言"],
