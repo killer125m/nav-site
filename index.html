@@ -138,7 +138,7 @@
   .card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
-    position:relative;overflow:hidden;
+    position:relative;overflow:hidden;cursor:pointer;
   }
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
   .card{transition:border-color .2s,box-shadow .2s}
@@ -870,6 +870,21 @@
       '<div class="actions">' + copyBtnHtml(s) + openBtnHtml(s) + "</div>" +
     "</div>";
   }
+  function wireCard(card, s){
+    card.title = "開啟 " + s.name;
+    card.querySelector(".btn-copy").addEventListener("click", function(e){
+      e.stopPropagation();
+      copyUrl(s.url);
+    });
+    card.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest(".btn-copy, .btn-open")) return;
+      var ids = recentIds().filter(function(id){ return id !== s.id; });
+      ids.unshift(s.id);
+      try { localStorage.setItem("nav-recent", JSON.stringify(ids.slice(0, 6))); } catch(err){}
+      window.open(s.url, "_blank", "noopener,noreferrer");
+      setTimeout(renderRecent, 300);
+    });
+  }
   function buildCard(s, pos){
     var num = SITES.indexOf(s) + 1;
     var card = document.createElement("article");
@@ -878,7 +893,7 @@
     card.style.setProperty("--i", SITES.indexOf(s));
     card.setAttribute("data-site", s.id);
     card.innerHTML = cardInner(s, num, { pos: pos });
-    card.querySelector(".btn-copy").addEventListener("click", function(){ copyUrl(s.url); });
+    wireCard(card, s);
     return card;
   }
   function renderFeature(){
@@ -893,7 +908,7 @@
     card.style.setProperty("--c", s.color);
     card.setAttribute("data-site", s.id);
     card.innerHTML = '<div class="feature-badges">' + badges + "</div>" + cardInner(s, num, { feature: true });
-    card.querySelector(".btn-copy").addEventListener("click", function(){ copyUrl(s.url); });
+    wireCard(card, s);
     var el = document.getElementById("featureCard");
     el.innerHTML = "";
     el.appendChild(card);
