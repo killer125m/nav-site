@@ -279,13 +279,28 @@
 
   /* 地球動畫：fixed 背景層跟隨捲動（2026-12-10 Chuang 要求往下拉跟著走、不蓋資訊）
      z-index 0 在桌布遮罩(-1)之上、內容 .wrap(1) 之下；卡片底不透明，地球只在邊距與間隙透出 */
-  .globeBox{position:fixed;right:-170px;top:11vh;width:540px;height:540px;z-index:0;pointer-events:none;opacity:var(--go,.95);transform:translate3d(var(--gx,0px),var(--gy,0px),0) scale(var(--gs,1));will-change:transform,opacity}
+  .globeBox{position:fixed;right:-55px;top:9vh;width:600px;height:600px;z-index:0;pointer-events:none;opacity:var(--go,.95);transform:translate3d(var(--gx,0px),var(--gy,0px),0) scale(var(--gs,1));will-change:transform,opacity}
   #globe{width:100%;height:100%;display:block}
-  @media(max-width:760px){.globeBox{width:400px;height:400px;right:-235px;opacity:calc(var(--go,.95)*.5)}}
+  @media(max-width:760px){.globeBox{width:420px;height:420px;right:-190px;opacity:calc(var(--go,.95)*.5)}}
+
+  /* 太陽/月亮：捲動切換日月（2026-12-10 Chuang 要求：往下滑月亮出來、往上變太陽） */
+  .sunMoon{position:fixed;left:2.5vw;top:15vh;width:170px;height:170px;z-index:0;pointer-events:none}
+  .sunMoon .sun,.sunMoon .moon{position:absolute;inset:0;will-change:transform,opacity}
+  .sunMoon .sun{opacity:var(--sun-o,1);transform:translateY(var(--sun-y,0px)) scale(var(--sun-s,1))}
+  .sunMoon .sun-core{position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff7d6,#ffd75e 42%,#ff9d2e 78%,#f97316);box-shadow:0 0 42px 14px rgba(255,183,71,.55),0 0 110px 46px rgba(249,115,22,.28)}
+  .sunMoon .sun-rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,196,64,.5) 0deg 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(circle,transparent 52px,#000 54px,#000 80px,transparent 84px);mask:radial-gradient(circle,transparent 52px,#000 54px,#000 80px,transparent 84px);animation:sunSpin 46s linear infinite}
+  @keyframes sunSpin{to{transform:rotate(360deg)}}
+  .sunMoon .moon{opacity:var(--moon-o,0);transform:translateY(var(--moon-y,70px)) scale(var(--moon-s,.8))}
+  .sunMoon .moon-core{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fdfefe,#dbe7f5 48%,#9fb4cc 82%,#7d95b3);box-shadow:0 0 36px 10px rgba(191,219,254,.45),0 0 96px 38px rgba(147,197,253,.22),inset -18px -10px 34px rgba(71,95,125,.55)}
+  .sunMoon .moon-core::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 58%,rgba(120,144,172,.5) 0 9px,transparent 10px),radial-gradient(circle at 42% 70%,rgba(120,144,172,.45) 0 6px,transparent 7px),radial-gradient(circle at 70% 34%,rgba(120,144,172,.4) 0 5px,transparent 6px)}
+  .sunMoon .stars{position:absolute;inset:-70px -90px;opacity:var(--moon-o,0);background-image:radial-gradient(2px 2px at 18% 24%,#fff,transparent),radial-gradient(1.6px 1.6px at 78% 16%,#dbeafe,transparent),radial-gradient(2.2px 2.2px at 88% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#bfdbfe,transparent),radial-gradient(1.8px 1.8px at 52% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 34% 88%,#dbeafe,transparent),radial-gradient(2px 2px at 66% 86%,#fff,transparent)}
+  @media(max-width:760px){.sunMoon{width:110px;height:110px;left:-18px;top:12vh;opacity:.75}}
+  @media(prefers-reduced-motion:reduce){.sunMoon .sun-rays{animation:none}}
 </style>
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"></div><div id="wallpaper-shade" aria-hidden="true"></div>
+<div class="sunMoon" id="sunMoon" aria-hidden="true"><div class="stars"></div><div class="sun"><div class="sun-rays"></div><div class="sun-core"></div></div><div class="moon"><div class="moon-core"></div></div></div>
 <div class="globeBox" aria-hidden="true"><canvas id="globe" width="1080" height="1080"></canvas></div>
 <div class="wrap">
 
@@ -1132,6 +1147,16 @@ function globeFollow(){
  gBox.style.setProperty('--gx',(e*70).toFixed(1)+'px');    // 往右退，讓出內容
  gBox.style.setProperty('--gs',(1-e*0.14).toFixed(3));     // 略縮小
  gBox.style.setProperty('--go',(0.95-e*0.63).toFixed(3));  // 淡到 .32 背景感
+ // 日月切換：頂部太陽、捲下月亮升起（同 smoothstep 進度）
+ const sm=document.getElementById('sunMoon');
+ if(sm){
+  sm.style.setProperty('--sun-o',(1-e).toFixed(3));
+  sm.style.setProperty('--sun-y',(e*90).toFixed(1)+'px');
+  sm.style.setProperty('--sun-s',(1-e*0.25).toFixed(3));
+  sm.style.setProperty('--moon-o',e.toFixed(3));
+  sm.style.setProperty('--moon-y',((1-e)*80).toFixed(1)+'px');
+  sm.style.setProperty('--moon-s',(0.8+e*0.2).toFixed(3));
+ }
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function project(p,cr,sr){
