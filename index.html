@@ -594,6 +594,18 @@
     .btn-copy,.btn-open{flex:1 1 0;min-width:0;height:32px}
     body.compact .domain{display:none}
   }
+  /* 手機左右留白 2026-12-11：邊距隨螢幕寬等比縮放（390px 約 18px、360px 約 17px、320px 16px），
+     頂欄／搜尋／分類／卡片全部在同一條邊界內，不再貼邊 */
+  @media(max-width:760px){
+    .wrap{
+      --gutter:clamp(16px,4.6vw,20px);
+      padding-left:max(var(--gutter),env(safe-area-inset-left));
+      padding-right:max(var(--gutter),env(safe-area-inset-right));
+    }
+    .topbar,.hero,.search-row,.filters,.recent,.grid,.foot-note,.foot-copy{
+      max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box;
+    }
+  }
 </style>
 </head>
 <body>
