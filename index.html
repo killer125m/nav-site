@@ -558,14 +558,30 @@
   .back-to-top.show:hover{transform:translateY(-3px);color:#fff;border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 26px rgba(34,211,238,.4)}
   .back-to-top.show:active{transform:translateY(-1px)}
   .back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  /* 卡片底部 2026-12-11：電腦與手機都不顯示網址文字，只留狀態點＋複製/開啟，卡片更乾淨 */
-  .card-foot{padding-top:8px;gap:8px}
-  .domain{flex:0 0 auto;overflow:visible;line-height:0}
-  .domain .st-dot{width:7px;height:7px;margin-right:0;vertical-align:0}
-  .btn-copy,.btn-open{height:30px;font-size:12.5px}
+  /* 卡片底部 2026-12-11：不顯示網址文字，只留狀態點＋複製/開啟；質感、hover、對齊 */
+  .card-foot{margin-top:auto;padding-top:10px;gap:10px;align-items:center}
+  .domain{flex:0 0 auto;width:24px;height:32px;display:grid;place-items:center;line-height:0;border:1px solid rgba(125,142,163,.16);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+  .domain .st-dot{width:7px;height:7px;margin:0;vertical-align:0;background:#5b6f86;box-shadow:0 0 0 3px rgba(91,111,134,.16)}
+  .domain .st-dot.ok{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.16),0 0 10px rgba(52,211,153,.75);animation:stPulse 2.6s ease-in-out infinite}
+  .domain .st-dot.bad{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.16),0 0 10px rgba(248,113,113,.7)}
+  @keyframes stPulse{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.16),0 0 8px rgba(52,211,153,.55)}50%{box-shadow:0 0 0 4px rgba(52,211,153,.22),0 0 14px rgba(52,211,153,.9)}}
+  .actions{align-items:stretch;gap:8px}
+  .btn-copy,.btn-open{min-width:74px;height:32px;padding:0 12px;border-radius:6px;font-size:12.5px;letter-spacing:.04em;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s ease,border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+  .btn-copy{color:var(--muted);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0))}
+  .btn-copy svg{opacity:.75;transition:opacity .18s ease}
+  .btn-copy:hover{color:var(--ink);border-color:rgba(103,232,249,.55);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.28),0 0 14px rgba(34,211,238,.14)}
+  .btn-copy:hover svg{opacity:1}
+  .btn-open{color:var(--accent-ink);border-color:rgba(34,211,238,.55);background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(34,211,238,.06))}
+  .btn-open svg{transition:transform .18s ease}
+  .btn-open:hover{background:var(--accent);border-color:var(--accent);color:#06202a;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(34,211,238,.28)}
+  .btn-open:hover svg{transform:translate(1px,-1px)}
+  .btn-copy:active,.btn-open:active{transform:translateY(0) scale(.97)}
+  .btn-copy:focus-visible,.btn-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media(max-width:760px){
     .card-foot{flex-direction:row;align-items:center;gap:8px;padding-top:8px}
+    .domain{width:22px;height:32px}
     .actions{flex:1 1 auto;width:auto}
+    .btn-copy,.btn-open{min-width:0;height:32px}
   }
 </style>
 </head>
