@@ -264,10 +264,12 @@
   .recent-chip img{width:16px;height:16px;object-fit:contain;border-radius:2px}
 
   /* 每日桌布＋一言 2026-12-10 */
-  #daily-wallpaper{position:fixed;inset:0;z-index:-2;background:radial-gradient(1000px 600px at 80% -10%,rgba(34,211,238,.18),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(45,212,191,.12),transparent 60%),linear-gradient(160deg,#0d1622,#0a0e14 55%,#070b10);background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
-  #daily-wallpaper.on{opacity:1}
-  #wallpaper-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,16,.28),rgba(10,14,20,.48) 45%,rgba(10,14,20,.72));pointer-events:none}
-  body.no-wallpaper #daily-wallpaper{display:none}
+  /* 桌布保底：本地漸層永遠先顯示（不黑底），圖片載入成功才淡入覆蓋 */
+  #daily-wallpaper{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 650px at 82% -10%,rgba(34,211,238,.38),transparent 62%),radial-gradient(900px 560px at 0% 112%,rgba(45,212,191,.30),transparent 62%),radial-gradient(700px 460px at 12% 18%,rgba(249,115,22,.20),transparent 65%),linear-gradient(155deg,#12314a,#0b1c33 48%,#071521 78%,#0a2a2e)}
+  #wallpaper-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+  #wallpaper-img.on{opacity:1}
+  #wallpaper-shade{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,11,16,.16),rgba(10,14,20,.36) 45%,rgba(10,14,20,.62));pointer-events:none}
+  body.no-wallpaper #daily-wallpaper,body.no-wallpaper #wallpaper-shade{display:none}
   .wallpaper-btn{height:34px;padding:0 11px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;cursor:pointer;white-space:nowrap}
   .wallpaper-btn:hover{color:var(--accent-ink);border-color:rgba(34,211,238,.55)}
   .hitokoto{margin:18px 0 0;color:#9db4cc;font-size:13.5px;letter-spacing:.08em;line-height:1.7}
@@ -406,9 +408,8 @@
   @media(max-width:760px){
     html,body{overflow-x:hidden;max-width:100%}
     .wrap{padding:14px 14px 32px;max-width:100%}
-    #daily-wallpaper{opacity:.55}
-    #daily-wallpaper.on{opacity:.55}
-    #wallpaper-shade{background:linear-gradient(180deg,rgba(7,11,16,.66),rgba(10,14,20,.80) 42%,rgba(10,14,20,.92))}
+    #wallpaper-img.on{opacity:.72}
+    #wallpaper-shade{background:linear-gradient(180deg,rgba(7,11,16,.52),rgba(10,14,20,.70) 42%,rgba(10,14,20,.88))}
     .globeBox{width:330px;height:330px;right:-168px;top:9vh;opacity:calc(var(--go,.95)*.34)}
     .sunMoon{width:176px;height:176px;left:-72px;top:calc(11vh - 52px);opacity:.52}
     .topbar{flex-wrap:nowrap;gap:10px;padding:10px 12px;margin-bottom:20px}
@@ -596,7 +597,7 @@
 </style>
 </head>
 <body>
-<div id="daily-wallpaper" aria-hidden="true"></div><div id="wallpaper-shade" aria-hidden="true"></div>
+<div id="daily-wallpaper" aria-hidden="true"><div id="wallpaper-img"></div></div><div id="wallpaper-shade" aria-hidden="true"></div>
 <div class="sunMoon" id="sunMoon" aria-hidden="true"><div class="stars"></div><div class="sun"><canvas id="sunCv" width="840" height="840"></canvas></div><div class="moon"><canvas id="moonCv" width="840" height="840"></canvas></div></div>
 <div class="globeBox" aria-hidden="true"><canvas id="globe" width="1080" height="1080"></canvas></div>
 <div class="wrap">
@@ -1349,7 +1350,7 @@
 </script>
 
 <script>
-/* 每日桌布＋一言：Bing 每日圖，失敗退 picsum 當日種子，再失敗留深色漸層 */
+/* 每日桌布＋一言：多圖源備援＋今日快取＋本地漸層保底 */
 (function(){
   var btn=document.getElementById("wallpaperBtn"), layer=document.getElementById("daily-wallpaper");
   function setWall(on){
@@ -1361,8 +1362,30 @@
   setWall(saved!=="0");
   btn.addEventListener("click",function(){setWall(document.body.classList.contains("no-wallpaper"));});
   var d=new Date(), seed=d.getFullYear()+""+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
-  function show(url){var img=new Image();img.onload=function(){layer.style.backgroundImage="url('"+url+"')";layer.classList.add("on");};img.onerror=function(){if(url.indexOf("picsum")<0)show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");};img.src=url;}
-  show("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");
+  var imgLayer=document.getElementById("wallpaper-img");
+  /* 多圖源備援：今日快取 → picsum 當日種子 → picsum 風景 id 輪替 → Unsplash 風景輪替；
+     任一失敗或逾時 6 秒自動換下一個，全失敗保留本地漸層保底，絕不黑底 */
+  var dayIdx=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  var picsumIds=[1015,1016,1018,1019,1036,1043,1044,1053];
+  var unsplashIds=["photo-1506905925346-21bda4d32df4","photo-1470071459604-3b5ec3a7fe05","photo-1441974231531-c6227db76b6e","photo-1519681393784-d120267933ba"];
+  var sources=[];
+  try{var cached=JSON.parse(localStorage.getItem("nav-wallpaper-cache")||"null");
+      if(cached&&cached.date===seed&&cached.url)sources.push(cached.url);}catch(e){}
+  sources.push("https://picsum.photos/seed/iiuume-"+seed+"/1920/1080");
+  sources.push("https://picsum.photos/id/"+picsumIds[dayIdx%picsumIds.length]+"/1920/1080");
+  sources.push("https://images.unsplash.com/"+unsplashIds[dayIdx%unsplashIds.length]+"?w=1920&q=80&auto=format&fit=crop");
+  sources.push("https://picsum.photos/id/"+picsumIds[(dayIdx+3)%picsumIds.length]+"/1920/1080");
+  sources=sources.filter(function(u,i){return sources.indexOf(u)===i;});
+  (function tryNext(i){
+    if(i>=sources.length)return; /* 全失敗：漸層保底已顯示 */
+    var url=sources[i], img=new Image(), done=false;
+    var timer=setTimeout(function(){if(!done){done=true;tryNext(i+1);}},6000);
+    img.onload=function(){if(done)return;done=true;clearTimeout(timer);
+      imgLayer.style.backgroundImage="url('"+url+"')";imgLayer.classList.add("on");
+      try{localStorage.setItem("nav-wallpaper-cache",JSON.stringify({date:seed,url:url}));}catch(e){}};
+    img.onerror=function(){if(done)return;done=true;clearTimeout(timer);tryNext(i+1);};
+    img.src=url;
+  })(0);
   /* 一言：繁體句庫每日輪替（避免簡體來源） */
   var quotes=[
     ["把簡單的事做好，就是不簡單。","每日一言"],["慢慢來，比較快。","每日一言"],["今天的努力，是明天的底氣。","每日一言"],
