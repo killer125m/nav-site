@@ -558,17 +558,13 @@
   .back-to-top.show:hover{transform:translateY(-3px);color:#fff;border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 26px rgba(34,211,238,.4)}
   .back-to-top.show:active{transform:translateY(-1px)}
   .back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  /* 卡片網址列優化 2026-12-11：電腦縮小淡化不佔位，手機隱藏網址只留狀態點＋按鈕 */
+  /* 卡片底部 2026-12-11：電腦與手機都不顯示網址文字，只留狀態點＋複製/開啟，卡片更乾淨 */
   .card-foot{padding-top:8px;gap:8px}
-  .domain{font-size:11px;font-weight:500;color:rgba(125,142,163,.7);letter-spacing:.01em;transition:color .2s ease}
-  .card:hover .domain{color:var(--muted)}
-  .domain .st-dot{width:6px;height:6px;margin-right:6px}
+  .domain{flex:0 0 auto;overflow:visible;line-height:0}
+  .domain .st-dot{width:7px;height:7px;margin-right:0;vertical-align:0}
   .btn-copy,.btn-open{height:30px;font-size:12.5px}
   @media(max-width:760px){
     .card-foot{flex-direction:row;align-items:center;gap:8px;padding-top:8px}
-    .domain{flex:0 0 auto;overflow:visible}
-    .domain-text{display:none}
-    .domain .st-dot{width:7px;height:7px;margin-right:0;vertical-align:0}
     .actions{flex:1 1 auto;width:auto}
   }
 </style>
@@ -1088,7 +1084,7 @@
       '<div class="card-info"><h2>' + num + ". " + s.name + "</h2><p>" + s.desc + "</p></div>" +
     "</div>" +
     '<div class="card-foot">' +
-      '<span class="domain" title="' + s.url + '"><span class="st-dot" data-st="' + s.id + '"></span><span class="domain-text">' + s.display + "</span></span>" +
+      '<span class="domain" title="' + s.url + '"><span class="st-dot" data-st="' + s.id + '"></span></span>' +
       '<div class="actions">' + copyBtnHtml(s) + openBtnHtml(s) + "</div>" +
     "</div>";
   }
