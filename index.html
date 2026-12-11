@@ -1411,16 +1411,17 @@ function globeFollow(){
  // 日月切換：頂部太陽、捲下月亮升起（同 smoothstep 進度）
  const sm=document.getElementById('sunMoon');
  if(sm){
+  const se=window.__moonPreview?1:e; // ?moon= 預覽時直接顯示月亮
   // 沿弧線移動：太陽往左下沉落（x 漸退、y 加速下墜），月亮自左下沿弧升起至偏高位置
-  sm.style.setProperty('--sun-o',(1-e).toFixed(3));
-  sm.style.setProperty('--sun-x',(-150*Math.pow(e,1.35)).toFixed(1)+'px');
-  sm.style.setProperty('--sun-y',(210*e*e).toFixed(1)+'px');
-  sm.style.setProperty('--sun-s',(1-e*0.22).toFixed(3));
-  sm.style.setProperty('--moon-o',e.toFixed(3));
-  sm.style.setProperty('--moon-x',(-130*(1-e)+26*e).toFixed(1)+'px');
-  sm.style.setProperty('--moon-y',(215*Math.pow(1-e,2)-34*e).toFixed(1)+'px');
-  sm.style.setProperty('--moon-s',(0.82+e*0.18).toFixed(3));
-  window.__smE=e;
+  sm.style.setProperty('--sun-o',(1-se).toFixed(3));
+  sm.style.setProperty('--sun-x',(-150*Math.pow(se,1.35)).toFixed(1)+'px');
+  sm.style.setProperty('--sun-y',(210*se*se).toFixed(1)+'px');
+  sm.style.setProperty('--sun-s',(1-se*0.22).toFixed(3));
+  sm.style.setProperty('--moon-o',se.toFixed(3));
+  sm.style.setProperty('--moon-x',(-130*(1-se)+26*se).toFixed(1)+'px');
+  sm.style.setProperty('--moon-y',(215*Math.pow(1-se,2)-34*se).toFixed(1)+'px');
+  sm.style.setProperty('--moon-s',(0.82+se*0.18).toFixed(3));
+  window.__smE=se;
  }
 }
 // 地球/衛星為本站主視覺，不跟隨 prefers-reduced-motion（系統關閉動畫效果會讓它看起來壞掉）
@@ -1539,7 +1540,7 @@ globeLoop();
 })();
 </script>
 <script>
-/* 日月 canvas 細緻渲染：太陽米粒組織＋日冕絲狀流、月面月海/隕石坑紋理（預渲染紋理＋即時光暈） */
+/* 日月 canvas 細緻渲染：太陽米粒組織＋日冕絲狀流；月亮三種設計可切換（?moon=dots 預設點陣／minimal 極簡月牙／glass 玻璃擬態） */
 (function(){
  const sunCv=document.getElementById('sunCv'),moonCv=document.getElementById('moonCv');
  if(!sunCv||!moonCv)return;
@@ -1570,137 +1571,7 @@ globeLoop();
   x.fillStyle=g;x.fillRect(0,0,440,440);x.restore();
   return c;
  }
- // --- 月亮紋理：寫實月面（中性灰高地＋深色月海＋環形山＋輻射紋，880px 預渲染） ---
- function moonTexture(){
-  const c=document.createElement('canvas');c.width=c.height=880;const x=c.getContext('2d'),R=rng(19690720),C=440,rad=416;
-  // 基底：中性暖灰，避免舊版偏藍泡泡感；光源左上
-  let g=x.createRadialGradient(C-150,C-170,60,C,C,rad);
-  g.addColorStop(0,'#e9e7e0');g.addColorStop(.38,'#d3d0c8');g.addColorStop(.68,'#b5b3ac');g.addColorStop(.9,'#94938d');g.addColorStop(1,'#767570');
-  x.fillStyle=g;x.beginPath();x.arc(C,C,rad,0,7);x.fill();
-  x.save();x.beginPath();x.arc(C,C,rad,0,7);x.clip();
-  function blob(cx,cy,r,rgb,a,ry){
-   x.save();x.translate(cx,cy);x.scale(1,ry||1);x.translate(-cx,-cy);
-   const bg=x.createRadialGradient(cx,cy,0,cx,cy,r);
-   bg.addColorStop(0,'rgba('+rgb+','+a+')');bg.addColorStop(.65,'rgba('+rgb+','+(a*.55)+')');bg.addColorStop(1,'rgba('+rgb+',0)');
-   x.fillStyle=bg;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();
-  }
-  // 大尺度斑駁：高地明暗不均
-  for(let i=0;i<420;i++){
-   const a=R()*Math.PI*2,d=Math.sqrt(R())*rad,px=C+Math.cos(a)*d,py=C+Math.sin(a)*d,r=18+R()*95;
-   if(R()>.48)blob(px,py,r,'238,237,231',.03+R()*.05,.55+R()*.7);
-   else blob(px,py,r,'112,113,110',.025+R()*.045,.55+R()*.7);
-  }
-  // 月海：依真實月面布局（雨海/澄海/靜海/豐富海/雲海/濕海/危海/風暴洋），多層柔邊疊出不規則岸線
-  const maria=[
-   [310,240,88,78,.60],
-   [520,225,72,56,.55],
-   [610,350,92,70,.58],
-   [690,480,58,84,.50],
-   [390,555,78,62,.48],
-   [245,565,48,44,.55],
-   [735,295,44,34,.62],
-   [185,400,95,140,.30],
-   [465,335,45,40,.42],
-   [550,545,50,44,.40]
-  ];
-  // 月海先畫成形（不規則岸線的實形），模糊後疊上，形狀明確但邊緣柔和
-  (function(){
-   const mc=document.createElement('canvas');mc.width=mc.height=880;const mx2=mc.getContext('2d');
-   maria.forEach(function(m){
-    mx2.fillStyle='rgba(82,88,98,'+(.26+.28*m[4])+')';
-    for(let k=0;k<7;k++){
-     const ox=(R()-.5)*m[2]*.55,oy=(R()-.5)*m[3]*.55,sc=k===0?1:.45+R()*.4;
-     const ph1=R()*7,ph2=R()*7;
-     mx2.beginPath();
-     for(let i=0;i<=40;i++){
-      const a=i/40*Math.PI*2,n=1+.13*Math.sin(3*a+ph1)+.08*Math.sin(5*a+ph2)+.04*Math.sin(9*a+ph1);
-      const px=m[0]+ox+Math.cos(a)*m[2]*sc*n,py=m[1]+oy+Math.sin(a)*m[3]*sc*n;
-      if(i===0)mx2.moveTo(px,py);else mx2.lineTo(px,py);
-     }
-     mx2.closePath();mx2.fill();
-    }
-   });
-   x.save();try{x.filter='blur(4px)';}catch(e){}x.drawImage(mc,0,0);x.restore();
-   x.save();x.globalAlpha=.5;try{x.filter='blur(1.5px)';}catch(e){}x.drawImage(mc,0,0);x.restore();
-  })();
-  maria.forEach(function(m){
-   for(let i=0;i<90;i++){
-    const a=R()*Math.PI*2,d=Math.pow(R(),.62);
-    const px=m[0]+Math.cos(a)*d*m[2],py=m[1]+Math.sin(a)*d*m[3];
-    const tones=['82,87,94','72,78,88','96,99,103','64,70,80'];
-    blob(px,py,26+R()*74,tones[(R()*tones.length)|0],(.03+R()*.05)*m[4]*1.7,.6+R()*.65);
-   }
-   // 月海中央再壓深一層，邊緣保持柔焦
-   blob(m[0],m[1],Math.max(m[2],m[3])*.92,'70,76,86',.20*m[4],m[3]/m[2]);
-  });
-  // 月海上的淺色高地島與亮斑，打破整片死灰
-  for(let i=0;i<520;i++){
-   const m=maria[(R()*maria.length)|0],a=R()*Math.PI*2,d=Math.sqrt(R());
-   blob(m[0]+Math.cos(a)*d*m[2],m[1]+Math.sin(a)*d*m[3],8+R()*34,R()>.42?'226,224,216':'58,64,74',.04+R()*.09,.6+R()*.6);
-  }
-  // 輻射紋（Tycho/Copernicus/Kepler）：先畫，之後坑體壓在中心
-  function rays(cx,cy,n,len,alpha){
-   x.save();x.globalCompositeOperation='screen';
-   for(let i=0;i<n;i++){
-    const a=R()*Math.PI*2,l=len*(.35+R()*.85),w=.006+R()*.016;
-    const rg=x.createLinearGradient(cx,cy,cx+Math.cos(a)*l,cy+Math.sin(a)*l);
-    rg.addColorStop(0,'rgba(245,244,238,'+alpha+')');rg.addColorStop(1,'rgba(245,244,238,0)');
-    x.fillStyle=rg;x.beginPath();x.moveTo(cx,cy);
-    x.lineTo(cx+Math.cos(a-w)*l,cy+Math.sin(a-w)*l);
-    x.lineTo(cx+Math.cos(a+w)*l,cy+Math.sin(a+w)*l);x.closePath();x.fill();
-   }
-   x.restore();
-  }
-  rays(372,694,34,300,.08);   // Tycho
-  rays(358,468,22,200,.07);   // Copernicus
-  rays(252,502,18,160,.06);   // Kepler
-  // 環形山：暗色坑底（右下偏）＋左上亮 rim＋右下內壁陰影，大坑加中央峰
-  function crater(px,py,r,strong){
-   const cg=x.createRadialGradient(px+r*.22,py+r*.24,1,px,py,r);
-   cg.addColorStop(0,'rgba(58,61,66,'+(.22*strong)+')');
-   cg.addColorStop(.55,'rgba(84,86,88,'+(.13*strong)+')');
-   cg.addColorStop(.82,'rgba(120,120,116,'+(.05*strong)+')');
-   cg.addColorStop(1,'rgba(120,120,116,0)');
-   x.fillStyle=cg;x.beginPath();x.arc(px,py,r,0,7);x.fill();
-   x.lineCap='round';
-   x.strokeStyle='rgba(252,251,246,'+(.30*strong)+')';x.lineWidth=Math.max(.8,r*.09);
-   [[.95,1.28],[1.36,1.58],[1.64,1.80]].forEach(function(seg){
-    x.beginPath();x.arc(px,py,r*.94,Math.PI*seg[0],Math.PI*seg[1]);x.stroke();
-   });
-   x.strokeStyle='rgba(52,55,60,'+(.26*strong)+')';x.lineWidth=Math.max(.8,r*.08);
-   [[-.05,.22],[.30,.52],[.58,.74]].forEach(function(seg){
-    x.beginPath();x.arc(px,py,r*.94,Math.PI*seg[0],Math.PI*seg[1]);x.stroke();
-   });
-   if(r>17){blob(px-r*.08,py-r*.1,r*.24,'246,245,239',.34*strong,1);}
-  }
-  for(let i=0;i<150;i++){
-   const a=R()*Math.PI*2,d=Math.sqrt(R())*(rad-20),px=C+Math.cos(a)*d,py=C+Math.sin(a)*d;
-   const r=1.8+Math.pow(R(),3.1)*19;
-   crater(px,py,r,.35+R()*.5);
-  }
-  for(let i=0;i<420;i++){ // 微小坑點，只給顆粒感不搶戲
-   const a=R()*Math.PI*2,d=Math.sqrt(R())*(rad-14),px=C+Math.cos(a)*d,py=C+Math.sin(a)*d;
-   crater(px,py,1+R()*2.6,.3+R()*.4);
-  }
-  // 知名大坑定位
-  crater(372,694,20,.9);crater(358,468,19,.85);crater(252,502,14,.8);
-  crater(330,218,22,.7);   // Plato（暗底）
-  crater(300,742,27,.65);  // Clavius
-  crater(492,612,21,.85);crater(618,250,16,.8);crater(214,330,15,.95); // Aristarchus 亮坑
-  blob(214,330,15,'252,251,244',.28,1);
-  // 細微地表噪點
-  for(let i=0;i<15000;i++){
-   const a=R()*Math.PI*2,d=Math.sqrt(R())*rad,px=C+Math.cos(a)*d,py=C+Math.sin(a)*d;
-   x.fillStyle=R()>.5?'rgba(255,255,252,'+(R()*.17)+')':'rgba(62,64,66,'+(R()*.18)+')';
-   x.fillRect(px,py,1.7,1.7);
-  }
-  // 邊緣暗化 limb darkening（球面感）
-  g=x.createRadialGradient(C-60,C-70,rad*.42,C,C,rad);
-  g.addColorStop(0,'rgba(28,30,34,0)');g.addColorStop(.78,'rgba(28,30,34,.08)');g.addColorStop(.94,'rgba(24,26,30,.30)');g.addColorStop(1,'rgba(20,22,26,.46)');
-  x.fillStyle=g;x.fillRect(0,0,880,880);x.restore();
-  return c;
- }
- const sunTex=sunTexture(),moonTex=moonTexture();
+ const sunTex=sunTexture();
  const sx=sunCv.getContext('2d'),mx=moonCv.getContext('2d'),C=420,coreR=104;
  function halo(x,stops,r){
   const g=x.createRadialGradient(C,C,coreR*.4,C,C,r);
@@ -1757,45 +1628,151 @@ globeLoop();
   sx.strokeStyle='rgba(255,250,220,.95)';sx.lineWidth=4;sx.shadowColor='rgba(255,215,110,.95)';sx.shadowBlur=22;
   sx.beginPath();sx.arc(C,C,coreR-1,0,7);sx.stroke();
  }
- // 月亮完整 sprite 預渲染：柔和銀色光暈＋月面＋明暗界線＋柔邊，每幀只貼圖
+ // 月亮三種設計（預渲染 sprite，每幀只貼圖＋星芒閃爍）：
+ //  dots（預設）：點陣風配合右側點陣地球，青銀色點＋傾斜軌道環
+ //  minimal：極簡發光月牙＋地球反照微光圈＋星芒
+ //  glass：玻璃擬態月球，半透明球面＋高光＋霜面光斑
+ // 切換：網址加 ?moon=minimal / ?moon=glass / ?moon=dots（預覽時月亮直接升起）
+ const MOON_STYLE=(function(){
+  try{
+   const v=(new URLSearchParams(location.search).get('moon')||'').toLowerCase();
+   window.__moonPreview=!!v;
+   if(v==='1'||v==='minimal'||v==='crescent')return 'minimal';
+   if(v==='3'||v==='glass')return 'glass';
+   return 'dots';
+  }catch(e){return 'dots'}
+ })();
+ window.__moonStyle=MOON_STYLE;
  const moonSprite=(function(){
   const c=document.createElement('canvas');c.width=c.height=840;const x=c.getContext('2d');
+  const MR=114; // 月亮半徑（畫布座標）
   function haloSprite(stops,r){
-   const hg=x.createRadialGradient(C,C,coreR*.35,C,C,r);
+   const hg=x.createRadialGradient(C,C,MR*.3,C,C,r);
    stops.forEach(function(s){hg.addColorStop(s[0],s[1])});
    x.fillStyle=hg;x.fillRect(0,0,840,840);
   }
-  haloSprite([[0,'rgba(226,233,242,.30)'],[.34,'rgba(198,210,226,.15)'],[.62,'rgba(168,188,214,.06)'],[1,'rgba(168,188,214,0)']],412);
-  haloSprite([[0,'rgba(242,246,250,.34)'],[.5,'rgba(214,226,240,.12)'],[1,'rgba(214,226,240,0)']],238);
-  // 柔邊：先貼一層微模糊放大的月面作邊緣散射，邊緣不過銳
-  x.save();x.globalAlpha=.55;
-  try{x.filter='blur(7px)';}catch(e){}
-  x.drawImage(moonTex,C-coreR-5,C-coreR-5,coreR*2+10,coreR*2+10);
-  x.restore();
-  x.drawImage(moonTex,C-coreR,C-coreR,coreR*2,coreR*2);
-  // 明暗界線 terminator：右下漸暗的彎曲陰影，保留月面細節（近滿月微虧）
-  x.save();x.beginPath();x.arc(C,C,coreR,0,7);x.clip();
-  const tg=x.createLinearGradient(C-coreR*.55,C-coreR*.4,C+coreR,C+coreR*.55);
-  tg.addColorStop(0,'rgba(18,24,38,0)');tg.addColorStop(.58,'rgba(18,24,38,.05)');
-  tg.addColorStop(.84,'rgba(16,22,36,.15)');tg.addColorStop(1,'rgba(12,18,32,.34)');
-  x.fillStyle=tg;x.fillRect(C-coreR,C-coreR,coreR*2,coreR*2);
-  const sg=x.createRadialGradient(C+coreR*1.28,C+coreR*.28,coreR*.2,C+coreR*1.28,C+coreR*.28,coreR*1.18);
-  sg.addColorStop(0,'rgba(10,16,30,.26)');sg.addColorStop(.72,'rgba(10,16,30,.16)');sg.addColorStop(1,'rgba(10,16,30,0)');
-  x.fillStyle=sg;x.fillRect(C-coreR,C-coreR,coreR*2,coreR*2);
-  // 左上受光面微亮
-  const lg=x.createRadialGradient(C-coreR*.52,C-coreR*.56,6,C-coreR*.3,C-coreR*.34,coreR*1.25);
-  lg.addColorStop(0,'rgba(255,255,250,.20)');lg.addColorStop(.55,'rgba(255,255,250,.05)');lg.addColorStop(1,'rgba(255,255,250,0)');
-  x.fillStyle=lg;x.fillRect(C-coreR,C-coreR,coreR*2,coreR*2);
-  x.restore();
-  // 左上 rim light（柔光，不描硬邊）
-  x.save();x.strokeStyle='rgba(244,248,252,.24)';x.lineWidth=1.8;
-  x.shadowColor='rgba(220,232,246,.6)';x.shadowBlur=7;
-  x.beginPath();x.arc(C,C,coreR-1.2,Math.PI*.68,Math.PI*1.52);x.stroke();x.restore();
+  function sparkle(px,py,r,alpha){
+   x.save();x.globalAlpha=alpha;
+   const g=x.createRadialGradient(px,py,0,px,py,r);
+   g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(186,230,253,.55)');g.addColorStop(1,'rgba(186,230,253,0)');
+   x.fillStyle=g;x.beginPath();
+   x.moveTo(px,py-r);x.quadraticCurveTo(px,py,px+r,py);x.quadraticCurveTo(px,py,px,py+r);
+   x.quadraticCurveTo(px,py,px-r,py);x.quadraticCurveTo(px,py,px,py-r);x.fill();x.restore();
+  }
+  if(MOON_STYLE==='minimal'){
+   haloSprite([[0,'rgba(224,242,254,.34)'],[.4,'rgba(165,220,252,.16)'],[.72,'rgba(125,211,252,.05)'],[1,'rgba(125,211,252,0)']],400);
+   // 地球反照：完整圓的微光，讓月牙不孤單、輪廓完整
+   x.fillStyle='rgba(148,184,230,.055)';x.beginPath();x.arc(C,C,MR,0,7);x.fill();
+   x.strokeStyle='rgba(203,225,255,.22)';x.lineWidth=2;x.beginPath();x.arc(C,C,MR,0,7);x.stroke();
+   // 月牙本體：漸層圓挖掉偏移圓
+   const lc=document.createElement('canvas');lc.width=lc.height=840;const lx=lc.getContext('2d');
+   const lg=lx.createLinearGradient(C-MR,C-MR,C+MR*.55,C+MR);
+   lg.addColorStop(0,'#ffffff');lg.addColorStop(.38,'#f1f5f9');lg.addColorStop(.72,'#bae6fd');lg.addColorStop(1,'#7dd3fc');
+   lx.fillStyle=lg;lx.beginPath();lx.arc(C,C,MR,0,7);lx.fill();
+   lx.globalCompositeOperation='destination-out';
+   lx.beginPath();lx.arc(C+48,C-16,MR*.92,0,7);lx.fill();
+   x.save();x.shadowColor='rgba(165,243,252,.8)';x.shadowBlur=36;x.drawImage(lc,0,0);x.restore();
+   x.drawImage(lc,0,0);
+   // 左緣亮線
+   x.save();x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=2.4;x.lineCap='round';
+   x.shadowColor='rgba(224,242,254,.9)';x.shadowBlur=10;
+   x.beginPath();x.arc(C,C,MR-1.4,Math.PI*.62,Math.PI*1.42);x.stroke();x.restore();
+   sparkle(C+138,C-112,26,.95);sparkle(C+104,C+128,15,.7);
+   x.fillStyle='rgba(224,242,254,.8)';x.beginPath();x.arc(C-142,C+86,3,0,7);x.fill();
+  }else if(MOON_STYLE==='glass'){
+   haloSprite([[0,'rgba(224,242,254,.30)'],[.42,'rgba(165,220,252,.13)'],[.74,'rgba(125,211,252,.04)'],[1,'rgba(125,211,252,0)']],398);
+   // 球面：半透明漸層，透出底下桌布
+   const bg=x.createRadialGradient(C-46,C-54,8,C,C,MR);
+   bg.addColorStop(0,'rgba(255,255,255,.54)');bg.addColorStop(.3,'rgba(224,242,254,.32)');
+   bg.addColorStop(.6,'rgba(125,211,252,.15)');bg.addColorStop(.87,'rgba(21,52,92,.30)');bg.addColorStop(1,'rgba(10,30,58,.44)');
+   x.fillStyle=bg;x.beginPath();x.arc(C,C,MR,0,7);x.fill();
+   x.save();x.beginPath();x.arc(C,C,MR,0,7);x.clip();
+   // 霜面光斑：極淡柔焦圓，不做月海髒感
+   const R=rng(20261211);
+   for(let i=0;i<26;i++){
+    const a=R()*Math.PI*2,d=Math.sqrt(R())*(MR-18),px=C+Math.cos(a)*d,py=C+Math.sin(a)*d,r=10+R()*30;
+    const fg=x.createRadialGradient(px,py,0,px,py,r);
+    const tone=R()>.45?'255,255,255':'165,220,252';
+    fg.addColorStop(0,'rgba('+tone+','+(.05+R()*.07)+')');fg.addColorStop(1,'rgba('+tone+',0)');
+    x.fillStyle=fg;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+   }
+   // 右下內陰影，給球體厚度
+   const sg=x.createRadialGradient(C+MR*.95,C+MR*.55,MR*.15,C+MR*.95,C+MR*.55,MR*1.25);
+   sg.addColorStop(0,'rgba(6,20,42,.34)');sg.addColorStop(.7,'rgba(6,20,42,.12)');sg.addColorStop(1,'rgba(6,20,42,0)');
+   x.fillStyle=sg;x.fillRect(C-MR,C-MR,MR*2,MR*2);
+   // 小氣泡
+   for(let i=0;i<34;i++){
+    const a=R()*Math.PI*2,d=Math.sqrt(R())*(MR-14);
+    x.fillStyle='rgba(255,255,255,'+(.12+R()*.3)+')';
+    x.beginPath();x.arc(C+Math.cos(a)*d,C+Math.sin(a)*d,.9+R()*2.1,0,7);x.fill();
+   }
+   x.restore();
+   // 邊緣 rim：左上亮、右下青
+   const rg=x.createLinearGradient(C-MR,C-MR,C+MR,C+MR);
+   rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.45,'rgba(186,230,253,.45)');rg.addColorStop(1,'rgba(56,189,248,.55)');
+   x.save();x.strokeStyle=rg;x.lineWidth=2.6;x.shadowColor='rgba(165,243,252,.75)';x.shadowBlur=16;
+   x.beginPath();x.arc(C,C,MR-1.3,0,7);x.stroke();x.restore();
+   // 主高光：左上斜橢圓柔光
+   x.save();x.translate(C-44,C-60);x.rotate(-.56);
+   try{x.filter='blur(5px)';}catch(e){}
+   const hg2=x.createRadialGradient(0,0,2,0,0,52);
+   hg2.addColorStop(0,'rgba(255,255,255,.92)');hg2.addColorStop(.55,'rgba(255,255,255,.34)');hg2.addColorStop(1,'rgba(255,255,255,0)');
+   x.fillStyle=hg2;x.beginPath();x.ellipse(0,0,52,21,0,0,7);x.fill();x.restore();
+   // 底部反光弧
+   x.save();x.strokeStyle='rgba(165,243,252,.55)';x.lineWidth=5;x.lineCap='round';
+   try{x.filter='blur(3px)';}catch(e){}
+   x.beginPath();x.arc(C,C,MR-12,Math.PI*.18,Math.PI*.62);x.stroke();x.restore();
+   sparkle(C+126,C-104,20,.85);
+  }else{ // dots：點陣月亮，與右側點陣地球同一套視覺語言
+   haloSprite([[0,'rgba(186,230,253,.30)'],[.42,'rgba(125,211,252,.13)'],[.74,'rgba(56,189,248,.04)'],[1,'rgba(56,189,248,0)']],402);
+   // 傾斜軌道環＋小衛星，呼應地球軌道
+   x.save();x.translate(C,C);x.rotate(-.42);
+   x.strokeStyle='rgba(103,232,249,.34)';x.lineWidth=2;x.setLineDash([7,9]);
+   x.beginPath();x.ellipse(0,0,MR*1.42,MR*.42,0,0,7);x.stroke();x.setLineDash([]);
+   x.fillStyle='#a5f3fc';x.shadowColor='rgba(103,232,249,.95)';x.shadowBlur=14;
+   x.beginPath();x.arc(MR*1.42*Math.cos(-.5),MR*.42*Math.sin(-.5),5.2,0,7);x.fill();
+   x.restore();
+   // 底盤微光，讓點陣有球面依托
+   const bg=x.createRadialGradient(C-40,C-48,8,C,C,MR);
+   bg.addColorStop(0,'rgba(30,80,128,.46)');bg.addColorStop(.62,'rgba(14,48,86,.34)');bg.addColorStop(1,'rgba(8,28,56,.16)');
+   x.fillStyle=bg;x.beginPath();x.arc(C,C,MR,0,7);x.fill();
+   // 點陣：左上受光面點大而亮，右下漸小漸暗；柔和斑紋只調明暗不做髒色塊
+   const R=rng(19690720),step=12.5;
+   for(let gy=-MR;gy<=MR;gy+=step){
+    const row=Math.round((gy+MR)/step),off=(row%2)?step/2:0;
+    for(let gx=-MR+off;gx<=MR;gx+=step){
+     const d=Math.hypot(gx,gy);if(d>MR-4)continue;
+     const jx=gx+(R()-.5)*1.6,jy=gy+(R()-.5)*1.6;
+     const light=Math.max(0,Math.min(1,.88-((gx+gy)/(MR*2))*.82));
+     const patch=.74+.13*Math.sin(gx*.021)+.11*Math.sin(gy*.017+1.3)+.08*Math.sin((gx+gy)*.011);
+     const edge=1-Math.pow(d/MR,6)*.45;
+     const alpha=Math.max(.14,Math.min(.97,(.28+light*.72)*patch*edge));
+     const r=(1.5+2.7*light)*edge+.5;
+     const col=light>.72?'248,250,252':(light>.44?'186,230,253':'56,189,248');
+     x.fillStyle='rgba('+col+','+alpha.toFixed(3)+')';
+     x.beginPath();x.arc(C+jx,C+jy,r,0,7);x.fill();
+    }
+   }
+   // 邊緣點環
+   x.save();x.strokeStyle='rgba(165,243,252,.6)';x.lineWidth=3.4;x.lineCap='round';x.setLineDash([0.1,10.5]);
+   x.beginPath();x.arc(C,C,MR-1.5,0,7);x.stroke();x.restore();
+   sparkle(C+132,C-108,21,.9);sparkle(C-138,C+96,14,.65);
+  }
   return c;
  })();
- function drawMoon(){
+ function drawMoon(t){
   mx.clearRect(0,0,840,840);
   mx.drawImage(moonSprite,0,0);
+  // 星芒呼吸閃爍，讓月亮活著但不吵
+  const tt=t||0;
+  [[C+158,C-138,15,0],[C-152,C-64,11,2.1],[C+96,C+152,12,4.2]].forEach(function(sp){
+   const a=.22+.3*(0.5+0.5*Math.sin(tt*.0018+sp[3]));
+   mx.save();mx.globalAlpha=a;mx.fillStyle='#e0f2fe';
+   mx.beginPath();
+   mx.moveTo(sp[0],sp[1]-sp[2]);mx.quadraticCurveTo(sp[0],sp[1],sp[0]+sp[2],sp[1]);
+   mx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]+sp[2]);mx.quadraticCurveTo(sp[0],sp[1],sp[0]-sp[2],sp[1]);
+   mx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]-sp[2]);mx.fill();mx.restore();
+  });
  }
  let sunErrLogged=false;
  function loop(t){
@@ -1803,7 +1780,7 @@ globeLoop();
   try{
    const e=window.__smE||0;
    if(e<.985)drawSun(t||0);
-   if(e>.015)drawMoon();
+   if(e>.015)drawMoon(t||0);
   }catch(err){if(!sunErrLogged){sunErrLogged=true;console.error('sun/moon frame error',err)}}
  }
  drawSun(0);drawMoon();
