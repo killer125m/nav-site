@@ -239,6 +239,22 @@ body{background:radial-gradient(900px 480px at 85% -10%,rgba(34,211,238,.12),tra
 .nav-back:active{transform:translateY(0) scale(.98)}
 .nav-back:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 </style>
+<style data-mobile-adaptive>
+/* 手機自適應複查 2026-12-13：左右邊距 clamp＋安全區、回導航站按鈕不遮頁尾、輸入 16px 防 iOS 放大 */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%;height:auto}
+canvas,svg{max-width:100%}
+:where(p,li,td,th,dd){overflow-wrap:break-word}
+@media(max-width:900px){.wrap{--gutter:clamp(16px,4.6vw,20px);padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}}
+@media(max-width:1024px){input,select,textarea{font-size:16px!important}}
+@media(max-width:640px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media(max-width:360px){h1::before{letter-spacing:.2em!important}}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.modal{max-height:calc(100dvh - 36px);overflow-y:auto}
+.modal-bk{padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+@media(max-width:560px){.modal{padding:20px 16px}.verdict{gap:10px}}
+</style>
 </head>
   <body>
     <div class="page-drop" id="pageDrop">放開，就開始檢查這張照片</div>

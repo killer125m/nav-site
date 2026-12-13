@@ -524,3 +524,38 @@ button:active{transform:translateY(1px) scale(.99)}
 @media(hover:hover){.back-link:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.85);color:#a5f3fc;box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 26px rgba(34,211,238,.42),inset 0 1px 0 rgba(255,255,255,.18)}.back-link:hover .nb-arrow{transform:translateX(-4px)}}
 .back-link:active{transform:translateY(0) scale(.98)}
 .back-link:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+
+/* 手機自適應複查 2026-12-13：gutter clamp＋安全區（覆寫先前被 shorthand 蓋掉的安全區）、
+   回導航站按鈕不遮頁尾、輸入 16px、頂欄窄螢幕不擠爆 */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%;height:auto}
+canvas,svg{max-width:100%}
+:where(p,li,td,th,dd){overflow-wrap:break-word}
+.card,.card-head{min-width:0}
+.row>.field{min-width:0}
+.btn,.btn-ghost{max-width:100%}
+.seg button,.idg-row .btn-ghost{min-height:40px}
+.tool-head h1{font-size:clamp(21px,5.6vw,26px)}
+footer{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+@media(max-width:900px){
+  .wrap{--gutter:clamp(16px,4.6vw,20px);padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+}
+@media(max-width:1024px){
+  .input,.select,textarea.input,.search-box input{font-size:16px}
+}
+@media(max-width:640px){
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .card-head{padding:14px 12px}
+}
+@media(max-width:480px){
+  .tool-page-body{padding:16px 14px}
+  .fx-table th,.fx-table td{padding:7px 6px}
+}
+@media(max-width:400px){
+  .topbar{gap:8px;padding:10px}
+  .brand{gap:8px}
+  .brand-mark{width:38px;height:38px}
+  .brand-text span{display:none}
+  .count-badge{padding:0 8px}
+  .compact-btn{padding:0 10px}
+}
