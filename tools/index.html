@@ -35,6 +35,17 @@ p,li{text-wrap:pretty}
 img,canvas,video{max-width:100%}
 @media (max-width:480px){:where(button,[role="button"]){min-height:40px}}
 </style>
+<style data-taste-impeccable>
+/* taste-skill + impeccable: equal edges, quiet micro-interactions, audit polish */
+html,body{overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+:where(a,button,input,select,textarea,.card,.chip){transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+:where(button,[role="button"]):active{transform:translateY(1px) scale(.99)}
+@media(hover:hover){:where(.card):hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.38)}}
+:where(input,select,textarea){min-height:40px}
+@media(max-width:640px){:where(input,select,textarea){font-size:16px}}
+:where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
+</style>
 </head>
 <body>
 <div class="wrap">
