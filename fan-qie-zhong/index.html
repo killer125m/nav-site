@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <title>番茄鐘</title>
+<meta name="description" content="番茄鐘專注計時，專注與休息自動輪替，進度一目了然。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="番茄鐘">
+<meta property="og:description" content="番茄鐘專注計時，專注與休息自動輪替，進度一目了然。">
+<meta property="og:url" content="https://iiuume.com/fan-qie-zhong/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -254,6 +261,20 @@ img,canvas,video,svg{max-width:100%}
  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
+<style data-chris-polish>
+/* chris-skills de-AI polish: 8px rhythm, single accent, tabular numbers, quiet focus */
+body{font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+p,li{text-wrap:pretty}
+:where(button,input,select,textarea){font:inherit}
+:where(button,[role="button"]){min-height:40px}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px;border-radius:6px}
+::selection{background:rgba(34,211,238,.32);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.45) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(34,211,238,.35);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+img,canvas,video{max-width:100%}
+@media (max-width:480px){:where(button,[role="button"]){min-height:40px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -294,7 +315,7 @@ img,canvas,video,svg{max-width:100%}
 
     <div class="rounds" aria-label="輪次進度">
       <div class="dots" id="dots">
-        <div class="dot current" data-dot="1"><span class="tom">🍅</span></div>
+        <div class="dot current" data-dot="1"><span class="tom">●</span></div>
         <div class="dot" data-dot="2"><span style="font-size:13px;font-weight:700">2</span></div>
         <div class="dot" data-dot="3"><span style="font-size:13px;font-weight:700">3</span></div>
         <div class="dot" data-dot="4"><span style="font-size:13px;font-weight:700">4</span></div>
@@ -502,7 +523,7 @@ img,canvas,video,svg{max-width:100%}
       }
       d.classList.toggle('done', done);
       d.classList.toggle('current', n === state.roundInCycle && state.mode==='focus' || (state.mode!=='focus' && n === state.roundInCycle));
-      d.innerHTML = done ? '<span class="tom">🍅</span>' : (n===1 ? '<span class="tom">🍅</span>' : '<span style="font-size:13px;font-weight:700">'+n+'</span>');
+      d.innerHTML = done ? '<span class="tom">●</span>' : (n===1 ? '<span class="tom">●</span>' : '<span style="font-size:13px;font-weight:700">'+n+'</span>');
       if(done) d.innerHTML = '<span style="font-size:14px">✓</span>';
     });
 
@@ -602,7 +623,7 @@ img,canvas,video,svg{max-width:100%}
       state.completed += 1;
       state.focusMinutesTotal += Math.round(durations.focus/60);
       if(state.roundInCycle >= 4){
-        showAlert('🍅 第 4 輪完成，長休息時間到！', '你已經完成一組 4 顆番茄。接下來是 ' + Math.round(durations.long/60) + ' 分鐘長休息，按「開始長休息」即可。');
+        showAlert('第 4 輪完成，長休息時間到', '你已經完成一組 4 顆番茄。接下來是 ' + Math.round(durations.long/60) + ' 分鐘長休息，按「開始長休息」即可。');
         state._inBreak = true;
         setMode('long');
         // keep roundInCycle at 4 during long break display, reset on next focus start via flag
@@ -611,7 +632,7 @@ img,canvas,video,svg{max-width:100%}
         // store pending reset
         state._afterLong = true;
       } else {
-        showAlert('🍅 專注完成！休息一下', '第 ' + state.roundInCycle + ' 輪完成了。接下來短休息 ' + Math.round(durations.short/60) + ' 分鐘，按開始即可。');
+        showAlert('專注完成，休息一下', '第 ' + state.roundInCycle + ' 輪完成了。接下來短休息 ' + Math.round(durations.short/60) + ' 分鐘，按開始即可。');
         var finishedRound = state.roundInCycle;
         state._inBreak = true;
         setMode('short');

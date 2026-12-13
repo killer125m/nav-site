@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <title>今天吃什麼</title>
+<meta name="description" content="從口袋名單隨機抽一間店，依地區與類型篩選，決定今天吃什麼。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今天吃什麼">
+<meta property="og:description" content="從口袋名單隨機抽一間店，依地區與類型篩選，決定今天吃什麼。">
+<meta property="og:url" content="https://iiuume.com/jin-tian-chi-shen-me/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070b14">
 <style>
   :root{
     --bg:#F4F3EF;
@@ -179,6 +186,20 @@ img,canvas,video,svg{max-width:100%}
  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
+<style data-chris-polish>
+/* chris-skills de-AI polish: 8px rhythm, single accent, tabular numbers, quiet focus */
+body{font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+p,li{text-wrap:pretty}
+:where(button,input,select,textarea){font:inherit}
+:where(button,[role="button"]){min-height:40px}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px;border-radius:6px}
+::selection{background:rgba(34,211,238,.32);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.45) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(34,211,238,.35);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+img,canvas,video{max-width:100%}
+@media (max-width:480px){:where(button,[role="button"]){min-height:40px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -206,7 +227,7 @@ img,canvas,video,svg{max-width:100%}
     </div>
 
     <div class="stage-actions">
-      <button type="button" class="btn-draw" id="drawBtn" disabled>🎲 幫我決定吃什麼</button>
+      <button type="button" class="btn-draw" id="drawBtn" disabled>幫我決定吃什麼</button>
       <button type="button" class="btn-again" id="againBtn" hidden>不喜歡？再抽一次</button>
     </div>
   </section>
@@ -375,7 +396,7 @@ function land(idx){
   statusDot.classList.remove('pulse');
   statusText.textContent = '口袋名單 · 共 ' + STORES.length + ' 間';
   drawBtn.disabled = false;
-  drawBtn.textContent = '🎲 再抽一次';
+  drawBtn.textContent = '再抽一次';
   againBtn.hidden = true;
   spinning = false;
   showResult(store);
@@ -415,7 +436,7 @@ function buildList() {
       rollingName.classList.add('landed');
       rollingSub.textContent = store.area + ' · ' + store.type;
       displayHint.textContent = '你選了這間';
-      drawBtn.textContent = '🎲 幫我決定吃什麼';
+      drawBtn.textContent = '幫我決定吃什麼';
       showResult(store);
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
