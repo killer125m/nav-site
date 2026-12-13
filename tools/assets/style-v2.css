@@ -517,3 +517,10 @@ html,body{overflow-x:clip}
 @media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.38)}}
 button:active{transform:translateY(1px) scale(.99)}
 @media(max-width:640px){input,select,textarea{font-size:16px}}
+
+/* 全站統一回導航站按鈕：毛玻璃 + 青色光暈 + 箭頭微互動（與子頁 .nav-back 同款） */
+.back-link{position:fixed;top:auto;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px 10px 14px;border-radius:999px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(14,20,29,.72) 55%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(103,232,249,.45);box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 18px rgba(34,211,238,.22),inset 0 1px 0 rgba(255,255,255,.14);color:#a5f3fc;font:700 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.back-link .nb-arrow{display:inline-block;color:#22d3ee;font-size:16px;line-height:1;transition:transform .2s ease}
+@media(hover:hover){.back-link:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.85);color:#a5f3fc;box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 26px rgba(34,211,238,.42),inset 0 1px 0 rgba(255,255,255,.18)}.back-link:hover .nb-arrow{transform:translateX(-4px)}}
+.back-link:active{transform:translateY(0) scale(.98)}
+.back-link:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}

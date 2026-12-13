@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content="台灣買房全貌試算：一次算完買房交易稅費、寬限期前後月付跳幅、負擔能力與賣房的房地合一稅，附三種貸款情境並排比較。" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -15,52 +15,33 @@
 <meta property="og:description" content="台灣買房全貌試算：一次算完買房交易稅費、寬限期前後月付跳幅、負擔能力與賣房的房地合一稅，附三種貸款情境並排比較。">
 <meta property="og:url" content="https://iiuume.com/mai-fang-shi-suan/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#0a0e14">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light dark;
-        --bg: #f4f4f0;
-        --surface: #ffffff;
-        --surface-2: #eceee8;
-        --ink: #1d2420;
-        --ink-2: #57625a;
-        --line: #d9ddd3;
-        --accent: #0f6a4f;
-        --accent-strong: #0a4f3a;
-        --accent-soft: #e0efe7;
-        --warn: #9c6a0c;
-        --warn-soft: #f7ecd2;
-        --danger: #b3382e;
-        --danger-soft: #f9e4e1;
-        --ok: #0f6a4f;
-        --ok-soft: #e0efe7;
-        --shadow: 0 1px 2px rgba(29, 36, 32, .06), 0 8px 24px rgba(29, 36, 32, .06);
-        --radius-card: 14px;
-        --radius-in: 9px;
+        color-scheme: dark;
+        --bg: #0a0e14;
+        --surface: #0e141d;
+        --surface-2: #111a26;
+        --ink: #dbe4f0;
+        --ink-2: #b8c6d8;
+        --line: #223145;
+        --accent: #22d3ee;
+        --accent-strong: #67e8f9;
+        --accent-soft: #0b2a38;
+        --warn: #fbbf24;
+        --warn-soft: #2b2110;
+        --danger: #fda4af;
+        --danger-soft: #2e151c;
+        --ok: #34d399;
+        --ok-soft: #0c2b21;
+        --shadow: 0 8px 24px rgba(0,0,0,.35);
+        --radius-card: 8px;
+        --radius-in: 6px;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #12150f;
-          --surface: #1b1f19;
-          --surface-2: #242922;
-          --ink: #edf0e8;
-          --ink-2: #a9b3a4;
-          --line: #333b31;
-          --accent: #5cc79e;
-          --accent-strong: #8fe0bf;
-          --accent-soft: #173528;
-          --warn: #e2ac4e;
-          --warn-soft: #3a2f14;
-          --danger: #e8836f;
-          --danger-soft: #3d211c;
-          --ok: #5cc79e;
-          --ok-soft: #173528;
-          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-        }
-      }
+      
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
@@ -74,7 +55,7 @@
       button, select, input { font: inherit; color: inherit; }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
-      h1, h2, h3 { font-family: "Noto Serif TC", "Noto Sans TC", serif; line-height: 1.3; }
+      h1, h2, h3 { font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height: 1.3; }
       h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 900; margin: 0 0 10px; letter-spacing: .01em; }
       h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; }
       h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; }
@@ -96,7 +77,7 @@
       .results { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
       fieldset { border: 0; margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px dashed var(--line); }
       fieldset:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-      legend { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: 10px; }
+      legend { font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: 10px; }
       .field { margin-bottom: 12px; }
       .field label, .field .flabel { display: flex; justify-content: space-between; align-items: baseline; font-size: .92rem; font-weight: 500; margin-bottom: 4px; gap: 8px; }
       .field .val { color: var(--accent-strong); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -125,7 +106,7 @@
         font-weight: 500;
       }
       .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
-      @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #0d1512; } }
+      
       .hidden { display: none !important; }
       /* result cards */
       .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -150,15 +131,15 @@
       .scen-table td.best { color: var(--accent-strong); font-weight: 900; }
       .gauge { margin-top: 10px; }
       .gauge-track { position: relative; display: flex; height: 14px; border-radius: 999px; overflow: visible; }
-      .gauge-track .z1 { background: #3d9973; border-radius: 999px 0 0 999px; }
-      .gauge-track .z2 { background: #dfae4e; }
-      .gauge-track .z3 { background: #cf5b4c; border-radius: 0 999px 999px 0; }
+      .gauge-track .z1 { background: #34d399; border-radius: 999px 0 0 999px; }
+      .gauge-track .z2 { background: #fbbf24; }
+      .gauge-track .z3 { background: #fb7185; border-radius: 0 999px 999px 0; }
       .gauge-marker { position: absolute; top: -5px; width: 3px; height: 24px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
       .gauge-labels { display: flex; font-size: .75rem; color: var(--ink-2); margin-top: 4px; }
       .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--ink-2); margin-top: 8px; }
       .legend .sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
       details.panel { padding: 0; overflow: hidden; }
-      details.panel > summary { cursor: pointer; padding: 18px 20px; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.1rem; list-style: none; }
+      details.panel > summary { cursor: pointer; padding: 18px 20px; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; font-weight: 700; font-size: 1.1rem; list-style: none; }
       details.panel > summary::-webkit-details-marker { display: none; }
       details.panel .inner { padding: 0 20px 18px; overflow-x: auto; }
       .doc { margin-top: 26px; }
@@ -225,6 +206,32 @@ html,body{overflow-x:clip}
 :where(input,select,textarea){min-height:40px}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
+</style>
+<style data-dark-tech>/* 深色科技風 2026-12-13 */
+body{background:radial-gradient(900px 480px at 85% -10%,rgba(34,211,238,.12),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(34,211,238,.07),transparent 60%),var(--bg);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+:where(button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea){min-height:40px}
+header h1::before{content:"TAIWAN HOME BUYING";display:block;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.32em;color:#22d3ee;text-shadow:0 0 18px rgba(34,211,238,.45);margin:0 0 12px}
+.panel,.card{border-radius:8px}
+.card{border-top:2px solid rgba(34,211,238,.55)}
+.card .k{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.12em;color:#67e8f9}
+.card .big,.field .val{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+legend{color:#67e8f9;letter-spacing:.06em}
+input[type="number"],select{background:#111a26;border-radius:6px}
+.seg button{border-radius:6px}
+.seg button[aria-pressed="true"]{color:#04202b}
+.formula{border:1px solid var(--line)}
+thead th{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.08em}
+.mobilebar{background:rgba(10,14,20,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(34,211,238,.35)}
+@media(max-width:920px){.nav-back{bottom:calc(84px + env(safe-area-inset-bottom))}}
+</style>
+<style data-nav-back>
+/* 全站統一回導航站按鈕：毛玻璃 + 青色光暈 + 箭頭微互動 */
+.nav-back{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px 10px 14px;border-radius:999px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(14,20,29,.72) 55%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(103,232,249,.45);box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 18px rgba(34,211,238,.22),inset 0 1px 0 rgba(255,255,255,.14);color:#a5f3fc;font:700 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.nav-back .nb-arrow{display:inline-block;color:#22d3ee;font-size:16px;line-height:1;transition:transform .2s ease}
+@media(hover:hover){.nav-back:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.85);box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 26px rgba(34,211,238,.42),inset 0 1px 0 rgba(255,255,255,.18)}.nav-back:hover .nb-arrow{transform:translateX(-4px)}}
+.nav-back:active{transform:translateY(0) scale(.98)}
+.nav-back:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 </style>
 </head>
   <body>
@@ -410,9 +417,9 @@ html,body{overflow-x:clip}
             <h3 style="margin-top:18px;">貸款餘額下降曲線</h3>
             <div id="chart"></div>
             <div class="legend">
-              <span><span class="sw" style="background:#0f6a4f"></span>A・20 年無寬限</span>
-              <span><span class="sw" style="background:#c08a1d"></span>B・30 年無寬限</span>
-              <span><span class="sw" style="background:#b3382e"></span>C・30 年＋寬限 3 年</span>
+              <span><span class="sw" style="background:#22d3ee"></span>A・20 年無寬限</span>
+              <span><span class="sw" style="background:#fbbf24"></span>B・30 年無寬限</span>
+              <span><span class="sw" style="background:#fb7185"></span>C・30 年＋寬限 3 年</span>
             </div>
             <p class="hint">寬限期內餘額完全不下降——這就是寬限期結束後月付跳高的原因：同一筆本金，要在更短的時間內還完。</p>
           </section>
@@ -946,7 +953,7 @@ html,body{overflow-x:clip}
         function drawChart(scen, loan) {
           var W = 660, H = 250, padL = 56, padR = 64, padT = 14, padB = 30;
           var maxY = loan, maxX = 30;
-          var colors = ["#0f6a4f", "#c08a1d", "#b3382e"];
+          var colors = ["#22d3ee", "#fbbf24", "#fb7185"];
           function X(y) { return padL + (W - padL - padR) * (y / maxX); }
           function Y(v) { return padT + (H - padT - padB) * (1 - v / maxY); }
           var svg = "<svg viewBox='0 0 " + W + " " + H + "' width='100%' role='img' aria-label='三種情境貸款餘額曲線圖' style='display:block'>";
@@ -978,6 +985,6 @@ html,body{overflow-x:clip}
         update();
       })();
     </script>
-  <a href="https://iiuume.com/" aria-label="回導航站" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(10,15,22,.92);color:#67e8f9;border:1px solid rgba(34,211,238,.55);border-radius:4px;font:700 14px 'Noto Sans TC',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 16px rgba(34,211,238,.18);backdrop-filter:blur(6px)">← 回導航站</a>
+  <a class="nav-back" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
 </body>
 </html>
