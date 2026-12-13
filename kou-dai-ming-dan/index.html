@@ -249,6 +249,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .toolbar{top:env(safe-area-inset-top)}
 @media(max-width:560px){.card-body{padding:16px}.intro{gap:12px}}
 </style>
+<style data-mobile-chips>
+/* 手機版篩選 chip 單排橫向捲動 2026-12-13：sticky 區只留搜尋框＋一排 chip，不再蓋掉閱讀區 */
+@media(max-width:720px){
+  .toolbar{padding:8px 0 10px}
+  .search-row{margin-bottom:8px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px;margin:-2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .chips::-webkit-scrollbar{display:none;width:0;height:0}
+  .chip{flex:none;white-space:nowrap}
+}
+</style>
 </head>
   <body>
     <main class="wrap">
@@ -418,6 +428,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             chips.forEach(function (c) { c.classList.remove('active'); });
             chip.classList.add('active');
             activeFilter = chip.getAttribute('data-filter');
+            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
             apply();
           });
         });
