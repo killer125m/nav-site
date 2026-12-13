@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0e14" />
 <meta name="description" content="實用線上工具集合：檔案分享、IP 查詢、世界地址生成、買房試算、臨時信箱與更多小工具，點了就用。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="IIUUME.COM" />
+<meta property="og:title" content="實用工具 一站搞定" />
+<meta property="og:description" content="檔案分享、IP 查詢、地址生成，點了就用" />
+<meta property="og:url" content="https://iiuume.com/" />
+<meta name="twitter:card" content="summary" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
@@ -605,6 +611,39 @@
     .topbar,.hero,.search-row,.filters,.recent,.grid,.foot-note,.foot-copy{
       max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box;
     }
+  }
+  /* 設計打磨 2026-12-13：借 taste-skill（等邊界、安靜微互動、44px 觸控、對比檢查）
+     與 impeccable polish/craft-floor（對比 4.5:1、間距節奏、瀏覽器表面主題化、狀態完整）
+     只做精修不翻身分：深色科技風、地球日月、卡片規格皆保留 */
+  :root{--muted:#8ba0b8;--radius-sm:6px}
+  .hero-meta,.recent-label,.hitokoto-src,.status-host{color:#7d93ab}
+  .hero-stats div>span{color:#8ba0b8}
+  .clock,.hero-stats b,.chip .n{font-variant-numeric:tabular-nums}
+  .search-box input{caret-color:var(--accent)}
+  .search-box input::placeholder{color:#7d93ab;opacity:1}
+  html{scrollbar-color:#24384f #0a0e14;scrollbar-width:thin}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0a0e14}
+  ::-webkit-scrollbar-thumb{background:#24384f;border-radius:5px;border:2px solid #0a0e14}
+  ::-webkit-scrollbar-thumb:hover{background:#2f4a66}
+  .hero h1{letter-spacing:.02em;text-wrap:balance}
+  .zone-title{text-wrap:balance}
+  .card-info p{text-wrap:pretty;line-height:1.55}
+  .zone{margin-bottom:40px}
+  .zone-title{margin-bottom:16px}
+  .card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 24px rgba(0,0,0,.28)}
+  .card:hover{transform:translateY(-2px)}
+  .chip{height:40px;border-radius:var(--radius-sm)}
+  .chip:active,.engine-switch button:active,.compact-btn:active,.recent-chip:active,.wallpaper-btn:active{transform:scale(.97)}
+  .btn-copy,.btn-open{height:36px}
+  .recent-chip{height:36px}
+  .wallpaper-btn{height:36px;border-radius:var(--radius-sm)}
+  .search-row{border-radius:8px}
+  .chip:focus-visible,.engine-switch button:focus-visible,.compact-btn:focus-visible,.recent-chip:focus-visible,.wallpaper-btn:focus-visible,.empty button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:760px){
+    .btn-copy,.btn-open{height:36px}
+    .chip{height:38px}
+    .zone{margin-bottom:32px}
   }
 </style>
 </head>
