@@ -383,7 +383,7 @@ INIT.fx = function(body){
     '<table class="fx-table"><thead><tr><th id="fxLadderFromHead">金額</th><th id="fxLadderToHead">換算</th></tr></thead><tbody id="fxLadderBody"></tbody></table>' +
     '<hr class="divider">' +
     '<h3 class="subhead">各幣別對台幣匯率</h3>' +
-    '<p class="note">以下為 1 單位外幣可換多少新台幣。點任一張卡片，就把該幣別帶入換算器（換成台幣）。</p>' +
+    '<p class="note">以下為 <span class="num">1</span> 單位外幣可換多少新台幣。點任一張卡片，就把該幣別帶入換算器（換成台幣）。</p>' +
     '<div class="fx-cards" id="fxCards"></div>' +
     '<hr class="divider">' +
     '<h3 class="subhead">30 天匯率走勢</h3>' +
@@ -398,7 +398,8 @@ INIT.fx = function(body){
     '<div class="status-line" id="fxTrendStatus">走勢載入中…</div>' +
     '<hr class="divider">' +
     '<h3 class="subhead">目標匯率提醒</h3>' +
-    '<p class="note">設一個想換的價位，打開這個工具就告訴你到了沒。提醒存在你的裝置上，只在開頁時檢查，不會主動推播通知。</p>' +
+    '<p class="note">設一個想換的價位，打開這個工具就告訴你到了沒。</p>' +
+    '<p class="note foot">提醒存在你的裝置上，只在開頁時檢查，不會主動推播通知。</p>' +
     '<div class="row" style="align-items:flex-end">' +
       '<div class="field" style="flex:1 1 160px"><label for="fxTargetRate" id="fxTargetLabel">目標匯率</label><input class="input" id="fxTargetRate" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 31.5"></div>' +
       '<button type="button" class="btn" id="fxSaveTarget">設定提醒</button>' +
@@ -413,7 +414,8 @@ INIT.fx = function(body){
       '<div class="field" style="flex:1 1 130px"><label for="fxShopCur">幣別</label><select class="select" id="fxShopCur">' + opts("JPY") + "</select></div>" +
     "</div>" +
     '<div class="verdict" id="fxShopResult">—</div>' +
-    '<p class="note">小提醒：在國外刷卡結帳時選「當地貨幣」，不要選台幣結帳（DCC），選台幣的話匯率會再差一截。以上以 1.5% 海外交易手續費試算，實際依發卡銀行為準。</p>' +
+    '<p class="note"><b>小提醒：</b>在國外刷卡結帳時選「當地貨幣」，不要選台幣結帳（DCC），選台幣的話匯率會再差一截。</p>' +
+    '<p class="note foot">以上以 <span class="num">1.5%</span> 海外交易手續費試算，實際依發卡銀行為準。</p>' +
     '<hr class="divider">' +
     '<h3 class="subhead">換匯比一比</h3>' +
     '<p class="note">同一筆錢，三種換法差多少：拿現鈔、刷卡、線上換匯比給你看。</p>' +
@@ -422,10 +424,11 @@ INIT.fx = function(body){
       '<div class="field" style="flex:1 1 130px"><label for="fxCmpCur">幣別</label><select class="select" id="fxCmpCur">' + opts("JPY") + "</select></div>" +
     "</div>" +
     '<table class="fx-table"><thead><tr><th>方式</th><th>要花台幣</th><th>與最划算差</th></tr></thead><tbody id="fxCmpBody"></tbody></table>' +
-    '<p class="note">試算假設：現鈔價以即期匯率加 0.5%、線上換匯加 0.1%、刷卡加 1.5% 海外手續費；實際以各銀行牌告與發卡銀行為準。</p>' +
+    '<p class="note foot">試算假設：現鈔價以即期匯率加 <span class="num">0.5%</span>、線上換匯加 <span class="num">0.1%</span>、刷卡加 <span class="num">1.5%</span> 海外手續費；實際以各銀行牌告與發卡銀行為準。</p>' +
     '<hr class="divider">' +
     '<h3 class="subhead">常用物價對照</h3>' +
-    '<p class="note">一碗拉麵、一杯咖啡在當地是多少台幣？當地價是常見參考價，實際依店家為準，台幣價用最新匯率換算。</p>' +
+    '<p class="note">一碗拉麵、一杯咖啡在當地是多少台幣？</p>' +
+    '<p class="note foot">當地價是常見參考價，實際依店家為準，台幣價用最新匯率換算。</p>' +
     '<table class="fx-table"><thead><tr><th>品項</th><th>當地價</th><th>約台幣</th></tr></thead><tbody id="fxPriceBody"></tbody></table>' +
     '<hr class="divider">' +
     '<h3 class="subhead">旅行分帳</h3>' +
@@ -436,7 +439,9 @@ INIT.fx = function(body){
       '<div class="field" style="flex:1 1 80px"><label for="fxSplitPeople">人數</label><input class="input" id="fxSplitPeople" type="text" inputmode="numeric" autocomplete="off" value="2"></div>' +
     "</div>" +
     '<div class="verdict" id="fxSplitResult">—</div>' +
-    '<p class="note">資料來源：Currency API（fawazahmed0，經 jsDelivr 提供），備援 Frankfurter（歐洲央行）。此為市場參考匯率，銀行買賣與信用卡結匯會另有價差與手續費，實際金額以交易當下為準。</p>';
+    '<details class="note-details"><summary>資料來源與匯率說明</summary>' +
+    '<p class="note foot">資料來源：Currency API（fawazahmed0，經 jsDelivr 提供），備援 Frankfurter（歐洲央行）。</p>' +
+    '<p class="note foot">此為市場參考匯率，銀行買賣與信用卡結匯會另有價差與手續費，實際金額以交易當下為準。</p></details>';
 
   var amt = $("#fxAmt", body), from = $("#fxFrom", body), to = $("#fxTo", body),
       result = $("#fxResult", body), rateEl = $("#fxRate", body), dateEl = $("#fxDate", body),
@@ -775,7 +780,7 @@ INIT.ip = function(body){
     '<dl class="kv" id="ipKv" style="display:none"></dl>' +
     '<div class="verdict" id="ipVerdict" style="display:none"></div>' +
     '<div class="status-line" id="ipStatus">正在定位網路節點…</div>' +
-    '<p class="note">✓ 僅顯示公開網路資料，不會儲存查詢紀錄。</p>' +
+    '<p class="note foot">✓ 僅顯示公開網路資料，不會儲存查詢紀錄。</p>' +
     '<hr class="divider">' +
     '<h3 class="subhead">MAC 廠商查詢</h3>' +
     '<div class="row">' +
@@ -784,7 +789,8 @@ INIT.ip = function(body){
     "</div>" +
     '<dl class="kv" id="macKv" style="display:none"></dl>' +
     '<div class="status-line" id="macStatus"></div>' +
-    '<p class="note">基於瀏覽器隱私限制，網站無法透過 IP 自動取得裝置 MAC，需手動貼上。廠商資料來自 Wireshark OUI 資料庫，首次查詢需下載約 3 MB 資料。</p>';
+    '<p class="note">基於瀏覽器隱私限制，網站無法透過 IP 自動取得裝置 MAC，需手動貼上。</p>' +
+    '<p class="note foot">廠商資料來自 Wireshark OUI 資料庫，首次查詢需下載約 <span class="num">3 MB</span> 資料。</p>';
 
   var kv = $("#ipKv", body), status = $("#ipStatus", body);
   function load(){
@@ -895,7 +901,8 @@ INIT.speed = function(body){
       '<button type="button" class="btn" id="spBtn">開始測試</button>' +
       '<span class="status-line" id="spStatus" style="margin-top:0;flex:1">準備就緒</span>' +
     "</div>" +
-    '<p class="note">測試約使用 12 MB 流量。丟包率為 10 次 HTTP 探測的失敗比例估算，不等同專用 UDP 丟包診斷；結果會受 Wi-Fi、裝置與當下網路負載影響。</p>' +
+    '<p class="note">測試約使用 <span class="num">12 MB</span> 流量。</p>' +
+    '<p class="note foot">丟包率為 <span class="num">10 次</span> HTTP 探測的失敗比例估算，不等同專用 UDP 丟包診斷；結果會受 Wi-Fi、裝置與當下網路負載影響。</p>' +
     '<hr class="divider">' +
     '<h3 class="subhead">台灣節點延遲</h3>' +
     '<div class="recs" id="spTw"></div>' +
@@ -1061,7 +1068,7 @@ function initDnsTool(body){
     '<hr class="divider">' +
     '<h3 class="subhead">掛站相容性檢查</h3>' +
     '<div class="verdict" id="dnsCompat" style="display:none"></div>' +
-    '<p class="note">資料：Google Public DNS · 隱私模式不傳送用戶子網（ECS）。</p>';
+    '<p class="note foot">資料：Google Public DNS · 隱私模式不傳送用戶子網（ECS）。</p>';
 
   var TYPES = ["A","AAAA","CNAME","MX","NS","TXT","SOA","CAA"];
   var TYPE_NUM = { A:1, NS:2, CNAME:5, SOA:6, MX:15, TXT:16, AAAA:28, CAA:257 };
@@ -1148,7 +1155,7 @@ function initDomainTool(body){
     '<div class="recs" id="certRecs"></div>' +
     '<div class="verdict" id="domCertVerdict" style="display:none"></div>' +
     '<div id="domBatch"></div>' +
-    '<p class="note">資料：RDAP 與憑證透明度紀錄；不代表目前伺服器實際送出的憑證。</p>';
+    '<p class="note foot">資料：RDAP 與憑證透明度紀錄；不代表目前伺服器實際送出的憑證。</p>';
 
   var status = $("#domStatus", body), kv = $("#domKv", body),
       certHead = $("#certHead", body), certRecs = $("#certRecs", body);
@@ -1244,10 +1251,10 @@ function initDomainTool(body){
           verdictEl.style.display = "";
           if (days < 30) {
             verdictEl.className = "verdict warn";
-            verdictEl.innerHTML = "<b>結論：憑證再 " + days + " 天就到期了</b><div class=\"v-sub\">最新憑證效期到 " + fmtDate(latest.not_after) + "，少於 30 天，記得去更新。</div>";
+            verdictEl.innerHTML = "<b>結論：憑證再 <span class=\"num\">" + days + "</span> 天就到期了</b><div class=\"v-sub\">最新憑證效期到 " + fmtDate(latest.not_after) + "，少於 <span class=\"num\">30</span> 天，記得去更新。</div>";
           } else {
             verdictEl.className = "verdict";
-            verdictEl.innerHTML = "<b>結論：憑證還剩 " + days + " 天</b><div class=\"v-sub\">最新憑證效期到 " + fmtDate(latest.not_after) + "，暫時不用擔心。</div>";
+            verdictEl.innerHTML = "<b>結論：憑證還剩 <span class=\"num\">" + days + "</span> 天</b><div class=\"v-sub\">最新憑證效期到 " + fmtDate(latest.not_after) + "，暫時不用擔心。</div>";
           }
         }
         certRecsEl.innerHTML = certs.slice(0, 6).map(function(c){
@@ -1261,7 +1268,7 @@ function initDomainTool(body){
             '<span class="data">簽發：' + esc(issuer) + "<br>效期：" + fmtDate(c.not_before) + " → " + fmtDate(c.not_after) + "</span></div>";
         }).join("");
         if (list.length > 6) {
-          certRecsEl.innerHTML += '<p class="note" style="margin-top:8px">共 ' + certs.length + " 張不重複憑證，僅顯示效期最新的 6 張。</p>";
+          certRecsEl.innerHTML += '<p class="note foot" style="margin-top:8px">共 <span class=\"num\">' + certs.length + '</span> 張不重複憑證，僅顯示效期最新的 <span class="num">6</span> 張。</p>';
         }
       })
       .catch(function(){
@@ -1356,7 +1363,7 @@ INIT.device = function(body){
     '<dl class="kv" style="margin-top:0"></dl>' +
     '<div class="field" style="margin-top:14px"><label>User-Agent 原始字串</label><p class="mono" style="margin:0"></p></div>' +
     '<div class="row" style="margin-top:14px"><button type="button" class="btn-ghost" id="devRefresh">重新讀取</button></div>' +
-    '<p class="note">✓ 僅在本機讀取，不會建立裝置指紋或儲存資料。</p>' +
+    '<p class="note foot">✓ 僅在本機讀取，不會建立裝置指紋或儲存資料。</p>' +
     '<div class="verdict" id="devVerdict" style="margin-top:14px"></div>';
   renderDevice(body);
   $("#devRefresh", body).addEventListener("click", function(){ renderDevice(body); showToast("已重新讀取"); });
@@ -1386,7 +1393,8 @@ INIT.qrgen = function(body){
     "</div>" +
     '<div id="qrLinePane" style="margin-top:12px;display:none">' +
       '<div class="field"><label for="lineId">LINE ID（不用加 @）</label><input class="input" id="lineId" type="text" placeholder="例如 happy725125" autocomplete="off"></div>' +
-      '<p class="note">掃描後會開啟 LINE 加好友頁面。對方需在 LINE 設定開啟「允許被加入好友」。</p>' +
+      '<p class="note">掃描後會開啟 LINE 加好友頁面。</p>' +
+      '<p class="note foot">對方需在 LINE 設定開啟「允許被加入好友」。</p>' +
     "</div>" +
     '<div id="qrVcardPane" style="margin-top:12px;display:none">' +
       '<div class="row">' +
@@ -1402,7 +1410,7 @@ INIT.qrgen = function(body){
       '<div class="qr-box" id="qrBox"><div class="qr-placeholder" id="qrPh">輸入內容後<br>QR Code 會即時產生</div><canvas id="qrCanvas" width="216" height="216" style="display:none"></canvas></div>' +
       '<button type="button" class="btn-ghost" id="qrDl" disabled>下載 PNG</button>' +
     "</div>" +
-    '<p class="note">所有內容皆在瀏覽器本機產生，不會上傳 Wi-Fi 密碼。</p>';
+    '<p class="note foot">所有內容皆在瀏覽器本機產生，不會上傳 Wi-Fi 密碼。</p>';
 
   var mode = "text";
   var canvas = $("#qrCanvas", body), ph = $("#qrPh", body), dl = $("#qrDl", body);
@@ -1464,7 +1472,7 @@ INIT.qrscan = function(body){
     '<div id="scanVideoWrap" style="display:none;margin-top:12px"><video class="scan-video" id="scanVideo" playsinline muted></video></div>' +
     '<div class="scan-result" id="scanResult"></div>' +
     '<div class="status-line" id="scanStatus">拍照或選擇圖片，支援 JPG、PNG、WebP。</div>' +
-    '<p class="note">✓ 圖片只在這台裝置處理，不會上傳伺服器。</p>';
+    '<p class="note foot">✓ 圖片只在這台裝置處理，不會上傳伺服器。</p>';
 
   var video = $("#scanVideo", body), wrap = $("#scanVideoWrap", body),
       result = $("#scanResult", body), status = $("#scanStatus", body),
@@ -1573,10 +1581,11 @@ INIT.pw = function(body){
       '<label class="check"><input type="checkbox" id="pwSymbol" checked> 符號</label>' +
     "</div>" +
     '<div class="field" style="margin-top:14px"><label>強度：<span id="pwStrength">—</span>（<span id="pwBits">0</span> bits）</label><div class="meter"><i id="pwMeter"></i></div></div>' +
-    '<p class="note">使用瀏覽器安全亂數（crypto.getRandomValues）在本機產生，不會傳送或儲存。</p>' +
+    '<p class="note foot">使用瀏覽器安全亂數（crypto.getRandomValues）在本機產生，不會傳送或儲存。</p>' +
     '<hr class="divider">' +
     '<h3 class="subhead">檢查我的密碼</h3>' +
-    '<p class="note">在本機檢查，不會上傳。對照常見弱密碼清單與強度計分。</p>' +
+    '<p class="note">在本機檢查，不會上傳。</p>' +
+    '<p class="note foot">對照常見弱密碼清單與強度計分。</p>' +
     '<div class="row">' +
       '<div class="field" style="flex:1 1 180px"><label for="pwCheckInput">輸入要檢查的密碼</label><input class="input mono" id="pwCheckInput" type="password" autocomplete="off" placeholder="在這裡輸入密碼"></div>' +
       '<button type="button" class="btn" id="pwCheckBtn" style="align-self:flex-end">檢查強度</button>' +
@@ -1766,7 +1775,8 @@ INIT.wx = function(body){
       '<div class="wx-days" id="wxDays"></div>' +
     '<div class="verdict" id="wxVerdict" style="display:none;margin-top:14px"></div>' +
     "</div>" +
-    '<p class="note">氣象與空氣品質資料：Open-Meteo · 預設位置以 IP 推測（僅城市級），可用上方搜尋切換城市。</p>';
+    '<p class="note foot">氣象與空氣品質資料：Open-Meteo。</p>' +
+    '<p class="note foot">預設位置以 IP 推測（僅城市級），可用上方搜尋切換城市。</p>';
 
   var status = $("#wxStatus", body), main = $("#wxMain", body), pick = $("#wxPick", body);
   function aqiInfo(aqi){
@@ -2128,7 +2138,12 @@ INIT.idgen = function(body){
     '<div class="row" style="margin-top:14px"><button type="button" class="btn" id="idgCopyAll">全部複製</button></div>' +
     '<hr class="divider">' +
     '<h3 class="subhead">臨時信箱（只能收信）</h3>' +
-    '<p class="note">臨時信箱由瞬郵 Blink Mail 提供（@inbox.blink-mail.kdns.fr），點進來就自動建立一個，60 分鐘內有效，每 10 秒自動檢查一次。想換一個再按按鈕。<b>臨時信箱只能收信，不能寄信。</b></p>' +
+    '<p class="note">臨時信箱由瞬郵 Blink Mail 提供（@inbox.blink-mail.kdns.fr），點進來就自動建立一個。</p>' +
+    '<ul class="note-list">' +
+      '<li><span class="num">60 分鐘</span>內有效，每 <span class="num">10 秒</span>自動檢查一次</li>' +
+      '<li>想換一個再按按鈕</li>' +
+      '<li><b>臨時信箱只能收信，不能寄信</b></li>' +
+    '</ul>' +
     '<div class="row">' +
       '<button type="button" class="btn" id="idgMailCreate">建立臨時信箱</button>' +
     "</div>" +

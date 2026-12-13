@@ -229,6 +229,21 @@ canvas,svg{max-width:100%}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(max-width:560px){.stage-top{padding:12px 16px}.stage-actions{padding:0 16px 22px}.result-card{padding:20px 16px 18px}}
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+.hero p{font-size:16px;line-height:1.8;max-width:44ch;margin:0 auto}
+.display .hint{font-size:15px;line-height:1.75}
+.result-card .note{font-size:15.5px;line-height:1.8;margin:0 0 20px;max-width:68ch}
+.all .all-sub{font-size:15.5px;line-height:1.8;margin:0 0 18px;max-width:68ch}
+footer{font-size:13px;line-height:1.75;color:#8499ad}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -241,7 +256,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       </svg>
     </div>
     <h1>今天吃什麼</h1>
-    <p>想不到要吃什麼？從口袋名單 <b><span class="js-total">24</span> 間愛店</b>裡，交給運氣決定。</p>
+    <p><span class="desc-line">想不到要吃什麼？</span><span class="desc-line">從口袋名單 <b><span class="js-total">24</span> 間愛店</b>裡，交給運氣決定。</span></p>
   </header>
 
   <section class="stage" aria-label="隨機抽店">
@@ -303,7 +318,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
   <section class="all" aria-label="全部店家">
     <h3>口袋名單全部 <span class="js-total">24</span> 間</h3>
-    <p class="all-sub">點任一間可以直接看它的資料，或按上面的按鈕隨機抽。</p>
+    <p class="all-sub">點任一間可以直接看它的資料，<span class="desc-line">或按上面的按鈕隨機抽。</span></p>
     <div class="store-list" id="storeList"></div>
   </section>
 

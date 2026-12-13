@@ -559,3 +559,60 @@ footer{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:
   .count-badge{padding:0 8px}
   .compact-btn{padding:0 10px}
 }
+
+/* ===== 說明文字排版 2026-12-13：不再密密麻麻像牆 =====
+   三層層級：lead（重點句）15.5-16px 亮色 / note（一般說明）15px / note.foot（來源、假設、隱私等次要資訊）13px 調暗。
+   行高 1.75-1.8、段距拉開、行寬上限 68ch、關鍵數字 .num 青色。 */
+:root{--read:#bcccdc;--read-2:#a3b5c9}
+.hero p{font-size:16px;line-height:1.8;color:var(--read-2);max-width:68ch;margin-top:14px;letter-spacing:.02em}
+.tool-head p{font-size:15.5px;line-height:1.75;color:var(--read);max-width:68ch;margin-top:8px;letter-spacing:.02em}
+.tool-section-desc{font-size:15.5px;line-height:1.75;color:var(--read);max-width:68ch;margin:8px 0 18px}
+.lead{font-size:15.5px;line-height:1.8;color:var(--read);max-width:68ch;margin:0;letter-spacing:.01em}
+.lead a{color:var(--accent-ink);text-underline-offset:3px}
+.subhead{font-size:17px;line-height:1.45;margin:0 0 8px}
+.divider{margin:32px 0 24px}
+.note{font-size:15px;line-height:1.8;color:var(--read-2);max-width:68ch;margin:16px 0 0;letter-spacing:.01em}
+.note:first-child{margin-top:0}
+.note + .note{margin-top:10px}
+.subhead + .note{font-size:15.5px;color:var(--read);margin:0 0 18px}
+.note b,.lead b{color:var(--ink);font-weight:800}
+.num{color:var(--accent-ink);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note.foot{font-size:13px;line-height:1.75;color:var(--muted);margin-top:20px}
+.note + .note.foot,.verdict + .note.foot{margin-top:16px}
+.note-list{font-size:15px;line-height:1.8;color:var(--read-2);max-width:68ch;margin:10px 0 0;padding-left:1.25em}
+.note-list li{margin-top:6px}
+.note-list li::marker{color:var(--accent)}
+.note-list b{color:var(--ink);font-weight:800}
+details.note-details{max-width:68ch;margin-top:20px}
+details.note-details summary{font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;padding:6px 0;min-height:36px}
+details.note-details summary:hover{color:var(--accent-ink)}
+details.note-details .note.foot{margin-top:4px}
+.status-line{font-size:14px;line-height:1.75;color:var(--read-2);margin-top:14px;max-width:68ch}
+.verdict{font-size:15.5px;line-height:1.8;padding:16px 18px;margin-top:16px;max-width:68ch}
+.verdict > b{font-size:16px;color:var(--ink)}
+.verdict .v-sub{font-size:14.5px;line-height:1.8;color:var(--read-2);margin-top:8px}
+.card-info h2{font-size:16px}
+.card-info p{font-size:14.5px;line-height:1.7;color:var(--read-2);margin-top:7px}
+.field label{font-size:13.5px}
+.kv{font-size:14.5px;line-height:1.7;gap:10px 14px}
+.rec{font-size:14px;line-height:1.7;padding:12px 14px}
+.rec .data{font-size:13px;line-height:1.7;margin-top:2px}
+.scan-result{font-size:15px;line-height:1.8;padding:14px 16px}
+.msg-item b{font-size:15px;line-height:1.6}
+.msg-item small{font-size:13.5px;line-height:1.7;margin-top:4px}
+.pick-list button small{font-size:13px;line-height:1.6}
+.conv-row{font-size:14.5px;line-height:1.6;padding:11px 2px}
+.wx-day .d-desc{font-size:13.5px;line-height:1.6}
+.empty p{font-size:15px;line-height:1.75}
+.foot-note{font-size:13px;line-height:1.8;margin-top:26px}
+@media(max-width:640px){
+  .hero p{font-size:15.5px}
+  .tool-head p,.tool-section-desc,.lead,.subhead + .note{font-size:15px}
+  .note,.note-list{font-size:15px}
+  .verdict{font-size:15px;padding:14px 16px}
+  .verdict > b{font-size:15.5px}
+  .verdict .v-sub{font-size:14.5px}
+  .card-info p{font-size:14px;line-height:1.65}
+  .divider{margin:28px 0 20px}
+}
+.note + .row,.note-list + .row{margin-top:18px}

@@ -275,6 +275,28 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .amount-box{flex:1 1 min(100%,220px);min-width:0}
 @media(max-width:480px){.panel{padding:16px 14px}.trend-wrap{padding:14px}}
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+header .asof{font-size:13.5px;line-height:1.75;color:#8499ad;margin-top:10px;max-width:68ch}
+header .asof strong{color:#67e8f9}
+.section-note{font-size:15.5px;line-height:1.8;margin:0 0 16px;max-width:68ch}
+.desc-callout{border-left:3px solid rgba(34,211,238,.55);padding:2px 0 2px 14px;margin:16px 0 0}
+.note-box{padding:22px 20px;margin-top:40px}
+.note-box h2{margin:0 0 16px}
+.note-box h3{font-size:16px;line-height:1.6;margin:22px 0 8px;color:#dbe4f0}
+.note-box h3:first-of-type{margin-top:0}
+.note-box p{font-size:15.5px;line-height:1.82;margin:0 0 14px;max-width:68ch}
+.note-box p.desc-footnote{font-size:13px;line-height:1.75;margin:20px 0 0}
+footer{margin-top:40px}
+footer p{font-size:13px;line-height:1.78;color:#8499ad;margin:0 0 10px;max-width:68ch}
+</style>
 </head>
   <body>
     <main class="wrap">
@@ -339,7 +361,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       </table>
 
       <h2>各幣別對台幣匯率</h2>
-      <p class="section-note">以下為 1 單位外幣可換多少新台幣。點任一張卡片，就把該幣別帶入換算器（換成台幣）。</p>
+      <p class="section-note">以下為 <span class="desc-key">1 單位</span>外幣可換多少新台幣。<span class="desc-line">點任一張卡片，就把該幣別帶入換算器（換成台幣）。</span></p>
       <div class="rate-grid" id="rateGrid"></div>
 
       <h2>30 天匯率走勢</h2>
@@ -356,7 +378,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       </div>
 
       <h2>目標匯率提醒</h2>
-      <p class="section-note">設一個想換的價位，打開這個頁面就告訴你到了沒。提醒存在你的裝置上，只在開頁時檢查，不會主動推播通知。</p>
+      <p class="section-note">設一個想換的價位，打開這個頁面就告訴你到了沒。<span class="desc-line">提醒存在你的裝置上，只在開頁時檢查，不會主動推播通知。</span></p>
       <div class="mini-row">
         <div class="grow">
           <label class="field-label" for="targetRate">當 1 美元跌到多少台幣以下，提醒我</label>
@@ -380,7 +402,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         </div>
       </div>
       <div class="callout wait" id="shopResult">—</div>
-      <p class="section-note" style="margin-top: 8px;">小提醒：在國外刷卡結帳時選「當地貨幣」，不要選台幣結帳（DCC），選台幣的話匯率會再差一截。以上以 1.5% 海外交易手續費試算，實際依發卡銀行為準。</p>
+      <p class="section-note desc-callout">小提醒：在國外刷卡結帳時選「當地貨幣」，不要選台幣結帳（DCC），選台幣的話匯率會再差一截。<span class="desc-line">以上以 <span class="desc-key">1.5%</span> 海外交易手續費試算，實際依發卡銀行為準。</span></p>
 
       <h2>換匯比一比</h2>
       <p class="section-note">同一筆錢，三種換法差多少：拿現鈔、刷卡、線上換匯比給你看。</p>
@@ -398,10 +420,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <thead><tr><th>方式</th><th>要花台幣</th><th>與最划算差</th></tr></thead>
         <tbody id="cmpBody"></tbody>
       </table>
-      <p class="section-note" style="margin-top: 8px;">試算假設：現鈔價以即期匯率加 0.5%、線上換匯加 0.1%、刷卡加 1.5% 海外手續費；實際以各銀行牌告與發卡銀行為準。</p>
+      <p class="section-note desc-callout">試算假設：現鈔價以即期匯率加 <span class="desc-key">0.5%</span>、線上換匯加 <span class="desc-key">0.1%</span>、刷卡加 <span class="desc-key">1.5%</span> 海外手續費；<span class="desc-line">實際以各銀行牌告與發卡銀行為準。</span></p>
 
       <h2>常用物價對照</h2>
-      <p class="section-note">一碗拉麵、一杯咖啡在當地是多少台幣？當地價是常見參考價，實際依店家為準，台幣價用最新匯率換算。</p>
+      <p class="section-note">一碗拉麵、一杯咖啡在當地是多少台幣？<span class="desc-line">當地價是常見參考價，實際依店家為準，台幣價用最新匯率換算。</span></p>
       <table class="price-table">
         <thead><tr><th>品項</th><th>當地價</th><th>約台幣</th></tr></thead>
         <tbody id="priceBody"></tbody>
@@ -427,10 +449,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
       <div class="note-box">
         <h2>用之前先知道的事</h2>
-        <p>這裡的匯率是市場中間價（即期匯率），銀行臨櫃換現鈔的「現鈔賣出價」通常會比即期貴一點，刷卡則是結帳當天的即期匯率再加海外交易手續費（多數信用卡 1.5%）。所以同樣一筆錢，換法不同、拿到的台幣真的會不一樣，上面「換匯比一比」就是幫你算這個。</p>
-        <p>走勢圖看的是過去 30 天的收盤匯率，幫你判斷現在換是貴還是便宜，但過去走勢不代表未來，急著用的錢不要等匯率，真的想等可以設目標匯率提醒，每天開頁面看一眼。</p>
-        <p>信用卡在國外結帳時，刷卡機問你要用當地貨幣還是台幣結帳，一律選當地貨幣。選台幣結帳（DCC）是商店那邊的匯率，通常比發卡銀行差，還可能被多收一筆手續費。</p>
-        <p>本頁匯率僅供參考，實際交易金額以銀行牌告與發卡銀行結匯為準。</p>
+        <h3>匯率為什麼跟銀行不一樣</h3>
+        <p>這裡的匯率是市場中間價（即期匯率），銀行臨櫃換現鈔的「現鈔賣出價」通常會比即期貴一點，刷卡則是結帳當天的即期匯率再加海外交易手續費（多數信用卡 <span class="desc-key">1.5%</span>）。</p>
+        <p>所以同樣一筆錢，換法不同、拿到的台幣真的會不一樣，上面「換匯比一比」就是幫你算這個。</p>
+        <h3>走勢圖怎麼看</h3>
+        <p>走勢圖看的是過去 <span class="desc-key">30 天</span>的收盤匯率，幫你判斷現在換是貴還是便宜，但過去走勢不代表未來。</p>
+        <p>急著用的錢不要等匯率，真的想等可以設目標匯率提醒，每天開頁面看一眼。</p>
+        <h3>刷卡選哪種貨幣</h3>
+        <p>信用卡在國外結帳時，刷卡機問你要用當地貨幣還是台幣結帳，一律選當地貨幣。</p>
+        <p>選台幣結帳（DCC）是商店那邊的匯率，通常比發卡銀行差，還可能被多收一筆手續費。</p>
+        <p class="desc-footnote">本頁匯率僅供參考，實際交易金額以銀行牌告與發卡銀行結匯為準。</p>
       </div>
 
       <footer>

@@ -329,6 +329,24 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .ring-wrap{width:min(100%,340px)}
 @media(max-width:480px){.timer-card{padding:22px 14px 20px}.topbar{gap:8px}}
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+.topbar p{font-size:15.5px;line-height:1.75;margin-top:10px;max-width:68ch}
+.card p.desc{font-size:15.5px;line-height:1.8;margin:0 0 16px;max-width:68ch}
+.card p.desc+p.desc{margin-top:-4px}
+.hint{font-size:15px;line-height:1.78;margin:18px auto 0;max-width:56ch}
+.steps{gap:16px}
+.steps li{font-size:15.5px;line-height:1.75}
+.alert span{font-size:14.5px;line-height:1.7}
+footer{font-size:13px;line-height:1.75}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -384,13 +402,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <button type="button" class="btn btn-ghost" id="pauseBtn" disabled>暫停</button>
       <button type="button" class="btn btn-ghost" id="resetBtn">重設</button>
     </div>
-    <p class="hint">空白鍵也可以開始／暫停。時間到會響提示音，並自動切到下一個階段，你按開始即可繼續。</p>
+    <p class="hint"><span class="desc-line">空白鍵也可以開始／暫停。</span><span class="desc-line">時間到會響提示音，並自動切到下一個階段，你按開始即可繼續。</span></p>
   </section>
 
   <div class="grid">
     <section class="card" aria-label="時間設定">
       <h2>自訂時間</h2>
-      <p class="desc">三種時間都可以改，改完按套用。正在計時的那一輪不會被打斷，下一輪開始生效；待機時會立刻更新。</p>
+      <p class="desc">三種時間都可以改，改完按套用。</p>
+      <p class="desc">正在計時的那一輪不會被打斷，下一輪開始生效；待機時會立刻更新。</p>
 
       <div class="field">
         <label for="focusInput">專注時間 <span>建議 20–30 分鐘</span></label>
@@ -412,9 +431,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <h2>怎麼運作</h2>
       <p class="desc">標準番茄工作法，一輪一輪往前走，不用自己記。</p>
       <ol class="steps">
-        <li><span class="num">1</span><div><b>專注 25 分鐘</b> — 只做一件事，不滑手機。</div></li>
-        <li><span class="num">2</span><div><b>短休息 5 分鐘</b> — 離開座位，讓腦袋放空。</div></li>
-        <li><span class="num">3</span><div><b>連續 4 輪後長休息 15 分鐘</b> — 好好充電，再開始下一組。</div></li>
+        <li><span class="num">1</span><div><b>專注 <span class="desc-key">25 分鐘</span></b> — 只做一件事，不滑手機。</div></li>
+        <li><span class="num">2</span><div><b>短休息 <span class="desc-key">5 分鐘</span></b> — 離開座位，讓腦袋放空。</div></li>
+        <li><span class="num">3</span><div><b>連續 <span class="desc-key">4 輪</span>後長休息 <span class="desc-key">15 分鐘</span></b> — 好好充電，再開始下一組。</div></li>
       </ol>
       <div class="stats">
         <div class="stat"><strong id="statDone">0</strong><span>完成番茄</span></div>

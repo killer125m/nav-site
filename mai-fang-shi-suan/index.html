@@ -246,13 +246,53 @@ canvas,svg{max-width:100%}
 @media(max-width:560px){.panel{padding:16px}details.panel>summary{padding:16px}details.panel .inner{padding:0 12px 16px;overflow-x:auto}.field label,.field .flabel{flex-wrap:wrap}}
 .mobilebar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+header .lede{max-width:68ch;margin:14px 0 0}
+header .lede p{font-size:15.5px;line-height:1.82;color:#b8c6d8;margin:0 0 14px}
+header .lede p.lede-main{font-size:16px;line-height:1.78;color:#dbe4f0;font-weight:600}
+header .lede p:last-child{margin-bottom:0}
+header .asof{margin-top:18px;border-top:1px solid rgba(148,184,216,.18);padding-top:14px}
+.hint{font-size:15px;line-height:1.75;margin-top:8px;max-width:68ch}
+.section-desc{font-size:15.5px;line-height:1.82;color:#b8c6d8;margin:0 0 16px;max-width:68ch}
+.card .sub{font-size:14.5px;line-height:1.72}
+.doc p,.doc li{font-size:15.5px;line-height:1.82}
+.doc p{margin:0 0 16px;max-width:68ch}
+.doc h2{margin-bottom:16px}
+.doc ul.tight{margin:0 0 18px;padding-left:1.25em}
+.doc ul.tight li{margin-bottom:14px;max-width:68ch}
+.doc ul.tight li:last-child{margin-bottom:0}
+.doc .muted{font-size:13.5px;line-height:1.78;color:#8499ad;max-width:68ch}
+.faq dt{font-size:16px;line-height:1.65;margin-top:26px}
+.faq dd{font-size:15.5px;line-height:1.82;margin:8px 0 0;max-width:68ch}
+.faq dd p{font-size:15.5px;line-height:1.82;margin:0 0 12px}
+.faq dd p:last-child{margin-bottom:0}
+.doc td,.doc th{font-size:15.5px;line-height:1.75;padding-top:10px;padding-bottom:10px}
+.doc .formula{font-size:15.5px;line-height:1.8;padding:16px 18px}
+footer{margin-top:40px;border-top:1px solid rgba(148,184,216,.18);padding-top:18px}
+footer p{font-size:13px;line-height:1.78;color:#8499ad;margin:0 0 12px;max-width:68ch}
+</style>
 </head>
   <body>
     <div class="wrap">
       <header>
         <h1>台灣買房全貌試算</h1>
-        <p class="lede">買房要準備的錢，不只是頭期款；要扛的，也不只是第一個月的房貸。這支試算把買進、持有、賣出一次算完：契稅、仲介費這些藏在房價之外的成本，寬限期結束後月付跳多少，賣房時的房地合一稅，還有你的收入到底扛不扛得住——最後把 20 年、30 年、30 年加寬限期三種情境並排，讓年期與寬限期的代價一眼看清。</p>
-        <p class="asof">利率與稅率查證日期：2026 年 11 月。青安 3.0 前 3 年優惠利率 1.775%（新青安已於 2026 年 7 月 31 日截止，8 月起由青安 3.0 接棒）；一般房貸目前多數人實際約落在 2.5%～2.9%。所有金額為估算，實際以銀行與主管機關公告為準。</p>
+        <div class="lede">
+          <p class="lede-main">買房要準備的錢，不只是頭期款；要扛的，也不只是第一個月的房貸。</p>
+          <p>這支試算把買進、持有、賣出一次算完：契稅、仲介費這些藏在房價之外的成本，寬限期結束後月付跳多少，賣房時的房地合一稅，還有你的收入到底扛不扛得住——</p>
+          <p>最後把 <span class="desc-key">20 年</span>、<span class="desc-key">30 年</span>、<span class="desc-key">30 年加寬限期</span>三種情境並排，讓年期與寬限期的代價一眼看清。</p>
+        </div>
+        <div class="asof desc-footnote">
+          <p>利率與稅率查證日期：<span class="desc-key">2026 年 11 月</span>。青安 3.0 前 3 年優惠利率 <span class="desc-key">1.775%</span>（新青安已於 2026 年 7 月 31 日截止，8 月起由青安 3.0 接棒）。</p>
+          <p>一般房貸目前多數人實際約落在 <span class="desc-key">2.5%～2.9%</span>。所有金額為估算，實際以銀行與主管機關公告為準。</p>
+        </div>
       </header>
 
       <div class="layout">
@@ -276,7 +316,7 @@ canvas,svg{max-width:100%}
             <div class="field">
               <label for="inAssessed">房屋評定現值（萬元）</label>
               <input type="number" id="inAssessed" min="1" max="20000" step="5" value="450" inputmode="numeric" />
-              <div class="hint">契稅、印花稅、登記規費的稅基不是市價，而是稅捐機關評定的現值，通常約為市價的 2～4 成。這裡預設用房價的 30% 估算，改了房價會跟著連動；拿到稅單後請改成實際數字。</div>
+              <div class="hint">契稅、印花稅、登記規費的稅基不是市價，而是稅捐機關評定的現值，通常約為市價的 <span class="desc-key">2～4 成</span>。<span class="desc-line">這裡預設用房價的 <span class="desc-key">30%</span> 估算，改了房價會跟著連動；拿到稅單後請改成實際數字。</span></div>
             </div>
             <div class="row2">
               <div class="field">
@@ -334,7 +374,7 @@ canvas,svg{max-width:100%}
             <div class="field hidden" id="rate2Wrap">
               <label for="inRate2">優惠期後利率（%）</label>
               <input type="number" id="inRate2" min="0" max="10" step="0.005" value="2.5" inputmode="decimal" />
-              <div class="hint">青安 3.0 前 3 年 1.775%；期滿後利率依各銀行公告調整，這裡先用假設值估算，請依你的銀行方案修改。青安貸款的額度、年期與寬限期另有上限，依財政部公告為準。</div>
+              <div class="hint">青安 3.0 前 3 年 <span class="desc-key">1.775%</span>；期滿後利率依各銀行公告調整，這裡先用假設值估算，請依你的銀行方案修改。<span class="desc-line">青安貸款的額度、年期與寬限期另有上限，依財政部公告為準。</span></div>
             </div>
           </fieldset>
 
@@ -412,7 +452,7 @@ canvas,svg{max-width:100%}
 
           <section class="panel" aria-labelledby="costTitle">
             <h2 id="costTitle">買房總成本明細</h2>
-            <p class="sub" style="color:var(--ink-2);font-size:.9rem;">房價只是其中一筆。以下是簽約到交屋之間，藏在房價之外的每一筆錢。</p>
+            <p class="section-desc">房價只是其中一筆。<span class="desc-line">以下是簽約到交屋之間，藏在房價之外的每一筆錢。</span></p>
             <table>
               <tbody id="costBody"></tbody>
             </table>
@@ -420,7 +460,7 @@ canvas,svg{max-width:100%}
 
           <section class="panel" aria-labelledby="scenTitle">
             <h2 id="scenTitle">三種情境並排比較</h2>
-            <p style="color:var(--ink-2);font-size:.9rem;">同樣的貸款金額與利率，只換年期與寬限期。寬限期不是免費的：前幾年月付變輕，代價是後面月付跳高、全期利息變多。</p>
+            <p class="section-desc">同樣的貸款金額與利率，只換年期與寬限期。<span class="desc-line">寬限期不是免費的：前幾年月付變輕，代價是後面月付跳高、全期利息變多。</span></p>
             <table class="scen-table">
               <thead>
                 <tr><th>比較項目</th><th>A・20 年<br />無寬限期</th><th>B・30 年<br />無寬限期</th><th>C・30 年<br />寬限期 3 年</th></tr>
@@ -439,7 +479,7 @@ canvas,svg{max-width:100%}
 
           <section class="panel" aria-labelledby="sellTitle">
             <h2 id="sellTitle">賣房試算：房地合一稅</h2>
-            <p style="color:var(--ink-2);font-size:.9rem;">買的時候沒人提醒，賣的時候才發現：持有時間直接決定稅率。把預計持有年數與賣出價填進來，連同剩下的貸款餘額一起算，看最後真正落袋多少。</p>
+            <p class="section-desc">買的時候沒人提醒，賣的時候才發現：持有時間直接決定稅率。<span class="desc-line">把預計持有年數與賣出價填進來，連同剩下的貸款餘額一起算，看最後真正落袋多少。</span></p>
             <div class="row2">
               <div class="field">
                 <label for="inHoldYears">預計持有年數 <span class="val"><span id="vHoldYears">6</span> 年</span></label>
@@ -482,7 +522,7 @@ canvas,svg{max-width:100%}
               <div class="field">
                 <label for="inLandInc">土地漲價總數額（萬元）</label>
                 <input type="number" id="inLandInc" min="0" max="20000" step="10" value="0" inputmode="numeric" />
-                <div class="hint">依土地增值稅計算的漲價總數額可從課稅所得中減除；不知道就先填 0，稅額會估得保守（偏高）。</div>
+                <div class="hint">依土地增值稅計算的漲價總數額可從課稅所得中減除；<span class="desc-line">不知道就先填 0，稅額會估得保守（偏高）。</span></div>
               </div>
               <div class="field">
                 <label for="inAgentSell">賣方仲介費（%）</label>
@@ -514,18 +554,22 @@ canvas,svg{max-width:100%}
           <h2>這個試算怎麼算的</h2>
           <p><b>每月還款（本息平均攤還）</b>用年金公式計算：</p>
           <p class="formula">月付金 ＝ 貸款本金 ×〔月利率 ×（1＋月利率）<sup>期數</sup>〕÷〔（1＋月利率）<sup>期數</sup> − 1〕</p>
-          <p><b>寬限期</b>是關鍵、也是最容易被業務話術帶過的地方：寬限期內每月只繳利息、本金完全不還；期滿後，銀行會用「剩下的年期」重新套一次上面的公式。原本 30 年要還完的本金被壓縮到 27 年、25 年內還完，月付因此跳高。本試算逐月模擬整個還款過程，寬限期結束、或兩段式利率切換的當月，都會以當時餘額與剩餘期數重新計算月付，所以跳幅是真實攤還邏輯算出來的，不是概估。</p>
-          <p><b>負擔能力</b>看的是「寬限期後的月付」而不是第一個月的數字——很多人用寬限期的輕月付去評估要不要買，期滿才發現收入扛不住。一般理財建議把房貸月付控制在實拿收入的 30% 以內，30%～40% 屬偏緊，超過 40% 就會明顯排擠生活與儲蓄。這是經驗法則，不是銀行核貸標準；銀行還會看你的其他負債與信用狀況。</p>
+          <p><b>寬限期</b>是關鍵、也是最容易被業務話術帶過的地方：寬限期內每月只繳利息、本金完全不還；期滿後，銀行會用「剩下的年期」重新套一次上面的公式。</p>
+          <p>原本 <span class="desc-key">30 年</span>要還完的本金被壓縮到 <span class="desc-key">27 年</span>、<span class="desc-key">25 年</span>內還完，月付因此跳高。</p>
+          <p>本試算逐月模擬整個還款過程，寬限期結束、或兩段式利率切換的當月，都會以當時餘額與剩餘期數重新計算月付，所以跳幅是真實攤還邏輯算出來的，不是概估。</p>
+          <p><b>負擔能力</b>看的是「寬限期後的月付」而不是第一個月的數字——很多人用寬限期的輕月付去評估要不要買，期滿才發現收入扛不住。</p>
+          <p>一般理財建議把房貸月付控制在實拿收入的 <span class="desc-key">30%</span> 以內，<span class="desc-key">30%～40%</span> 屬偏緊，超過 <span class="desc-key">40%</span> 就會明顯排擠生活與儲蓄。</p>
+          <p>這是經驗法則，不是銀行核貸標準；銀行還會看你的其他負債與信用狀況。</p>
         </section>
 
         <section class="panel">
           <h2>買房稅費一覽（稅基不是市價）</h2>
           <ul class="tight">
-            <li><b>契稅</b>：買賣契稅稅率 6%，但稅基是「房屋評定現值」（契價），由地方稅捐機關依房屋標準價格評定，通常只有市價的 2～4 成，所以實際繳的契稅遠比「房價 × 6%」少。自己估不準是正常的，簽約時請代書以評定現值試算為準。</li>
-            <li><b>印花稅</b>：不動產買賣公契按金額千分之一（0.1%）貼印花，稅基同樣以評定現值與土地公告現值為主，本試算以房屋評定現值估算。</li>
-            <li><b>登記規費</b>：所有權移轉登記按申報價值千分之一；向銀行貸款的抵押權設定登記，另按設定金額千分之一繳規費，設定金額通常是貸款金額的 1.2 倍。</li>
-            <li><b>仲介服務費</b>：買賣雙方合計不得超過成交價 6%，實務上買方多為 1%～2%、賣方約 4%，可議價，簽約前先談清楚。</li>
-            <li><b>代書費</b>：簽約、過戶、貸款設定等程序費用，行情約 1.2 萬～2.5 萬元，依案件複雜度而定。</li>
+            <li><b>契稅</b>：買賣契稅稅率 <span class="desc-key">6%</span>，但稅基是「房屋評定現值」（契價），由地方稅捐機關依房屋標準價格評定，通常只有市價的 <span class="desc-key">2～4 成</span>，所以實際繳的契稅遠比「房價 × 6%」少。<span class="desc-line">自己估不準是正常的，簽約時請代書以評定現值試算為準。</span></li>
+            <li><b>印花稅</b>：不動產買賣公契按金額千分之一（<span class="desc-key">0.1%</span>）貼印花，稅基同樣以評定現值與土地公告現值為主，本試算以房屋評定現值估算。</li>
+            <li><b>登記規費</b>：所有權移轉登記按申報價值千分之一；向銀行貸款的抵押權設定登記，另按設定金額千分之一繳規費，設定金額通常是貸款金額的 <span class="desc-key">1.2 倍</span>。</li>
+            <li><b>仲介服務費</b>：買賣雙方合計不得超過成交價 <span class="desc-key">6%</span>，實務上買方多為 <span class="desc-key">1%～2%</span>、賣方約 <span class="desc-key">4%</span>，可議價，簽約前先談清楚。</li>
+            <li><b>代書費</b>：簽約、過戶、貸款設定等程序費用，行情約 <span class="desc-key">1.2 萬～2.5 萬元</span>，依案件複雜度而定。</li>
           </ul>
           <p class="muted">另外提醒：交屋後每年還有房屋稅、地價稅與火險、地震險，這些是持有成本，不在本試算的「交屋前現金需求」內。</p>
         </section>
@@ -550,15 +594,15 @@ canvas,svg{max-width:100%}
           <h2>常見問題</h2>
           <dl class="faq">
             <dt>寬限期結束，月付到底會跳多少？</dt>
-            <dd>看寬限期多長、年期多短。以本頁預設（貸 1,200 萬、2.6%、30 年、寬限 2 年）為例：寬限期月付約 2.6 萬元（只有利息），期滿後跳到約 5 萬元，接近兩倍。寬限期愈長、剩餘年期愈短，跳幅愈大。用上面的試算換成你的數字，結果卡會直接標出跳幅百分比。</dd>
+            <dd><p>看寬限期多長、年期多短。以本頁預設（貸 <span class="desc-key">1,200 萬</span>、<span class="desc-key">2.6%</span>、<span class="desc-key">30 年</span>、寬限 <span class="desc-key">2 年</span>）為例：寬限期月付約 <span class="desc-key">2.6 萬元</span>（只有利息），期滿後跳到約 <span class="desc-key">5 萬元</span>，接近兩倍。</p><p>寬限期愈長、剩餘年期愈短，跳幅愈大。用上面的試算換成你的數字，結果卡會直接標出跳幅百分比。</p></dd>
             <dt>契稅為什麼不是用成交價算？</dt>
-            <dd>契稅的稅基是政府評定的「房屋評定現值」，不是買賣成交價。評定現值通常只有市價的 2～4 成，所以契稅實際金額比多數人想像的低；但也因為這樣，沒有稅單或代書試算，你很難自己估到精確數字，本頁用房價 30% 當預設估算。</dd>
+            <dd><p>契稅的稅基是政府評定的「房屋評定現值」，不是買賣成交價。評定現值通常只有市價的 <span class="desc-key">2～4 成</span>，所以契稅實際金額比多數人想像的低；</p><p>但也因為這樣，沒有稅單或代書試算，你很難自己估到精確數字，本頁用房價 <span class="desc-key">30%</span> 當預設估算。</p></dd>
             <dt>青安 3.0 跟一般房貸怎麼選？</dt>
-            <dd>青安 3.0 前 3 年利率 1.775%，明顯低於一般房貸目前常見的 2.5%～2.9%；但優惠只有前 3 年，期滿後依銀行公告利率調整，且貸款額度、年期、寬限期都有上限。新青安已在 2026 年 7 月 31 日截止、由青安 3.0 接棒。試算時選「青安 3.0」，再把期滿後利率改成銀行給你的條件，就能看到 30 年總利息差多少。</dd>
+            <dd><p>青安 3.0 前 3 年利率 <span class="desc-key">1.775%</span>，明顯低於一般房貸目前常見的 <span class="desc-key">2.5%～2.9%</span>；但優惠只有前 3 年，期滿後依銀行公告利率調整，且貸款額度、年期、寬限期都有上限。</p><p>新青安已在 2026 年 7 月 31 日截止、由青安 3.0 接棒。試算時選「青安 3.0」，再把期滿後利率改成銀行給你的條件，就能看到 <span class="desc-key">30 年</span>總利息差多少。</p></dd>
             <dt>持有 5 年賣和持有 6 年賣，稅差多少？</dt>
-            <dd>兩個門檻疊在一起：持有超過 5 年，稅率從 35% 降到 20%；若同時符合自住設籍滿 6 年，400 萬元以內的所得直接免稅、超過部分只課 10%。同一個獲利金額，跨過門檻前後稅額可以差到數十萬元——用上面的賣房試算把持有年數從 5 年拉到 6 年就看得到。</dd>
+            <dd><p>兩個門檻疊在一起：持有超過 <span class="desc-key">5 年</span>，稅率從 <span class="desc-key">35%</span> 降到 <span class="desc-key">20%</span>；若同時符合自住設籍滿 <span class="desc-key">6 年</span>，<span class="desc-key">400 萬元</span>以內的所得直接免稅、超過部分只課 <span class="desc-key">10%</span>。</p><p>同一個獲利金額，跨過門檻前後稅額可以差到數十萬元——用上面的賣房試算把持有年數從 5 年拉到 6 年就看得到。</p></dd>
             <dt>這個試算結果可以直接拿去報稅或跟銀行談嗎？</dt>
-            <dd>不行。它是規劃用的估算：評定現值、期滿後利率、賣出價都是假設值，房地合一稅也未含特殊扣除與例外情形。正式申報請依稅捐機關核定，貸款條件以銀行核貸結果為準。</dd>
+            <dd><p>不行。它是規劃用的估算：評定現值、期滿後利率、賣出價都是假設值，房地合一稅也未含特殊扣除與例外情形。</p><p>正式申報請依稅捐機關核定，貸款條件以銀行核貸結果為準。</p></dd>
           </dl>
         </section>
       </div>

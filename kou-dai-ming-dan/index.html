@@ -259,13 +259,33 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .chip{flex:none;white-space:nowrap}
 }
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+.intro p{font-size:15.5px;line-height:1.82;max-width:68ch}
+.intro p+p{margin-top:12px}
+.howto{padding:22px}
+.howto h3{margin:0 0 10px}
+.howto p{font-size:15.5px;line-height:1.82;max-width:68ch}
+.howto p+p{margin-top:12px}
+.empty{font-size:15.5px;line-height:1.8}
+.foot{font-size:13px;line-height:1.78;color:#8499ad;max-width:68ch;margin:22px auto 0}
+.foot+.foot{margin-top:10px}
+</style>
 </head>
   <body>
     <main class="wrap">
       <header class="intro">
         <div>
           <h1>口袋名單</h1>
-          <p>想不到吃什麼的時候，先翻這裡。目前共 <span class="js-total">24</span> 間店，以台中為主：茶飲、義大利餐、餛飩老店、臭豆腐、烤雞、印度餐廳、鮮花咖啡、魚料理都有；部分新店家的地址與照片還在補。</p>
+          <p>想不到吃什麼的時候，先翻這裡。目前共 <span class="js-total desc-key">24</span> 間店，以台中為主。</p>
+          <p>茶飲、義大利餐、餛飩老店、臭豆腐、烤雞、印度餐廳、鮮花咖啡、魚料理都有；部分新店家的地址與照片還在補。</p>
         </div>
         <div class="count-badge" aria-label="目前共 24 間店">
           <strong id="visibleCount">24</strong><span>/ <span id="totalCount">24</span> 間店</span>
@@ -317,11 +337,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         </div>
         <div>
           <h3>想加新店家？</h3>
-          <p>在 LINE 或聊天裡把店名、地圖連結傳給 Muse 就好，最好順手附上地區或類型（例如「一沐日 台中」）。加好之後，這一頁也會一起更新；想刪掉哪間，說一聲店名即可。</p>
+          <p>在 LINE 或聊天裡把店名、地圖連結傳給 Muse 就好，最好順手附上地區或類型（例如「一沐日 台中」）。</p>
+          <p>加好之後，這一頁也會一起更新；想刪掉哪間，說一聲店名即可。</p>
         </div>
       </section>
 
-      <p class="foot">照片：TEAMARS 官方網站、The Cafe by 想 台中食記照片（qqblog.tw）、江技舊記食記照片（letsplay.tw）、臭霸王臭豆腐食記照片（walkerland.com.tw）、一品香春捲臭豆腐食記照片（donna.tw）、21PLUS、21風味館照片（gomaji.com）· 評分為名單建立時的 Google 評分</p>
+      <p class="foot">照片：TEAMARS 官方網站、The Cafe by 想 台中食記照片（qqblog.tw）、江技舊記食記照片（letsplay.tw）、臭霸王臭豆腐食記照片（walkerland.com.tw）、一品香春捲臭豆腐食記照片（donna.tw）、21PLUS、21風味館照片（gomaji.com）</p>
+      <p class="foot">評分為名單建立時的 Google 評分</p>
       <p class="foot" style="text-align:center;">© 2026 HILL 版權所有</p>
     </main>
 

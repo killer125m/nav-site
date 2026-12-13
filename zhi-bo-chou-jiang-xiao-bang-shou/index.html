@@ -360,12 +360,28 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .segmented{max-width:100%;flex-wrap:wrap;justify-content:center}
 @media(max-width:560px){.panel{padding:16px 14px}.stage{padding:26px 12px 22px}}
 </style>
+
+<style data-desc-typography>
+/* 說明文字排版 2026-12-13：主說明 15.5-16px／行高 1.78／段距拉開／行寬 68ch；次要資訊註腳層級 */
+.desc-key{color:#67e8f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc-footnote{font-size:13px;line-height:1.75;color:#8499ad;max-width:68ch}
+.desc-footnote p{margin:0 0 8px}
+.desc-footnote p:last-child{margin-bottom:0}
+.desc-line{display:block}
+.desc-line+.desc-line{margin-top:6px}
+header.page-head p{font-size:16px;line-height:1.82;max-width:68ch;margin-top:10px}
+label.field-label{font-size:15.5px;line-height:1.78;margin-bottom:12px;max-width:68ch}
+.parse-note{font-size:14.5px;line-height:1.72;margin-top:10px}
+.clamp-note{font-size:14.5px;line-height:1.72}
+.empty-note{font-size:15.5px;line-height:1.8;margin-top:8px}
+footer.site-footer{font-size:13px;line-height:1.75;color:#8499ad}
+</style>
 </head>
   <body>
     <div class="wrap">
       <header class="page-head">
         <h1>直播抽獎小幫手</h1>
-        <p>貼上參加者名單，按下抽獎，現場輪播公布中獎者。抽過的人不會重複中獎。</p>
+        <p>貼上參加者名單，按下抽獎，現場輪播公布中獎者。<span class="desc-line">抽過的人不會重複中獎。</span></p>
       </header>
 
       <main class="layout">
@@ -375,7 +391,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
             <h2 id="listTitle">參加者名單</h2>
             <span class="count-badge" id="countBadge">0 人</span>
           </div>
-          <label class="field-label" for="namesInput">每行一個名字，貼上即可，空白行和重複名字會自動去掉。</label>
+          <label class="field-label" for="namesInput">每行一個名字，貼上即可，<span class="desc-line">空白行和重複名字會自動去掉。</span></label>
           <textarea id="namesInput" placeholder="王小明&#10;陳小美&#10;林大同&#10;……" autocomplete="off" spellcheck="false"></textarea>
           <p class="parse-note" id="parseNote" aria-live="polite"></p>
 
@@ -466,7 +482,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         var announcer = document.getElementById("liveAnnouncer");
         var countButtons = Array.prototype.slice.call(document.querySelectorAll(".segmented button"));
 
-        var reducedMotion = false; // 抽獎動畫照常轉，不跟隨 prefers-reduced-motion（2026-12-13 定案）
+        var reducedMotion = false; // 抽獎動畫照常轉（2026-12-13 定案）
 
         var allNames = [];        // 去重後的完整名單（依輸入順序）
         var wonSet = new Set();   // 已中獎者
