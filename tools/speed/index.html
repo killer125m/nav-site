@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>網速測試 - 網路工具箱</title>
-<meta name="description" content="網速測試，下載上傳與延遲一頁看完。">
+<meta name="description" content="免費線上網速測試，測下載、上傳速度、延遲與抖動，免安裝免註冊，手機電腦都能測，附速度夠不夠用的判讀說明。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="網速測試 - 網路工具箱">
-<meta property="og:description" content="網速測試，下載上傳與延遲一頁看完。">
+<meta property="og:description" content="免費線上網速測試，測下載、上傳速度、延遲與抖動，免安裝免註冊，手機電腦都能測，附速度夠不夠用的判讀說明。">
 <meta property="og:url" content="https://iiuume.com/tools/speed/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,27 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["speed"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>網速測試在測什麼</h2>
+<p>這個工具測四個數字。下載速度是你從網路抓資料的快慢，看影片、載檔案主要看它；上傳速度是你把資料送出去的快慢，視訊會議、直播、傳檔案到雲端看它；延遲（Ping）是資料來回一趟的時間，單位毫秒，越低反應越快；抖動是延遲的波動幅度，波動大時視訊與遊戲容易卡頓。頁面另外顯示丟包率估算與台灣節點延遲，方便判斷問題出在自家網路還是對方網站。</p>
+<p>速度夠不夠用可以這樣抓：一般高畫質影片約需 5 Mbps、4K 影片約 15 至 25 Mbps；視訊會議約 2 至 4 Mbps 上下傳；線上遊戲本身流量不大，約 3 至 6 Mbps 就夠，重點是延遲低、抖動小。家裡多人同時使用時，把各裝置需求加總再留一點餘裕，會比較接近實際感受。</p>
+<p>測速方式是連到 Cloudflare 的測速節點（speed.cloudflare.com），先做 10 次延遲探測，再下載約 11 MB、上傳約 1.1 MB 的測試資料計算速度，整次約使用 12 MB 流量。測的是你裝置到 Cloudflare 節點這一段的表現，不等於電信業者合約速率。</p>
+<h2>常見問題</h2>
+<h3>為什麼每次測出來不一樣</h3>
+<p>網路負載隨時在變，家裡其他裝置在下載、Wi-Fi 訊號強弱、測速節點當下忙碌程度都會影響結果。連測兩三次取中間值，或在不同時段測，會比單一次數字更可信。</p>
+<h3>Wi-Fi 和有線差多少</h3>
+<p>有線連接通常最接近合約速率且延遲穩定。Wi-Fi 受距離、牆面與干擾影響，隔一面牆速度可能掉三到五成，延遲與抖動也較高。想確認是不是 Wi-Fi 的問題，可以把裝置靠近路由器再測一次，或改插網路線對照。</p>
+<h3>測速會用掉多少流量</h3>
+<p>一次完整測試約 12 MB。用手機行動網路測時會吃掉這部分流量，流量有限的方案建議連 Wi-Fi 再測。</p>
+<h3>手機和電腦測出來為什麼不同</h3>
+<p>裝置的 Wi-Fi 規格、天線數量與處理能力不同，同一台路由器下速度本來就會有差。手機還可能在行動網路與 Wi-Fi 之間切換，測之前先確認連的是哪一個網路。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="https://ip.iiuume.com">IP 查詢</a>
+<a href="/tools/dns/">DNS 與網域 SSL</a>
+<a href="/tools/device/">瀏覽器與裝置</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

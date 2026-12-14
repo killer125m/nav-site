@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>匯率換算 - 網路工具箱</title>
-<meta name="description" content="即時匯率換算工具。">
+<meta name="description" content="免費匯率換算工具，三十多種幣別即時互換，附常用外幣對台幣行情、走勢與到價提醒，免安裝免註冊。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="匯率換算 - 網路工具箱">
-<meta property="og:description" content="即時匯率換算工具。">
+<meta property="og:description" content="免費匯率換算工具，三十多種幣別即時互換，附常用外幣對台幣行情、走勢與到價提醒，免安裝免註冊。">
 <meta property="og:url" content="https://iiuume.com/tools/fx/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["fx"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>匯率換算怎麼用</h2>
+<p>輸入一個金額，三十多種幣別即時互換，常用外幣對台幣的行情、近期走勢也一併列出。出國前抓預算、網購比價、看海外售價換算台幣都用得上。</p>
+<p>匯率資料來自公開的 currency-api，每日更新，屬中間價參考，不等於銀行臨櫃或刷卡的實際成交匯率。實際換匯與刷卡會再加計銀行價差與手續費，頁面內的海外刷卡試算已用常見手續費率估算。</p>
+<h2>常見問題</h2>
+<h3>跟銀行換匯的匯率一樣嗎</h3>
+<p>不一樣。這裡是市場中間價，銀行買賣外幣會各加價差，現金匯率又比即期差一些，實際金額以銀行牌告為準。</p>
+<h3>出國刷卡選台幣還是當地貨幣</h3>
+<p>選當地貨幣。選台幣結帳（DCC）的匯率通常差一截，等於多付一筆隱藏費用。</p>
+<h3>匯率多久更新一次</h3>
+<p>每日更新一次，頁面會標示資料日期。盤中劇烈波動時，數字可能與即時報價有落差。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/mai-fang-shi-suan/">買房試算</a>
+<a href="/tools/clock/">世界時鐘</a>
+<a href="/hui-lu-huan-suan/">匯率換算完整版</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

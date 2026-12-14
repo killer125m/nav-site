@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>世界各國資料生成器 - 網路工具箱</title>
-<meta name="description" content="世界各國地址與資料生成器。">
+<title>世界地址生成器 - 網路工具箱</title>
+<meta name="description" content="免費世界地址生成器，產生各國虛構姓名地址與測試資料，附臨時信箱收驗證信，僅供開發測試，免註冊直接用。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="世界各國資料生成器 - 網路工具箱">
-<meta property="og:description" content="世界各國地址與資料生成器。">
+<meta property="og:title" content="世界地址生成器 - 網路工具箱">
+<meta property="og:description" content="免費世界地址生成器，產生各國虛構姓名地址與測試資料，附臨時信箱收驗證信，僅供開發測試，免註冊直接用。">
 <meta property="og:url" content="https://iiuume.com/tools/idgen/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -54,7 +65,7 @@ html,body{overflow-x:clip}
   <header class="tool-head">
     <span class="icon" style="--c:#E879F9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M14.5 9.5H19M14.5 13H19"/></svg></span>
     <div>
-      <h1>11 世界各國資料生成器</h1>
+      <h1>11 世界地址生成器</h1>
       <p>產生各國虛構測試資料，附臨時信箱收信</p>
     </div>
   </header>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["idgen"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>世界地址生成器怎麼用</h2>
+<p>選一個國家，就能產生一組虛構的姓名、地址、電話等測試資料，適合開發時填表單、測版面，或註冊服務時不想留真實個資的場合。頁面附臨時信箱，可以直接接收驗證信。</p>
+<p>產生的資料是隨機組合的虛構內容，不對應任何真實人物。請只用於開發測試與隱私保護，不要拿來冒用身分或進行詐騙行為。</p>
+<h2>常見問題</h2>
+<h3>產生的地址是真的嗎</h3>
+<p>地址格式依各國規則組合，但內容是虛構的，不能用來收件或當作真實居住證明。</p>
+<h3>可以收驗證信嗎</h3>
+<p>可以，頁面附的臨時信箱能接收驗證信，信箱 60 分鐘後自動銷毀，適合一次性的註冊流程。</p>
+<h3>重新整理資料會變嗎</h3>
+<p>會，每次產生都是新的一組隨機資料。需要的話先複製保存，再產生下一組。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="https://blink.iiuume.com">臨時信箱</a>
+<a href="/tools/pw/">強密碼產生器</a>
+<a href="/tools/qrgen/">QR Code 產生器</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

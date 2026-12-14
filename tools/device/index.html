@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>瀏覽器與裝置 - 網路工具箱</title>
-<meta name="description" content="查看瀏覽器與裝置資訊。">
+<meta name="description" content="免費瀏覽器與裝置資訊查詢，看螢幕解析度、瀏覽器版本、作業系統與觸控支援，資料只在本機顯示，免註冊。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="瀏覽器與裝置 - 網路工具箱">
-<meta property="og:description" content="查看瀏覽器與裝置資訊。">
+<meta property="og:description" content="免費瀏覽器與裝置資訊查詢，看螢幕解析度、瀏覽器版本、作業系統與觸控支援，資料只在本機顯示，免註冊。">
 <meta property="og:url" content="https://iiuume.com/tools/device/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["device"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>瀏覽器與裝置資訊怎麼看</h2>
+<p>打開頁面就能看到目前瀏覽器版本、作業系統、螢幕解析度、裝置像素比與觸控支援等資訊。回報網站問題、確認版面在自己裝置上的呈現時，把這頁資訊附上會很好溝通。</p>
+<p>所有資訊都由瀏覽器在本機讀取顯示，不會上傳或儲存。不同瀏覽器能讀到的欄位略有差異，讀不到的會直接標示。</p>
+<h2>常見問題</h2>
+<h3>這些資訊會被收集嗎</h3>
+<p>不會，頁面只在本機讀取並顯示，沒有傳送到伺服器。</p>
+<h3>為什麼解析度跟手機規格寫的不一樣</h3>
+<p>瀏覽器顯示的是 CSS 像素，實際螢幕像素要再乘上裝置像素比，頁面兩個數字都有列。</p>
+<h3>可以查別人的裝置嗎</h3>
+<p>不行，只能看你自己目前用的這台裝置與瀏覽器。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/tools/speed/">網速測試</a>
+<a href="https://ip.iiuume.com">IP 查詢</a>
+<a href="/tools/dns/">DNS 與網域 SSL</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

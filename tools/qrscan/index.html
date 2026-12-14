@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>QR Code 掃描 - 網路工具箱</title>
-<meta name="description" content="QR Code 掃描，照片或鏡頭解碼。">
+<meta name="description" content="免費 QR Code 掃描工具，用鏡頭或上傳照片解碼 QR 碼，圖片只在裝置上處理不上傳伺服器，免安裝免註冊。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QR Code 掃描 - 網路工具箱">
-<meta property="og:description" content="QR Code 掃描，照片或鏡頭解碼。">
+<meta property="og:description" content="免費 QR Code 掃描工具，用鏡頭或上傳照片解碼 QR 碼，圖片只在裝置上處理不上傳伺服器，免安裝免註冊。">
 <meta property="og:url" content="https://iiuume.com/tools/qrscan/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["qrscan"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>QR Code 掃描怎麼用</h2>
+<p>用手機或電腦鏡頭對準 QR 碼，或上傳一張含 QR 碼的照片、截圖，工具會解出裡面的網址或文字。解出來的內容先顯示給你看，確認沒問題再決定要不要開啟。</p>
+<p>圖片只在你的裝置上處理，不會上傳伺服器。遇到來路不明的 QR 碼，先解碼看清楚連去哪個網域，是避免被導到釣魚網站的簡單方法。</p>
+<h2>常見問題</h2>
+<h3>掃不出來怎麼辦</h3>
+<p>確認光線足夠、QR 碼完整入鏡且沒有反光。照片太糊或圖案太小也會解不出來，可以靠近一點重拍，或改用上傳截圖的方式。</p>
+<h3>解出來的連結可以直接點嗎</h3>
+<p>建議先看網域是不是你預期的網站。陌生傳單、路邊貼紙上的 QR 碼有可能連到仿冒頁面，網域拼字怪怪的就不要開。</p>
+<h3>需要安裝 App 嗎</h3>
+<p>不用，開網頁就能掃。第一次使用鏡頭時瀏覽器會詢問權限，允許後即可掃描。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/tools/qrgen/">QR Code 產生器</a>
+<a href="/qr-lian-jie-jian-cha/">QR 碼連結檢查</a>
+<a href="https://short.iiuume.com">短網址</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

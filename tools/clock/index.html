@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>世界時鐘 - 網路工具箱</title>
-<meta name="description" content="世界時鐘，多城市時間一頁看完。">
+<meta name="description" content="免費世界時鐘，台北、東京、倫敦、紐約等十個城市時間一頁看完，附時區換算與股市開盤狀態，免註冊直接用。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="世界時鐘 - 網路工具箱">
-<meta property="og:description" content="世界時鐘，多城市時間一頁看完。">
+<meta property="og:description" content="免費世界時鐘，台北、東京、倫敦、紐約等十個城市時間一頁看完，附時區換算與股市開盤狀態，免註冊直接用。">
 <meta property="og:url" content="https://iiuume.com/tools/clock/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["clock"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>世界時鐘怎麼用</h2>
+<p>一頁同時看台北、東京、首爾、新加坡、倫敦、巴黎、紐約、洛杉磯、雪梨與 UTC 的現在時間，含日期與上班時段提示，約跨國會議或追海外直播前掃一眼就好。</p>
+<p>下方時區換算可以輸入一個日期時間，立刻換算成其他城市的對應時間。時間由瀏覽器依各城市時區規則計算，夏令時間會自動處理，不用自己加減小時。</p>
+<h2>常見問題</h2>
+<h3>夏令時間有算進去嗎</h3>
+<p>有。換算使用瀏覽器內建的時區資料，倫敦、巴黎、紐約等城市的夏令時間切換會自動反映。</p>
+<h3>為什麼跟手機時間差幾秒</h3>
+<p>顯示的是你裝置的系統時間換算結果，裝置時鐘若不準，全部城市會一起偏。先確認裝置有開啟自動校時。</p>
+<h3>可以換算未來的會議時間嗎</h3>
+<p>可以，在時區換算輸入未來的日期時間，就能看到各城市當時是幾點，避開對方的深夜時段。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/tools/fx/">匯率換算</a>
+<a href="/tools/wx/">天氣與空氣品質</a>
+<a href="/fan-qie-zhong/">番茄鐘</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

@@ -78,7 +78,7 @@ var TOOLS = [
   { id: "pw",     num: "08", name: "強密碼產生器",   desc: "在本機產生強密碼，也能檢查密碼強度",               group: "privacy", color: "#FACC15", icon: "key",     tags: ["密碼", "產生器", "安全"] },
   { id: "clock",  num: "09", name: "世界時鐘",       desc: "比較城市時間，看對方上班沒、股市開盤沒",                   group: "daily",   color: "#2DD4BF", icon: "clock",   tags: ["時間", "時區", "世界"] },
   { id: "wx",     num: "10", name: "天氣與空氣品質", desc: "即時天氣、降雨、紫外線與 AQI，判斷適不適合出門",             group: "daily",   color: "#38BDF8", icon: "weather", tags: ["天氣", "AQI", "空氣品質", "降雨"] },
-  { id: "idgen",  num: "11", name: "世界各國資料生成器", desc: "產生各國虛構測試資料，附臨時信箱收信", group: "privacy", color: "#E879F9", icon: "idgen",   tags: ["假資料", "測試", "臨時信箱", "身分證"] }
+  { id: "idgen",  num: "11", name: "世界地址生成器", desc: "產生各國虛構測試資料，附臨時信箱收信", group: "privacy", color: "#E879F9", icon: "idgen",   tags: ["假資料", "測試", "臨時信箱", "身分證"] }
 ];
 
 /* ============ card rendering / accordion / filter ============ */
@@ -1894,7 +1894,7 @@ if (grid) applyFilter();
 
 
 "use strict";
-/* ============ 11 世界各國資料生成器 + 臨時信箱 (randomuser.me / Blink Mail) ============ */
+/* ============ 11 世界地址生成器 + 臨時信箱 (randomuser.me / Blink Mail) ============ */
 INIT.idgen = function(body){
   var COUNTRIES = [
     { code: "tw", name: "台灣", nat: null },

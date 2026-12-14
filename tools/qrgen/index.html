@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>QR Code 產生器 - 網路工具箱</title>
-<meta name="description" content="QR Code 產生器，文字與網址即時轉 QR。">
+<meta name="description" content="免費 QR Code 產生器，網址、文字、Wi-Fi 與 LINE 好友即時轉 QR 碼，全部在本機產生不上傳，免註冊。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QR Code 產生器 - 網路工具箱">
-<meta property="og:description" content="QR Code 產生器，文字與網址即時轉 QR。">
+<meta property="og:description" content="免費 QR Code 產生器，網址、文字、Wi-Fi 與 LINE 好友即時轉 QR 碼，全部在本機產生不上傳，免註冊。">
 <meta property="og:url" content="https://iiuume.com/tools/qrgen/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["qrgen"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>QR Code 產生器怎麼用</h2>
+<p>把網址或文字貼進來，QR 碼即時產生，下載圖片就能印在海報、菜單或名片上。除了一般網址與文字，也支援 Wi-Fi 連線資訊與 LINE 加好友，掃描後手機會直接跳出對應動作。</p>
+<p>所有內容都在你的瀏覽器本機產生，輸入的網址、Wi-Fi 密碼不會上傳到伺服器。印出來之前建議先用自己的手機掃一次，確認連到的內容正確。</p>
+<h2>常見問題</h2>
+<h3>QR 碼會過期嗎</h3>
+<p>不會。QR 碼只是把文字編碼成圖案，本身沒有期限；會失效的通常是裡面那個網址被刪掉或改掉。</p>
+<h3>可以產生 Wi-Fi 的 QR 碼嗎</h3>
+<p>可以，選 Wi-Fi 類型填入網路名稱與密碼，客人掃描就能連上，不用口頭念密碼。密碼只在本機編碼，不會上傳。</p>
+<h3>印多大才掃得到</h3>
+<p>一般使用建議至少 2 公分見方，內容越長圖案越密，需要印得越大。列印時保留四周白色邊距，掃描成功率會高很多。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/tools/qrscan/">QR Code 掃描</a>
+<a href="/qr-lian-jie-jian-cha/">QR 碼連結檢查</a>
+<a href="https://short.iiuume.com">短網址</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>DNS 與網域 SSL - 網路工具箱</title>
-<meta name="description" content="DNS 紀錄查詢與網域 SSL 憑證檢查。">
+<meta name="description" content="免費 DNS 紀錄查詢與網域 SSL 憑證檢查，查 A、AAAA、MX、TXT 等紀錄與憑證到期日，免安裝免註冊直接查。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DNS 與網域 SSL - 網路工具箱">
-<meta property="og:description" content="DNS 紀錄查詢與網域 SSL 憑證檢查。">
+<meta property="og:description" content="免費 DNS 紀錄查詢與網域 SSL 憑證檢查，查 A、AAAA、MX、TXT 等紀錄與憑證到期日，免安裝免註冊直接查。">
 <meta property="og:url" content="https://iiuume.com/tools/dns/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["dns"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>DNS 查詢怎麼用</h2>
+<p>輸入網域名稱，查詢 A、AAAA、CNAME、MX、TXT、NS 等解析紀錄，並檢查 SSL 憑證狀態與到期日。網站搬家、信箱收不到信、憑證快到期時，先來這裡看紀錄有沒有生效。</p>
+<p>查詢透過 Google Public DNS 進行，看到的是公開解析結果。剛改完 DNS 紀錄需要等傳播，通常幾分鐘到幾小時不等，各地解析器更新速度不同。</p>
+<h2>常見問題</h2>
+<h3>改了 DNS 為什麼還查不到舊的</h3>
+<p>DNS 有快取時間（TTL），舊紀錄會在各地解析器留到 TTL 到期為止。等一陣子再查，或看紀錄的 TTL 還剩多久。</p>
+<h3>SSL 憑證到期會怎樣</h3>
+<p>瀏覽器會跳出不安全警告，訪客多半直接離開。建議到期前兩週就續期，並在這裡確認新憑證已生效。</p>
+<h3>查別人的網域可以嗎</h3>
+<p>可以，DNS 紀錄本來就是公開資訊，查詢任何網域都沒問題。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/tools/speed/">網速測試</a>
+<a href="https://ip.iiuume.com">IP 查詢</a>
+<a href="/tools/device/">瀏覽器與裝置</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>

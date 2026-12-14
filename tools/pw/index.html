@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0e14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>強密碼產生器 - 網路工具箱</title>
-<meta name="description" content="強密碼產生器，本機產生不傳送。">
+<meta name="description" content="免費強密碼產生器，用瀏覽器安全亂數在本機產生密碼，不傳送不儲存，附強度檢查，免安裝免註冊直接用。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="強密碼產生器 - 網路工具箱">
-<meta property="og:description" content="強密碼產生器，本機產生不傳送。">
+<meta property="og:description" content="免費強密碼產生器，用瀏覽器安全亂數在本機產生密碼，不傳送不儲存，附強度檢查，免安裝免註冊直接用。">
 <meta property="og:url" content="https://iiuume.com/tools/pw/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#070b14">
@@ -46,6 +46,17 @@ html,body{overflow-x:clip}
 @media(max-width:640px){:where(input,select,textarea){font-size:16px}}
 :where(.card,.panel,.box){box-shadow:0 8px 24px rgba(0,0,0,.28)}
 </style>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto 0;padding:0 4px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px;letter-spacing:-.01em}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo ul{margin:0 0 12px;padding-left:20px}
+.seo li{margin:4px 0}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+@media(max-width:640px){.seo{font-size:15px;margin-top:32px}}
+</style>
 </head>
 <body>
 <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
@@ -67,6 +78,24 @@ html,body{overflow-x:clip}
 <script src="/tools/assets/tools.js?v=20261213-read"></script>
 <script>INIT["pw"](document.getElementById("tool-root"));</script>
 
+<section class="seo" aria-label="工具說明">
+<h2>強密碼產生器怎麼用</h2>
+<p>選好長度與字元種類，按下產生就有一組隨機密碼。長度比複雜度更重要，一般帳號建議至少 12 個字元，重要帳號用 16 個字元以上，並開啟兩步驟驗證。</p>
+<p>密碼使用瀏覽器內建的安全亂數（crypto.getRandomValues）在你的裝置本機產生，不會傳送到伺服器，也不會被儲存。頁面附的強度檢查同樣在本機完成。產生後請存進密碼管理器，不要用同一組密碼到處註冊。</p>
+<h2>常見問題</h2>
+<h3>密碼會被傳到伺服器嗎</h3>
+<p>不會。產生與檢查都在瀏覽器本機完成，關掉頁面就沒了，所以產生後要自己保存好。</p>
+<h3>多長才算安全</h3>
+<p>12 個字元是基本門檻，16 個字元以上更穩。與其追求符號很多，不如拉長長度並每個網站用不同密碼。</p>
+<h3>可以自己改幾個字嗎</h3>
+<p>可以，但改完不要變成生日、電話這類好猜的組合。隨機產生的原樣使用，強度最可靠。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="https://blink.iiuume.com">臨時信箱</a>
+<a href="/tools/idgen/">世界地址生成器</a>
+<a href="https://share.iiuume.com">檔案分享</a>
+</nav>
+</section>
 <footer style="text-align:center;color:#6B7280;font-size:13px;padding:28px 16px 32px;border-top:1px solid var(--line, #E5E7EB);margin-top:32px">© 2026 HILL 版權所有</footer>
 </body>
 </html>
