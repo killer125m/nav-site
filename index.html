@@ -11,7 +11,7 @@
 <meta property="og:title" content="實用工具 一站搞定" />
 <meta property="og:description" content="免費線上工具集合：檔案分享、網速測試、IP 查詢、世界地址生成、買房試算、臨時信箱與 QR 工具，免安裝免註冊，點了就用。" />
 <meta property="og:url" content="https://iiuume.com/" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
@@ -692,6 +692,8 @@ img,video{height:auto}
   .wallpaper-btn{padding:0 7px;flex:none}
 }
 </style>
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<meta name="twitter:image" content="https://iiuume.com/og-image.png">
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"><div id="wallpaper-img"></div></div><div id="wallpaper-shade" aria-hidden="true"></div>
@@ -1432,7 +1434,7 @@ img,video{height:auto}
   function checkStatus(){
     VISIBLE_SITES.forEach(function(s){
       var origin;
-      try { origin = new URL(s.url).origin; } catch(e){ return; }
+      try { origin = new URL(s.url, location.href).origin; } catch(e){ return; }
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 6000) : null;
       fetch(origin + "/", { mode: "no-cors", cache: "no-store", signal: ctrl ? ctrl.signal : undefined })

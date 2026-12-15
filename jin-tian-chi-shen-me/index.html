@@ -14,7 +14,7 @@
 <meta property="og:title" content="今天吃什麼">
 <meta property="og:description" content="不知道吃什麼就來抽一間，從台中口袋名單餐廳隨機抽選，可依地區與類型篩選，免費免註冊，點了就決定。">
 <meta property="og:url" content="https://iiuume.com/jin-tian-chi-shen-me/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e14">
 <style>
   :root{
@@ -244,6 +244,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .all .all-sub{font-size:15.5px;line-height:1.8;margin:0 0 18px;max-width:68ch}
 footer{font-size:13px;line-height:1.75;color:#8499ad}
 </style>
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<meta name="twitter:image" content="https://iiuume.com/og-image.png">
 </head>
 <body>
 <div class="wrap">
@@ -505,6 +507,32 @@ fetch('../data/stores.json')
     statusText.textContent = '店家資料載入失敗，請重新整理頁面再試一次。';
   });
 </script>
+<style data-seo-content>
+.seo{max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;font-size:15.5px;color:#c7d2e0}
+.seo h2{font-size:20px;color:#eef4fb;margin:28px 0 10px}
+.seo h3{font-size:16px;color:#eef4fb;margin:18px 0 6px}
+.seo p{margin:0 0 12px}
+.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seo .rel a{color:#67e8f9;text-decoration:none;border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px}
+</style>
+<section class="seo" aria-label="工具說明">
+<h2>今天吃什麼怎麼用</h2>
+<p>想不到要吃什麼的時候，按下抽選就會從台中口袋名單裡隨機抽一間餐廳，附上地區、類型與 Google 評分。可以先依地區或料理類型篩選，再讓它幫你決定，省下站在路口滑手機的時間。</p>
+<p>名單是站長自己吃過、願意再訪的店，不是廣告排名。抽到的店不合胃口就再抽一次，不用註冊、不用下載 App。</p>
+<h2>常見問題</h2>
+<h3>餐廳名單是怎麼來的</h3>
+<p>來自站長的台中口袋名單，收錄實際吃過覺得不錯的店，並附上建立名單時的 Google 評分供參考。</p>
+<h3>可以只抽某個地區或某種料理嗎</h3>
+<p>可以，先用地區與類型篩選縮小範圍，再按下抽選，就只會在符合條件的店裡隨機選一間。</p>
+<h3>抽到的店現在有營業嗎</h3>
+<p>頁面會顯示店家的營業時間資訊，出發前建議再確認一次，臨時公休或節日調整不一定即時更新。</p>
+<h2>相關工具</h2>
+<nav class="rel">
+<a href="/kou-dai-ming-dan/">口袋名單</a>
+<a href="/tools/wx/">天氣與空氣品質</a>
+<a href="/tools/clock/">世界時鐘</a>
+</nav>
+</section>
 <a class="nav-back" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
 </body>
 </html>
