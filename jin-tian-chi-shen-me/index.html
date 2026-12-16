@@ -519,7 +519,7 @@ fetch('../data/stores.json')
 <h2>今天吃什麼怎麼用</h2>
 <p>想不到要吃什麼的時候，按下抽選就會從台中口袋名單裡隨機抽一間餐廳，附上地區、類型與 Google 評分。可以先依地區或料理類型篩選，再讓它幫你決定，省下站在路口滑手機的時間。</p>
 <p>名單是站長自己吃過、願意再訪的店，不是廣告排名。抽到的店不合胃口就再抽一次，不用註冊、不用下載 App。</p>
-<h2>常見問題</h2>
+<h2 id="faq">常見問題</h2>
 <h3>餐廳名單是怎麼來的</h3>
 <p>來自站長的台中口袋名單，收錄實際吃過覺得不錯的店，並附上建立名單時的 Google 評分供參考。</p>
 <h3>可以只抽某個地區或某種料理嗎</h3>
@@ -533,6 +533,29 @@ fetch('../data/stores.json')
 <a href="/tools/clock/">世界時鐘</a>
 </nav>
 </section>
+<style data-side-nav>
+.side-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%) translateX(12px);z-index:60;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.side-nav.show{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.side-nav button{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid rgba(103,232,249,.35);background:rgba(8,20,36,.82);backdrop-filter:blur(10px);color:#e6f4ff;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
+.side-nav button:hover,.side-nav button:focus-visible{border-color:#67e8f9;color:#67e8f9;outline:none}
+.side-nav .to-top{background:#67e8f9;color:#04202b;font-weight:700;border-color:#67e8f9}
+.stage,.all,#faq{scroll-margin-top:16px}
+@media(max-width:640px){.side-nav{right:8px;gap:6px}.side-nav button{padding:9px 10px;font-size:12px;min-height:40px}}
+</style>
+<nav class="side-nav" id="sideNav" aria-label="快速導覽">
+<button type="button" data-go=".stage">抽選</button>
+<button type="button" data-go=".all">全部店家</button>
+<button type="button" data-go="#faq">常見問題</button>
+<button type="button" class="to-top" data-go="top" aria-label="回到頂部">↑ 頂部</button>
+</nav>
+<script>
+(function(){var nav=document.getElementById('sideNav');
+function onScroll(){nav.classList.toggle('show',window.scrollY>400)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-go');
+if(t==='top'){window.scrollTo({top:0,behavior:'smooth'});return}
+var el=document.querySelector(t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});})();
+</script>
 <a class="nav-back" href="https://iiuume.com/" aria-label="回導航站"><span class="nb-arrow" aria-hidden="true">←</span>回導航站</a>
 </body>
 </html>
