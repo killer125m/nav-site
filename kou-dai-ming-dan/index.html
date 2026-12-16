@@ -502,13 +502,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <style data-side-nav>
 .side-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%) translateX(12px);z-index:60;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .side-nav.show{opacity:1;pointer-events:auto;transform:translateY(-50%)}
-.side-nav button{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid rgba(103,232,249,.35);background:rgba(8,20,36,.82);backdrop-filter:blur(10px);color:#e6f4ff;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.side-nav button:hover,.side-nav button:focus-visible{border-color:#67e8f9;color:#67e8f9;outline:none}
+.side-nav button,.side-nav a{min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid rgba(103,232,249,.35);background:rgba(8,20,36,.82);backdrop-filter:blur(10px);color:#e6f4ff;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.side-nav button:hover,.side-nav button:focus-visible,.side-nav a:hover,.side-nav a:focus-visible{border-color:#67e8f9;color:#67e8f9;outline:none}
 .side-nav .to-top{background:#67e8f9;color:#04202b;font-weight:700;border-color:#67e8f9}
-@media(max-width:640px){.side-nav{right:8px;gap:6px}.side-nav button{padding:9px 10px;font-size:12px;min-height:40px}}
+@media(max-width:640px){.side-nav{right:8px;gap:6px}.side-nav button,.side-nav a{padding:9px 10px;font-size:12px;min-height:40px}}
 </style>
 <nav class="side-nav" id="sideNav" aria-label="快速導覽">
-<button type="button" data-go=".howto">加新店</button>
+<a href="mailto:admin@iiuume.com?subject=%E5%8F%A3%E8%A2%8B%E5%90%8D%E5%96%AE%E6%8E%A8%E8%96%A6%E6%96%B0%E5%BA%97">加新店</a>
 <button type="button" data-go=".seo">常見問題</button>
 <button type="button" class="to-top" data-go="top" aria-label="回到頂部">↑ 頂部</button>
 </nav>
