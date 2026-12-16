@@ -19,6 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../filter-sheet.css" />
     <style>
       :root {
         color-scheme: dark;
@@ -300,28 +301,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           <input id="search" type="search" inputmode="search" placeholder="搜尋店名、地區或類型，例如：義大利、南屯、茶" aria-label="搜尋店家" />
           <button class="clear-btn" id="clearBtn" type="button" aria-label="清除搜尋">✕</button>
         </div>
-        <div class="chips" role="group" aria-label="依類型篩選">
-          <button class="chip active" type="button" data-filter="all">全部</button>
-          <button class="chip" type="button" data-filter="茶飲">茶飲／餐廳</button>
-          <button class="chip" type="button" data-filter="義大利">義大利餐廳</button>
-          <button class="chip" type="button" data-filter="南屯">台中南屯</button>
-          <button class="chip" type="button" data-filter="餛飩">餛飩</button>
-          <button class="chip" type="button" data-filter="苗栗">苗栗</button>
-          <button class="chip" type="button" data-filter="臭豆腐">臭豆腐</button>
-          <button class="chip" type="button" data-filter="東區">台中東區</button>
-          <button class="chip" type="button" data-filter="素食">素食</button>
-          <button class="chip" type="button" data-filter="烤雞">烤雞</button>
-          <button class="chip" type="button" data-filter="印度餐廳">印度餐廳</button>
-          <button class="chip" type="button" data-filter="鮮花咖啡">鮮花咖啡</button>
-          <button class="chip" type="button" data-filter="魚料理">魚料理</button>
-          <button class="chip" type="button" data-filter="咖啡">咖啡</button>
-          <button class="chip" type="button" data-filter="早午餐">早午餐</button>
-          <button class="chip" type="button" data-filter="韓式料理">韓式料理</button>
-          <button class="chip" type="button" data-filter="火鍋">火鍋</button>
-          <button class="chip" type="button" data-filter="牛排">牛排</button>
-          <button class="chip" type="button" data-filter="冰店">冰店</button>
-          <button class="chip" type="button" data-filter="泰式">泰式</button>
-        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="fs-trigger" id="filterOpen">篩選<span class="fs-badge" id="filterBadge" hidden>0</span></button><span id="filterSummary" style="color:var(--muted);font-size:13.5px"></span></div>
       </div>
 
       <section class="grid" id="grid" aria-live="polite">
@@ -330,7 +310,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
       <div class="empty" id="emptyState" hidden>
         <strong>找不到符合的店家</strong>
-        換個關鍵字試試，或點「全部」看完整名單。
+        換個關鍵字試試，或放寬篩選條件。
       </div>
 
       <section class="howto">
@@ -375,17 +355,18 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <p class="foot" style="text-align:center;">© 2026 HILL 版權所有</p>
     </main>
 
+    <script src="../filter-sheet.js"></script>
     <script>
       (function () {
         var grid = document.getElementById('grid');
         var search = document.getElementById('search');
         var clearBtn = document.getElementById('clearBtn');
-        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var filterSet = null; var sheet = null;
         var emptyState = document.getElementById('emptyState');
         var visibleCount = document.getElementById('visibleCount');
         var totalCount = document.getElementById('totalCount');
         var cards = [];
-        var activeFilter = 'all';
+        
         var STAR = "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z\"/></svg>";
         var PIN = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>";
         var BAG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11h16M6 11V7a6 6 0 0 1 12 0v4M5 11l1.2 9h11.6L19 11\"/></svg>";
@@ -460,7 +441,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
           var shown = 0;
           cards.forEach(function (card) {
             var hay = (card.getAttribute('data-name') + ' ' + card.getAttribute('data-tags')).toLowerCase();
-            var matchFilter = activeFilter === 'all' || hay.indexOf(activeFilter.toLowerCase()) !== -1 || card.getAttribute('data-type') === activeFilter;
+            var matchFilter = !filterSet || filterSet.has(card._store);
             var matchQuery = !q || hay.indexOf(q) !== -1;
             var show = matchFilter && matchQuery;
             card.hidden = !show;
@@ -473,21 +454,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
         search.addEventListener('input', apply);
         clearBtn.addEventListener('click', function () { search.value = ''; apply(); search.focus(); });
-        chips.forEach(function (chip) {
-          chip.addEventListener('click', function () {
-            chips.forEach(function (c) { c.classList.remove('active'); });
-            chip.classList.add('active');
-            activeFilter = chip.getAttribute('data-filter');
-            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            apply();
-          });
-        });
 
         fetch('../data/stores.json')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (stores) {
             grid.innerHTML = '';
-            stores.forEach(function (s) { var c = buildCard(s); grid.appendChild(c); cards.push(c); });
+            stores.forEach(function (s) { var c = buildCard(s); c._store = s; grid.appendChild(c); cards.push(c); });
+            sheet = FilterSheet.create({ stores: stores, unit: '家', onApply: function (list, n) {
+              filterSet = n ? new Set(list) : null;
+              var badge = document.getElementById('filterBadge');
+              badge.hidden = !n; badge.textContent = n;
+              document.getElementById('filterSummary').textContent = n ? '已套用 ' + n + ' 個篩選條件' : '';
+              apply();
+            }});
+            document.getElementById('filterOpen').addEventListener('click', function () { sheet.open(); });
             totalCount.textContent = stores.length;
             document.querySelectorAll('.js-total').forEach(function (n) { n.textContent = stores.length; });
             document.querySelector('.count-badge').setAttribute('aria-label', '目前共 ' + stores.length + ' 間店');

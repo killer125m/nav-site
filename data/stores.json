@@ -18,7 +18,8 @@
     "extra": "口袋名單愛店",
     "note": "南屯的茶館愛店，適合想坐下來好好吃一餐、喝杯茶的時候。",
     "rateLabel": null,
-    "addressShort": "龍富路四段 309 號 1F"
+    "addressShort": "龍富路四段 309 號 1F",
+    "priceLevel": 2
   },
   {
     "name": "The Cafe by 想 台中",
@@ -39,7 +40,8 @@
     "extra": "七期・義式料理",
     "note": "七期的義大利餐廳，想吃義大利麵、燉飯這類西式料理就選它。",
     "rateLabel": null,
-    "addressShort": "惠中路二段 146 號"
+    "addressShort": "惠中路二段 146 號",
+    "priceLevel": 3
   },
   {
     "name": "江技舊記 苗栗店",
@@ -60,7 +62,8 @@
     "extra": "1949 年開業",
     "note": "1949 年開業的餛飩老店，在苗栗想吃古早味就是這一味。",
     "rateLabel": null,
-    "addressShort": "新苗街 88 號"
+    "addressShort": "新苗街 88 號",
+    "priceLevel": 1
   },
   {
     "name": "臭霸王臭豆腐",
@@ -81,7 +84,8 @@
     "extra": "每日手工現作，售完為止",
     "note": "每日手工現作、賣完就沒了，想吃要趁早，晚餐時段剛剛好。",
     "rateLabel": null,
-    "addressShort": "旱溪西路一段 443 號"
+    "addressShort": "旱溪西路一段 443 號",
+    "priceLevel": 1
   },
   {
     "name": "一品香春捲臭豆腐",
@@ -102,7 +106,8 @@
     "extra": "週三、週日公休",
     "note": "素食也能吃得很滿足，春捲配臭豆腐是招牌組合。注意週三、週日休息。",
     "rateLabel": null,
-    "addressShort": "精武東路 110 號"
+    "addressShort": "精武東路 110 號",
+    "priceLevel": 1
   },
   {
     "name": "21PLUS、21風味館",
@@ -123,7 +128,8 @@
     "extra": "招牌：21 種香料烤雞",
     "note": "想吃烤雞就它了，招牌 21 種香料烤雞，全台門市都找得到。",
     "rateLabel": "全台 65 間門市",
-    "addressShort": "全台多間分店，用下方按鈕找離你最近的一間"
+    "addressShort": "全台多間分店，用下方按鈕找離你最近的一間",
+    "priceLevel": 2
   },
   {
     "name": "tomotomo",
@@ -144,7 +150,8 @@
     "extra": "鍋燒麵",
     "note": "日式雪花冰、鍋燒麵。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市西區向上路一段17巷1弄1號"
+    "addressShort": "台中市西區向上路一段17巷1弄1號",
+    "priceLevel": 1
   },
   {
     "name": "向晚一日",
@@ -165,7 +172,8 @@
     "extra": "寵物友善",
     "note": "早午餐、義式料理，寵物友善。",
     "rateLabel": null,
-    "addressShort": "台中市北區學士路236巷6號"
+    "addressShort": "台中市北區學士路236巷6號",
+    "priceLevel": 2
   },
   {
     "name": "aoza",
@@ -186,7 +194,8 @@
     "extra": "紙包料理",
     "note": "早午餐、紙包料理。",
     "rateLabel": null,
-    "addressShort": "台中市西區中興街81號"
+    "addressShort": "台中市西區中興街81號",
+    "priceLevel": 2
   },
   {
     "name": "黑毛屋",
@@ -207,7 +216,8 @@
     "extra": "另有新光三越店",
     "note": "日式鍋物；另有新光三越店（台灣大道三段301號9樓）。",
     "rateLabel": null,
-    "addressShort": "台中市西屯區文心路二段207號2樓（市政店）"
+    "addressShort": "台中市西屯區文心路二段207號2樓（市政店）",
+    "priceLevel": 3
   },
   {
     "name": "無理wuli",
@@ -228,7 +238,8 @@
     "extra": "豆腐鍋",
     "note": "韓式鍋物、豆腐鍋。",
     "rateLabel": null,
-    "addressShort": "台中市西區公正路156巷4號"
+    "addressShort": "台中市西區公正路156巷4號",
+    "priceLevel": 2
   },
   {
     "name": "soyo",
@@ -249,7 +260,8 @@
     "extra": "黎明新村",
     "note": "黎明新村的咖啡、手作甜點。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市南屯區干城街202巷1弄16號"
+    "addressShort": "台中市南屯區干城街202巷1弄16號",
+    "priceLevel": 2
   },
   {
     "name": "崔基虎",
@@ -270,7 +282,8 @@
     "extra": "韓式料理",
     "note": "韓式料理。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市北屯區昌平路二段31-34號"
+    "addressShort": "台中市北屯區昌平路二段31-34號",
+    "priceLevel": 2
   },
   {
     "name": "ora",
@@ -291,7 +304,8 @@
     "extra": "白天咖啡、晚上酒吧",
     "note": "白天咖啡、晚上酒吧。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市北區博館一街3號"
+    "addressShort": "台中市北區博館一街3號",
+    "priceLevel": 2
   },
   {
     "name": "celaffee",
@@ -312,7 +326,8 @@
     "extra": "雲朵咖啡",
     "note": "咖啡、早午餐（雲朵咖啡）。",
     "rateLabel": null,
-    "addressShort": "台中市西區美村路一段270巷15號"
+    "addressShort": "台中市西區美村路一段270巷15號",
+    "priceLevel": 2
   },
   {
     "name": "溫久熬",
@@ -333,7 +348,8 @@
     "extra": "深夜火鍋",
     "note": "深夜重慶麻辣老火鍋。",
     "rateLabel": null,
-    "addressShort": "台中市中區臺灣大道一段138號之1"
+    "addressShort": "台中市中區臺灣大道一段138號之1",
+    "priceLevel": 3
   },
   {
     "name": "Smith&Wollensky",
@@ -354,7 +370,8 @@
     "extra": "乾式熟成",
     "note": "美式牛排、乾式熟成。",
     "rateLabel": null,
-    "addressShort": "台中市西屯區朝富路213號34樓"
+    "addressShort": "台中市西屯區朝富路213號34樓",
+    "priceLevel": 4
   },
   {
     "name": "phase",
@@ -375,7 +392,8 @@
     "extra": "自家烘焙",
     "note": "精品咖啡、自家烘焙；另有水湳店與外帶店。",
     "rateLabel": null,
-    "addressShort": "台中市中區中山路119號（本店）"
+    "addressShort": "台中市中區中山路119號（本店）",
+    "priceLevel": 2
   },
   {
     "name": "nuka",
@@ -396,7 +414,8 @@
     "extra": "麵包",
     "note": "早午餐、義大利麵、麵包。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市西區美村路一段378號"
+    "addressShort": "台中市西區美村路一段378號",
+    "priceLevel": 2
   },
   {
     "name": "Cuteness Overload 鮮花咖啡",
@@ -417,7 +436,8 @@
     "extra": "小熊蛋糕",
     "note": "韓系花藝咖啡廳、小熊蛋糕。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市北區大義街101號"
+    "addressShort": "台中市北區大義街101號",
+    "priceLevel": 2
   },
   {
     "name": "首稿",
@@ -438,7 +458,8 @@
     "extra": "咖啡館",
     "note": "咖啡館。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市南區復興路一段416號"
+    "addressShort": "台中市南區復興路一段416號",
+    "priceLevel": 2
   },
   {
     "name": "泰水華美",
@@ -459,7 +480,8 @@
     "extra": "泰式小吃",
     "note": "泰式小吃。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "台中市西區公正路261號"
+    "addressShort": "台中市西區公正路261號",
+    "priceLevel": 1
   },
   {
     "name": "活力印度餐廳｜台中健行店",
@@ -480,7 +502,8 @@
     "extra": "印度餐廳",
     "note": "印度餐廳。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "健行路 1037 號 2 樓"
+    "addressShort": "健行路 1037 號 2 樓",
+    "priceLevel": 2
   },
   {
     "name": "權志 龍魚屋",
@@ -501,7 +524,8 @@
     "extra": "預約制",
     "note": "龍膽石斑一魚四吃、煎餃，預約制。",
     "rateLabel": null,
-    "addressShort": "台中市南屯區五權西路三段1巷59-1號"
+    "addressShort": "台中市南屯區五權西路三段1巷59-1號",
+    "priceLevel": 3
   },
   {
     "name": "阿萊泰泰式料理 AROITHAI",
@@ -522,7 +546,8 @@
     "extra": "Google 4.8 分（5,187 則）",
     "note": "道地泰式料理，Google 評分 4.8 分（5,187 則）；店家公告 3/4–3/13 內部整修、3/14 重新營業（公告未標年份）。",
     "rateLabel": null,
-    "addressShort": "育賢路 157-7 號"
+    "addressShort": "育賢路 157-7 號",
+    "priceLevel": 2
   },
   {
     "name": "賴新魁麵館台中店",
@@ -543,7 +568,8 @@
     "extra": "苗栗三義 80 年老字號",
     "note": "苗栗三義 80 年老字號客家麵店的台中分店，想吃餛飩粄條不用跑苗栗，早上 7 點就開賣。",
     "rateLabel": null,
-    "addressShort": "自由路四段 520 號"
+    "addressShort": "自由路四段 520 號",
+    "priceLevel": 1
   },
   {
     "name": "正老牌臭豆腐麵線糊",
@@ -564,7 +590,8 @@
     "extra": "忠孝夜市 40 年老店",
     "note": "忠孝夜市 40 年三代傳承老店，臭豆腐比麵線更受歡迎，假日人多要排隊。",
     "rateLabel": null,
-    "addressShort": "合作街 70 之 2 號"
+    "addressShort": "合作街 70 之 2 號",
+    "priceLevel": 1
   },
   {
     "name": "擄胃專家",
@@ -585,7 +612,8 @@
     "extra": "用心做料理，樸實在地好味道",
     "note": "西屯文化路巷內的台式便當店，雞排飯、滷肉飯、排骨是招牌，平日午晚餐時段營業。",
     "rateLabel": null,
-    "addressShort": "文化路 127 巷 22 號"
+    "addressShort": "文化路 127 巷 22 號",
+    "priceLevel": 1
   },
   {
     "name": "品味香麵攤",
@@ -606,7 +634,8 @@
     "extra": "週二休息",
     "note": "南屯路二段巷內的麵店，早上 7 點開到晚上 10 點半，週二休息。",
     "rateLabel": null,
-    "addressShort": "南屯路二段 430 巷 8 之 1 號"
+    "addressShort": "南屯路二段 430 巷 8 之 1 號",
+    "priceLevel": 1
   },
   {
     "name": "朝暮閣·觀",
@@ -627,6 +656,7 @@
     "extra": "低消 $250／人，座位不多先預訂",
     "note": "太平景觀咖啡，低消 $250／人；座位不多先預訂，山路小陡坡低底盤不建議。",
     "rateLabel": "Google 評分待補",
-    "addressShort": "太平區興隆路一帶"
+    "addressShort": "太平區興隆路一帶",
+    "priceLevel": 2
   }
 ]
