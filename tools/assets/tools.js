@@ -1898,7 +1898,7 @@ if (grid) applyFilter();
 INIT.idgen = function(body){
   var COUNTRIES = [
     { code: "tw", name: "台灣", nat: null },
-    { code: "us", name: "美國", nat: "us" },
+    { code: "us", name: "美國", nat: null },
     { code: "jp", name: "日本", nat: null },
     { code: "kr", name: "韓國", nat: null },
     { code: "gb", name: "英國", nat: "gb" },
@@ -1970,6 +1970,89 @@ INIT.idgen = function(body){
     jobs: ["Ingegnere","Infermiere","Insegnante","Commercialista","Designer","Cuoco","Autista","Impiegato","Medico","Avvocato","Giornalista","Farmacista","Poliziotto","Commesso"],
     companies: ["Eni","Enel","Ferrari","Fiat","Barilla","Ferrero","Luxottica","Telecom Italia","Intesa Sanpaolo","Generali"]
   };
+  var US_NAMES = {
+    male: ["James","John","Robert","Michael","William","David","Richard","Joseph","Thomas","Charles","Daniel","Matthew","Anthony","Mark","Donald","Steven","Paul","Andrew","Joshua","Kenneth"],
+    female: ["Mary","Patricia","Jennifer","Linda","Elizabeth","Barbara","Susan","Jessica","Sarah","Karen","Nancy","Lisa","Betty","Margaret","Sandra","Ashley","Kimberly","Emily","Michelle","Amanda"],
+    surnames: ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Rodriguez","Martinez","Hernandez","Lopez","Gonzalez","Wilson","Anderson","Thomas","Taylor","Moore","Jackson","Martin","Lee","Perez","Thompson","White","Harris","Sanchez","Clark","Ramirez","Lewis","Robinson"]
+  };
+  /* 城市、州、ZIP、區碼與街道名皆為真實對應；門牌號碼在生成時使用虛構高號碼。 */
+  var US_STATES = [
+    { code: "OR", name: "Oregon", zh: "奧勒岡州", taxFree: true, cities: [
+      ["Portland","97205","503",["SW Morrison Street","NW Flanders Street","SE Hawthorne Boulevard"]],
+      ["Eugene","97401","541",["Willamette Street","East 13th Avenue","Coburg Road"]],
+      ["Salem","97301","503",["State Street","Commercial Street SE","Liberty Street NE"]]
+    ]},
+    { code: "DE", name: "Delaware", zh: "德拉瓦州", taxFree: true, cities: [
+      ["Wilmington","19801","302",["Market Street","Delaware Avenue","King Street"]],
+      ["Dover","19901","302",["Loockerman Street","State Street","Governors Avenue"]],
+      ["Newark","19711","302",["Main Street","Delaware Avenue","Elkton Road"]]
+    ]},
+    { code: "MT", name: "Montana", zh: "蒙大拿州", taxFree: true, cities: [
+      ["Billings","59101","406",["Montana Avenue","North 27th Street","Grand Avenue"]],
+      ["Missoula","59801","406",["Higgins Avenue","Broadway Street","Reserve Street"]],
+      ["Bozeman","59715","406",["Main Street","North 7th Avenue","South 19th Avenue"]]
+    ]},
+    { code: "NH", name: "New Hampshire", zh: "新罕布夏州", taxFree: true, cities: [
+      ["Manchester","03101","603",["Elm Street","Hanover Street","South Willow Street"]],
+      ["Nashua","03060","603",["Main Street","Amherst Street","Daniel Webster Highway"]],
+      ["Concord","03301","603",["Main Street","Pleasant Street","Loudon Road"]]
+    ]},
+    { code: "AK", name: "Alaska", zh: "阿拉斯加州", taxFree: true, cities: [
+      ["Anchorage","99501","907",["West 5th Avenue","C Street","Northern Lights Boulevard"]],
+      ["Juneau","99801","907",["Franklin Street","Egan Drive","Glacier Highway"]],
+      ["Fairbanks","99701","907",["Cushman Street","Airport Way","College Road"]]
+    ]},
+    { code: "CA", name: "California", zh: "加利福尼亞州", cities: [
+      ["Los Angeles","90012","213",["Main Street","Spring Street","Broadway"]],
+      ["San Francisco","94103","415",["Mission Street","Valencia Street","Folsom Street"]],
+      ["San Diego","92101","619",["Broadway","Market Street","Harbor Drive"]]
+    ]},
+    { code: "TX", name: "Texas", zh: "德克薩斯州", cities: [
+      ["Houston","77002","713",["Main Street","Travis Street","Smith Street"]],
+      ["Dallas","75201","214",["Main Street","Elm Street","Commerce Street"]],
+      ["Austin","78701","512",["Congress Avenue","Sixth Street","Guadalupe Street"]]
+    ]},
+    { code: "NY", name: "New York", zh: "紐約州", cities: [
+      ["New York","10007","212",["Broadway","Church Street","Chambers Street"]],
+      ["Buffalo","14203","716",["Main Street","Delaware Avenue","Elmwood Avenue"]]
+    ]},
+    { code: "FL", name: "Florida", zh: "佛羅里達州", cities: [
+      ["Miami","33132","305",["Biscayne Boulevard","Flagler Street","Miami Avenue"]],
+      ["Orlando","32801","407",["Orange Avenue","Colonial Drive","Magnolia Avenue"]]
+    ]},
+    { code: "WA", name: "Washington", zh: "華盛頓州", cities: [
+      ["Seattle","98101","206",["Pine Street","Pike Street","Westlake Avenue"]],
+      ["Spokane","99201","509",["Division Street","Monroe Street","Riverside Avenue"]]
+    ]},
+    { code: "IL", name: "Illinois", zh: "伊利諾州", cities: [
+      ["Chicago","60601","312",["State Street","Michigan Avenue","Dearborn Street"]],
+      ["Springfield","62701","217",["Monroe Street","Jefferson Street","MacArthur Boulevard"]]
+    ]},
+    { code: "PA", name: "Pennsylvania", zh: "賓夕法尼亞州", cities: [
+      ["Philadelphia","19103","215",["Market Street","Broad Street","Walnut Street"]],
+      ["Pittsburgh","15222","412",["Liberty Avenue","Penn Avenue","Fifth Avenue"]]
+    ]},
+    { code: "OH", name: "Ohio", zh: "俄亥俄州", cities: [
+      ["Columbus","43215","614",["High Street","Broad Street","Third Street"]],
+      ["Cleveland","44114","216",["Euclid Avenue","Superior Avenue","Ontario Street"]]
+    ]},
+    { code: "GA", name: "Georgia", zh: "喬治亞州", cities: [
+      ["Atlanta","30303","404",["Peachtree Street","Piedmont Avenue","Marietta Street"]],
+      ["Savannah","31401","912",["Bay Street","Abercorn Street","Bull Street"]]
+    ]},
+    { code: "NC", name: "North Carolina", zh: "北卡羅來納州", cities: [
+      ["Charlotte","28202","704",["Tryon Street","Trade Street","College Street"]],
+      ["Raleigh","27601","919",["Fayetteville Street","Hillsborough Street","Dawson Street"]]
+    ]},
+    { code: "AZ", name: "Arizona", zh: "亞利桑那州", cities: [
+      ["Phoenix","85003","602",["Central Avenue","Washington Street","Jefferson Street"]],
+      ["Tucson","85701","520",["Congress Street","Broadway Boulevard","Stone Avenue"]]
+    ]},
+    { code: "CO", name: "Colorado", zh: "科羅拉多州", cities: [
+      ["Denver","80202","303",["Colfax Avenue","Broadway","Speer Boulevard"]],
+      ["Colorado Springs","80903","719",["Tejon Street","Nevada Avenue","Platte Avenue"]]
+    ]}
+  ];
   var JOBS_EN = ["Software Engineer","Nurse","Teacher","Accountant","Designer","Marketing Manager","Chef","Driver","Bank Clerk","Civil Servant","Sales Rep","Doctor","Lawyer","Journalist","Pharmacist","Translator","Police Officer","Firefighter","Shop Assistant","Freelancer"];
   var COMPANIES_EN = ["Bright Future Ltd","Global Tech Inc","North Star Group","Blue Ocean Co","Summit Partners","Evergreen Solutions","Pioneer Labs","Atlas Industries","Horizon Media","Prime Logistics"];
   var BLOOD = ["A+","A-","B+","B-","O+","O-","AB+","AB-"];
@@ -2038,7 +2121,7 @@ INIT.idgen = function(body){
       血型: pick(BLOOD)
     };
   }
-  function genLocal(code){
+  function genLocal(code, usSelection){
     var gender = Math.random() < 0.5 ? "男性" : "女性";
     var dob = randomDOB();
     var ex = commonExtras();
@@ -2047,7 +2130,23 @@ INIT.idgen = function(body){
       信用卡號: ex.信用卡號, 卡片到期日: ex.卡片到期日, CVV: ex.CVV,
       身高: ex.身高, 體重: ex.體重, 血型: ex.血型
     };
-    if (code === "tw") {
+    if (code === "us") {
+      var pool = US_STATES;
+      if (usSelection === "taxfree") pool = US_STATES.filter(function(st){ return st.taxFree; });
+      else if (usSelection && usSelection !== "all") pool = US_STATES.filter(function(st){ return st.code === usSelection; });
+      if (!pool.length) pool = US_STATES;
+      var ust = pick(pool), ucity = pick(ust.cities), ustreet = pick(ucity[3]);
+      var first = pick(gender === "男性" ? US_NAMES.male : US_NAMES.female), last = pick(US_NAMES.surnames);
+      var useru = (first + "." + last).toLowerCase() + (10 + rnd(90));
+      var house = 7800 + rnd(2100); /* 7800–9899：虛構門牌號碼 */
+      function usPhone(){ return "(" + ucity[2] + ") 555-01" + pad2(rnd(100)); }
+      d.姓名 = first + " " + last;
+      d.地址 = house + " " + ustreet + ", " + ucity[0] + ", " + ust.code + " " + ucity[1];
+      d.城市 = ucity[0]; d["州／縣市"] = ust.name + " (" + ust.code + ")"; d.郵遞區號 = ucity[1]; d.國家 = "美國";
+      d.電話 = usPhone(); d.手機 = usPhone();
+      d.Email = useru + "@example.com"; d.使用者名稱 = useru; d.密碼 = randomPassword();
+      d.職業 = pick(JOBS_EN); d.公司 = pick(COMPANIES_EN);
+    } else if (code === "tw") {
       var sn = pick(TW.surnames), gn = pick(gender === "男性" ? TW.male : TW.female);
       var city = pick(TW.cities);
       var road = pick(TW.roads), num = 1 + rnd(300);
@@ -2131,6 +2230,15 @@ INIT.idgen = function(body){
       '<div class="field" style="flex:1 1 160px"><label for="idgCountry">國家</label><select class="select" id="idgCountry">' +
         COUNTRIES.map(function(c, i){ return '<option value="' + c.code + '"' + (i === 0 ? " selected" : "") + ">" + c.name + "</option>"; }).join("") +
       "</select></div>" +
+      '<div class="field" id="idgUsStateField" style="flex:1 1 220px;display:none"><label for="idgUsState">美國州別</label><select class="select" id="idgUsState">' +
+        '<option value="all" selected>全部州（隨機）</option>' +
+        '<optgroup label="免消費稅州">' +
+          '<option value="taxfree">免消費稅州（隨機）</option>' +
+          US_STATES.filter(function(st){ return st.taxFree; }).map(function(st){
+            return '<option value="' + st.code + '">' + st.name + " " + st.zh + " (" + st.code + ")" + (st.code === "AK" ? "（地方稅除外）" : "") + "</option>";
+          }).join("") +
+        "</optgroup>" +
+      "</select></div>" +
       '<button type="button" class="btn" id="idgGen" style="align-self:flex-end">重新產生</button>' +
     "</div>" +
     '<div class="status-line" id="idgStatus"></div>' +
@@ -2175,6 +2283,8 @@ INIT.idgen = function(body){
   function generate(){
     var code = $("#idgCountry", body).value;
     var country = COUNTRIES.filter(function(c){ return c.code === code; })[0] || COUNTRIES[0];
+    var usField = $("#idgUsStateField", body);
+    if (usField) usField.style.display = code === "us" ? "" : "none";
     var my = ++seq;
     setStatus($("#idgStatus", body), "產生資料中…");
     if (country.nat) {
@@ -2189,13 +2299,14 @@ INIT.idgen = function(body){
         setStatus($("#idgStatus", body), "資料服務暫時無法連線，請按「重新產生」再試一次。", "err");
       });
     } else {
-      current = genLocal(code);
+      current = genLocal(code, $("#idgUsState", body) ? $("#idgUsState", body).value : "all");
       if (mail.address) current["Email"] = mail.address;
       renderFields();
       setStatus($("#idgStatus", body), "已產生一組" + country.name + "的測試資料。", "ok");
     }
   }
   $("#idgCountry", body).addEventListener("change", generate);
+  $("#idgUsState", body).addEventListener("change", generate);
   $("#idgGen", body).addEventListener("click", generate);
   $("#idgCopyAll", body).addEventListener("click", function(){
     var lines = FIELD_ORDER.filter(function(k){ return k in current; }).map(function(k){ return k + "：" + current[k]; });
