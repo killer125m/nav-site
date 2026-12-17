@@ -17,12 +17,13 @@
 .fs-opt{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #223145;background:#111a26;color:#b8c6d8;font:500 13.5px "Noto Sans TC",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .fs-opt .n{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
 .fs-opt[aria-pressed="true"]{background:#22d3ee;border-color:#22d3ee;color:#04202b;font-weight:700}
-.fs-hist{display:flex;align-items:flex-end;gap:6px;height:64px;margin:4px 2px 0}
-.fs-bar{flex:1;background:rgba(34,211,238,.28);border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:background .2s}
+.fs-hist{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:56px;margin:24px 2px 0}
+.fs-bar{flex:1 1 0;max-width:52px;background:rgba(34,211,238,.28);border-radius:4px 4px 0 0;min-height:3px;position:relative;transition:background .2s}
 .fs-bar.on{background:#22d3ee}
-.fs-bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:#9fb0c3;font-variant-numeric:tabular-nums}
-.fs-hist-labels{display:flex;gap:6px;margin:6px 2px 0}
-.fs-hist-labels span{flex:1;text-align:center;font-size:11px;color:#8499ad;font-variant-numeric:tabular-nums}
+.fs-bar span{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:11px;color:#9fb0c3;font-variant-numeric:tabular-nums}
+.fs-hist-labels{display:flex;justify-content:center;gap:14px;margin:7px 2px 0}
+.fs-hist-labels span{flex:1 1 0;max-width:52px;text-align:center;font-size:11px;color:#8499ad;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.fs-open .nav-back,body.fs-open .side-nav{display:none!important}
 .fs-slider-row{display:flex;align-items:center;gap:14px;margin-top:14px}
 .fs-slider-row output{font-weight:900;color:#67e8f9;min-width:76px;font-variant-numeric:tabular-nums}
 .fs-slider{flex:1;accent-color:#22d3ee;height:40px}
