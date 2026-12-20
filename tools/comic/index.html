@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070b14" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>格漫成影｜漫畫倒Z預覽 - iiuume</title>
+<meta name="description" content="把漫畫 PDF 或圖片變成逐格放大預覽：倒Z順序（每列右到左、斜切回右）、滿版播放、速度可調、可匯出 1:1 方形影片。檔案只在本機處理，不上傳。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="格漫成影｜漫畫倒Z預覽 - iiuume">
+<meta property="og:description" content="漫畫 PDF／圖片逐格放大預覽，倒Z順序、滿版播放、匯出 1:1 影片，檔案只在本機處理不上傳。">
+<meta property="og:url" content="https://iiuume.com/tools/comic/">
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iiuume.com/og-image.png">
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="iiuume" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#070b14;color:#dbe4f0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;width:100%;height:100dvh;display:block;background:#070b14;touch-action:manipulation}
+body.ui-hidden{cursor:none}
+body.ui-hidden #stage{cursor:none}
+.bar{position:fixed;left:12px;right:12px;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(103,232,249,.22);border-radius:16px;background:rgba(10,14,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.4);transition:opacity .35s ease,transform .35s ease}
+#topbar{top:calc(10px + env(safe-area-inset-top));right:64px}
+#bottombar{bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+body.ui-hidden .bar,body.ui-hidden #centerPlay{opacity:0;pointer-events:none}
+body.ui-hidden #topbar{transform:translateY(-8px)}
+body.ui-hidden #bottombar{transform:translateY(8px)}
+a.back{color:#67e8f9;text-decoration:none;font-weight:700;white-space:nowrap;padding:8px 10px;border:1px solid rgba(103,232,249,.35);border-radius:999px;font-size:14px}
+.title{font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.title small{display:block;font-weight:500;color:#94a3b8;font-size:12px}
+.spacer{flex:1}
+button,.filelabel{font:inherit;color:#e2e8f0;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+button:hover,.filelabel:hover{background:rgba(34,211,238,.22)}
+button:active,.filelabel:active{transform:translateY(1px)}
+button:focus-visible,.filelabel:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.primary{background:rgba(34,211,238,.28);font-weight:800}
+#fullscreenBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;width:42px;height:42px;padding:0;border-radius:50%;opacity:.32;transition:opacity .3s ease}
+#fullscreenBtn:hover,#fullscreenBtn:focus-visible,#fullscreenBtn:active{opacity:1}
+#centerPlay{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;width:84px;height:84px;border-radius:50%;font-size:32px;background:rgba(10,14,20,.55);transition:opacity .35s ease;display:none}
+body.paused #centerPlay{display:flex}
+#progress{flex:1 1 180px;min-width:120px;accent-color:#22d3ee;height:40px}
+select,input[type=number]{font:inherit;color:#e2e8f0;background:#0a0e14;border:1px solid rgba(103,232,249,.35);border-radius:10px;min-height:40px;padding:6px 8px}
+label.ctl{display:inline-flex;align-items:center;gap:8px;color:#cbd5e1;font-size:14px;white-space:nowrap}
+input[type=range].speed{width:110px;accent-color:#22d3ee}
+#speedVal{min-width:52px;font-variant-numeric:tabular-nums;color:#67e8f9;font-weight:700}
+#pageInfo{font-variant-numeric:tabular-nums;color:#cbd5e1;white-space:nowrap;font-size:14px}
+#drawer{position:fixed;top:0;right:0;z-index:40;width:min(340px,88vw);height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 18px 24px;background:rgba(8,12,20,.94);border-left:1px solid rgba(103,232,249,.25);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateX(105%);transition:transform .3s ease;overflow-y:auto;pointer-events:none}
+body.drawer-open #drawer{transform:none;pointer-events:auto}
+#drawer h2{margin:0 0 4px;font-size:20px}
+#drawer p{color:#94a3b8;line-height:1.7;font-size:14px}
+#drawer .row{margin:18px 0;display:flex;flex-direction:column;gap:10px}
+#drawer .inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#drawerClose{align-self:flex-end}
+#toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:10px 16px;border-radius:12px;background:rgba(10,14,20,.88);border:1px solid rgba(103,232,249,.4);color:#e0f2fe;text-align:center;line-height:1.6;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#toast.show{opacity:1}
+#dropHint{position:fixed;inset:16px;z-index:45;display:none;align-items:center;justify-content:center;border:2px dashed rgba(103,232,249,.7);border-radius:20px;background:rgba(7,11,20,.72);font-size:22px;font-weight:800;pointer-events:none}
+body.dragging #dropHint{display:flex}
+#dotBtn{display:none}
+#closeToolbarBtn{display:none}
+#urlInput{width:100%;min-height:88px;resize:vertical;font:inherit;color:#e2e8f0;background:#0a0e14;border:1px solid rgba(103,232,249,.35);border-radius:12px;padding:10px;line-height:1.6}
+#candidateSheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,14,.72)}
+body.candidates-open #candidateSheet{display:flex}
+#candidateCard{width:min(680px,96vw);max-height:92dvh;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid rgba(103,232,249,.35);border-radius:18px;background:rgba(8,12,20,.97);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#candidateCard h2{margin:0;font-size:19px}
+#candidateCard p{margin:0;color:#94a3b8;line-height:1.7;font-size:14px}
+#candidateList{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;padding:2px}
+.cand{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid rgba(103,232,249,.22);border-radius:12px;background:rgba(34,211,238,.06);cursor:pointer;font-size:12px;color:#cbd5e1;word-break:break-all}
+.cand img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px}
+.cand .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:#e2e8f0}
+#candidateActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* iOS 選檔：原生 label 關聯，input 保持存在（1px 透明、非 display:none） */
+#fileInput{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (max-width:760px){
+  #topbar{right:12px;flex-wrap:wrap}
+  .title small{display:none}
+  #bottombar{gap:8px}
+  #progress{flex-basis:100%;order:-1}
+  input[type=range].speed{width:84px}
+  /* 手機：平時只剩右上小圓點 */
+  #dotBtn{display:flex;position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:35;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:rgba(34,211,238,.55);border:2px solid rgba(224,242,254,.85);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  #fullscreenBtn{display:none}
+  body:not(.toolbar-open) .bar,body:not(.toolbar-open) #centerPlay{opacity:0;pointer-events:none}
+  body.toolbar-open #dotBtn{display:none}
+  body.toolbar-open #fullscreenBtn{display:flex;top:auto;bottom:calc(118px + env(safe-area-inset-bottom));opacity:.85}
+  #closeToolbarBtn{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="漫畫播放舞台"></canvas>
+
+<input id="fileInput" type="file" accept="application/pdf,image/*,application/zip,application/x-zip-compressed,application/x-cbz,application/vnd.comicbook+zip" multiple aria-label="匯入漫畫 PDF 或圖片">
+
+<header class="bar" id="topbar">
+  <a class="back" href="https://iiuume.com/">← 回導航站</a>
+  <div class="title">格漫成影<small>漫畫倒Z預覽 · 本機處理不上傳</small></div>
+  <div class="spacer"></div>
+  <label class="filelabel primary" for="fileInput">匯入 PDF／圖片／ZIP</label>
+  <button id="urlBtn" type="button">貼網址</button>
+  <button id="settingsBtn" type="button">設定</button>
+  <button id="closeToolbarBtn" type="button" aria-label="收回工具列">✕</button>
+</header>
+
+<button id="fullscreenBtn" type="button" aria-label="全螢幕" title="全螢幕">⛶</button>
+<button id="dotBtn" type="button" aria-label="開啟工具列"></button>
+<button id="centerPlay" type="button" aria-label="播放">▶</button>
+
+<nav class="bar" id="bottombar" aria-label="播放控制">
+  <button id="prevBtn" type="button" aria-label="上一格">⏮</button>
+  <button id="playBtn" type="button" class="primary" aria-label="播放或暫停">⏸ 暫停</button>
+  <button id="nextBtn" type="button" aria-label="下一格">⏭</button>
+  <input id="progress" type="range" min="0" max="1000" value="0" aria-label="播放進度">
+  <span id="pageInfo">範例頁</span>
+  <label class="ctl">頁碼
+    <select id="pageSelect" aria-label="選擇頁碼"></select>
+  </label>
+  <label class="ctl">速度
+    <input id="speed" class="speed" type="range" min="0.25" max="2" step="0.05" value="0.5" aria-label="播放速度">
+    <span id="speedVal">0.50x</span>
+  </label>
+  <button id="exportBtn" type="button">匯出本頁影片</button>
+</nav>
+
+<aside id="drawer" aria-label="設定">
+  <div class="row" style="margin-top:0">
+    <button id="drawerClose" type="button">✕ 關閉設定</button>
+    <h2>格漫成影設定</h2>
+    <p>匯入漫畫 PDF 或多張圖片，鏡頭會先顯示整頁，再依倒Z順序逐格放大：每一列由右到左，一列播完斜切回右邊進下一列。檔案只在你的裝置上處理，不會上傳。</p>
+  </div>
+  <div class="row">
+    <label class="filelabel primary" for="fileInput">匯入 PDF／圖片／ZIP</label>
+    <p style="margin:0">電腦也可以直接把檔案拖進頁面。支援 PDF、多張圖片、ZIP／CBZ（本機解壓）。</p>
+  </div>
+  <div class="row">
+    <strong>貼網址匯入</strong>
+    <textarea id="urlInput" placeholder="貼上網址，一行一個：&#10;圖片網址（可多行）&#10;PDF 網址&#10;一般網頁網址（會列出頁面圖片讓你勾選）" aria-label="貼上要匯入的網址，一行一個"></textarea>
+    <button id="urlImportBtn" type="button" class="primary">讀取網址</button>
+    <p style="margin:0">由你的瀏覽器直接讀取，不經伺服器代理。若對方網站擋跨站讀取（CORS）或防抓，會顯示說明，改下載 PDF／圖片／ZIP 後匯入即可。</p>
+  </div>
+  <div class="row">
+    <strong>切格方式</strong>
+    <div class="inline">
+      <label class="ctl"><input type="radio" name="mode" value="auto" checked> 自動偵測格線</label>
+      <label class="ctl"><input type="radio" name="mode" value="fixed"> 固定切格</label>
+    </div>
+    <div class="inline">
+      <label class="ctl">欄 <input id="cols" type="number" min="1" max="6" value="2" style="width:64px"></label>
+      <label class="ctl">列 <input id="rows" type="number" min="1" max="8" value="3" style="width:64px"></label>
+      <button id="applyGrid" type="button">套用切格</button>
+    </div>
+    <p style="margin:0">自動偵測不準時，改固定欄×列再套用。</p>
+  </div>
+  <div class="row">
+    <strong>匯出影片</strong>
+    <button id="exportBtn2" type="button">匯出本頁影片</button>
+    <p style="margin:0" id="exportNote">匯出目前這一頁，1:1 方形 1080×1080，依目前速度即時錄製。</p>
+  </div>
+  <div class="row">
+    <strong>操作</strong>
+    <p style="margin:0">電腦：滑鼠不動約 3 秒控制列自動隱藏，動一下就回來；空白鍵播放／暫停，方向鍵上一格／下一格。手機：點右上角小圓點展開工具列，點 ✕ 收回。</p>
+  </div>
+</aside>
+
+<div id="candidateSheet" role="dialog" aria-label="選擇要載入的圖片">
+  <div id="candidateCard">
+    <h2>找到這些圖片，勾選要載入的</h2>
+    <p id="candidateNote">已過濾小圖與 icon，順序照網頁出現順序。確認後載入播放。</p>
+    <div id="candidateList"></div>
+    <div id="candidateActions">
+      <button id="candAll" type="button">全選</button>
+      <button id="candNone" type="button">全不選</button>
+      <span class="spacer"></span>
+      <button id="candCancel" type="button">取消</button>
+      <button id="candLoad" type="button" class="primary">載入勾選圖片</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dropHint">放開以匯入漫畫</div>
+
+<script src="pdf.min.js"></script>
+<script src="jszip.min.js"></script>
+<script>
+"use strict";
+/* ============ 倒Z 核心順序（不可改錯） ============
+   每一列右 → 左；一列播完斜切回右邊，下一列再右 → 左。
+   2欄3列：右上1 → 左上2 → 右中3 → 左中4 → 右下5 → 左下6 */
+function reverseZSort(panels){
+  // panels: {x,y,w,h} 正規化座標。先依列分組（y 中心接近者同列），列由上而下，列內 x 由大到小（右→左）。
+  var sorted = panels.slice().sort(function(a,b){ return (a.y+a.h/2)-(b.y+b.h/2); });
+  var rowsArr = [];
+  sorted.forEach(function(p){
+    var cy = p.y + p.h/2, placed = false;
+    for (var i=0;i<rowsArr.length;i++){
+      var r = rowsArr[i];
+      if (Math.abs(cy - r.cy) < Math.max(p.h, r.h)*0.5){ r.items.push(p); r.cy=(r.cy*(r.items.length-1)+cy)/r.items.length; r.h=Math.max(r.h,p.h); placed=true; break; }
+    }
+    if(!placed) rowsArr.push({cy:cy,h:p.h,items:[p]});
+  });
+  rowsArr.sort(function(a,b){return a.cy-b.cy;});
+  var out=[];
+  rowsArr.forEach(function(r){
+    r.items.sort(function(a,b){ return (b.x+b.w/2)-(a.x+a.w/2); }); // 右 → 左
+    out = out.concat(r.items);
+  });
+  return out;
+}
+function fixedGridPanels(cols, rows){
+  var panels=[];
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++)
+    panels.push({x:c/cols, y:r/rows, w:1/cols, h:1/rows});
+  return reverseZSort(panels);
+}
+/* 自動偵測：投影法找白色格溝，先分列、列內分欄，結果交給 reverseZSort */
+function detectPanels(source, sw, sh){
+  var W=360, H=Math.max(60, Math.round(360*sh/sw));
+  var c=document.createElement("canvas"); c.width=W; c.height=H;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
+  ctx.drawImage(source,0,0,W,H);
+  var data;
+  try{ data=ctx.getImageData(0,0,W,H).data; }catch(e){ return null; }
+  var dark=new Uint8Array(W*H);
+  for(var i=0;i<W*H;i++){
+    var r=data[i*4],g=data[i*4+1],b=data[i*4+2];
+    dark[i]=((r*0.299+g*0.587+b*0.114)<175)?1:0;
+  }
+  function segments(ratio, n, minGap, minSeg){
+    var segs=[], start=-1, gap=0;
+    for(var i=0;i<n;i++){
+      var isGutter = ratio[i] < 0.004;
+      if(!isGutter){ if(start<0) start=i; gap=0; }
+      else if(start>=0){ gap++; if(gap>=minGap){ segs.push([start,i-gap+1]); start=-1; gap=0; } }
+    }
+    if(start>=0) segs.push([start,n]);
+    return segs.filter(function(s){ return s[1]-s[0]>=minSeg; });
+  }
+  var rowRatio=new Float32Array(H), colRatio=new Float32Array(W);
+  for(var y=0;y<H;y++){ var s=0; for(var x=0;x<W;x++) s+=dark[y*W+x]; rowRatio[y]=s/W; }
+  var rowSegs=segments(rowRatio,H,Math.max(3,H*0.012),H*0.05);
+  if(rowSegs.length<1||rowSegs.length>8) return null;
+  var panels=[];
+  for(var ri=0;ri<rowSegs.length;ri++){
+    var y0=rowSegs[ri][0], y1=rowSegs[ri][1];
+    colRatio.fill(0);
+    for(var yy=y0;yy<y1;yy++) for(var xx=0;xx<W;xx++) colRatio[xx]+=dark[yy*W+xx];
+    for(var k=0;k<W;k++) colRatio[k]/=Math.max(1,(y1-y0));
+    var colSegs=segments(colRatio,W,Math.max(3,W*0.012),W*0.07);
+    if(colSegs.length<1||colSegs.length>6) return null;
+    for(var ci=0;ci<colSegs.length;ci++){
+      panels.push({x:colSegs[ci][0]/W, y:y0/H, w:(colSegs[ci][1]-colSegs[ci][0])/W, h:(y1-y0)/H});
+    }
+  }
+  if(panels.length<2||panels.length>30) return null;
+  // 每格往外擴一點邊界，避免切到格線外內容
+  panels=panels.map(function(p){
+    var px=0.012, py=0.012;
+    var x=Math.max(0,p.x-px), y=Math.max(0,p.y-py);
+    return {x:x,y:y,w:Math.min(1-x,p.w+px*2),h:Math.min(1-y,p.h+py*2)};
+  });
+  return reverseZSort(panels);
+}
+
+/* ============ 狀態 ============ */
+var stage=document.getElementById("stage"), sctx=stage.getContext("2d");
+var state={
+  kind:"sample",        // sample | pdf | images
+  numPages:1, pageIndex:0,
+  pdfDoc:null, imageFiles:[],
+  cache:new Map(),      // pageIndex -> {source,w,h,panels}
+  panels:[], steps:[], stepIndex:0, stepT:0,
+  playing:true, speed:0.5,
+  mode:"auto", cols:2, rows:3,
+  exporting:false, dirty:true, loading:false
+};
+var toastTimer=null, hideTimer=null, uiHover=false, draggingProgress=false, lastMsgUntil=0;
+var isMobile=function(){ return window.matchMedia("(max-width:760px)").matches; };
+
+function toast(msg, ms){
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  lastMsgUntil=Date.now()+(ms||3200);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("show"); }, ms||3200);
+  pokeUI(true);
+}
+
+/* ============ 範例頁（編號證明倒Z） ============ */
+function makeSamplePage(){
+  var c=document.createElement("canvas"); c.width=1200; c.height=1600;
+  var x=c.getContext("2d");
+  x.fillStyle="#f8fafc"; x.fillRect(0,0,1200,1600);
+  var labels={ "1,0":"1","0,0":"2","1,1":"3","0,1":"4","1,2":"5","0,2":"6" };
+  var names={ "1":"右上","2":"左上","3":"右中","4":"左中","5":"右下","6":"左下" };
+  var hues=["#0e7490","#0369a1","#0f766e","#155e75","#164e63","#1e40af"];
+  for(var r=0;r<3;r++) for(var col=0;col<2;col++){
+    var px=40+col*575, py=40+r*515, pw=545, ph=485;
+    var n=labels[col+","+r];
+    x.fillStyle=hues[Number(n)-1]; x.fillRect(px,py,pw,ph);
+    x.strokeStyle="#0f172a"; x.lineWidth=10; x.strokeRect(px,py,pw,ph);
+    x.fillStyle="#ffffff"; x.textAlign="center";
+    x.font="900 240px system-ui,sans-serif";
+    x.fillText(n, px+pw/2, py+ph/2+40);
+    x.font="700 52px 'Noto Sans TC',sans-serif";
+    x.fillText(names[n], px+pw/2, py+ph-56);
+  }
+  x.fillStyle="#0f172a"; x.font="700 40px 'Noto Sans TC',sans-serif"; x.textAlign="center";
+  x.fillText("倒Z：右上1 → 左上2 → 斜切回右中3 → 左中4 → 右下5 → 左下6", 600, 1572);
+  return c;
+}
+
+/* ============ 頁面載入（PDF 解析度上限＋只快取相鄰頁） ============ */
+var MAX_RENDER_DIM=1800, MAX_RENDER_PIXELS=2600000;
+function evictCache(keepIndex){
+  state.cache.forEach(function(v,k){
+    if(Math.abs(k-keepIndex)>1){
+      if(v.source && v.source.tagName==="CANVAS"){ v.source.width=0; v.source.height=0; }
+      if(v.url) URL.revokeObjectURL(v.url);
+      state.cache.delete(k);
+    }
+  });
+}
+function computePanels(entry){
+  if(state.mode==="fixed") return fixedGridPanels(state.cols,state.rows);
+  var p=detectPanels(entry.source, entry.w, entry.h);
+  return p || fixedGridPanels(state.cols,state.rows);
+}
+async function loadPage(index){
+  if(state.cache.has(index)) return state.cache.get(index);
+  var entry=null;
+  if(state.kind==="sample"){
+    var c=makeSamplePage();
+    entry={source:c,w:c.width,h:c.height};
+    entry.panels=fixedGridPanels(2,3);
+  }else if(state.kind==="pdf"){
+    var page=await state.pdfDoc.getPage(index+1);
+    var vp1=page.getViewport({scale:1});
+    var scale=Math.min(MAX_RENDER_DIM/Math.max(vp1.width,vp1.height),
+                       Math.sqrt(MAX_RENDER_PIXELS/(vp1.width*vp1.height)), 3);
+    var vp=page.getViewport({scale:scale});
+    var canvas=document.createElement("canvas");
+    canvas.width=Math.floor(vp.width); canvas.height=Math.floor(vp.height);
+    var cx=canvas.getContext("2d");
+    cx.fillStyle="#ffffff"; cx.fillRect(0,0,canvas.width,canvas.height);
+    await page.render({canvasContext:cx, viewport:vp}).promise;
+    entry={source:canvas,w:canvas.width,h:canvas.height};
+    entry.panels=computePanels(entry);
+  }else if(state.kind==="images"){
+    var item=state.imageFiles[index];
+    var img=new Image();
+    if(typeof item==="string"){
+      // 網址圖片：先試 CORS 乾淨載入（可偵測格線/匯出），不行再一般載入只播放
+      img.referrerPolicy="no-referrer";
+      try{
+        img.crossOrigin="anonymous";
+        await new Promise(function(res,rej){ img.onload=res; img.onerror=rej; img.src=item; });
+      }catch(e){
+        img=new Image(); img.referrerPolicy="no-referrer";
+        await new Promise(function(res,rej){ img.onload=res; img.onerror=rej; img.src=item; });
+      }
+      entry={source:img,w:img.naturalWidth,h:img.naturalHeight};
+    }else{
+      var url=URL.createObjectURL(item);
+      await new Promise(function(res,rej){ img.onload=res; img.onerror=rej; img.src=url; });
+      entry={source:img,w:img.naturalWidth,h:img.naturalHeight,url:url};
+    }
+    entry.panels=computePanels(entry);
+  }
+  state.cache.set(index,entry);
+  evictCache(index);
+  return entry;
+}
+function preloadAdjacent(index){
+  [index+1,index-1].forEach(function(i){
+    if(i>=0&&i<state.numPages&&!state.cache.has(i))
+      loadPage(i).catch(function(){});
+  });
+}
+
+/* ============ 鏡頭與時間軸 ============ */
+function fitRect(entry, panel, aspect, contain){
+  // 回傳頁面像素座標的取景框 {cx,cy,vw}，vh=vw/aspect
+  var pw=entry.w, ph=entry.h, vw, cx, cy;
+  if(contain){
+    vw=Math.max(pw, ph*aspect); cx=pw/2; cy=ph/2;
+  }else{
+    var w=panel.w*pw, h=panel.h*ph;
+    vw=Math.max(w, h*aspect)*1.06;
+    vw=Math.min(vw, Math.max(pw, ph*aspect));
+    cx=(panel.x+panel.w/2)*pw; cy=(panel.y+panel.h/2)*ph;
+    var vh=vw/aspect;
+    if(vw<=pw) cx=Math.min(Math.max(cx,vw/2),pw-vw/2); else cx=pw/2;
+    if(vh<=ph) cy=Math.min(Math.max(cy,vh/2),ph-vh/2); else cy=ph/2;
+  }
+  return {cx:cx,cy:cy,vw:vw};
+}
+function buildSteps(entry, aspect){
+  var overview=fitRect(entry,null,aspect,true);
+  var steps=[{type:"hold",rect:overview,dur:1.7,panel:-1}];
+  var prev=overview;
+  entry.panels.forEach(function(p,i){
+    var target=fitRect(entry,p,aspect,false);
+    steps.push({type:"move",from:prev,to:target,dur:1.15,panel:i});
+    steps.push({type:"hold",rect:target,dur:1.5,panel:i});
+    prev=target;
+  });
+  steps.push({type:"move",from:prev,to:overview,dur:1.15,panel:-1});
+  steps.push({type:"hold",rect:overview,dur:0.9,panel:-1});
+  return steps;
+}
+function ease(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+function rectAt(step,t){
+  if(step.type==="hold") return step.rect;
+  var e=ease(Math.min(1,Math.max(0,t/step.dur)));
+  return {
+    cx:step.from.cx+(step.to.cx-step.from.cx)*e,
+    cy:step.from.cy+(step.to.cy-step.from.cy)*e,
+    vw:Math.exp(Math.log(step.from.vw)+(Math.log(step.to.vw)-Math.log(step.from.vw))*e)
+  };
+}
+function pageDuration(){ return state.steps.reduce(function(s,x){return s+x.dur;},0); }
+function pageElapsed(){
+  var s=0; for(var i=0;i<state.stepIndex;i++) s+=state.steps[i].dur;
+  return s+state.stepT;
+}
+function currentPanel(){
+  var st=state.steps[state.stepIndex];
+  return st?st.panel:-1;
+}
+
+function draw(ctx,W,H,entry,rect){
+  var aspect=W/H, vh=rect.vw/aspect;
+  ctx.fillStyle="#070b14"; ctx.fillRect(0,0,W,H);
+  var sx=rect.cx-rect.vw/2, sy=rect.cy-vh/2;
+  // 來源與目標交集，避免畫出頁面外
+  var ix0=Math.max(0,sx), iy0=Math.max(0,sy);
+  var ix1=Math.min(entry.w,sx+rect.vw), iy1=Math.min(entry.h,sy+vh);
+  if(ix1<=ix0||iy1<=iy0) return;
+  var dx=(ix0-sx)/rect.vw*W, dy=(iy0-sy)/vh*H;
+  var dw=(ix1-ix0)/rect.vw*W, dh=(iy1-iy0)/vh*H;
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+  ctx.drawImage(entry.source,ix0,iy0,ix1-ix0,iy1-iy0,dx,dy,dw,dh);
+}
+function drawStage(){
+  var entry=state.cache.get(state.pageIndex);
+  if(!entry||!state.steps.length) return;
+  var step=state.steps[Math.min(state.stepIndex,state.steps.length-1)];
+  var rect=rectAt(step,state.stepT);
+  draw(sctx,stage.width,stage.height,entry,rect);
+  updateProgressUI();
+}
+function resizeStage(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  stage.width=Math.round(window.innerWidth*dpr);
+  stage.height=Math.round(window.innerHeight*dpr);
+  // 舞台比例改變 → 重建取景（保留目前步驟進度比例）
+  var entry=state.cache.get(state.pageIndex);
+  if(entry){
+    var frac=pageDuration()?pageElapsed()/pageDuration():0;
+    state.steps=buildSteps(entry,stage.width/stage.height);
+    seekWithinPage(frac*pageDuration());
+  }
+  state.dirty=true;
+}
+function seekWithinPage(sec){
+  var remain=Math.max(0,sec);
+  for(var i=0;i<state.steps.length;i++){
+    if(remain<state.steps[i].dur){ state.stepIndex=i; state.stepT=remain; state.dirty=true; return; }
+    remain-=state.steps[i].dur;
+  }
+  state.stepIndex=state.steps.length-1;
+  state.stepT=state.steps[state.stepIndex].dur;
+  state.dirty=true;
+}
+async function gotoPage(index, atEnd){
+  if(state.loading) return;
+  index=Math.max(0,Math.min(state.numPages-1,index));
+  state.loading=true;
+  try{
+    var entry=await loadPage(index);
+    state.pageIndex=index;
+    state.steps=buildSteps(entry,stage.width/stage.height);
+    seekWithinPage(atEnd?pageDuration()-0.01:0);
+    document.getElementById("pageSelect").value=String(index);
+    updatePageInfo(); state.dirty=true;
+    preloadAdjacent(index);
+  }catch(e){
+    toast("這一頁載入失敗，請換一個檔案再試。");
+  }finally{ state.loading=false; }
+}
+function updatePageInfo(){
+  var el=document.getElementById("pageInfo");
+  el.textContent = state.kind==="sample" ? "範例頁（倒Z）" : ("第 "+(state.pageIndex+1)+" / "+state.numPages+" 頁");
+}
+function updateProgressUI(){
+  if(draggingProgress) return;
+  var frac=state.numPages? (state.pageIndex + (pageDuration()?pageElapsed()/pageDuration():0))/state.numPages : 0;
+  document.getElementById("progress").value=String(Math.round(frac*1000));
+}
+function refreshPageSelect(){
+  var sel=document.getElementById("pageSelect");
+  sel.innerHTML="";
+  for(var i=0;i<state.numPages;i++){
+    var o=document.createElement("option");
+    o.value=String(i); o.textContent=state.kind==="sample"?"範例":String(i+1);
+    sel.appendChild(o);
+  }
+  sel.value=String(state.pageIndex);
+}
+
+/* ============ 播放引擎 ============ */
+var lastTs=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt=Math.min(0.1,(ts-lastTs)/1000||0); lastTs=ts;
+  if(state.exporting) return;
+  if(state.playing&&state.steps.length&&!state.loading){
+    state.stepT+=dt*state.speed;
+    while(state.stepT>=state.steps[state.stepIndex].dur){
+      state.stepT-=state.steps[state.stepIndex].dur;
+      state.stepIndex++;
+      if(state.stepIndex>=state.steps.length){
+        state.stepIndex=state.steps.length-1;
+        state.stepT=state.steps[state.stepIndex].dur;
+        if(state.pageIndex<state.numPages-1){ gotoPage(state.pageIndex+1); }
+        else if(state.numPages>1){ gotoPage(0); }
+        else { state.stepIndex=0; state.stepT=0; }
+        break;
+      }
+    }
+    state.dirty=true;
+  }
+  if(state.dirty){ drawStage(); state.dirty=false; }
+}
+function setPlaying(p){
+  state.playing=p;
+  document.body.classList.toggle("paused",!p);
+  document.getElementById("playBtn").textContent=p?"⏸ 暫停":"▶ 播放";
+  state.dirty=true; pokeUI();
+}
+function jumpPanel(dir){
+  // 找目前格，跳到上一格／下一格的停留段
+  var cur=currentPanel();
+  var target=cur+dir;
+  var holds=[];
+  state.steps.forEach(function(s,i){ if(s.type==="hold"&&s.panel>=0) holds[s.panel]=i; });
+  if(target<0){
+    if(state.pageIndex>0){ gotoPage(state.pageIndex-1,true).then(function(){
+      var h=[]; state.steps.forEach(function(s,i){ if(s.type==="hold"&&s.panel>=0) h[s.panel]=i; });
+      state.stepIndex=h[h.length-1]; state.stepT=0; state.dirty=true;
+    }); }
+    else { state.stepIndex=0; state.stepT=0; state.dirty=true; }
+    return;
+  }
+  if(target>=holds.length){
+    if(state.pageIndex<state.numPages-1) gotoPage(state.pageIndex+1);
+    else { seekWithinPage(pageDuration()-0.01); }
+    return;
+  }
+  state.stepIndex=holds[target]; state.stepT=0; state.dirty=true;
+}
+
+/* ============ 匯入（檔案／ZIP／網址，全部本機處理） ============ */
+function afterImport(msg){
+  state.pageIndex=0; refreshPageSelect();
+  return gotoPage(0).then(function(){
+    setPlaying(true);
+    toast(msg);
+    document.body.classList.remove("drawer-open");
+    if(isMobile()){
+      setTimeout(function(){ document.body.classList.remove("toolbar-open"); },2500);
+    }
+  });
+}
+async function setPdfBuffer(buf){
+  if(typeof pdfjsLib==="undefined") throw new Error("pdf-engine");
+  if(state.pdfDoc){ try{ await state.pdfDoc.destroy(); }catch(e){} }
+  state.cache.clear();
+  state.pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+  state.kind="pdf"; state.numPages=state.pdfDoc.numPages; state.imageFiles=[];
+  await afterImport("已匯入 PDF，共 "+state.numPages+" 頁，本機播放中。");
+}
+async function setImages(items, msg){
+  state.cache.forEach(function(v){ if(v.url) URL.revokeObjectURL(v.url); });
+  state.cache.clear();
+  if(state.pdfDoc){ try{ await state.pdfDoc.destroy(); }catch(e){} state.pdfDoc=null; }
+  state.kind="images"; state.imageFiles=items; state.numPages=items.length;
+  await afterImport(msg||("已匯入 "+state.numPages+" 張圖片，本機播放中。"));
+}
+var IMAGE_EXT=/\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+async function importZipBlob(blob, name){
+  if(typeof JSZip==="undefined"){ toast("ZIP 解壓引擎載入失敗，請重新整理頁面再試。"); return; }
+  toast("正在本機解壓 "+(name||"ZIP")+"…",60000);
+  var zip=await JSZip.loadAsync(blob);
+  var names=Object.keys(zip.files).filter(function(n){
+    var f=zip.files[n];
+    return !f.dir && IMAGE_EXT.test(n) && n.indexOf("__MACOSX")<0 &&
+           !/(^|\/)\./.test(n);
+  }).sort(function(a,b){ return a.localeCompare(b,undefined,{numeric:true}); });
+  if(names.length){
+    var items=[];
+    for(var i=0;i<names.length;i++){
+      var b=await zip.files[names[i]].async("blob");
+      items.push(new File([b],names[i].split("/").pop(),{type:b.type||"image/jpeg"}));
+    }
+    await setImages(items,"已從 ZIP／CBZ 解出 "+items.length+" 張圖片（依檔名排序），本機播放中。");
+    return;
+  }
+  var pdfName=Object.keys(zip.files).filter(function(n){ return /\.pdf$/i.test(n)&&!zip.files[n].dir; })[0];
+  if(pdfName){
+    var pb=await zip.files[pdfName].async("arraybuffer");
+    await setPdfBuffer(pb);
+    return;
+  }
+  toast("這個 ZIP／CBZ 裡找不到圖片或 PDF，請確認檔案內容。",6000);
+}
+async function importFiles(files){
+  files=Array.prototype.slice.call(files||[]);
+  if(!files.length) return;
+  var zip=files.filter(function(f){ return /zip|cbz|comicbook/.test(f.type)||/\.(zip|cbz)$/i.test(f.name); })[0];
+  var pdf=files.filter(function(f){ return f.type==="application/pdf"||/\.pdf$/i.test(f.name); })[0];
+  var images=files.filter(function(f){ return /^image\//.test(f.type); });
+  try{
+    if(zip){ await importZipBlob(zip, zip.name); }
+    else if(pdf){
+      toast("正在讀取 PDF…",60000);
+      await setPdfBuffer(await pdf.arrayBuffer());
+    }else if(images.length){
+      images.sort(function(a,b){ return a.name.localeCompare(b.name,undefined,{numeric:true}); });
+      await setImages(images);
+    }else{
+      toast("這個檔案格式不支援，請選 PDF、圖片或 ZIP／CBZ。"); return;
+    }
+  }catch(e){
+    toast("匯入失敗：檔案可能損壞或受密碼保護，請換一個檔案再試。",6000);
+  }
+}
+document.getElementById("fileInput").addEventListener("change",function(e){
+  importFiles(e.target.files);
+  e.target.value="";
+});
+["dragenter","dragover"].forEach(function(ev){
+  window.addEventListener(ev,function(e){ e.preventDefault(); document.body.classList.add("dragging"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  window.addEventListener(ev,function(e){ e.preventDefault(); document.body.classList.remove("dragging"); });
+});
+window.addEventListener("drop",function(e){
+  if(e.dataTransfer&&e.dataTransfer.files.length) importFiles(e.dataTransfer.files);
+});
+
+/* ---- 貼網址匯入（瀏覽器端 fetch，無伺服器代理、不繞防護） ---- */
+function corsHelpMessage(url){
+  return "讀不到這個網址：對方網站不允許瀏覽器跨站讀取（CORS）或有防抓設定，本工具不會繞過它。替代做法：把 PDF／圖片／ZIP 下載到裝置後用「匯入」選檔，或貼直接的圖片／PDF 網址再試。";
+}
+function parseSrcset(srcset){
+  // 取最大寬度的一張
+  var best=null,bestW=-1;
+  srcset.split(",").forEach(function(part){
+    var bits=part.trim().split(/\s+/);
+    if(!bits[0]) return;
+    var w=0;
+    if(bits[1]&&/^\d+w$/.test(bits[1])) w=parseInt(bits[1],10);
+    else if(bits[1]&&/^\d+(\.\d+)?x$/.test(bits[1])) w=parseFloat(bits[1])*1000;
+    if(w>=bestW){ bestW=w; best=bits[0]; }
+  });
+  return best;
+}
+function extractPageImages(html, baseUrl){
+  var doc=new DOMParser().parseFromString(html,"text/html");
+  var seen={}, out=[];
+  function consider(raw, el){
+    if(!raw) return;
+    raw=raw.trim();
+    if(!raw||/^data:|^blob:|^javascript:/i.test(raw)) return;
+    var abs;
+    try{ abs=new URL(raw,baseUrl).href; }catch(e){ return; }
+    if(!/^https?:/i.test(abs)) return;
+    if(seen[abs]) return;
+    var low=abs.toLowerCase();
+    if(/\.svg(\?|#|$)/.test(low)) return;
+    if(/(favicon|sprite|icon|logo|avatar|emoji|badge|button|blank|spacer|pixel|tracking|loading|placeholder)/.test(low)) return;
+    if(el){
+      var w=parseInt(el.getAttribute("width")||"0",10), h=parseInt(el.getAttribute("height")||"0",10);
+      if((w>0&&w<200)||(h>0&&h<200)) return;
+    }
+    seen[abs]=1; out.push(abs);
+  }
+  doc.querySelectorAll("img").forEach(function(img){
+    consider(img.getAttribute("data-src")||img.getAttribute("data-original")||
+             img.getAttribute("data-lazy-src")||img.getAttribute("data-url")||
+             (img.getAttribute("srcset")?parseSrcset(img.getAttribute("srcset")):null)||
+             img.getAttribute("src"), img);
+  });
+  doc.querySelectorAll("source[srcset]").forEach(function(src){
+    consider(parseSrcset(src.getAttribute("srcset")), null);
+  });
+  var og=doc.querySelector('meta[property="og:image"]');
+  if(og&&out.length===0) consider(og.getAttribute("content"),null);
+  return out;
+}
+var candidateUrls=[];
+function showCandidates(urls){
+  candidateUrls=urls;
+  var list=document.getElementById("candidateList");
+  list.innerHTML="";
+  urls.forEach(function(u,i){
+    var label=document.createElement("label");
+    label.className="cand";
+    var img=document.createElement("img");
+    img.loading="lazy"; img.referrerPolicy="no-referrer"; img.src=u; img.alt="";
+    var chkRow=document.createElement("span"); chkRow.className="chk";
+    var chk=document.createElement("input");
+    chk.type="checkbox"; chk.checked=true; chk.dataset.index=String(i);
+    chkRow.appendChild(chk);
+    chkRow.appendChild(document.createTextNode("第 "+(i+1)+" 張"));
+    var name=document.createElement("span");
+    try{ name.textContent=decodeURIComponent(new URL(u).pathname.split("/").pop()||u); }
+    catch(e){ name.textContent=u; }
+    label.appendChild(img); label.appendChild(chkRow); label.appendChild(name);
+    list.appendChild(label);
+  });
+  document.getElementById("candidateNote").textContent=
+    "共找到 "+urls.length+" 張圖片（已過濾小圖與 icon，順序照網頁出現順序）。勾選要載入的，確認後播放。";
+  document.body.classList.add("candidates-open");
+}
+async function fetchAsFile(url){
+  var res=await fetch(url,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!res.ok) throw new Error("http-"+res.status);
+  var blob=await res.blob();
+  var name="image";
+  try{ name=decodeURIComponent(new URL(url).pathname.split("/").pop())||name; }catch(e){}
+  return new File([blob],name,{type:blob.type||"image/jpeg"});
+}
+async function loadCandidateSelection(){
+  var checks=document.querySelectorAll("#candidateList input[type=checkbox]:checked");
+  var urls=Array.prototype.map.call(checks,function(c){ return candidateUrls[Number(c.dataset.index)]; });
+  if(!urls.length){ toast("還沒有勾選任何圖片。"); return; }
+  document.body.classList.remove("candidates-open");
+  toast("正在載入 "+urls.length+" 張圖片…",60000);
+  var items=[], fallback=0;
+  for(var i=0;i<urls.length;i++){
+    try{ items.push(await fetchAsFile(urls[i])); }
+    catch(e){ items.push(urls[i]); fallback++; } // CORS 擋下載時改直接顯示
+  }
+  try{
+    await setImages(items,"已載入 "+items.length+" 張網頁圖片，本機播放中。"+
+      (fallback?"（其中 "+fallback+" 張只能顯示、無法匯出影片）":""));
+  }catch(e){
+    toast("圖片載入失敗：對方網站可能擋外連（防盜連）。請下載圖片或 ZIP 後用「匯入」選檔。",7000);
+  }
+}
+async function importFromUrls(text){
+  var lines=(text||"").split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);
+  if(!lines.length){ toast("先貼上網址，一行一個。"); return; }
+  var imageItems=[], directUrls=[], pageCandidates=[], errors=[];
+  toast("正在讀取網址…",60000);
+  for(var li=0;li<lines.length;li++){
+    var url=lines[li];
+    if(!/^https?:\/\//i.test(url)){ errors.push("不是 http／https 網址："+url); continue; }
+    var isImageUrl=IMAGE_EXT.test(new URL(url).pathname);
+    var isPdfUrl=/\.pdf$/i.test(new URL(url).pathname);
+    var isZipUrl=/\.(zip|cbz)$/i.test(new URL(url).pathname);
+    try{
+      var res=await fetch(url,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});
+      if(!res.ok) throw new Error("http-"+res.status);
+      var ct=(res.headers.get("content-type")||"").toLowerCase();
+      if(ct.indexOf("application/pdf")>=0||isPdfUrl){
+        await setPdfBuffer(await res.arrayBuffer());
+        return;
+      }
+      if(ct.indexOf("zip")>=0||isZipUrl){
+        await importZipBlob(await res.blob(), url.split("/").pop());
+        return;
+      }
+      if(ct.indexOf("image/")===0||isImageUrl){
+        var blob=await res.blob();
+        var name=decodeURIComponent(new URL(url).pathname.split("/").pop()||"image");
+        imageItems.push(new File([blob],name,{type:blob.type||"image/jpeg"})); directUrls.push(url);
+        continue;
+      }
+      // 一般網頁：解析圖片清單
+      var html=await res.text();
+      var found=extractPageImages(html,res.url||url);
+      if(found.length) pageCandidates=pageCandidates.concat(found);
+      else errors.push("這個網頁裡找不到可載入的圖片："+url);
+    }catch(e){
+      if(isImageUrl){
+        imageItems.push(url); directUrls.push(url); // 下載被 CORS 擋，改直接顯示
+      }else if(/^http-/.test(e.message||"")){
+        errors.push("網址回應錯誤（"+e.message.replace("http-","HTTP ")+"）："+url);
+      }else{
+        errors.push(corsHelpMessage(url));
+      }
+    }
+  }
+  if(pageCandidates.length){
+    // 去重保序
+    var seen={}, uniq=[];
+    pageCandidates.forEach(function(u){ if(!seen[u]){seen[u]=1;uniq.push(u);} });
+    if(directUrls.length) uniq=directUrls.concat(uniq.filter(function(u){return directUrls.indexOf(u)<0;}));
+    showCandidates(uniq);
+    if(errors.length) toast(errors[0],8000);
+    return;
+  }
+  if(imageItems.length){
+    try{ await setImages(imageItems,"已從網址載入 "+imageItems.length+" 張圖片，本機播放中。"); }
+    catch(e){ toast("圖片載入失敗：對方網站可能擋外連（防盜連）。請下載圖片或 ZIP 後用「匯入」選檔。",7000); return; }
+    if(errors.length) toast(errors[0],8000);
+    return;
+  }
+  toast(errors[0]||"讀不到這些網址，請確認網址正確，或下載檔案後匯入。",9000);
+}
+document.getElementById("urlImportBtn").addEventListener("click",function(){
+  importFromUrls(document.getElementById("urlInput").value);
+});
+document.getElementById("urlBtn").addEventListener("click",function(){
+  document.body.classList.add("drawer-open"); pokeUI();
+  setTimeout(function(){ document.getElementById("urlInput").focus(); },80);
+});
+document.getElementById("candAll").addEventListener("click",function(){
+  document.querySelectorAll("#candidateList input[type=checkbox]").forEach(function(c){c.checked=true;});
+});
+document.getElementById("candNone").addEventListener("click",function(){
+  document.querySelectorAll("#candidateList input[type=checkbox]").forEach(function(c){c.checked=false;});
+});
+document.getElementById("candCancel").addEventListener("click",function(){
+  document.body.classList.remove("candidates-open");
+});
+document.getElementById("candLoad").addEventListener("click",loadCandidateSelection);
+
+/* ============ 匯出 1:1 1080×1080 ============ */
+function pickExportFormat(){
+  if(typeof MediaRecorder==="undefined"||!document.createElement("canvas").captureStream) return null;
+  var candidates=[
+    {mime:"video/webm;codecs=vp9",ext:"webm",label:"WebM"},
+    {mime:"video/webm;codecs=vp8",ext:"webm",label:"WebM"},
+    {mime:"video/webm",ext:"webm",label:"WebM"},
+    {mime:"video/mp4;codecs=avc1",ext:"mp4",label:"MP4"},
+    {mime:"video/mp4",ext:"mp4",label:"MP4"}
+  ];
+  for(var i=0;i<candidates.length;i++)
+    if(MediaRecorder.isTypeSupported(candidates[i].mime)) return candidates[i];
+  return null;
+}
+function refreshExportButtons(){
+  var fmt=pickExportFormat();
+  var text=fmt?("匯出本頁影片（"+fmt.label+"）"):"匯出影片（此裝置不支援）";
+  document.getElementById("exportBtn").textContent=text;
+  document.getElementById("exportBtn2").textContent=text;
+  if(!fmt) document.getElementById("exportNote").textContent="此裝置瀏覽器不支援影片匯出（MediaRecorder），請改用電腦 Chrome／Edge 或較新的 Safari。";
+  return fmt;
+}
+var exportCancel=false;
+async function exportVideo(){
+  if(state.exporting){ exportCancel=true; return; }
+  var fmt=pickExportFormat();
+  if(!fmt){ toast("此裝置瀏覽器不支援影片匯出，請改用電腦 Chrome／Edge 或較新的 Safari。",5000); return; }
+  var entry=state.cache.get(state.pageIndex);
+  if(!entry){ toast("還沒有可匯出的頁面。"); return; }
+  state.exporting=true; exportCancel=false;
+  var wasPlaying=state.playing; setPlaying(false);
+  var btns=[document.getElementById("exportBtn"),document.getElementById("exportBtn2")];
+  btns.forEach(function(b){ b.textContent="取消匯出"; });
+  var canvas=document.createElement("canvas"); canvas.width=1080; canvas.height=1080;
+  var ctx=canvas.getContext("2d");
+  var steps=buildSteps(entry,1);
+  var total=steps.reduce(function(s,x){return s+x.dur;},0)/state.speed;
+  var stream;
+  try{ stream=canvas.captureStream(30); }
+  catch(e){
+    state.exporting=false; refreshExportButtons();
+    toast("這一頁圖片來自不允許跨站讀取的網站，只能播放、無法匯出影片。請下載圖片／ZIP 後匯入再匯出。",7000);
+    setPlaying(wasPlaying); return;
+  }
+  var rec=new MediaRecorder(stream,{mimeType:fmt.mime,videoBitsPerSecond:8000000});
+  var chunks=[];
+  rec.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+  var done=new Promise(function(res){ rec.onstop=res; });
+  rec.start(250);
+  toast("正在匯出 1:1 影片（"+fmt.label+"），約 "+Math.ceil(total)+" 秒，請勿關閉頁面。",Math.ceil(total*1000)+4000);
+  var start=performance.now();
+  await new Promise(function(resolve){
+    function frame(now){
+      if(exportCancel){ resolve(); return; }
+      var t=(now-start)/1000*state.speed, remain=t, drawn=false;
+      for(var i=0;i<steps.length;i++){
+        if(remain<steps[i].dur){ draw(ctx,1080,1080,entry,rectAt(steps[i],remain)); drawn=true; break; }
+        remain-=steps[i].dur;
+      }
+      if(!drawn){ draw(ctx,1080,1080,entry,rectAt(steps[steps.length-1],steps[steps.length-1].dur)); resolve(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+  rec.stop(); await done;
+  state.exporting=false;
+  refreshExportButtons();
+  if(exportCancel){ toast("已取消匯出。"); setPlaying(wasPlaying); return; }
+  var blob=new Blob(chunks,{type:fmt.mime.split(";")[0]});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="格漫成影-第"+(state.pageIndex+1)+"頁."+fmt.ext;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  toast("匯出完成：1:1 1080×1080 "+fmt.label+" 已開始下載。",5000);
+  setPlaying(wasPlaying);
+}
+
+/* ============ UI 行為：電腦自動隱藏／手機圓點 ============ */
+function scheduleHide(){
+  clearTimeout(hideTimer);
+  if(isMobile()) return;
+  var delay=state.playing?3000:3500;
+  var msgLeft=lastMsgUntil-Date.now();
+  if(msgLeft>0) delay=Math.max(delay,msgLeft+600);
+  hideTimer=setTimeout(function(){
+    if(uiHover||draggingProgress||document.body.classList.contains("drawer-open")||document.body.classList.contains("candidates-open")){
+      scheduleHide(); return;
+    }
+    document.body.classList.add("ui-hidden");
+  },delay);
+}
+function pokeUI(keep){
+  document.body.classList.remove("ui-hidden");
+  scheduleHide();
+}
+window.addEventListener("pointermove",function(e){
+  if(e.pointerType==="mouse") pokeUI();
+});
+window.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="mouse") pokeUI();
+});
+document.querySelectorAll(".bar,#drawer,#fullscreenBtn").forEach(function(el){
+  el.addEventListener("pointerenter",function(){ uiHover=true; pokeUI(); });
+  el.addEventListener("pointerleave",function(){ uiHover=false; scheduleHide(); });
+});
+stage.addEventListener("click",function(){
+  if(!isMobile()&&document.body.classList.contains("ui-hidden")){ pokeUI(); return; }
+  setPlaying(!state.playing);
+});
+document.getElementById("dotBtn").addEventListener("click",function(){
+  document.body.classList.add("toolbar-open"); // 展開後不自動收起
+});
+document.getElementById("closeToolbarBtn").addEventListener("click",function(){
+  document.body.classList.remove("toolbar-open");
+  document.body.classList.remove("drawer-open");
+});
+document.getElementById("settingsBtn").addEventListener("click",function(){
+  document.body.classList.add("drawer-open"); pokeUI();
+});
+document.getElementById("drawerClose").addEventListener("click",function(){
+  document.body.classList.remove("drawer-open"); scheduleHide();
+});
+document.getElementById("fullscreenBtn").addEventListener("click",function(){
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  else toast("此瀏覽器不支援全螢幕按鈕，可用瀏覽器選單或加入主畫面。");
+});
+document.addEventListener("fullscreenchange",function(){ setTimeout(resizeStage,60); });
+
+/* ============ 控制綁定 ============ */
+document.getElementById("playBtn").addEventListener("click",function(){ setPlaying(!state.playing); });
+document.getElementById("centerPlay").addEventListener("click",function(){ setPlaying(true); });
+document.getElementById("prevBtn").addEventListener("click",function(){ jumpPanel(-1); });
+document.getElementById("nextBtn").addEventListener("click",function(){ jumpPanel(1); });
+document.getElementById("pageSelect").addEventListener("change",function(e){ gotoPage(Number(e.target.value)); });
+document.getElementById("speed").addEventListener("input",function(e){
+  state.speed=Number(e.target.value);
+  document.getElementById("speedVal").textContent=state.speed.toFixed(2)+"x";
+});
+var progressEl=document.getElementById("progress");
+progressEl.addEventListener("pointerdown",function(){ draggingProgress=true; pokeUI(); });
+window.addEventListener("pointerup",function(){ if(draggingProgress){ draggingProgress=false; scheduleHide(); } });
+progressEl.addEventListener("input",async function(e){
+  var frac=Number(e.target.value)/1000;
+  var target=frac*state.numPages;
+  var page=Math.min(state.numPages-1,Math.floor(target));
+  var within=target-page;
+  if(page!==state.pageIndex) await gotoPage(page);
+  seekWithinPage(within*pageDuration());
+});
+document.getElementById("exportBtn").addEventListener("click",exportVideo);
+document.getElementById("exportBtn2").addEventListener("click",exportVideo);
+document.getElementById("applyGrid").addEventListener("click",async function(){
+  state.mode=document.querySelector("input[name=mode]:checked").value;
+  state.cols=Math.max(1,Math.min(6,Number(document.getElementById("cols").value)||2));
+  state.rows=Math.max(1,Math.min(8,Number(document.getElementById("rows").value)||3));
+  state.cache.forEach(function(entry){ entry.panels=computePanels(entry); });
+  var entry=state.cache.get(state.pageIndex);
+  if(entry){ state.steps=buildSteps(entry,stage.width/stage.height); seekWithinPage(0); }
+  toast("已套用切格："+(state.mode==="auto"?"自動偵測":("固定 "+state.cols+" 欄 × "+state.rows+" 列"))+"，共 "+(entry?entry.panels.length:0)+" 格。");
+});
+window.addEventListener("keydown",function(e){
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT"||e.target.tagName==="TEXTAREA") return;
+  if(e.code==="Space"){ e.preventDefault(); setPlaying(!state.playing); }
+  else if(e.key==="ArrowRight") jumpPanel(1);
+  else if(e.key==="ArrowLeft") jumpPanel(-1);
+  pokeUI();
+});
+window.addEventListener("resize",resizeStage);
+
+/* ============ 啟動：先播編號範例頁證明倒Z ============ */
+if(typeof pdfjsLib!=="undefined"){
+  pdfjsLib.GlobalWorkerOptions.workerSrc="pdf.worker.min.js";
+}
+refreshExportButtons();
+refreshPageSelect();
+resizeStage();
+gotoPage(0).then(function(){
+  setPlaying(true);
+  toast("範例頁播放中：右上1 → 左上2 → 斜切回右中3 → 左中4 → 右下5 → 左下6。匯入你的漫畫 PDF 或圖片即可。",5200);
+});
+requestAnimationFrame(loop);
+
+/* 測試掛鉤（供自動驗證倒Z順序與邏輯） */
+window.__comic={
+  reverseZSort:reverseZSort, fixedGridPanels:fixedGridPanels, detectPanels:detectPanels,
+  pickExportFormat:pickExportFormat, state:state, extractPageImages:extractPageImages, parseSrcset:parseSrcset, importFromUrls:importFromUrls, importFiles:importFiles,
+  sampleOrder:function(){
+    return fixedGridPanels(2,3).map(function(p){
+      var col=p.x>0.4?"右":"左";
+      var row=p.y<0.2?"上":(p.y<0.6?"中":"下");
+      return col+row;
+    });
+  }
+};
+</script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
