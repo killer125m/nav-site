@@ -169,7 +169,18 @@ body.candidates-open #candidateSheet{display:flex}
       <li>之後在漫畫頁或相簿按「分享」，選「格漫成影」。</li>
       <li>分享圖片、PDF、ZIP 進來會直接播放；分享網址進來會自動讀取，讀不到時會跳說明，改分享圖片或下載檔案匯入即可。</li>
     </ol>
-    <strong style="font-size:14px">電腦：書籤一鍵收集</strong>
+    <strong style="font-size:14px">電腦：擴充功能一鍵收集（Chrome／Edge，最方便）</strong>
+    <button id="extDownload" type="button" class="primary">下載「格漫成影收集」擴充功能</button>
+    <p style="margin:0">裝好後在漫畫頁按一下工具列圖示就播，不用拖書籤。這個擴充功能還沒上架 Chrome 商店（上架要付開發者註冊費並等審核），先用手動安裝，步驟如下，設定只要做一次：</p>
+    <ol>
+      <li>按上面按鈕下載 zip，解壓縮，得到「geman-collect」資料夾（不要刪掉它，刪了擴充功能就不能用）。</li>
+      <li>Chrome 網址列打 <code>chrome://extensions</code> 按 Enter（Edge 打 <code>edge://extensions</code>）。</li>
+      <li>打開右上角「開發人員模式」。</li>
+      <li>按「載入未封裝項目」，選剛解壓的「geman-collect」資料夾。</li>
+      <li>工具列出現「格漫成影收集」圖示就裝好了；沒看到就按拼圖圖示，把它釘選出來。</li>
+      <li>之後打開漫畫頁面，按工具列圖示，它會自己往下滑把圖載入完再收集，開格漫成影自動播放。</li>
+    </ol>
+    <strong style="font-size:14px">電腦：書籤一鍵收集（不想裝擴充功能用這個）</strong>
     <a id="bookmarkletLink" class="filelabel primary" href="#">格漫成影收集</a>
     <button id="bookmarkletCopy" type="button">複製書籤程式碼</button>
     <ol>
@@ -1004,6 +1015,31 @@ function setupBookmarklet(){
       var ok=false;try{ok=document.execCommand("copy");}catch(err){}
       ta.remove();
       toast(ok?"iPhone 捷徑程式碼已複製。打開「捷徑」App 照上面步驟貼上。":"複製失敗，請用 Safari 開這一頁再按一次。",7000);
+    }
+  });
+  var extBtn=document.getElementById("extDownload");
+  if(extBtn)extBtn.addEventListener("click",async function(){
+    try{
+      if(typeof JSZip==="undefined")throw new Error("no JSZip");
+      var files=["manifest.json","background.js","collect.js","README.txt"];
+      var zip=new JSZip();
+      var folder=zip.folder("geman-collect");
+      for(var i=0;i<files.length;i++){
+        var r=await fetch("extension/"+files[i]);
+        if(!r.ok)throw new Error(files[i]);
+        folder.file(files[i],await r.text());
+      }
+      var icon=await fetch("../../favicon-192.png");
+      if(icon.ok)folder.file("icon192.png",await icon.blob());
+      var blob=await zip.generateAsync({type:"blob"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="geman-collect-extension.zip";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      toast("擴充功能已下載。解壓縮後照上面步驟載入未封裝項目即可。",7000);
+    }catch(e){
+      toast("下載失敗，請重新整理頁面再按一次。",6000);
     }
   });
   return code;

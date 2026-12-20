@@ -1,0 +1,1 @@
+{"action":{"default_icon":{"192":"icon192.png"},"default_title":"格漫成影收集：收集這一頁漫畫圖並播放"},"background":{"service_worker":"background.js"},"description":"在漫畫頁按一下，自動捲動載入並收集已載入的大圖，開格漫成影播放。只處理你瀏覽器已載入的圖，不經伺服器。","icons":{"192":"icon192.png"},"manifest_version":3,"name":"格漫成影收集","permissions":["activeTab","scripting","clipboardWrite"],"version":"1.0.0"}
