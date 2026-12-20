@@ -65,6 +65,8 @@ body.drawer-open #drawer{transform:none;pointer-events:auto}
 body.dragging #dropHint{display:flex}
 #dotBtn{display:none}
 #closeToolbarBtn{display:none}
+#drawer ol{margin:0;padding-left:22px;color:#94a3b8;line-height:1.8;font-size:14px}
+#bookmarkletLink{text-decoration:none;cursor:grab}
 #urlInput{width:100%;min-height:88px;resize:vertical;font:inherit;color:#e2e8f0;background:#0a0e14;border:1px solid rgba(103,232,249,.35);border-radius:12px;padding:10px;line-height:1.6}
 #candidateSheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,14,.72)}
 body.candidates-open #candidateSheet{display:flex}
@@ -144,6 +146,26 @@ body.candidates-open #candidateSheet{display:flex}
     <textarea id="urlInput" placeholder="貼上網址，一行一個：&#10;圖片網址（可多行）&#10;PDF 網址&#10;一般網頁網址（會列出頁面圖片讓你勾選）" aria-label="貼上要匯入的網址，一行一個"></textarea>
     <button id="urlImportBtn" type="button" class="primary">讀取網址</button>
     <p style="margin:0">由你的瀏覽器直接讀取，不經伺服器代理。若對方網站擋跨站讀取（CORS）或防抓，會顯示說明，改下載 PDF／圖片／ZIP 後匯入即可。</p>
+  </div>
+  <div class="row">
+    <strong>書籤小工具（網址抓不到時用）</strong>
+    <p style="margin:0">有些漫畫站擋跨站讀取，貼網址會抓不到。改用這個書籤：在漫畫頁面先往下滑把圖載入好，再按書籤，它會收集這一頁已載入的大圖，直接開格漫成影播放。只處理你瀏覽器已經載入的圖，不經伺服器。</p>
+    <a id="bookmarkletLink" class="filelabel primary" href="#">格漫成影收集</a>
+    <button id="bookmarkletCopy" type="button">複製書籤程式碼</button>
+    <strong style="font-size:14px">電腦安裝</strong>
+    <ol>
+      <li>把上面「格漫成影收集」按鈕拖到瀏覽器書籤列放開。</li>
+      <li>打開漫畫頁面，往下滑把這一話的圖都載入。</li>
+      <li>按書籤列的「格漫成影收集」，就會開格漫成影自動播放。</li>
+    </ol>
+    <strong style="font-size:14px">手機安裝</strong>
+    <ol>
+      <li>先按「複製書籤程式碼」。</li>
+      <li>把這一頁加入書籤，名稱改成「格漫成影收集」。</li>
+      <li>編輯這個書籤，把網址整段刪掉，貼上剛複製的程式碼，存檔。</li>
+      <li>打開漫畫頁面把圖載入好，從書籤點「格漫成影收集」。</li>
+    </ol>
+    <p style="margin:0">圖片太多、網址太長時，書籤會自動把圖片網址複製起來並開啟格漫成影，你再貼到「貼網址」框按讀取即可。</p>
   </div>
   <div class="row">
     <strong>切格方式</strong>
@@ -837,6 +859,121 @@ document.getElementById("candCancel").addEventListener("click",function(){
 });
 document.getElementById("candLoad").addEventListener("click",loadCandidateSelection);
 
+/* ---- 書籤小工具（bookmarklet）：在漫畫頁收集已載入大圖，開格漫成影播放 ---- */
+function bookmarkletMain(){
+  function bestSrcset(ss){
+    var best=null,bestW=-1;
+    String(ss||"").split(",").forEach(function(part){
+      var bits=part.trim().split(/\s+/); if(!bits[0])return;
+      var w=0;
+      if(bits[1]&&/^\d+w$/.test(bits[1]))w=parseInt(bits[1],10);
+      else if(bits[1]&&/^\d+(\.\d+)?x$/.test(bits[1]))w=parseFloat(bits[1])*1000;
+      if(w>=bestW){bestW=w;best=bits[0];}
+    });
+    return best;
+  }
+  var seen={},urls=[];
+  function consider(raw,img){
+    if(!raw)return;
+    raw=String(raw).trim();
+    if(!raw||/^(data|blob|javascript):/i.test(raw))return;
+    var abs;
+    try{abs=new URL(raw,location.href).href;}catch(e){return;}
+    if(!/^https?:/i.test(abs)||seen[abs])return;
+    var low=abs.toLowerCase();
+    if(/\.svg(\?|#|$)/.test(low))return;
+    if(/(favicon|sprite|icon|logo|avatar|emoji|badge|button|blank|spacer|pixel|tracking|loading|placeholder)/.test(low))return;
+    if(img){
+      var nw=img.naturalWidth||0,nh=img.naturalHeight||0;
+      var dw=img.clientWidth||0,dh=img.clientHeight||0;
+      // 已載入且明顯是小圖/icon 的濾掉；未載入的 lazy 圖（natural 0）保留 data-src
+      if(nw>0&&nh>0&&(nw<250||nh<250))return;
+      if(nw===0&&dw>0&&dw<120&&dh>0&&dh<120)return;
+    }
+    seen[abs]=1;urls.push(abs);
+  }
+  Array.prototype.forEach.call(document.images||[],function(img){
+    consider(img.currentSrc||img.getAttribute("data-src")||img.getAttribute("data-original")||
+      img.getAttribute("data-lazy-src")||img.getAttribute("data-url")||
+      (img.getAttribute("srcset")?bestSrcset(img.getAttribute("srcset")):null)||
+      img.getAttribute("src"),img);
+    // currentSrc 是小圖時，data-src 可能才是大圖，一併考慮（去重保序）
+    consider(img.getAttribute("data-src")||img.getAttribute("data-original"),img);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("picture source[srcset]"),function(src){
+    consider(bestSrcset(src.getAttribute("srcset")),null);
+  });
+  if(!urls.length){
+    alert("這一頁還沒有載入好的大圖。請先往下滑把漫畫圖載入，再按一次「格漫成影收集」。");
+    return;
+  }
+  var payload=urls.join("\n");
+  var target="https://iiuume.com/tools/comic/#imgs="+encodeURIComponent(payload);
+  if(target.length<=30000){
+    window.open(target,"_blank");
+    return;
+  }
+  function done(){
+    alert("圖片太多（"+urls.length+" 張），網址放不下，已把圖片網址複製起來。開啟格漫成影後，貼到「貼網址」框再按「讀取網址」。");
+    window.open("https://iiuume.com/tools/comic/#paste=1","_blank");
+  }
+  function fallbackCopy(){
+    var ta=document.createElement("textarea");
+    ta.value=payload;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand("copy");}catch(e){}
+    ta.remove();done();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(payload).then(done,fallbackCopy);
+  }else fallbackCopy();
+}
+function setupBookmarklet(){
+  var link=document.getElementById("bookmarkletLink");
+  var code="javascript:("+bookmarkletMain.toString()+")();";
+  if(link)link.href=code;
+  var copyBtn=document.getElementById("bookmarkletCopy");
+  if(copyBtn)copyBtn.addEventListener("click",async function(){
+    try{
+      await navigator.clipboard.writeText(code);
+      toast("書籤程式碼已複製。照下面手機步驟，把它貼進書籤的網址欄。",6000);
+    }catch(e){
+      var ta=document.createElement("textarea");
+      ta.value=code;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.focus();ta.select();
+      var ok=false;try{ok=document.execCommand("copy");}catch(err){}
+      ta.remove();
+      toast(ok?"書籤程式碼已複製。照下面手機步驟貼進書籤網址欄。":"複製失敗，請改用電腦拖曳安裝，或長按「格漫成影收集」複製連結。",7000);
+    }
+  });
+  return code;
+}
+async function receiveBookmarkletImages(){
+  var hash=location.hash||"";
+  if(hash.indexOf("#paste=1")===0){
+    history.replaceState(null,"",location.pathname+location.search);
+    document.body.classList.add("drawer-open");pokeUI();
+    setTimeout(function(){document.getElementById("urlInput").focus();},80);
+    toast("圖片網址已複製，請貼到「貼網址」框，再按「讀取網址」。",8000);
+    return true;
+  }
+  if(hash.indexOf("#imgs=")!==0)return false;
+  var urls=[];
+  try{
+    urls=decodeURIComponent(hash.slice(6)).split(/\r?\n/).map(function(x){return x.trim();})
+      .filter(function(x){return /^https?:\/\//i.test(x);});
+  }catch(e){urls=[];}
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!urls.length){toast("書籤傳來的圖片網址讀不到，請回漫畫頁把圖載入後再按一次書籤。",7000);return true;}
+  try{
+    await setImages(urls,"已從書籤收集 "+urls.length+" 張漫畫圖，本機播放中。");
+  }catch(e){
+    toast("圖片載入失敗：對方網站可能擋外連（防盜連）。請下載圖片或 ZIP 後用「匯入」選檔。",8000);
+  }
+  return true;
+}
+
+
 /* ============ 匯出 1:1 1080×1080 ============ */
 function pickExportFormat(){
   if(typeof MediaRecorder==="undefined"||!document.createElement("canvas").captureStream) return null;
@@ -1014,17 +1151,20 @@ if(typeof pdfjsLib!=="undefined"){
 }
 refreshExportButtons();
 refreshPageSelect();
+setupBookmarklet();
 resizeStage();
-gotoPage(0).then(function(){
+gotoPage(0).then(async function(){
   setPlaying(true);
-  toast("範例頁播放中：右上1 → 左上2 → 斜切回右中3 → 左中4 → 右下5 → 左下6。匯入你的漫畫 PDF 或圖片即可。",5200);
+  var fromBookmarklet=await receiveBookmarkletImages();
+  if(!fromBookmarklet)
+    toast("範例頁播放中：右上1 → 左上2 → 斜切回右中3 → 左中4 → 右下5 → 左下6。匯入你的漫畫 PDF 或圖片即可。",5200);
 });
 requestAnimationFrame(loop);
 
 /* 測試掛鉤（供自動驗證倒Z順序與邏輯） */
 window.__comic={
   reverseZSort:reverseZSort, fixedGridPanels:fixedGridPanels, detectPanels:detectPanels,
-  pickExportFormat:pickExportFormat, state:state, extractPageImages:extractPageImages, parseSrcset:parseSrcset, importFromUrls:importFromUrls, importFiles:importFiles,
+  pickExportFormat:pickExportFormat, state:state, extractPageImages:extractPageImages, parseSrcset:parseSrcset, importFromUrls:importFromUrls, importFiles:importFiles, bookmarkletMain:bookmarkletMain, setupBookmarklet:setupBookmarklet, receiveBookmarkletImages:receiveBookmarkletImages,
   sampleOrder:function(){
     return fixedGridPanels(2,3).map(function(p){
       var col=p.x>0.4?"右":"左";
