@@ -694,6 +694,11 @@ img,video{height:auto}
 </style>
 <meta property="og:image" content="https://iiuume.com/og-image.png">
 <meta name="twitter:image" content="https://iiuume.com/og-image.png">
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="iiuume" />
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"><div id="wallpaper-img"></div></div><div id="wallpaper-shade" aria-hidden="true"></div>
@@ -1978,5 +1983,6 @@ globeLoop();
   });
 })();
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>
