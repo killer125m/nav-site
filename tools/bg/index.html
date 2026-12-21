@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 去背｜照片拖進來，背景不見了</title>
+<meta name="description" content="免費線上 AI 去背，免登入、免付費、無浮水印。照片只在你的瀏覽器處理，不上傳。去背後可換底色、證件照底色、貼圖白邊、加陰影，一鍵下載透明 PNG、上雲空間拿連結或用臨時信箱寄出。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 去背｜照片拖進來，背景不見了">
+<meta property="og:description" content="免登入免費去背，照片不上傳，透明 PNG 直接下載，還能換底色、做貼圖白邊、一鍵寄出。">
+<meta property="og:url" content="https://iiuume.com/tools/bg/">
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#070b14;--panel:#0d1626;--panel2:#101d33;--line:rgba(103,232,249,.22);--text:#e8f1fb;--muted:#a9bed4;--cyan:#22d3ee;--cyan2:#67e8f9;--ok:#34d399;--err:#fda4af;--warn:#fbbf24}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:radial-gradient(760px 420px at 85% -80px,rgba(34,211,238,.16),transparent 65%),linear-gradient(180deg,#0a1220,var(--bg) 420px);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 56px}
+.hero{position:relative;margin:8px 0;padding:40px 0 32px;border-bottom:1px solid rgba(148,197,255,.14)}
+.hero::before{content:"";position:absolute;inset:-28px -20px 0;background:radial-gradient(560px 300px at 82% 0%,rgba(34,211,238,.13),transparent 65%),radial-gradient(rgba(148,197,255,.13) 1px,transparent 1.4px);background-size:auto,22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);letter-spacing:.24em;font-size:12px;font-weight:700;margin:0}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.08;margin:16px 0 8px;font-weight:900}
+.hero h1 .ai{color:transparent;-webkit-text-stroke:2px var(--cyan2)}
+.slogan{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:clamp(20px,3.6vw,30px);font-weight:900;margin:0 0 16px}
+.slogan i{font-style:normal;color:var(--cyan);font-size:.72em}.slogan .hl{color:var(--cyan2)}
+.lede{color:#c7dcf2;max-width:34em;margin:0 0 24px;font-size:16.5px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;font-size:14.5px;color:var(--muted)}
+.badges span{display:inline-flex;align-items:center;gap:8px}.badges span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.badges b{color:var(--text)}
+.demo-stage{position:relative;min-height:330px}
+.demo-before{position:absolute;right:16%;top:8px;width:min(280px,72%);aspect-ratio:4/3.4;border-radius:14px;background:linear-gradient(160deg,#f6d365,#fda085 55%,#84fab0);box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(-3deg)}
+.demo-after{position:absolute;right:4%;top:86px;width:min(280px,72%);aspect-ratio:4/3.4;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(148,197,255,.25);transform:rotate(2.5deg);background:conic-gradient(#d7e3ef 25%,#f4f8fc 0 50%,#d7e3ef 0 75%,#f4f8fc 0);background-size:24px 24px;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-8px)}}
+.demo-subject{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:44%;aspect-ratio:1;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 34%,#ffd9b3 0 26%,transparent 27%),linear-gradient(180deg,#12314d,#12314d);clip-path:ellipse(48% 50% at 50% 50%)}
+.demo-after .demo-subject{filter:drop-shadow(0 0 0 #fff)}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:7px;background:rgba(13,22,38,.92);border:1px solid rgba(103,232,249,.35);color:var(--text);font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;box-shadow:0 12px 28px rgba(0,0,0,.45);animation:floaty 7s ease-in-out infinite;z-index:2}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.chip.c1{left:0;top:30px}.chip.c2{left:2%;bottom:40px;animation-delay:-3s}.chip.c3{right:0;bottom:2px;animation-delay:-1s}
+.feat{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0 8px}
+.feat div{border-top:1px solid rgba(148,197,255,.2);padding-top:16px}
+.feat b{display:flex;align-items:baseline;gap:10px;color:var(--text);font-size:16px;margin-bottom:6px}
+.feat b i{font-style:normal;color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:.1em}
+.feat p{margin:0;color:#b9cde2;font-size:14.5px;line-height:1.65}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.step{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:.18em}
+h2{font-size:22px;margin:0 0 6px}
+.note{color:var(--muted);font-size:14.5px}
+.drop{border:2px dashed rgba(103,232,249,.45);border-radius:16px;padding:34px 18px;text-align:center;background:rgba(34,211,238,.05);cursor:pointer}
+.drop.over{border-color:var(--cyan2);background:rgba(34,211,238,.14)}
+.drop b{font-size:19px;display:block}.drop span{color:var(--muted);font-size:14.5px}
+.btn{min-height:50px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(34,211,238,.07);color:var(--text);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--cyan2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#0891b2,#22d3ee);color:#04222e;border-color:transparent}
+.btn-small{min-height:44px;padding:8px 14px;font-size:14.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.mode{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.mode b{display:block;font-size:16px}.mode span{color:var(--muted);font-size:13.5px;line-height:1.55;display:block}
+.mode[aria-pressed="true"]{border-color:var(--cyan);background:rgba(34,211,238,.12);box-shadow:0 0 0 1px var(--cyan) inset}
+.status{font-size:14.5px;min-height:1.7em;margin:8px 0}.status.ok{color:var(--ok)}.status.err{color:var(--err)}.status.warn{color:var(--warn)}
+.progress{height:10px;border-radius:99px;background:rgba(148,197,255,.15);overflow:hidden;display:none;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0891b2,var(--cyan2));transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:14px 0}
+.item{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px;cursor:pointer;text-align:left;color:var(--text);font:inherit}
+.item.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.item .thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:conic-gradient(#26374d 25%,#16263f 0 50%,#26374d 0 75%,#16263f 0);background-size:20px 20px}
+.item img{max-width:100%;max-height:100%;object-fit:contain}
+.item .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}
+.item .st{font-size:12.5px;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.stage{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:16px;min-height:320px;padding:16px;background:conic-gradient(#26374d 25%,#16263f 0 50%,#26374d 0 75%,#16263f 0);background-size:24px 24px}
+.stage canvas{max-width:100%;max-height:70vh}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sw{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:inline-block}
+.sw[aria-pressed="true"]{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+label.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;font-weight:700}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--cyan)}
+input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:4px}
+input[type=text],input[type=email]{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;padding:10px 14px;width:100%}
+.exports{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.export{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel2)}
+.export h3{margin:0 0 6px;font-size:17px}.export p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.faq details{border-top:1px solid rgba(148,197,255,.16);padding:14px 0}
+.faq summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq p{color:#b9cde2;margin:6px 0}
+footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.back{position:fixed;top:14px;right:14px;z-index:5;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(13,22,38,.88);color:var(--text);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;backdrop-filter:blur(8px)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:24px}.demo-stage{min-height:300px;max-width:420px}.exports{grid-template-columns:1fr}}
+@media(max-width:760px){.wrap{padding:20px 16px 44px}.card{padding:18px 16px}.hero{padding:24px 0}.feat{grid-template-columns:1fr;gap:20px;margin-top:24px}.modes{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<a class="back" href="/">回導航站</a>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">IIUUME AI BACKGROUND REMOVER · 預覽</p>
+      <h1><span class="ai">AI</span> 去背</h1>
+      <p class="slogan">照片拖進來<i>→</i><span class="hl">背景不見了</span><i>→</i>直接寄出去</p>
+      <p class="lede">免安裝、免登入、免付費，透明 PNG 直接下載、無浮水印。照片只在你的瀏覽器裡處理，不上傳；只有你主動按下上傳或寄出，成品才會離開你的裝置。</p>
+      <div class="badges">
+        <span><b>免費</b> 免登入、不限次數</span>
+        <span><b>隱私</b> 本機處理，不上傳</span>
+        <span><b>手機可用</b> 中文白話介面</span>
+      </div>
+    </div>
+    <div class="demo-stage" aria-hidden="true">
+      <div class="demo-before"><div class="demo-subject"></div></div>
+      <div class="demo-after"><div class="demo-subject"></div></div>
+      <span class="chip c1">透明 PNG</span><span class="chip c2">貼圖白邊</span><span class="chip c3">一鍵寄出</span>
+    </div>
+  </div>
+  <div class="feat">
+    <div><b><i>01</i>自動去背</b><p>人像、商品、寵物都能去，三種模式自己選，批次多張排隊處理</p></div>
+    <div><b><i>02</i>去背後加工</b><p>換純色或漸層背景、證件照底色、LINE 貼圖白邊描邊、加陰影</p></div>
+    <div><b><i>03</i>改完寄出</b><p>直接下載、上雲空間拿分享連結，或用臨時信箱寄給對方</p></div>
+  </div>
+</header>
+
+<section class="card">
+  <span class="step">步驟 1 · 加入照片</span>
+  <h2>拖放照片進來，或貼上剪貼簿圖片</h2>
+  <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入照片">
+    <b>把 JPG、PNG、WebP 拖到這裡，或點一下選照片</b>
+    <span>可以一次選很多張批次去背。照片只在本機處理，不上傳。第一次去背會下載 AI 模型，之後有快取會快很多。</span>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <div class="toolbar">
+    <button class="btn btn-small" id="sampleBtn" type="button">載入範例照片試去背</button>
+    <button class="btn btn-small" id="clearBtn" type="button">清空全部</button>
+    <span class="note" id="countNote">目前 0 張</span>
+  </div>
+  <p class="status" id="addStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card">
+  <span class="step">步驟 2 · 選模式並去背</span>
+  <h2>三種模式，照照片類型選</h2>
+  <div class="modes" id="modes">
+    <button class="mode" type="button" data-mode="fast" aria-pressed="true"><b>快速通用</b><span>人像、商品、寵物都能去。首次下載模型約 4.4 MB，速度最快，邊緣普通。</span></button>
+    <button class="mode" type="button" data-mode="portrait" aria-pressed="false"><b>人像專用</b><span>頭髮邊緣比較細，適合人物與證件照。首次下載模型約 13 MB，只適合人像。</span></button>
+    <button class="mode" type="button" data-mode="hq" aria-pressed="false"><b>高品質通用</b><span>商品、寵物、複雜邊緣效果最好。首次下載模型約 43 MB，處理較久，手機請耐心等。</span></button>
+  </div>
+  <div class="toolbar">
+    <button class="btn btn-primary" id="runBtn" type="button">開始去背</button>
+    <button class="btn" id="zipBtn" type="button" disabled>全部打包下載 ZIP</button>
+  </div>
+  <div class="progress" id="progress"><i></i></div>
+  <p class="status" id="runStatus" role="status" aria-live="polite"></p>
+  <div class="empty" id="emptyState">還沒有照片，先在上面加入，或載入範例試試。</div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="card" id="editCard">
+  <span class="step">步驟 3 · 換背景與加工</span>
+  <h2>選一張去背好的照片加工</h2>
+  <div class="stage" id="stage"><span class="note" id="stageHint">去背完成後，點上方任一張照片，這裡會顯示成品預覽。</span><canvas id="preview" hidden></canvas></div>
+  <p class="note">背景選擇</p>
+  <div class="swatches" id="bgSwatches">
+    <button class="sw" type="button" data-bg="transparent" aria-pressed="true"><i style="background:conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0);background-size:8px 8px"></i>透明</button>
+    <button class="sw" type="button" data-bg="#ffffff" aria-pressed="false"><i style="background:#fff"></i>白底</button>
+    <button class="sw" type="button" data-bg="#438edb" aria-pressed="false"><i style="background:#438edb"></i>證件藍</button>
+    <button class="sw" type="button" data-bg="#d32f2f" aria-pressed="false"><i style="background:#d32f2f"></i>證件紅</button>
+    <button class="sw" type="button" data-bg="gradient-sunset" aria-pressed="false"><i style="background:linear-gradient(135deg,#f6d365,#fda085)"></i>暖陽漸層</button>
+    <button class="sw" type="button" data-bg="gradient-ocean" aria-pressed="false"><i style="background:linear-gradient(135deg,#43cea2,#185a9d)"></i>海洋漸層</button>
+    <button class="sw" type="button" data-bg="gradient-night" aria-pressed="false"><i style="background:linear-gradient(135deg,#232526,#414345)"></i>深灰漸層</button>
+    <button class="sw" type="button" data-bg="custom-image" aria-pressed="false"><i style="background:linear-gradient(135deg,#a8edea,#fed6e3)"></i>自備背景圖</button>
+  </div>
+  <input type="file" id="bgFile" accept="image/*" hidden>
+  <label class="ctl">自訂底色 <input type="color" id="bgColor" value="#22d3ee"> <span class="note">選色後自動套用</span></label>
+  <label class="ctl">貼圖白邊 <input type="range" id="outlineRange" min="0" max="30" value="0"> <span id="outlineVal">關閉</span></label>
+  <label class="ctl">陰影 <input type="range" id="shadowRange" min="0" max="40" value="0"> <span id="shadowVal">關閉</span></label>
+  <p class="note">白邊適合做 LINE 貼圖；證件照請選證件藍或證件紅，人物裁切請先在手機相簿裁好再進來。</p>
+</section>
+
+<section class="card">
+  <span class="step">步驟 4 · 拿走成品</span>
+  <h2>三個出口自己選</h2>
+  <div class="exports">
+    <div class="export">
+      <h3>直接下載</h3><p>下載目前選取照片的成品 PNG，原尺寸輸出。</p>
+      <button class="btn btn-primary" id="dlBtn" type="button">下載 PNG</button>
+      <p class="status" id="dlStatus" role="status"></p>
+    </div>
+    <div class="export">
+      <h3>上雲空間拿連結</h3><p>存到 share.iiuume.com，拿到分享連結傳給別人。連結 1 天後到期。</p>
+      <button class="btn" id="shareBtn" type="button">上傳拿連結</button>
+      <div id="tsBox"></div>
+      <p class="status" id="shareStatus" role="status"></p>
+      <div class="toolbar" id="shareLinkRow" hidden><input type="text" id="shareLink" readonly aria-label="分享連結"><button class="btn btn-small" id="copyBtn" type="button">複製連結</button></div>
+    </div>
+    <div class="export">
+      <h3>臨時信箱寄出</h3><p>開一個 60 分鐘臨時信箱，把成品 PNG 當附件寄出。附件上限 5 MB。</p>
+      <div class="toolbar"><button class="btn btn-small" id="mailboxBtn" type="button">開臨時信箱</button><span class="note" id="mailboxInfo"></span></div>
+      <input type="email" id="mailTo" placeholder="收件人信箱" aria-label="收件人信箱">
+      <div class="toolbar"><button class="btn" id="sendBtn" type="button">寄出成品</button></div>
+      <p class="status" id="mailStatus" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card faq">
+  <span class="step">常見問題</span>
+  <h2>用之前先知道</h2>
+  <details><summary>照片會上傳嗎</summary><p>去背全程在你的瀏覽器裡算，照片不上傳。只有你主動按「上傳拿連結」或「寄出成品」，成品才會離開你的裝置。第一次使用會下載 AI 模型到瀏覽器快取，之後不用重下。</p></details>
+  <details><summary>真的免費嗎，有浮水印嗎</summary><p>免費、免登入、不限次數，下載的 PNG 沒有浮水印，透明背景直接給。</p></details>
+  <details><summary>哪種模式效果最好</summary><p>一般照片先用快速通用；人物頭髮邊緣用人像專用；商品、寵物、邊緣複雜用高品質通用，但首次下載約 43 MB、處理較久。</p></details>
+  <details><summary>去背不乾淨怎麼辦</summary><p>換高品質通用模式再跑一次通常會好很多。主體和背景顏色太接近、透明玻璃、細網狀物體，本來就比較難，AI 可能切不準。</p></details>
+  <details><summary>支援哪些格式</summary><p>JPG、PNG、WebP 等瀏覽器能開的圖片都可以。iPhone 的 HEIC 在 Safari 通常能開，其他瀏覽器可能不行，請先轉 JPG。</p></details>
+  <details><summary>模型與授權</summary><p>快速通用用 U²-NetP、人像用 MODNet、高品質用 ormbg，三者皆為 Apache-2.0 授權；推論引擎 onnxruntime-web 為 MIT。模型檔由 Hugging Face 公開來源載入並快取在你的瀏覽器。</p></details>
+</section>
+
+<footer><span>© 2026 iiuume. All rights reserved.</span><span>AI Background Remover · Drag it in. Background gone. Send it out.</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var SHARE_API = "https://share.iiuume.com";
+var BLINK_API = "https://blink-api.dududu.kdns.fr";
+var TS_SITEKEY = "0x4AAAAAAGwMpI-EAGDyN8YK";
+var MODELS = {
+  fast: { label:"快速通用", url:"https://huggingface.co/BritishWerewolf/U-2-Netp/resolve/main/onnx/model.onnx", sizeMB:4.4, kind:"square", size:320, mean:[0.485,0.456,0.406], std:[0.229,0.224,0.225], norm:"minmax", providers:["webgpu","wasm"] },
+  portrait: { label:"人像專用", url:"https://huggingface.co/Xenova/modnet/resolve/main/onnx/model_fp16.onnx", sizeMB:13, kind:"aspect", size:512, mean:[0.5,0.5,0.5], std:[0.5,0.5,0.5], norm:"clip", providers:["wasm"] },
+  hq: { label:"高品質通用", url:"https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_quantized.onnx", sizeMB:43, kind:"square", size:1024, mean:[0,0,0], std:[1,1,1], norm:"clip", providers:["webgpu","wasm"] }
+};
+var items = [], seq = 0, currentId = null, mode = "fast", running = false;
+var bgChoice = "transparent", bgCustomImg = null;
+var sessions = {};
+function setStatus(id, msg, kind){ var el=$(id); el.textContent=msg||""; el.className="status"+(kind?" "+kind:""); }
+function fmtSize(n){ if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(1)+" KB"; return (n/1048576).toFixed(2)+" MB"; }
+function baseName(name){ return (name||"photo").replace(/\.[^.]+$/,"") || "photo"; }
+
+/* ---------- 加入照片 ---------- */
+function addFiles(files){
+  var imgs = Array.prototype.filter.call(files, function(f){ return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name); });
+  if(!imgs.length){ setStatus("addStatus","沒有可用的圖片，請選 JPG、PNG 或 WebP。","warn"); return; }
+  imgs.forEach(function(f){
+    var item = { id:++seq, file:f, name:f.name, url:URL.createObjectURL(f), status:"等待去背", cut:null, w:0, h:0 };
+    items.push(item);
+    var im = new Image();
+    im.onload = function(){ item.w=im.naturalWidth; item.h=im.naturalHeight; item.img=im; renderGrid(); };
+    im.onerror = function(){ item.status="這張圖瀏覽器打不開，請轉 JPG 再試"; renderGrid(); };
+    im.src = item.url;
+  });
+  setStatus("addStatus","已加入 "+imgs.length+" 張，選好模式按「開始去背」。","ok");
+  renderGrid();
+}
+$("dropZone").addEventListener("click", function(){ $("fileInput").click(); });
+$("dropZone").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("fileInput").click(); } });
+$("fileInput").addEventListener("change", function(){ addFiles(this.files); this.value=""; });
+["dragenter","dragover"].forEach(function(ev){ $("dropZone").addEventListener(ev, function(e){ e.preventDefault(); this.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ $("dropZone").addEventListener(ev, function(e){ e.preventDefault(); this.classList.remove("over"); }); });
+$("dropZone").addEventListener("drop", function(e){ addFiles(e.dataTransfer.files); });
+document.addEventListener("paste", function(e){
+  var files = [];
+  Array.prototype.forEach.call(e.clipboardData.items||[], function(it){ if(it.kind==="file") files.push(it.getAsFile()); });
+  if(files.length) addFiles(files);
+});
+$("sampleBtn").addEventListener("click", function(){
+  setStatus("addStatus","正在載入範例照片…");
+  fetch("https://picsum.photos/id/1025/900/700").then(function(r){ return r.blob(); }).then(function(b){
+    addFiles([new File([b],"範例-狗狗.jpg",{type:"image/jpeg"})]);
+  }).catch(function(){ setStatus("addStatus","範例載入失敗，請檢查網路，或直接拖自己的照片進來。","warn"); });
+});
+$("clearBtn").addEventListener("click", function(){
+  items.forEach(function(it){ URL.revokeObjectURL(it.url); });
+  items=[]; currentId=null; renderGrid(); drawPreview();
+  setStatus("addStatus","已清空。","ok");
+});
+function renderGrid(){
+  $("countNote").textContent = "目前 "+items.length+" 張";
+  $("emptyState").hidden = items.length>0;
+  var grid = $("grid"); grid.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button"); b.type="button"; b.className="item"+(it.id===currentId?" sel":"");
+    var th=document.createElement("div"); th.className="thumb";
+    var im=document.createElement("img"); im.src = it.cut ? it.cut.toDataURL("image/png") : it.url; im.alt="";
+    th.appendChild(im); b.appendChild(th);
+    var nm=document.createElement("div"); nm.className="nm"; nm.textContent=it.name; b.appendChild(nm);
+    var st=document.createElement("div"); st.className="st"; st.textContent=it.status; b.appendChild(st);
+    b.addEventListener("click", function(){ currentId=it.id; renderGrid(); drawPreview(); });
+    grid.appendChild(b);
+  });
+  $("zipBtn").disabled = !items.some(function(it){ return it.cut; });
+}
+function currentItem(){ return items.filter(function(it){ return it.id===currentId; })[0] || items.filter(function(it){ return it.cut; })[0] || null; }
+
+/* ---------- 模型載入 ---------- */
+function setProgress(frac, label){
+  var p=$("progress"); p.style.display = frac==null ? "none" : "block";
+  if(frac!=null) p.firstElementChild.style.width = Math.round(frac*100)+"%";
+  if(label) setStatus("runStatus", label);
+}
+function fetchModel(def){
+  var cacheName="iiuume-bg-models-v1";
+  function fromNetwork(){
+    return fetch(def.url).then(function(r){
+      if(!r.ok) throw new Error("model-http-"+r.status);
+      var total = Number(r.headers.get("Content-Length")) || def.sizeMB*1048576;
+      var reader = r.body.getReader(), chunks=[], got=0;
+      function pump(){
+        return reader.read().then(function(res){
+          if(res.done) return new Blob(chunks);
+          chunks.push(res.value); got += res.value.length;
+          setProgress(Math.min(1,got/total), "正在下載"+def.label+"模型… "+fmtSize(got)+" / 約 "+def.sizeMB+" MB（只下載一次，之後用快取）");
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(blob){
+      if(window.caches) caches.open(cacheName).then(function(c){ c.put(def.url, new Response(blob)); }).catch(function(){});
+      return blob.arrayBuffer();
+    });
+  }
+  if(window.caches){
+    return caches.open(cacheName).then(function(c){ return c.match(def.url); }).then(function(hit){
+      if(hit){ setProgress(1,"模型已從快取載入。"); return hit.arrayBuffer(); }
+      return fromNetwork();
+    }).catch(function(){ return fromNetwork(); });
+  }
+  return fromNetwork();
+}
+function getSession(key){
+  if(sessions[key]) return Promise.resolve(sessions[key]);
+  var def = MODELS[key];
+  if(!window.ort) return Promise.reject(new Error("ort-missing"));
+  ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+  ort.env.wasm.numThreads = 1;
+  return fetchModel(def).then(function(buf){
+    setProgress(null, "模型下載完成，正在啟動 AI…");
+    var providers = def.providers.slice();
+    function tryNext(){
+      var p = providers.shift();
+      if(!p) return Promise.reject(new Error("no-provider"));
+      return ort.InferenceSession.create(buf, { executionProviders:[p] }).then(function(s){
+        sessions[key]=s; return s;
+      }).catch(function(){ return tryNext(); });
+    }
+    return tryNext();
+  });
+}
+
+/* ---------- 去背 ---------- */
+function tensorFor(img, def){
+  var w,h;
+  if(def.kind==="aspect"){
+    var scale = def.size/Math.min(img.naturalWidth, img.naturalHeight);
+    w = Math.max(32, Math.round(img.naturalWidth*scale/32)*32);
+    h = Math.max(32, Math.round(img.naturalHeight*scale/32)*32);
+  } else { w=h=def.size; }
+  var c=document.createElement("canvas"); c.width=w; c.height=h;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(img,0,0,w,h);
+  var data=ctx.getImageData(0,0,w,h).data;
+  var arr=new Float32Array(3*w*h);
+  for(var i=0;i<w*h;i++){
+    for(var ch=0;ch<3;ch++){
+      arr[ch*w*h+i] = (data[i*4+ch]/255 - def.mean[ch]) / def.std[ch];
+    }
+  }
+  return { tensor:new ort.Tensor("float32", arr, [1,3,h,w]), w:w, h:h };
+}
+function maskCanvas(out, def, item){
+  var dims = out.dims, mw=dims[dims.length-1], mh=dims[dims.length-2];
+  var src = out.data, n=mw*mh, vals=new Float32Array(n), i, v;
+  var mn=Infinity, mx=-Infinity;
+  for(i=0;i<n;i++){ v=src[i]; if(v<mn)mn=v; if(v>mx)mx=v; }
+  for(i=0;i<n;i++){
+    v=src[i];
+    if(def.norm==="minmax") v=(v-mn)/Math.max(1e-6,mx-mn);
+    else v=Math.min(1,Math.max(0,v));
+    vals[i]=v;
+  }
+  var small=document.createElement("canvas"); small.width=mw; small.height=mh;
+  var sctx=small.getContext("2d");
+  var id=sctx.createImageData(mw,mh);
+  for(i=0;i<n;i++){ id.data[i*4+3]=Math.round(vals[i]*255); }
+  sctx.putImageData(id,0,0);
+  var mask=document.createElement("canvas"); mask.width=item.w; mask.height=item.h;
+  var mctx=mask.getContext("2d"); mctx.imageSmoothingEnabled=true;
+  mctx.drawImage(small,0,0,item.w,item.h);
+  return mask;
+}
+function removeBg(item, session, def){
+  var t=tensorFor(item.img, def);
+  var feeds={}; feeds[session.inputNames[0]]=t.tensor;
+  return session.run(feeds).then(function(res){
+    var out=res[session.outputNames[0]];
+    var cut=document.createElement("canvas"); cut.width=item.w; cut.height=item.h;
+    var ctx=cut.getContext("2d");
+    ctx.drawImage(item.img,0,0);
+    ctx.globalCompositeOperation="destination-in";
+    ctx.drawImage(maskCanvas(out,def,item),0,0);
+    item.cut=cut; item.status="去背完成（"+def.label+"）";
+  });
+}
+$("modes").addEventListener("click", function(e){
+  var b=e.target.closest(".mode"); if(!b) return;
+  mode=b.dataset.mode;
+  Array.prototype.forEach.call(this.children,function(el){ el.setAttribute("aria-pressed", el===b?"true":"false"); });
+});
+$("runBtn").addEventListener("click", function(){
+  if(running) return;
+  var todo=items.filter(function(it){ return it.img; });
+  if(!todo.length){ setStatus("runStatus","先加入照片再開始去背。","warn"); return; }
+  running=true; this.disabled=true;
+  var def=MODELS[mode];
+  getSession(mode).then(function(session){
+    var i=0;
+    function next(){
+      if(i>=todo.length){
+        running=false; $("runBtn").disabled=false; setProgress(null);
+        setStatus("runStatus","全部完成，共 "+todo.length+" 張。點照片可以換背景加工，再到步驟 4 拿走成品。","ok");
+        if(!currentId && todo[0]) currentId=todo[0].id;
+        renderGrid(); drawPreview(); return;
+      }
+      var item=todo[i];
+      item.status="去背中…"; renderGrid();
+      setProgress(i/todo.length, "正在去背第 "+(i+1)+" / "+todo.length+" 張（"+def.label+"，本機處理不上傳）…");
+      removeBg(item,session,def).then(function(){ i++; renderGrid(); next(); })
+      .catch(function(err){
+        item.status="這張失敗了，換個模式再試";
+        setStatus("runStatus","有一張處理失敗（"+item.name+"），其餘繼續。手機記憶體不足時，改用快速通用模式。","warn");
+        i++; renderGrid(); next();
+      });
+    }
+    next();
+  }).catch(function(err){
+    running=false; $("runBtn").disabled=false; setProgress(null);
+    setStatus("runStatus","模型載入失敗，可能是網路問題。請重新整理再試，或換快速通用模式（下載最小）。","err");
+  });
+});
+
+/* ---------- 加工與預覽 ---------- */
+function compose(item){
+  var w=item.w, h=item.h;
+  var outline=Number($("outlineRange").value), shadow=Number($("shadowRange").value);
+  var pad=Math.ceil(Math.max(outline,shadow)*2)+4;
+  var c=document.createElement("canvas"); c.width=w+pad*2; c.height=h+pad*2;
+  var ctx=c.getContext("2d");
+  if(bgChoice!=="transparent"){
+    if(bgChoice==="custom-image" && bgCustomImg){
+      var s=Math.max(c.width/bgCustomImg.naturalWidth, c.height/bgCustomImg.naturalHeight);
+      var bw=bgCustomImg.naturalWidth*s, bh=bgCustomImg.naturalHeight*s;
+      ctx.drawImage(bgCustomImg,(c.width-bw)/2,(c.height-bh)/2,bw,bh);
+    } else if(bgChoice.indexOf("gradient-")===0){
+      var stops={"gradient-sunset":["#f6d365","#fda085"],"gradient-ocean":["#43cea2","#185a9d"],"gradient-night":["#232526","#414345"]}[bgChoice];
+      var g=ctx.createLinearGradient(0,0,c.width,c.height);
+      g.addColorStop(0,stops[0]); g.addColorStop(1,stops[1]);
+      ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+    } else { ctx.fillStyle=bgChoice; ctx.fillRect(0,0,c.width,c.height); }
+  }
+  var silhouette=null;
+  if(outline>0){
+    silhouette=document.createElement("canvas"); silhouette.width=w; silhouette.height=h;
+    var sctx=silhouette.getContext("2d");
+    sctx.drawImage(item.cut,0,0);
+    sctx.globalCompositeOperation="source-in";
+    sctx.fillStyle="#ffffff"; sctx.fillRect(0,0,w,h);
+  }
+  ctx.save();
+  if(shadow>0){ ctx.shadowColor="rgba(0,0,0,.45)"; ctx.shadowBlur=shadow; ctx.shadowOffsetY=Math.round(shadow/3); }
+  if(silhouette){
+    var steps=24;
+    for(var i=0;i<steps;i++){
+      var a=i/steps*Math.PI*2;
+      ctx.drawImage(silhouette, pad+Math.cos(a)*outline, pad+Math.sin(a)*outline);
+    }
+    ctx.shadowColor="transparent";
+  }
+  ctx.drawImage(item.cut,pad,pad);
+  ctx.restore();
+  return c;
+}
+function drawPreview(){
+  var item=currentItem(), cv=$("preview");
+  if(!item || !item.cut){ cv.hidden=true; $("stageHint").hidden=false; return; }
+  var composed=compose(item);
+  cv.width=composed.width; cv.height=composed.height;
+  cv.getContext("2d").drawImage(composed,0,0);
+  cv.hidden=false; $("stageHint").hidden=true;
+}
+$("bgSwatches").addEventListener("click", function(e){
+  var b=e.target.closest(".sw"); if(!b) return;
+  if(b.dataset.bg==="custom-image"){ $("bgFile").click(); return; }
+  bgChoice=b.dataset.bg;
+  Array.prototype.forEach.call(this.children,function(el){ el.setAttribute("aria-pressed", el===b?"true":"false"); });
+  drawPreview();
+});
+$("bgFile").addEventListener("change", function(){
+  var f=this.files[0]; this.value=""; if(!f) return;
+  var im=new Image();
+  im.onload=function(){
+    bgCustomImg=im; bgChoice="custom-image";
+    Array.prototype.forEach.call($("bgSwatches").children,function(el){ el.setAttribute("aria-pressed", el.dataset.bg==="custom-image"?"true":"false"); });
+    drawPreview();
+  };
+  im.src=URL.createObjectURL(f);
+});
+$("bgColor").addEventListener("input", function(){
+  bgChoice=this.value;
+  Array.prototype.forEach.call($("bgSwatches").children,function(el){ el.setAttribute("aria-pressed","false"); });
+  drawPreview();
+});
+$("outlineRange").addEventListener("input", function(){ $("outlineVal").textContent = this.value==="0"?"關閉":this.value+" px"; drawPreview(); });
+$("shadowRange").addEventListener("input", function(){ $("shadowVal").textContent = this.value==="0"?"關閉":this.value+" px"; drawPreview(); });
+
+/* ---------- 出口 ---------- */
+function composeBlob(item){
+  return new Promise(function(resolve){
+    compose(item).toBlob(function(b){ resolve(b); },"image/png");
+  });
+}
+function needItem(statusId){
+  var item=currentItem();
+  if(!item || !item.cut){ setStatus(statusId,"先完成去背，並點選一張照片。","warn"); return null; }
+  return item;
+}
+$("dlBtn").addEventListener("click", function(){
+  var item=needItem("dlStatus"); if(!item) return;
+  composeBlob(item).then(function(blob){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=baseName(item.name)+"-去背.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+    setStatus("dlStatus","已下載 "+a.download+"（"+fmtSize(blob.size)+"）。","ok");
+  });
+});
+$("zipBtn").addEventListener("click", function(){
+  var done=items.filter(function(it){ return it.cut; });
+  if(!done.length) return;
+  var zip=new JSZip(), i=0;
+  setStatus("runStatus","正在打包 "+done.length+" 張…");
+  function next(){
+    if(i>=done.length){
+      zip.generateAsync({type:"blob"}).then(function(blob){
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob); a.download="去背成品.zip";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+        setStatus("runStatus","已打包下載 "+done.length+" 張（"+fmtSize(blob.size)+"）。","ok");
+      });
+      return;
+    }
+    var item=done[i];
+    composeBlob(item).then(function(blob){ zip.file(baseName(item.name)+"-去背.png", blob); i++; next(); });
+  }
+  next();
+});
+
+/* Turnstile（與 PDF 工作站共用 widget） */
+var tsWidget=null, tsWaiters=[];
+window.tsReady=function(){
+  if(!window.turnstile || tsWidget!==null) return;
+  tsWidget=turnstile.render("#tsBox",{
+    sitekey:TS_SITEKEY, theme:"dark", size:"compact", appearance:"interaction-only",
+    callback:function(token){ tsWaiters.splice(0).forEach(function(w){ w.resolve(token); }); },
+    "error-callback":function(){ tsWaiters.splice(0).forEach(function(w){ w.reject(new Error("ts-error")); }); }
+  });
+};
+function getTurnstileToken(){
+  return new Promise(function(resolve,reject){
+    if(["iiuume.com","www.iiuume.com","share.iiuume.com"].indexOf(location.hostname)<0){ reject(new Error("not-iiuume-origin")); return; }
+    var timer=setTimeout(function(){ reject(new Error("ts-timeout")); },20000);
+    tsWaiters.push({ resolve:function(t){ clearTimeout(timer); resolve(t); }, reject:function(e){ clearTimeout(timer); reject(e); } });
+    if(!window.turnstile){
+      var s=document.createElement("script");
+      s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit";
+      s.async=true; s.defer=true; document.head.appendChild(s);
+    } else if(tsWidget!==null){
+      turnstile.reset(tsWidget);
+    }
+  });
+}
+$("shareBtn").addEventListener("click", function(){
+  var item=needItem("shareStatus"); if(!item) return;
+  var btn=this; btn.disabled=true;
+  setStatus("shareStatus","正在產生 PNG 並上傳到雲空間…");
+  composeBlob(item).then(function(blob){
+    return getTurnstileToken().then(function(token){
+      return fetch(SHARE_API+"/upload?name="+encodeURIComponent(baseName(item.name)+"-去背.png"),{
+        method:"POST",
+        headers:{ "Content-Type":"image/png", "X-Turnstile-Token":token },
+        body:blob
+      });
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(data){
+        if(!r.ok) throw new Error(data.error || ("share-http-"+r.status));
+        var link=data.url||data.direct_url;
+        if(!link) throw new Error("share-no-link");
+        $("shareLink").value=link; $("shareLinkRow").hidden=false;
+        setStatus("shareStatus","上傳完成（"+fmtSize(blob.size)+"）。連結 1 天後到期，請盡快傳給對方。","ok");
+      });
+    });
+  }).catch(function(err){
+    if(err.message==="not-iiuume-origin") setStatus("shareStatus","要在 iiuume.com 網站上才能用（人機驗證只認這個網域）。先用下載，或從 iiuume.com 開啟再試。","warn");
+    else setStatus("shareStatus","上傳失敗，可能是人機驗證沒通過或網路問題。請重新整理再試，或先下載再到 share.iiuume.com 手動上傳。","warn");
+  }).then(function(){ btn.disabled=false; });
+});
+$("copyBtn").addEventListener("click", function(){
+  var input=$("shareLink"); input.select();
+  if(navigator.clipboard) navigator.clipboard.writeText(input.value);
+  setStatus("shareStatus","連結已複製。","ok");
+});
+
+/* blink 臨時信箱 */
+var mailbox=null, mailboxTimer=null;
+$("mailboxBtn").addEventListener("click", function(){
+  setStatus("mailStatus","正在開臨時信箱…");
+  fetch(BLINK_API+"/api/mailboxes",{ method:"POST", headers:{ "Content-Type":"application/json" }, body:"{}" })
+  .then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error||"建信箱失敗"); return d; }); })
+  .then(function(d){
+    if(!d.id||!d.token||!d.address) throw new Error("建信箱回應不完整");
+    mailbox=d;
+    function tick(){
+      var left=Math.max(0, Math.floor((d.expiresAt-Date.now())/1000));
+      $("mailboxInfo").textContent=d.address+"（剩 "+Math.floor(left/60)+" 分 "+(left%60)+" 秒）";
+      if(left<=0){ clearInterval(mailboxTimer); mailbox=null; $("mailboxInfo").textContent="信箱已到期，請重新開一個。"; }
+    }
+    tick(); clearInterval(mailboxTimer); mailboxTimer=setInterval(tick,1000);
+    setStatus("mailStatus","臨時信箱已開好，填收件人後按寄出。","ok");
+  }).catch(function(err){ setStatus("mailStatus","開信箱失敗："+err.message+"。請稍後再試，或先下載成品。","err"); });
+});
+$("sendBtn").addEventListener("click", function(){
+  var item=needItem("mailStatus"); if(!item) return;
+  if(!mailbox){ setStatus("mailStatus","先按「開臨時信箱」。","warn"); return; }
+  var to=$("mailTo").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){ setStatus("mailStatus","收件人信箱格式不對，請檢查。","warn"); return; }
+  var btn=this; btn.disabled=true;
+  composeBlob(item).then(function(blob){
+    if(blob.size>5*1048576) throw new Error("成品 "+fmtSize(blob.size)+" 超過附件上限 5 MB，請改用雲空間連結寄出。");
+    var fd=new FormData();
+    fd.set("mailboxId",mailbox.id); fd.set("token",mailbox.token);
+    fd.set("to",to); fd.set("subject","去背成品："+baseName(item.name));
+    fd.set("text","附件是去背好的 PNG，由 iiuume.com AI 去背產生。");
+    fd.append("attachments", blob, baseName(item.name)+"-去背.png");
+    setStatus("mailStatus","正在寄出…");
+    return fetch(BLINK_API+"/api/send",{ method:"POST", body:fd });
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok) throw new Error(d.error||"寄信失敗");
+      setStatus("mailStatus","已寄出到 "+to+"。臨時信箱還剩 "+(d.sendRemaining!=null?d.sendRemaining:"幾")+" 封可寄。","ok");
+    });
+  }).catch(function(err){ setStatus("mailStatus",err.message,"warn"); })
+  .then(function(){ btn.disabled=false; });
+});
+renderGrid();
+</script>
+</body>
+</html>
