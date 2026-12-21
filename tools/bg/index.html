@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://iiuume.com/tools/bg/">
 <title>AI 去背｜照片拖進來，背景不見了</title>
 <meta name="description" content="免費線上 AI 去背，免登入、免付費、無浮水印。照片只在你的瀏覽器處理，不上傳。去背後可換底色、證件照底色、貼圖白邊、加陰影，一鍵下載透明 PNG、上雲空間拿連結或用臨時信箱寄出。">
 <meta property="og:type" content="website">
@@ -92,6 +92,35 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 .back{position:fixed;top:14px;right:14px;z-index:5;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(13,22,38,.88);color:var(--text);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;backdrop-filter:blur(8px)}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:24px}.demo-stage{min-height:300px;max-width:420px}.exports{grid-template-columns:1fr}}
 @media(max-width:760px){.wrap{padding:20px 16px 44px}.card{padding:18px 16px}.hero{padding:24px 0}.feat{grid-template-columns:1fr;gap:20px;margin-top:24px}.modes{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.btn{flex:1 1 auto}}
+
+/* 20261222 質感升級：減字、Before/After 視覺敘事 */
+.hero{padding:52px 0 40px}
+.hero h1{font-size:clamp(52px,7.5vw,84px);letter-spacing:-.02em}
+.slogan{font-size:clamp(19px,3vw,26px)}
+.lede{font-size:16px;color:#b9cde2}
+.badges{letter-spacing:.06em;font-size:13px}
+.badges b{color:var(--cyan2);letter-spacing:.14em;font-size:12px}
+.demo-stage{min-height:372px}
+.demo-tag{position:absolute;left:12px;top:10px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:rgba(7,20,32,.72)}
+.demo-tag.dark{color:rgba(7,20,32,.55)}
+.demo-third{position:absolute;left:0;bottom:26px;width:118px;aspect-ratio:1;border-radius:18px;background:linear-gradient(150deg,#43cea2,#185a9d);box-shadow:0 24px 44px rgba(0,0,0,.5),0 0 0 1px rgba(148,197,255,.25);transform:rotate(-5deg);overflow:hidden;animation:floaty 7s ease-in-out infinite;animation-delay:-2s}
+.demo-third .demo-subject{width:62%}
+.chip.c2{left:34%;bottom:6px}
+.feat b{font-size:17px}.feat p{letter-spacing:.04em}
+.card{border-color:rgba(103,232,249,.16);box-shadow:0 18px 44px rgba(0,0,0,.28);padding:26px}
+.step{letter-spacing:.26em;font-size:12px}
+h2{font-size:24px;letter-spacing:-.01em;margin:4px 0 14px}
+.drop{padding:44px 18px;border-radius:18px}
+.drop b{font-size:21px}
+.drop b::before{content:"";display:block;width:40px;height:40px;margin:0 auto 14px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='m6 10 6-6 6 6'/%3E%3Cpath d='M4 20h16'/%3E%3C/svg%3E")}
+.mode b{font-size:17px}
+.faq{opacity:.92}
+.faq h2{font-size:19px}
+.faq summary{font-size:14.5px;min-height:40px}
+.faq p{font-size:13.5px;color:#93a9c2;line-height:1.65}
+.faq details{padding:10px 0}
+@media(max-width:860px){.demo-stage{min-height:336px}}
+@media(max-width:760px){.hero{padding:28px 0 32px}.card{padding:20px 16px}.demo-third{width:96px;bottom:20px}.chip.c2{left:auto;right:0;bottom:-4px}}
 </style>
 </head>
 <body>
@@ -100,35 +129,35 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 <header class="hero">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">IIUUME AI BACKGROUND REMOVER · 預覽</p>
+      <p class="eyebrow">IIUUME AI BACKGROUND REMOVER</p>
       <h1><span class="ai">AI</span> 去背</h1>
       <p class="slogan">照片拖進來<i>→</i><span class="hl">背景不見了</span><i>→</i>直接寄出去</p>
-      <p class="lede">免安裝、免登入、免付費，透明 PNG 直接下載、無浮水印。照片只在你的瀏覽器裡處理，不上傳；只有你主動按下上傳或寄出，成品才會離開你的裝置。</p>
+      <p class="lede">免登入、無浮水印。照片只在你的裝置處理，不上傳。</p>
       <div class="badges">
-        <span><b>免費</b> 免登入、不限次數</span>
-        <span><b>隱私</b> 本機處理，不上傳</span>
-        <span><b>手機可用</b> 中文白話介面</span>
+        <span><b>FREE</b> 免登入不限次</span>
+        <span><b>LOCAL</b> 本機處理</span>
+        <span><b>MOBILE</b> 手機可用</span>
       </div>
     </div>
     <div class="demo-stage" aria-hidden="true">
-      <div class="demo-before"><div class="demo-subject"></div></div>
-      <div class="demo-after"><div class="demo-subject"></div></div>
+      <div class="demo-before"><span class="demo-tag">BEFORE</span><div class="demo-subject"></div></div>
+      <div class="demo-after"><span class="demo-tag dark">AFTER</span><div class="demo-subject"></div></div><div class="demo-third"><div class="demo-subject"></div></div>
       <span class="chip c1">透明 PNG</span><span class="chip c2">貼圖白邊</span><span class="chip c3">一鍵寄出</span>
     </div>
   </div>
   <div class="feat">
-    <div><b><i>01</i>自動去背</b><p>人像、商品、寵物都能去，三種模式自己選，批次多張排隊處理</p></div>
-    <div><b><i>02</i>去背後加工</b><p>換純色或漸層背景、證件照底色、LINE 貼圖白邊描邊、加陰影</p></div>
-    <div><b><i>03</i>改完寄出</b><p>直接下載、上雲空間拿分享連結，或用臨時信箱寄給對方</p></div>
+    <div><b><i>01</i>去背</b><p>人像 · 商品 · 寵物 · 批次</p></div>
+    <div><b><i>02</i>加工</b><p>證件底色 · 貼圖白邊 · 漸層</p></div>
+    <div><b><i>03</i>寄出</b><p>下載 · 連結 · 信箱</p></div>
   </div>
 </header>
 
 <section class="card">
-  <span class="step">步驟 1 · 加入照片</span>
-  <h2>拖放照片進來，或貼上剪貼簿圖片</h2>
+  <span class="step">STEP 01</span>
+  <h2>加入照片</h2>
   <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入照片">
-    <b>把 JPG、PNG、WebP 拖到這裡，或點一下選照片</b>
-    <span>可以一次選很多張批次去背。照片只在本機處理，不上傳。第一次去背會下載 AI 模型，之後有快取會快很多。</span>
+    <b>拖進來，或點一下選照片</b>
+    <span>JPG · PNG · WebP · 可多張 · 不上傳</span>
   </div>
   <input type="file" id="fileInput" accept="image/*" multiple hidden>
   <div class="toolbar">
@@ -140,12 +169,12 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 </section>
 
 <section class="card">
-  <span class="step">步驟 2 · 選模式並去背</span>
-  <h2>三種模式，照照片類型選</h2>
+  <span class="step">STEP 02</span>
+  <h2>選模式，去背</h2>
   <div class="modes" id="modes">
-    <button class="mode" type="button" data-mode="fast" aria-pressed="true"><b>快速通用</b><span>人像、商品、寵物都能去。首次下載模型約 4.4 MB，速度最快，邊緣普通。</span></button>
-    <button class="mode" type="button" data-mode="portrait" aria-pressed="false"><b>人像專用</b><span>頭髮邊緣比較細，適合人物與證件照。首次下載模型約 13 MB，只適合人像。</span></button>
-    <button class="mode" type="button" data-mode="hq" aria-pressed="false"><b>高品質通用</b><span>商品、寵物、複雜邊緣效果最好。首次下載模型約 43 MB，處理較久，手機請耐心等。</span></button>
+    <button class="mode" type="button" data-mode="fast" aria-pressed="true"><b>快速通用</b><span>什麼都能去 · 模型 4.4 MB</span></button>
+    <button class="mode" type="button" data-mode="portrait" aria-pressed="false"><b>人像專用</b><span>髮絲邊緣細 · 模型 13 MB</span></button>
+    <button class="mode" type="button" data-mode="hq" aria-pressed="false"><b>高品質通用</b><span>邊緣最好 · 模型 43 MB · 較久</span></button>
   </div>
   <div class="toolbar">
     <button class="btn btn-primary" id="runBtn" type="button">開始去背</button>
@@ -153,15 +182,14 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
   </div>
   <div class="progress" id="progress"><i></i></div>
   <p class="status" id="runStatus" role="status" aria-live="polite"></p>
-  <div class="empty" id="emptyState">還沒有照片，先在上面加入，或載入範例試試。</div>
+  <div class="empty" id="emptyState">還沒有照片</div>
   <div class="grid" id="grid"></div>
 </section>
 
 <section class="card" id="editCard">
-  <span class="step">步驟 3 · 換背景與加工</span>
-  <h2>選一張去背好的照片加工</h2>
-  <div class="stage" id="stage"><span class="note" id="stageHint">去背完成後，點上方任一張照片，這裡會顯示成品預覽。</span><canvas id="preview" hidden></canvas></div>
-  <p class="note">背景選擇</p>
+  <span class="step">STEP 03</span>
+  <h2>換背景，加工</h2>
+  <div class="stage" id="stage"><span class="note" id="stageHint">點上方照片看成品</span><canvas id="preview" hidden></canvas></div>
   <div class="swatches" id="bgSwatches">
     <button class="sw" type="button" data-bg="transparent" aria-pressed="true"><i style="background:conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0);background-size:8px 8px"></i>透明</button>
     <button class="sw" type="button" data-bg="#ffffff" aria-pressed="false"><i style="background:#fff"></i>白底</button>
@@ -173,30 +201,29 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
     <button class="sw" type="button" data-bg="custom-image" aria-pressed="false"><i style="background:linear-gradient(135deg,#a8edea,#fed6e3)"></i>自備背景圖</button>
   </div>
   <input type="file" id="bgFile" accept="image/*" hidden>
-  <label class="ctl">自訂底色 <input type="color" id="bgColor" value="#22d3ee"> <span class="note">選色後自動套用</span></label>
+  <label class="ctl">自訂底色 <input type="color" id="bgColor" value="#22d3ee"></label>
   <label class="ctl">貼圖白邊 <input type="range" id="outlineRange" min="0" max="30" value="0"> <span id="outlineVal">關閉</span></label>
   <label class="ctl">陰影 <input type="range" id="shadowRange" min="0" max="40" value="0"> <span id="shadowVal">關閉</span></label>
-  <p class="note">白邊適合做 LINE 貼圖；證件照請選證件藍或證件紅，人物裁切請先在手機相簿裁好再進來。</p>
 </section>
 
 <section class="card">
-  <span class="step">步驟 4 · 拿走成品</span>
-  <h2>三個出口自己選</h2>
+  <span class="step">STEP 04</span>
+  <h2>拿走成品</h2>
   <div class="exports">
     <div class="export">
-      <h3>直接下載</h3><p>下載目前選取照片的成品 PNG，原尺寸輸出。</p>
+      <h3>直接下載</h3><p>原尺寸 PNG</p>
       <button class="btn btn-primary" id="dlBtn" type="button">下載 PNG</button>
       <p class="status" id="dlStatus" role="status"></p>
     </div>
     <div class="export">
-      <h3>上雲空間拿連結</h3><p>存到 share.iiuume.com，拿到分享連結傳給別人。連結 1 天後到期。</p>
+      <h3>上雲空間拿連結</h3><p>連結 1 天到期</p>
       <button class="btn" id="shareBtn" type="button">上傳拿連結</button>
       <div id="tsBox"></div>
       <p class="status" id="shareStatus" role="status"></p>
       <div class="toolbar" id="shareLinkRow" hidden><input type="text" id="shareLink" readonly aria-label="分享連結"><button class="btn btn-small" id="copyBtn" type="button">複製連結</button></div>
     </div>
     <div class="export">
-      <h3>臨時信箱寄出</h3><p>開一個 60 分鐘臨時信箱，把成品 PNG 當附件寄出。附件上限 5 MB。</p>
+      <h3>臨時信箱寄出</h3><p>附件上限 5 MB</p>
       <div class="toolbar"><button class="btn btn-small" id="mailboxBtn" type="button">開臨時信箱</button><span class="note" id="mailboxInfo"></span></div>
       <input type="email" id="mailTo" placeholder="收件人信箱" aria-label="收件人信箱">
       <div class="toolbar"><button class="btn" id="sendBtn" type="button">寄出成品</button></div>
@@ -206,14 +233,14 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 </section>
 
 <section class="card faq">
-  <span class="step">常見問題</span>
-  <h2>用之前先知道</h2>
-  <details><summary>照片會上傳嗎</summary><p>去背全程在你的瀏覽器裡算，照片不上傳。只有你主動按「上傳拿連結」或「寄出成品」，成品才會離開你的裝置。第一次使用會下載 AI 模型到瀏覽器快取，之後不用重下。</p></details>
-  <details><summary>真的免費嗎，有浮水印嗎</summary><p>免費、免登入、不限次數，下載的 PNG 沒有浮水印，透明背景直接給。</p></details>
-  <details><summary>哪種模式效果最好</summary><p>一般照片先用快速通用；人物頭髮邊緣用人像專用；商品、寵物、邊緣複雜用高品質通用，但首次下載約 43 MB、處理較久。</p></details>
-  <details><summary>去背不乾淨怎麼辦</summary><p>換高品質通用模式再跑一次通常會好很多。主體和背景顏色太接近、透明玻璃、細網狀物體，本來就比較難，AI 可能切不準。</p></details>
-  <details><summary>支援哪些格式</summary><p>JPG、PNG、WebP 等瀏覽器能開的圖片都可以。iPhone 的 HEIC 在 Safari 通常能開，其他瀏覽器可能不行，請先轉 JPG。</p></details>
-  <details><summary>模型與授權</summary><p>快速通用用 U²-NetP、人像用 MODNet、高品質用 ormbg，三者皆為 Apache-2.0 授權；推論引擎 onnxruntime-web 為 MIT。模型檔由 Hugging Face 公開來源載入並快取在你的瀏覽器。</p></details>
+  <span class="step">FAQ</span>
+  <h2>Good to know</h2>
+  <details><summary>Are my photos uploaded</summary><p>No. Removal runs in your browser; a file only leaves your device when you press upload or send. The AI model downloads once and stays cached.</p></details>
+  <details><summary>Is it free, any watermark</summary><p>Free, no sign-in, no limits. Transparent PNG, no watermark.</p></details>
+  <details><summary>Which mode should I pick</summary><p>Fast for everyday photos, Portrait for hair detail, High quality for products, pets and complex edges (43 MB first download, slower). If edges look rough, rerun with High quality.</p></details>
+  <details><summary>ID photos and stickers</summary><p>Pick ID blue or ID red in step 3 for an ID-photo background. Slide the white outline up for a LINE sticker border. Gradients, custom colors, your own background image and shadow are there too.</p></details>
+  <details><summary>Batch and mobile</summary><p>Drop many photos at once; they process in a queue and download as one ZIP. Works on phones, large photos just take longer.</p></details>
+  <details><summary>Formats and licenses</summary><p>JPG, PNG and WebP work; convert HEIC to JPG first. Models U²-NetP, MODNet and ormbg are Apache-2.0; onnxruntime-web is MIT.</p></details>
 </section>
 
 <footer><span>© 2026 iiuume. All rights reserved.</span><span>AI Background Remover · Drag it in. Background gone. Send it out.</span></footer>
