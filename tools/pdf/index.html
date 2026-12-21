@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- pdf-studio preview-fix 20261222c -->
+<!-- pdf-studio launch 20261222 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>PDF 工作站｜拖進來，改好，寄出去</title>
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://iiuume.com/tools/pdf/">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
@@ -194,6 +194,7 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 .saved-sign img{height:54px;display:block}
 .saved-sign button{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--err);font-weight:800;cursor:pointer}
 @media(max-width:760px){.form-grid,.exports{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.wrap{padding:20px 16px 44px}.card{padding:18px 16px}.btn{flex:1 1 auto}.tool{flex:1 1 30%}.tool-settings input[type=text]{width:100%}}
+.faq details{border-top:1px solid rgba(148,197,255,.14);padding:10px 0}.faq summary{cursor:pointer;font-weight:700;color:#c7dcf2}.faq p{color:var(--muted);margin:6px 0 2px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -202,14 +203,14 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
   <header class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">IIUUME PDF STUDIO · 預覽</p>
+        <p class="eyebrow">IIUUME PDF STUDIO</p>
         <h1><span class="pdf">PDF</span> 工作站</h1>
         <p class="slogan">拖進來<i>→</i><span class="hl">改好</span><i>→</i>寄出去</p>
-        <p class="lede">免安裝、免登入、免付費的線上 PDF 編輯器。檔案只在你的瀏覽器裡處理，不上傳；只有你主動按下上傳或寄出，檔案才會離開你的裝置。</p>
+        <p class="lede">本機處理，不上傳 · 免安裝免登入</p>
         <div class="badges">
-          <span><b>免費</b> 免安裝、免登入</span>
-          <span><b>隱私</b> 本機處理，不上傳</span>
-          <span><b>手機可用</b> 中文白話介面</span>
+          <span><b>免費</b></span>
+          <span><b>不上傳</b></span>
+          <span><b>手機可用</b></span>
         </div>
       </div>
       <div class="doc-stage" aria-hidden="true">
@@ -231,31 +232,31 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
       </div>
     </div>
     <div class="feat">
-      <div><b><i>01</i>編輯內容</b><p>點任一頁放大編輯：加文字、遮住舊字重打、畫筆與螢光筆標註、手寫簽名、蓋章</p></div>
-      <div><b><i>02</i>整理頁面</b><p>多份 PDF 合併、分割另存、拖曳排序、刪頁、旋轉、加浮水印與頁碼、壓縮、轉圖片</p></div>
-      <div><b><i>03</i>改完寄出</b><p>直接下載、上雲空間拿分享連結，或用臨時信箱寄給對方，也能收附件進來改</p></div>
+      <div><b><i>01</i>EDIT · 編輯</b><p>點字改原文 · 簽名 · 蓋章 · 標註</p></div>
+      <div><b><i>02</i>ORGANIZE · 整理</b><p>合併 · 分割 · 排序 · 壓縮 · 轉圖</p></div>
+      <div><b><i>03</i>SEND · 寄出</b><p>下載 · 雲連結 · 臨時信箱</p></div>
     </div>
   </header>
 
   <section class="card">
-    <span class="step">步驟 1 · 加入檔案</span>
+    <span class="step">STEP 01 · 加入檔案</span>
     <h2>拖放 PDF 或圖片進來</h2>
     <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入 PDF 或圖片">
       <b>把 PDF、JPG、PNG 拖到這裡，或點一下選檔案</b>
-      <span>可以一次選很多個；每張圖片會變成一頁。有密碼保護的 PDF 目前無法開啟。</span>
+      <span>可多選 · 圖片變一頁 · 加密 PDF 無法開啟</span>
     </div>
     <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
     <div class="toolbar">
       <button class="btn" id="sampleBtn" type="button">載入範例請款單試改</button>
-      <span class="note" style="align-self:center">不用找檔案，點一下就能試「點字編輯」改名字和金額。</span>
+      <span class="note" style="align-self:center">試點字編輯</span>
     </div>
     <p class="status" id="addStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="card">
-    <span class="step">步驟 2 · 整理與編輯頁面</span>
-    <h2>排序、刪除、旋轉、勾選，點縮圖進大圖編輯</h2>
-    <p class="note">電腦可直接拖曳縮圖換順序；手機用每頁的「左移／右移」。點縮圖或「編輯這一頁」進入大圖模式，選「點字編輯」點文字框就能改原文，也可以加文字、遮蓋重打、畫筆與螢光筆標註、手寫簽名、蓋章。勾選了任何一頁時，匯出就只包含勾選的頁；一頁都沒勾選時，匯出全部頁。</p>
+    <span class="step">STEP 02 · 整理與編輯</span>
+    <h2>點縮圖進大圖編輯</h2>
+    <p class="note">拖曳排序 · 勾選才匯出勾選頁</p>
     <div class="toolbar">
       <button class="btn btn-small" id="checkAllBtn" type="button">全部勾選</button>
       <button class="btn btn-small" id="uncheckAllBtn" type="button">取消勾選</button>
@@ -267,16 +268,16 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
   </section>
 
   <section class="card">
-    <span class="step">步驟 3 · 匯出設定</span>
+    <span class="step">STEP 03 · 匯出設定</span>
     <h2>點字編輯的匯出模式</h2>
     <div class="mode-grid" role="radiogroup" aria-label="點字編輯匯出模式">
       <label class="mode-box">
         <b><input type="radio" name="exportMode" value="local" checked> 本機快速模式（預設）</b>
-        <span>全在你的瀏覽器處理，免上傳、立刻好。做法是智慧疊字：用背景色蓋住舊字、同字級同顏色寫新字。老實說：原文還在底下，把文字複製出來會看到舊字，適合簡單修改和試手感。</span>
+        <span>免上傳 · 智慧疊字。原文仍在底下，複製會看到舊字</span>
       </label>
       <label class="mode-box">
         <b><input type="radio" name="exportMode" value="deep"> 深度真編輯模式</b>
-        <span>把 PDF 和編輯清單送到我們的伺服器引擎，真正移除原文文字再寫入新字，複製貼上不會露餡。檔案只在處理當下使用，處理完立即刪除、不保留。上限 20 MB、100 頁。</span>
+        <span>伺服器真移除原文 · 處理完即刪 · 上限 20 MB / 100 頁</span>
       </label>
     </div>
     <p class="note" id="exportModeNote"></p>
@@ -285,28 +286,28 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
     <div class="form-grid">
       <label class="field">輸出檔名
         <input type="text" id="outName" value="合併完成.pdf">
-        <small>不用自己加 .pdf，沒寫會自動補上。</small>
+        <small>.pdf 自動補</small>
       </label>
       <label class="field">浮水印文字（支援中文）
         <input type="text" id="watermarkText" value="僅供參考" maxlength="40">
-        <small>斜放在每頁中央、半透明，不會擋住閱讀。</small>
+        <small>每頁中央半透明</small>
       </label>
       <label class="switchrow"><input type="checkbox" id="watermarkOn"> 加上浮水印</label>
       <label class="switchrow"><input type="checkbox" id="pageNumOn" checked> 加上頁碼（每頁底部置中）</label>
     </div>
     <h2 style="margin-top:24px">分割、壓縮、轉圖片</h2>
-    <p class="note">分割：輸入要另存的頁範圍（例如 1-3,5），或先勾選頁面再按分割，只會把那些頁存成一份新 PDF，原檔案不會被改動。壓縮：把每頁變成圖片重組，檔案變小，但文字會變成圖片、不能選取複製，寄出前請先想清楚。轉圖片：把每一頁轉成 PNG 打包下載。</p>
+    <p class="note">壓縮後文字變圖片，不能選取複製</p>
     <div class="form-grid">
       <label class="field">分割頁範圍
         <input type="text" id="splitRange" placeholder="例如 1-3,5（留空就用勾選的頁）">
-        <small>用上面的順序編號，不是原檔案頁碼。</small>
+        <small>依上方順序編號</small>
       </label>
       <label class="field">壓縮品質
         <select id="compressQuality" style="min-height:50px;border-radius:12px;background:rgba(4,12,24,.72);color:#fff;border:1px solid var(--line);font:inherit;padding:10px 14px">
-          <option value="clear">清晰（畫質優先，檔案較大）</option>
-          <option value="small">小檔案（體積優先，畫質較糊）</option>
+          <option value="clear">清晰</option>
+          <option value="small">小檔案</option>
         </select>
-        <small>掃描檔、照片多的 PDF 壓縮效果最明顯；純文字 PDF 可能變大。</small>
+        <small>純文字 PDF 可能變大</small>
       </label>
     </div>
     <div class="toolbar">
@@ -318,18 +319,18 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
   </section>
 
   <section class="card">
-    <span class="step">步驟 4 · 一條龍出口</span>
-    <h2>選一種方式把成品送出去</h2>
+    <span class="step">STEP 04 · 寄出</span>
+    <h2>三個出口自己選</h2>
     <div class="exports">
       <div class="export-box">
         <h3>① 下載到裝置</h3>
-        <p>直接把合併好的 PDF 存到你的電腦或手機，不經過任何伺服器。</p>
+        <p>存到裝置，不經伺服器</p>
         <button class="btn btn-primary" id="downloadBtn" type="button">下載 PDF</button>
         <p class="status" id="downloadStatus" role="status" aria-live="polite"></p>
       </div>
       <div class="export-box">
         <h3>② 上傳到雲空間拿連結</h3>
-        <p>存到 share.iiuume.com，拿到分享連結傳給別人。單檔上限 2 GB，連結 1 天後到期。</p>
+        <p>share.iiuume.com · 上限 2 GB · 連結 1 天</p>
         <button class="btn" id="shareBtn" type="button">上傳並取得分享連結</button>
         <div class="linkrow" id="shareLinkRow" hidden>
           <input type="text" id="shareLink" readonly aria-label="分享連結">
@@ -339,7 +340,7 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
       </div>
       <div class="export-box">
         <h3>③ 用臨時信箱寄出</h3>
-        <p>不用註冊的臨時信箱，60 分鐘有效。附件限 PDF，合計不可超過 5 MB；超過請改用左邊的雲空間連結。</p>
+        <p>60 分鐘 · 附件上限 5 MB</p>
         <button class="btn" id="mailboxBtn" type="button">建立臨時信箱</button>
         <div id="mailboxInfo" hidden>
           <div class="mail-addr mono" id="mailboxAddr"></div>
@@ -355,7 +356,7 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 
     <div id="inboxArea" hidden>
       <h2 style="margin-top:22px">臨時收件匣</h2>
-      <p class="note">把上面的信箱地址給別人，請對方把 PDF 寄過來；收到後點「匯入編輯區」，附件就會變成上面的頁面。每 8 秒自動更新一次。</p>
+      <p class="note">附件點「匯入編輯區」變頁面 · 每 8 秒更新</p>
       <div id="inboxList"><div class="empty">還沒有收到信。</div></div>
       <h2 style="margin-top:22px">把編輯好的 PDF 寄出去</h2>
       <div class="form-grid">
@@ -376,16 +377,13 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
     </div>
   </section>
 
-  <section class="card">
-    <h2>常見問題</h2>
-    <p><b>檔案會被上傳嗎？</b><br><span class="note">合併、排序、旋轉、浮水印都在你的瀏覽器裡完成，不上傳。只有你按下上傳雲空間或寄信，成品才會送出去。</span></p>
-    <p><b>雲空間連結能放多久？</b><br><span class="note">1 天。到期後連結失效，檔案也會被刪除，重要檔案請自己另存一份。</span></p>
-    <p><b>臨時信箱為什麼只能寄 5 MB？</b><br><span class="note">這是臨時信箱服務的附件上限。大檔案請改用雲空間連結，再把連結貼進信件內文寄出。</span></p>
-    <p><b>信箱到期後信還在嗎？</b><br><span class="note">不在。60 分鐘一到，信箱、信件與附件全部失效，請在到期前把需要的附件匯入或下載保存。</span></p>
-    <p><b>可以像 Adobe 一樣直接改 PDF 裡的原文嗎？</b><br><span class="note">可以，這是我們自創的原位編輯引擎：點文字框改字，深度真編輯模式會真正移除原文文字物件再寫入新字，不是白塊遮蓋，複製貼上不會露餡。本機快速模式則是智慧疊字、免上傳，但原文還在底下。兩種模式的差別在步驟 3 講得很清楚，自己選。掃描成圖片的 PDF 沒有文字層，要等下一期的中文辨識（OCR）。</span></p>
-    <p><b>有密碼的 PDF 打不開怎麼辦？</b><br><span class="note">加密 PDF 要先用你知道的密碼解密才能編輯，本站不會、也不能幫你破解別人的密碼。</span></p>
-    <p><b>掃描的 PDF 可以辨識文字嗎？</b><br><span class="note">中文 OCR 文字辨識列在下一期，現在可以先用畫筆、螢光筆和遮蓋重打處理掃描檔。</span></p>
-    <p><b>簽名會被上傳或外洩嗎？</b><br><span class="note">不會。簽名只存在你這台裝置的瀏覽器裡（localStorage），不上傳；共用電腦請用完按刪除把常用簽名清掉。</span></p>
+  <section class="card faq">
+    <h2>Good to know</h2>
+    <details><summary>Are my files uploaded</summary><p>No. Editing, merging and annotating run in your browser. A file only leaves your device when you press upload, send, or pick Deep edit mode.</p></details>
+    <details><summary>Local vs Deep edit mode</summary><p>Local mode overlays new text on your device, so the original text stays underneath. Deep mode sends the file to our engine, which truly removes the original text and writes the new text in place; the file is deleted right after processing. Limit 20 MB, 100 pages.</p></details>
+    <details><summary>Can it edit the original text</summary><p>Yes. Tap a text box to edit it in place. Scanned image PDFs have no text layer, so use add-text or cover-and-retype for those; Chinese OCR is planned.</p></details>
+    <details><summary>Cloud link and temporary mailbox</summary><p>Cloud links last 1 day, then the file is deleted. The temporary mailbox lasts 60 minutes with a 5 MB attachment limit; use a cloud link for larger files.</p></details>
+    <details><summary>Password-protected PDFs and signatures</summary><p>Encrypted PDFs must be unlocked with your own password first. Signatures stay in this browser only; delete them after use on a shared computer.</p></details>
   </section>
   <footer><span>© 2026 iiuume. All rights reserved.</span><span>PDF Studio · Drag it in. Fix it. Send it out.</span></footer>
 </div>
