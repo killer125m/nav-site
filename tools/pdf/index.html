@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- pdf-studio scale-fix 20261222 -->
+<!-- pdf-studio dense-fix 20261222b -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -144,8 +144,37 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
 .text-seg.edited{color:#111827}
 .text-seg.edited::before{border-style:solid;background:var(--editbg,#fff)}
 .text-seg span{position:relative;display:block;white-space:nowrap}
-.text-seg-input{position:absolute;z-index:4;border:2px solid var(--cyan);border-radius:6px;background:#fff;color:#111827;font:inherit;font-weight:700;padding:0 8px;outline:none;box-sizing:border-box;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .text-edit-preview{position:absolute;font-weight:700;line-height:1.15;white-space:nowrap;pointer-events:none;display:flex;align-items:center}
+
+.zoom-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.zoom-bar .zoom-label{font-weight:800;color:var(--cyan2);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom-btn{min-height:44px;min-width:52px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(34,211,238,.06);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.zoom-btn.on{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04222e;border-color:transparent}
+.stage-scroll{position:relative}
+.stage-scroll.zoomed{overflow:auto;max-height:72vh;border-radius:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.stage-scroll.zoomed .stage{margin:0}
+.text-seg{touch-action:none}
+.text-seg.selected::before{border:2px solid #f59e0b;background:rgba(245,158,11,.28)}
+.seg-list-wrap{margin-top:16px}
+.seg-list-wrap h2{font-size:18px;margin:0 0 8px}
+.seg-search{width:100%;min-height:48px;font-size:16px;margin:8px 0}
+.seg-list{max-height:264px;overflow-y:auto;display:grid;gap:6px;padding-right:2px;-webkit-overflow-scrolling:touch}
+.seg-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(34,211,238,.04);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.seg-item:hover{border-color:var(--cyan2)}
+.seg-item.selected{border-color:#f59e0b;background:rgba(245,158,11,.14)}
+.seg-item.edited{border-color:var(--ok)}
+.seg-item .seg-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg-item .seg-badge{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--muted)}
+.seg-item.edited .seg-badge{color:var(--ok)}
+.bottom-edit{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(8,17,32,.98);border-top:1px solid var(--cyan);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 36px rgba(0,0,0,.5)}
+.bottom-edit[hidden]{display:none}
+.bottom-edit-inner{max-width:980px;margin:0 auto;display:grid;gap:8px}
+.bottom-edit-orig{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.bottom-edit-orig b{color:var(--cyan2)}
+.bottom-edit-row{display:flex;gap:8px;flex-wrap:wrap}
+#bottomEditInput{flex:1 1 260px;min-height:52px;font-size:17px;padding:10px 14px;border:2px solid var(--cyan);border-radius:10px;background:#fff;color:#111827;font-weight:700;box-sizing:border-box}
+.bottom-edit-row .btn{min-height:52px}
+.editor.has-bottom-edit{padding-bottom:230px}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .mode-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(34,211,238,.04);cursor:pointer;display:grid;gap:6px;align-content:start}
 .mode-box b{font-size:16px}
@@ -420,16 +449,47 @@ footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content
         </select>
       </label>
     </div>
+    <div class="zoom-bar" aria-label="放大控制">
+      <b>放大</b>
+      <button class="zoom-btn" type="button" id="zoomOutBtn" aria-label="縮小">－</button>
+      <span class="zoom-label" id="zoomLabel">100%</span>
+      <button class="zoom-btn" type="button" id="zoomInBtn" aria-label="放大">＋</button>
+      <button class="zoom-btn on" type="button" data-zoom="1">100%</button>
+      <button class="zoom-btn" type="button" data-zoom="1.5">150%</button>
+      <button class="zoom-btn" type="button" data-zoom="2">200%</button>
+      <button class="zoom-btn" type="button" data-zoom="3">300%</button>
+      <span class="note">放大後拖曳畫面可以平移</span>
+    </div>
+    <div class="stage-scroll" id="stageScroll">
     <div class="stage" id="stage">
       <canvas class="page-canvas" id="pageCanvas"></canvas>
       <canvas class="anno-canvas" id="annoCanvas"></canvas>
       <div class="text-edit-layer" id="textEditLayer"></div>
+    </div>
+    </div>
+    <div class="seg-list-wrap" id="segListWrap" style="display:none">
+      <h2>本頁段落清單</h2>
+      <p class="note" id="denseHint" style="display:none;color:var(--warn)"></p>
+      <input class="seg-search" id="segSearch" type="search" placeholder="搜尋段落文字，例如金額、姓名" aria-label="搜尋段落文字">
+      <p class="note" id="segListCount" style="margin:4px 0"></p>
+      <div class="seg-list" id="segList"></div>
     </div>
     <h2 id="textEditListTitle" style="margin-top:18px;font-size:18px;display:none">這一頁改過的原文</h2>
     <div class="anno-list" id="textEditList"></div>
     <h2 style="margin-top:18px;font-size:18px">這一頁的標註</h2>
     <div class="anno-list" id="annoList"></div>
     <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="bottom-edit" id="bottomEdit" hidden>
+    <div class="bottom-edit-inner">
+      <div class="bottom-edit-orig" id="bottomEditOrig"></div>
+      <div class="bottom-edit-row">
+        <input type="text" id="bottomEditInput" aria-label="修改後的文字" autocomplete="off">
+        <button class="btn btn-primary" id="bottomEditOk" type="button">確認修改</button>
+        <button class="btn" id="bottomEditRestore" type="button" style="display:none">還原原文</button>
+        <button class="btn" id="bottomEditCancel" type="button">取消</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1752,8 +1812,8 @@ function renderAnnotationOverlay(p, dispW, dispH, extraAnnos){
 }
 window.addEventListener("resize", function(){
   if (!editorPage) return;
-  $("stage").style.width = Math.min(860, window.innerWidth - 28) + "px";
-  renderTextEditLayer();
+  editorBaseW = Math.min(860, window.innerWidth - 28);
+  applyZoom(editorZoom, false);
 });
 function downloadBlob(blob, name){
   var url = URL.createObjectURL(blob);
@@ -1770,6 +1830,164 @@ var ENGINE_API = "https://share.iiuume.com/pdf-edit";
 var TS_SITEKEY = "0x4AAAAAAGwMpI-EAGDyN8YK";
 var textSegments = [];       // 目前大圖頁偵測到的文字段落（顯示座標，單位 pt）
 var textSegCache = {};
+var editorZoom = 1, editorBaseW = 0, selectedSegKey = null;
+var bottomEditSeg = null, panState = null, suppressClickUntil = 0;
+/* dense-zoom pure helpers（單元測試抽取區） */
+function clampZoom(z){ return Math.min(3, Math.max(1, z)); }
+function zoomStageWidth(base, z){ return Math.round(base * clampZoom(z)); }
+function medianNumber(vals){
+  if (!vals.length) return 0;
+  var s = vals.slice().sort(function(a, b){ return a - b; });
+  var m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+function isDensePage(segs){
+  if (!segs || !segs.length) return false;
+  return segs.length > 80 ||
+    medianNumber(segs.map(function(s){ return s.fontsize; })) <= 9;
+}
+function filterSegments(segs, q){
+  q = (q || "").trim().toLowerCase();
+  if (!q) return (segs || []).slice();
+  return (segs || []).filter(function(s){
+    return s.text.toLowerCase().indexOf(q) >= 0;
+  });
+}
+function panScrollPos(start, dx, dy, maxX, maxY){
+  return {
+    x: Math.min(Math.max(0, maxX), Math.max(0, start.x - dx)),
+    y: Math.min(Math.max(0, maxY), Math.max(0, start.y - dy))
+  };
+}
+function zoomCenterScroll(cx, cy, stageW, stageH, viewW, viewH){
+  return {
+    left: Math.max(0, cx * stageW - viewW / 2),
+    top: Math.max(0, cy * stageH - viewH / 2)
+  };
+}
+/* dense-zoom pure helpers 結束 */
+function applyZoom(z, keepCenter){
+  editorZoom = clampZoom(z);
+  var wrap = $("stageScroll"), stage = $("stage");
+  if (!wrap || !stage) return;
+  var base = editorBaseW || Math.min(860, window.innerWidth - 28);
+  var cx = 0.5, cy = 0.3;
+  if (wrap.classList.contains("zoomed") && stage.clientWidth) {
+    cx = (wrap.scrollLeft + wrap.clientWidth / 2) / stage.clientWidth;
+    cy = (wrap.scrollTop + wrap.clientHeight / 2) / stage.clientHeight;
+  }
+  stage.style.width = zoomStageWidth(base, editorZoom) + "px";
+  wrap.classList.toggle("zoomed", editorZoom > 1);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function(btn){
+    btn.classList.toggle("on", Number(btn.getAttribute("data-zoom")) === editorZoom);
+  });
+  $("zoomLabel").textContent = Math.round(editorZoom * 100) + "%";
+  if (editorZoom > 1 && keepCenter !== false) {
+    var pos = zoomCenterScroll(cx, cy, stage.clientWidth, stage.clientHeight,
+                               wrap.clientWidth, wrap.clientHeight);
+    wrap.scrollLeft = pos.left;
+    wrap.scrollTop = pos.top;
+  }
+  renderTextEditLayer();
+}
+function centerOnSeg(seg){
+  var wrap = $("stageScroll"), stage = $("stage");
+  if (!wrap || !stage) return;
+  if (editorZoom < 1.5) applyZoom(2, false);
+  var cx = (seg.rect.x + seg.rect.w / 2) / editorDispW;
+  var cy = seg.y / editorDispH;
+  var pos = zoomCenterScroll(cx, cy, stage.clientWidth, stage.clientHeight,
+                             wrap.clientWidth, wrap.clientHeight);
+  wrap.scrollLeft = pos.left;
+  wrap.scrollTop = pos.top;
+  if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "start" });
+}
+function renderSegList(){
+  var wrap = $("segListWrap");
+  if (!wrap) return;
+  var show = currentTool === "pointtext" && !!editorPage;
+  wrap.style.display = show ? "" : "none";
+  if (!show) return;
+  var dense = isDensePage(textSegments);
+  var hint = $("denseHint");
+  hint.style.display = dense ? "" : "none";
+  if (dense) {
+    hint.textContent = "這頁文字很密（共 " + textSegments.length +
+      " 段），建議放大後再點，或用下方段落清單選。";
+  }
+  var list = $("segList");
+  var filtered = filterSegments(textSegments, $("segSearch").value);
+  $("segListCount").textContent = textSegments.length
+    ? "共 " + textSegments.length + " 段" +
+      (filtered.length !== textSegments.length ? "，符合搜尋 " + filtered.length + " 段" : "") +
+      "，點一段就能改"
+    : "這一頁沒有偵測到文字段落";
+  list.innerHTML = "";
+  filtered.slice(0, 400).forEach(function(seg){
+    var edit = findTextEdit(seg);
+    var item = document.createElement("button");
+    item.type = "button";
+    item.className = "seg-item" + (edit ? " edited" : "") +
+      (selectedSegKey === segKey(seg) ? " selected" : "");
+    var t = document.createElement("span");
+    t.className = "seg-text";
+    t.textContent = edit ? edit.new_text : seg.text;
+    var badge = document.createElement("span");
+    badge.className = "seg-badge";
+    badge.textContent = edit ? "已改" : Math.round(seg.fontsize) + "pt";
+    item.appendChild(t);
+    item.appendChild(badge);
+    item.setAttribute("aria-label", "改這一段：" + seg.text);
+    item.addEventListener("click", function(){ selectSegment(seg, true); });
+    list.appendChild(item);
+  });
+  if (filtered.length > 400) {
+    var more = document.createElement("p");
+    more.className = "note";
+    more.textContent = "段落太多，先用上方搜尋縮小範圍。";
+    list.appendChild(more);
+  }
+}
+function selectSegment(seg, fromList){
+  selectedSegKey = segKey(seg);
+  renderTextEditLayer();
+  renderSegList();
+  if (fromList) centerOnSeg(seg);
+  openBottomEdit(seg);
+}
+function openBottomEdit(seg){
+  bottomEditSeg = seg;
+  selectedSegKey = segKey(seg);
+  var existing = findTextEdit(seg);
+  $("bottomEditOrig").innerHTML = "原文：<b></b>";
+  $("bottomEditOrig").querySelector("b").textContent = seg.text;
+  var input = $("bottomEditInput");
+  input.value = existing ? existing.new_text : seg.text;
+  $("bottomEditRestore").style.display = existing ? "" : "none";
+  $("bottomEdit").hidden = false;
+  $("editor").classList.add("has-bottom-edit");
+  renderTextEditLayer();
+  renderSegList();
+  input.focus();
+  input.select();
+}
+function closeBottomEdit(){
+  bottomEditSeg = null;
+  $("bottomEdit").hidden = true;
+  $("editor").classList.remove("has-bottom-edit");
+}
+function finishBottomEdit(action){
+  var seg = bottomEditSeg;
+  if (!seg) { closeBottomEdit(); return; }
+  if (action === "save") saveTextEdit(seg, $("bottomEditInput").value);
+  else if (action === "restore") saveTextEdit(seg, seg.text);
+  closeBottomEdit();
+  renderTextEditLayer();
+  renderSegList();
+  renderTextEditList();
+  updateExportModeNote();
+}
+
 var tsWidget = null, tsToken = null, tsWaiters = [], tsLoading = false;
 
 function totalRotation(p){ return (((p.intrinsicRot || 0) + (p.rotation || 0)) % 360 + 360) % 360; }
@@ -1971,12 +2189,15 @@ function loadTextSegments(){
 }
 function afterSegmentsLoaded(){
   renderTextEditLayer();
+  renderSegList();
   if (!textSegments.length) {
     setStatus("editorStatus",
       "這頁是圖片（掃描檔），沒有文字可改。可以用「加文字」或「遮蓋重打」，中文辨識（OCR）列在下一期。", "warn");
   } else {
-    setStatus("editorStatus",
-      "偵測到 " + textSegments.length + " 段文字，點框就能改。改完在下方清單可以還原，匯出模式在步驟 3 選。", "ok");
+    setStatus("editorStatus", isDensePage(textSegments)
+      ? "這頁文字很密（共 " + textSegments.length + " 段），建議放大後再點，或用下方段落清單選。"
+      : "偵測到 " + textSegments.length + " 段文字，點框或下方清單就能改。改完在下方清單可以還原，匯出模式在步驟 3 選。",
+      isDensePage(textSegments) ? "warn" : "ok");
   }
 }
 function findTextEdit(seg){
@@ -2034,7 +2255,8 @@ function renderTextEditLayer(){
       var tapH = Math.max(d.height, 28); // 點按區至少 28px，視覺框仍貼合行高置中
       var box = document.createElement("button");
       box.type = "button";
-      box.className = "text-seg" + (edit ? " edited" : "");
+      box.className = "text-seg" + (edit ? " edited" : "") +
+        (selectedSegKey === segKey(seg) ? " selected" : "");
       box.style.left = d.left + "px";
       box.style.top = (d.centerY - tapH / 2) + "px";
       box.style.height = tapH + "px";
@@ -2081,59 +2303,9 @@ function renderTextEditLayer(){
     });
   }
 }
-function startInlineEdit(seg, box, scale){
-  var existing = findTextEdit(seg);
-  var stageW = $("stage").clientWidth || 600;
-  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
-  var d = segDisplayBox(seg, scale);
-  var input = document.createElement("input");
-  input.type = "text";
-  input.className = "text-seg-input";
-  input.value = existing ? existing.new_text : seg.text;
-  /* 字級至少 16px：iOS Safari 輸入框小於 16px 會自動放大整個頁面；
-     桌面縮放後較大時跟隨原文大小。寬度依內容量測、夾在編輯區內。 */
-  var fontPx = Math.min(28, Math.max(16, seg.fontsize * scale));
-  var height = Math.max(34, fontPx * 1.5);
-  var sampled = existing
-    ? { bg: existing.bg || "#ffffff", color: existing.color }
-    : sampleTextColors({ x: seg.rect.x / editorDispW, y: seg.rect.y / editorDispH,
-                         w: seg.rect.w / editorDispW, h: seg.rect.h / editorDispH });
-  input.style.background = sampled.bg;
-  input.style.color = rgbToHex(sampled.color);
-  input.style.fontSize = fontPx + "px";
-  input.style.height = height + "px";
-  function place(){
-    var w = Math.min(stageW - 8,
-      Math.max(d.width, 140, measureTextPx(input.value || " ", fontPx) + 24));
-    var left = Math.min(Math.max(4, d.left), Math.max(4, stageW - w - 4));
-    var top = Math.min(Math.max(2, d.centerY - height / 2),
-                       Math.max(2, stageH - height - 2));
-    input.style.width = w + "px";
-    input.style.left = left + "px";
-    input.style.top = top + "px";
-  }
-  place();
-  input.addEventListener("input", place);
-  box.replaceWith(input);
-  input.focus();
-  input.select();
-  var done = false;
-  function commit(save){
-    if (done) return;
-    done = true;
-    if (save) saveTextEdit(seg, input.value);
-    renderTextEditLayer();
-    renderTextEditList();
-    updateExportModeNote();
-  }
-  input.addEventListener("keydown", function(e){
-    if (e.key === "Enter") { e.preventDefault(); commit(true); }
-    else if (e.key === "Escape") { e.preventDefault(); commit(false); }
-    e.stopPropagation();
-  });
-  input.addEventListener("blur", function(){ commit(true); });
-  input.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
-  input.addEventListener("click", function(e){ e.stopPropagation(); });
+function startInlineEdit(seg){
+  selectedSegKey = segKey(seg);
+  openBottomEdit(seg);
 }
 function saveTextEdit(seg, newText){
   var p = editorPage;
@@ -2178,13 +2350,74 @@ function renderTextEditList(){
     del.setAttribute("aria-label", "還原這一筆文字編輯");
     del.addEventListener("click", function(){
       editorPage.textEdits = editorPage.textEdits.filter(function(x){ return x.id !== e.id; });
-      renderTextEditLayer(); renderTextEditList(); updateExportModeNote();
+      renderTextEditLayer(); renderSegList(); renderTextEditList(); updateExportModeNote();
       setStatus("editorStatus", "已還原原文。", "ok");
     });
     chip.appendChild(del);
     box.appendChild(chip);
   });
 }
+
+/* 放大控制、拖曳平移、段落搜尋、底部編輯列 */
+Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function(btn){
+  btn.addEventListener("click", function(){
+    applyZoom(Number(btn.getAttribute("data-zoom")));
+  });
+});
+$("zoomInBtn").addEventListener("click", function(){
+  applyZoom(editorZoom >= 2 ? 3 : editorZoom >= 1.5 ? 2 : 1.5);
+});
+$("zoomOutBtn").addEventListener("click", function(){
+  applyZoom(editorZoom <= 1.5 ? 1 : editorZoom <= 2 ? 1.5 : 2);
+});
+$("segSearch").addEventListener("input", renderSegList);
+$("bottomEditOk").addEventListener("click", function(){ finishBottomEdit("save"); });
+$("bottomEditCancel").addEventListener("click", function(){ finishBottomEdit("cancel"); });
+$("bottomEditRestore").addEventListener("click", function(){ finishBottomEdit("restore"); });
+$("bottomEditInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter") { e.preventDefault(); finishBottomEdit("save"); }
+  else if (e.key === "Escape") { e.preventDefault(); finishBottomEdit("cancel"); }
+  e.stopPropagation();
+});
+var stageScrollEl = $("stageScroll");
+stageScrollEl.addEventListener("pointerdown", function(e){
+  if (editorZoom <= 1) return;
+  panState = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
+    scrollX: stageScrollEl.scrollLeft, scrollY: stageScrollEl.scrollTop,
+    panning: false };
+});
+stageScrollEl.addEventListener("pointermove", function(e){
+  if (!panState || e.pointerId !== panState.id || editorZoom <= 1) return;
+  if (typeof dragState !== "undefined" && dragState) return;
+  if (currentTool !== "pointtext" && currentTool !== "select") return;
+  var dx = e.clientX - panState.startX, dy = e.clientY - panState.startY;
+  if (!panState.panning && Math.hypot(dx, dy) < 7) return;
+  if (!panState.panning) {
+    panState.panning = true;
+    try { stageScrollEl.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  e.preventDefault();
+  var pos = panScrollPos({ x: panState.scrollX, y: panState.scrollY }, dx, dy,
+    stageScrollEl.scrollWidth - stageScrollEl.clientWidth,
+    stageScrollEl.scrollHeight - stageScrollEl.clientHeight);
+  stageScrollEl.scrollLeft = pos.x;
+  stageScrollEl.scrollTop = pos.y;
+});
+function endPan(e){
+  if (panState && e.pointerId === panState.id && panState.panning) {
+    suppressClickUntil = Date.now() + 350;
+  }
+  panState = null;
+}
+stageScrollEl.addEventListener("pointerup", endPan);
+stageScrollEl.addEventListener("pointercancel", endPan);
+stageScrollEl.addEventListener("click", function(e){
+  if (Date.now() < suppressClickUntil) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, true);
+
 /* Turnstile token（深度真編輯與雲空間上傳共用；只在 iiuume.com 網域有效） */
 function tsReady(){
   if (!window.turnstile || tsWidget !== null) return;
@@ -2284,7 +2517,7 @@ var currentTool = "select", selectedAnnoId = null, dragState = null;
 var pdfDocCache = {};
 var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
 var toolHints = {
-  pointtext: "藍色虛線框是偵測到的原文，點框直接改字，Enter 確認、Esc 取消。改好的會變實線框，下方清單可以還原。",
+  pointtext: "藍色虛線框是偵測到的原文，點框或下方段落清單選一段，在底部編輯列改字。文字很密時先放大，放大後拖曳畫面平移。",
   select: "點選標註可以拖曳移動，拖右下角小方塊可以縮放，下方清單可以逐一刪除。",
   text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
@@ -2323,9 +2556,10 @@ function setTool(tool){
   $("penWidthField").style.display = (tool === "pen" || tool === "highlight") ? "" : "none";
   $("stampField").style.display = tool === "stamp" ? "" : "none";
   if (tool === "sign") openSignModal();
+  if (tool !== "pointtext") closeBottomEdit();
   if (editorPage) {
     if (tool === "pointtext") loadTextSegments();
-    else renderTextEditLayer();
+    else { renderTextEditLayer(); renderSegList(); }
   }
 }
 Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool"), function(btn){
@@ -2371,6 +2605,9 @@ function openEditor(idx){
   editorPage = pages[idx];
   editorPage.annotations = editorPage.annotations || [];
   selectedAnnoId = null;
+  editorZoom = 1; selectedSegKey = null;
+  closeBottomEdit();
+  $("segSearch").value = "";
   $("editor").hidden = false;
   document.body.style.overflow = "hidden";
   $("editorTitle").textContent = "編輯順序 " + (idx + 1) + " / " + pages.length +
@@ -2378,6 +2615,7 @@ function openEditor(idx){
   setStatus("editorStatus", "正在載入大圖…");
   textSegments = [];
   renderTextEditLayer();
+  renderSegList();
   renderTextEditList();
   renderEditorPage().then(function(){
     setStatus("editorStatus", editorPage.rotation
@@ -2393,6 +2631,8 @@ function openEditor(idx){
   });
 }
 function closeEditor(){
+  closeBottomEdit();
+  editorZoom = 1; selectedSegKey = null;
   $("textEditLayer").innerHTML = "";
   $("editor").hidden = true;
   document.body.style.overflow = "";
@@ -2419,8 +2659,9 @@ function renderEditorPage(){
     editorDispW = dispW; editorDispH = dispH;
     annoCanvas.width = pageCanvas.width;
     annoCanvas.height = pageCanvas.height;
-    var maxW = Math.min(860, window.innerWidth - 28);
-    stage.style.width = maxW + "px";
+    editorBaseW = Math.min(860, window.innerWidth - 28);
+    stage.style.width = zoomStageWidth(editorBaseW, editorZoom) + "px";
+    $("stageScroll").classList.toggle("zoomed", editorZoom > 1);
   }
   if (p.kind === "image") {
     return new Promise(function(resolve, reject){
