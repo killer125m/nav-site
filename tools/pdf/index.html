@@ -1,0 +1,2863 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>PDF 工作站｜拖進來，改好，寄出去</title>
+<meta name="description" content="免費線上 PDF 編輯器，免安裝免登入：加文字、遮蓋重打、畫筆標註、手寫簽名、蓋章、合併、分割、壓縮、轉圖片。檔案只在你的瀏覽器處理，不上傳，改完一鍵下載、上雲空間拿連結，或用臨時信箱直接寄出。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 工作站｜拖進來，改好，寄出去">
+<meta property="og:description" content="免費線上 PDF 編輯器，免安裝免登入：加文字、點字改原文、手寫簽名、蓋章、合併、分割、壓縮。改完一鍵下載、上雲空間拿連結，或用臨時信箱直接寄出。">
+<meta property="og:url" content="https://iiuume.com/tools/pdf/">
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iiuume.com/og-image.png">
+<style>
+:root{--bg:#070b14;--panel:#0d1626;--panel2:#101d33;--line:rgba(103,232,249,.22);--text:#e8f1fb;--muted:#a9bed4;--cyan:#22d3ee;--cyan2:#67e8f9;--ok:#34d399;--err:#fda4af;--warn:#fbbf24}
+*{box-sizing:border-box}html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:radial-gradient(760px 420px at 85% -80px,rgba(34,211,238,.16),transparent 65%),linear-gradient(180deg,#0a1220,var(--bg) 420px);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 56px}
+h2{font-size:22px;margin:0 0 6px}
+/* ===== Hero（設計依據：taste-skill / impeccable / chris-skills，見設計說明） ===== */
+.hero{position:relative;margin:8px 0 8px;padding:40px 0 32px;border-bottom:1px solid rgba(148,197,255,.14)}
+.hero::before{content:"";position:absolute;inset:-28px -20px 0;background:radial-gradient(560px 300px at 82% 0%,rgba(34,211,238,.13),transparent 65%),radial-gradient(rgba(148,197,255,.13) 1px,transparent 1.4px);background-size:auto,22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);letter-spacing:.24em;font-size:12px;font-weight:700;margin:0}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.08;margin:16px 0 8px;font-weight:900;letter-spacing:.01em}
+.hero h1 .pdf{color:transparent;-webkit-text-stroke:2px var(--cyan2)}
+.slogan{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:clamp(20px,3.6vw,30px);font-weight:900;margin:0 0 16px}
+.slogan i{font-style:normal;color:var(--cyan);font-size:.72em}
+.slogan .hl{color:var(--cyan2)}
+.lede{color:#c7dcf2;max-width:34em;margin:0 0 24px;font-size:16.5px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;font-size:14.5px;color:var(--muted)}
+.badges span{display:inline-flex;align-items:center;gap:8px}
+.badges span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.badges b{color:var(--text)}
+/* CSS PDF 頁面視覺 */
+.doc-stage{position:relative;min-height:404px}
+.doc{position:absolute;right:8%;top:0;width:min(300px,78%);aspect-ratio:210/272;background:#f4f8fc;border-radius:6px 14px 6px 6px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(148,197,255,.25);padding:26px 24px;transform:rotate(2.5deg);animation:docFloat 7s ease-in-out infinite}
+.doc::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 26px 26px 0;border-color:transparent #0a1424 transparent transparent;border-radius:0 0 0 6px}
+.doc-back{position:absolute;right:20%;top:22px;width:min(300px,78%);aspect-ratio:210/272;background:#16263f;border-radius:6px;transform:rotate(-5deg);box-shadow:0 24px 48px rgba(0,0,0,.5)}
+@keyframes docFloat{0%,100%{transform:rotate(2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-8px)}}
+.doc .doc-title{height:14px;width:52%;background:#12314d;border-radius:3px;margin-bottom:18px}
+.doc .line{height:7px;background:#c3d3e4;border-radius:3px;margin-bottom:11px}
+.doc .line.short{width:64%}
+.doc .line.edited{position:relative;background:transparent;height:auto;margin:14px 0}
+.doc .line.edited span{display:inline-block;background:rgba(34,211,238,.32);color:#083344;font-size:13px;font-weight:800;border-radius:3px;padding:1px 8px;box-shadow:inset 0 -2px 0 var(--cyan)}
+.doc .stamp{position:absolute;right:20px;bottom:64px;border:2.5px solid #dc2626;color:#dc2626;font-weight:900;font-size:15px;letter-spacing:.18em;padding:3px 10px 3px 13px;border-radius:6px;transform:rotate(-9deg);opacity:.88}
+.doc .sign{position:absolute;left:24px;bottom:26px;color:#12314d}
+.doc .sign small{display:block;color:#7d93ab;font-size:10px;letter-spacing:.14em;margin-top:2px}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:7px;background:rgba(13,22,38,.92);border:1px solid rgba(103,232,249,.35);color:var(--text);font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;box-shadow:0 12px 28px rgba(0,0,0,.45);animation:docFloat 7s ease-in-out infinite}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.chip.c1{left:0;top:36px;animation-delay:-2s}
+.chip.c2{left:4%;bottom:44px;animation-delay:-4.5s}
+.chip.c3{right:0;bottom:6px;animation-delay:-1s}
+/* 三塊說明：去框、髮絲線＋編號 */
+.feat{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:32px 0 8px}
+.feat div{border-top:1px solid rgba(148,197,255,.2);padding-top:16px}
+.feat b{display:flex;align-items:baseline;gap:10px;color:var(--text);font-size:16px;margin-bottom:6px}
+.feat b i{font-style:normal;color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.feat p{margin:0;color:#b9cde2;font-size:14.5px;line-height:1.65}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:24px}.doc-stage{min-height:404px;max-width:420px}.doc{right:6%}.doc-back{right:16%}}
+@media(max-width:760px){.hero{padding:24px 0 24px}.feat{grid-template-columns:1fr;gap:20px;margin-top:24px}.doc-stage{min-height:352px}.doc,.doc-back{width:min(260px,72%)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.step{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:.18em}
+.drop{border:2px dashed rgba(103,232,249,.45);border-radius:16px;padding:34px 18px;text-align:center;background:rgba(34,211,238,.05);cursor:pointer}
+.drop.over{border-color:var(--cyan2);background:rgba(34,211,238,.14)}
+.drop b{font-size:19px;display:block}
+.drop span{color:var(--muted);font-size:14.5px}
+.btn{min-height:50px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(34,211,238,.07);color:var(--text);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--cyan2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04222e;border-color:transparent}
+.btn-small{min-height:44px;padding:6px 12px;font-size:14px;border-radius:10px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.status{min-height:26px;color:var(--muted);font-size:15px;margin:10px 0 0}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}.status.warn{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:14px}
+.page{background:var(--panel2);border:2px solid rgba(148,197,255,.18);border-radius:14px;padding:10px;cursor:grab}
+.page.checked{border-color:var(--cyan)}
+.page.dragging{opacity:.45}
+.thumb{height:168px;display:grid;place-items:center;background:#fff;border-radius:8px;overflow:hidden}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}
+.meta{font-size:12.5px;color:var(--muted);line-height:1.55;margin:8px 0;overflow-wrap:anywhere;min-height:38px}
+.meta b{color:var(--text)}
+.page-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.page-actions button{min-height:42px;border-radius:9px;border:1px solid var(--line);background:rgba(34,211,238,.06);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:4px}
+.checkrow{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-top:8px;min-height:32px}
+.checkrow input{width:20px;height:20px;accent-color:var(--cyan)}
+.empty{color:var(--muted);text-align:center;padding:30px 12px;border:1px solid var(--line);border-radius:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.field{display:grid;gap:7px;font-weight:700;font-size:15px}
+label.field small{color:var(--muted);font-weight:400}
+input[type=text],input[type=email],textarea{width:100%;background:rgba(4,12,24,.72);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;color:#fff;font:inherit;font-size:16px}
+textarea{min-height:88px;resize:vertical}
+.switchrow{display:flex;align-items:center;gap:10px;font-weight:700;min-height:48px}
+.switchrow input{width:22px;height:22px;accent-color:var(--cyan)}
+.exports{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.export-box{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(34,211,238,.04);display:grid;gap:10px;align-content:start}
+.export-box h3{margin:0;font-size:17px}
+.export-box p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap}
+.linkrow input{flex:1 1 180px}
+.mono{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.mail-addr{font-size:16px;font-weight:800;color:var(--cyan2)}
+.msg{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--panel2)}
+.msg b{display:block}
+.msg span{color:var(--muted);font-size:13.5px;display:block;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:14px}
+footer{color:#8fa8c2;font-size:13px;margin-top:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.thumb{position:relative;cursor:pointer}
+.anno-badge{position:absolute;top:6px;right:6px;background:var(--cyan);color:#04222e;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;z-index:2}
+.page-actions .wide{grid-column:1/-1;background:rgba(34,211,238,.16);border-color:var(--cyan)}
+.editor{position:fixed;inset:0;background:rgba(3,8,16,.97);z-index:60;overflow-y:auto;padding:14px 14px 40px}
+.editor[hidden]{display:none}
+.editor-inner{max-width:980px;margin:0 auto}
+.editor-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.editor-top b{font-size:17px;margin-right:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tool{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(34,211,238,.06);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.tool.on{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#04222e;border-color:transparent}
+.tool-settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tool-settings label{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.tool-settings input[type=text]{width:220px;min-height:46px}
+.tool-settings select{min-height:46px;border-radius:10px;background:rgba(4,12,24,.72);color:#fff;border:1px solid var(--line);font:inherit;padding:6px 10px}
+.tool-settings input[type=color]{width:52px;height:46px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:4px;cursor:pointer}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+.swatch.on{border-color:var(--cyan2);box-shadow:0 0 0 2px var(--cyan)}
+.stage{position:relative;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas.page-canvas{display:block;width:100%;height:auto}
+.stage canvas.anno-canvas{position:absolute;inset:0;width:100%;height:100%}
+.anno-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.text-edit-layer{position:absolute;inset:0;z-index:3}
+.text-seg{position:absolute;border:1.5px dashed rgba(34,211,238,.85);background:rgba(34,211,238,.10);border-radius:3px;cursor:pointer;padding:0;margin:0;font:inherit;font-weight:700;line-height:1.1;text-align:left;overflow:hidden;white-space:nowrap;color:transparent;min-height:22px}
+.text-seg:hover{background:rgba(34,211,238,.22)}
+.text-seg.edited{border-style:solid;color:#111827}
+.text-seg-input{position:absolute;z-index:4;border:2px solid var(--cyan);border-radius:4px;background:#fff;color:#111827;font:inherit;font-weight:700;padding:0 4px;min-height:30px;outline:none}
+.text-edit-preview{position:absolute;font-weight:700;line-height:1.1;overflow:hidden;white-space:nowrap;pointer-events:none}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.mode-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(34,211,238,.04);cursor:pointer;display:grid;gap:6px;align-content:start}
+.mode-box b{font-size:16px}
+.mode-box span{color:var(--muted);font-size:14px;line-height:1.65}
+.mode-box input{width:20px;height:20px;accent-color:var(--cyan)}
+@media(max-width:760px){.mode-grid{grid-template-columns:1fr}}
+.anno-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;background:var(--panel2);font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+.anno-chip.on{border-color:var(--cyan);background:rgba(34,211,238,.16)}
+.anno-chip button{min-height:36px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--err);font:inherit;font-weight:800;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(3,8,16,.9);z-index:70;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:680px;width:100%}
+#signPad{width:100%;height:220px;background:#fff;border-radius:12px;touch-action:none;display:block}
+.saved-signs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.saved-sign{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;cursor:pointer}
+.saved-sign img{height:54px;display:block}
+.saved-sign button{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--err);font-weight:800;cursor:pointer}
+@media(max-width:760px){.form-grid,.exports{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.wrap{padding:20px 16px 44px}.card{padding:18px 16px}.btn{flex:1 1 auto}.tool{flex:1 1 30%}.tool-settings input[type=text]{width:100%}}
+.back-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-weight:700;font-size:14px;background:rgba(34,211,238,.06)}
+.back-link:hover{border-color:var(--cyan2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span aria-hidden="true">←</span>回導航站</a>
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">IIUUME PDF STUDIO · 預覽</p>
+        <h1><span class="pdf">PDF</span> 工作站</h1>
+        <p class="slogan">拖進來<i>→</i><span class="hl">改好</span><i>→</i>寄出去</p>
+        <p class="lede">免安裝、免登入、免付費的線上 PDF 編輯器。檔案只在你的瀏覽器裡處理，不上傳；只有你主動按下上傳或寄出，檔案才會離開你的裝置。</p>
+        <div class="badges">
+          <span><b>免費</b> 免安裝、免登入</span>
+          <span><b>隱私</b> 本機處理，不上傳</span>
+          <span><b>手機可用</b> 中文白話介面</span>
+        </div>
+      </div>
+      <div class="doc-stage" aria-hidden="true">
+        <div class="doc-back"></div>
+        <div class="doc">
+          <div class="doc-title"></div>
+          <div class="line"></div><div class="line"></div><div class="line short"></div>
+          <div class="line edited"><span>金額 NT$ 12,800</span></div>
+          <div class="line"></div><div class="line short"></div>
+          <div class="stamp">已審核</div>
+          <div class="sign">
+            <svg width="104" height="30" viewBox="0 0 104 30" fill="none"><path d="M4 24 C18 4 26 28 38 12 C48 0 54 26 66 14 C78 2 84 22 100 10" stroke="#12314d" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <small>簽名</small>
+          </div>
+        </div>
+        <span class="chip c1">點哪改哪</span>
+        <span class="chip c2">手寫簽名</span>
+        <span class="chip c3">一鍵寄出</span>
+      </div>
+    </div>
+    <div class="feat">
+      <div><b><i>01</i>編輯內容</b><p>點任一頁放大編輯：加文字、遮住舊字重打、畫筆與螢光筆標註、手寫簽名、蓋章</p></div>
+      <div><b><i>02</i>整理頁面</b><p>多份 PDF 合併、分割另存、拖曳排序、刪頁、旋轉、加浮水印與頁碼、壓縮、轉圖片</p></div>
+      <div><b><i>03</i>改完寄出</b><p>直接下載、上雲空間拿分享連結，或用臨時信箱寄給對方，也能收附件進來改</p></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <span class="step">步驟 1 · 加入檔案</span>
+    <h2>拖放 PDF 或圖片進來</h2>
+    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入 PDF 或圖片">
+      <b>把 PDF、JPG、PNG 拖到這裡，或點一下選檔案</b>
+      <span>可以一次選很多個；每張圖片會變成一頁。有密碼保護的 PDF 目前無法開啟。</span>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
+    <div class="toolbar">
+      <button class="btn" id="sampleBtn" type="button">載入範例請款單試改</button>
+      <span class="note" style="align-self:center">不用找檔案，點一下就能試「點字編輯」改名字和金額。</span>
+    </div>
+    <p class="status" id="addStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <span class="step">步驟 2 · 整理與編輯頁面</span>
+    <h2>排序、刪除、旋轉、勾選，點縮圖進大圖編輯</h2>
+    <p class="note">電腦可直接拖曳縮圖換順序；手機用每頁的「左移／右移」。點縮圖或「編輯這一頁」進入大圖模式，選「點字編輯」點文字框就能改原文，也可以加文字、遮蓋重打、畫筆與螢光筆標註、手寫簽名、蓋章。勾選了任何一頁時，匯出就只包含勾選的頁；一頁都沒勾選時，匯出全部頁。</p>
+    <div class="toolbar">
+      <button class="btn btn-small" id="checkAllBtn" type="button">全部勾選</button>
+      <button class="btn btn-small" id="uncheckAllBtn" type="button">取消勾選</button>
+      <button class="btn btn-small" id="clearBtn" type="button">清空全部頁面</button>
+      <span class="note" id="pageCount" style="align-self:center">目前 0 頁</span>
+    </div>
+    <div class="empty" id="emptyState">還沒有頁面，先在上面加入 PDF 或圖片。</div>
+    <div class="grid" id="pageGrid"></div>
+  </section>
+
+  <section class="card">
+    <span class="step">步驟 3 · 匯出設定</span>
+    <h2>點字編輯的匯出模式</h2>
+    <div class="mode-grid" role="radiogroup" aria-label="點字編輯匯出模式">
+      <label class="mode-box">
+        <b><input type="radio" name="exportMode" value="local" checked> 本機快速模式（預設）</b>
+        <span>全在你的瀏覽器處理，免上傳、立刻好。做法是智慧疊字：用背景色蓋住舊字、同字級同顏色寫新字。老實說：原文還在底下，把文字複製出來會看到舊字，適合簡單修改和試手感。</span>
+      </label>
+      <label class="mode-box">
+        <b><input type="radio" name="exportMode" value="deep"> 深度真編輯模式</b>
+        <span>把 PDF 和編輯清單送到我們的伺服器引擎，真正移除原文文字再寫入新字，複製貼上不會露餡。檔案只在處理當下使用，處理完立即刪除、不保留。上限 20 MB、100 頁。</span>
+      </label>
+    </div>
+    <p class="note" id="exportModeNote"></p>
+    <div id="tsBox" style="margin:8px 0"></div>
+    <h2 style="margin-top:20px">檔名、浮水印、頁碼</h2>
+    <div class="form-grid">
+      <label class="field">輸出檔名
+        <input type="text" id="outName" value="合併完成.pdf">
+        <small>不用自己加 .pdf，沒寫會自動補上。</small>
+      </label>
+      <label class="field">浮水印文字（支援中文）
+        <input type="text" id="watermarkText" value="僅供參考" maxlength="40">
+        <small>斜放在每頁中央、半透明，不會擋住閱讀。</small>
+      </label>
+      <label class="switchrow"><input type="checkbox" id="watermarkOn"> 加上浮水印</label>
+      <label class="switchrow"><input type="checkbox" id="pageNumOn" checked> 加上頁碼（每頁底部置中）</label>
+    </div>
+    <h2 style="margin-top:24px">分割、壓縮、轉圖片</h2>
+    <p class="note">分割：輸入要另存的頁範圍（例如 1-3,5），或先勾選頁面再按分割，只會把那些頁存成一份新 PDF，原檔案不會被改動。壓縮：把每頁變成圖片重組，檔案變小，但文字會變成圖片、不能選取複製，寄出前請先想清楚。轉圖片：把每一頁轉成 PNG 打包下載。</p>
+    <div class="form-grid">
+      <label class="field">分割頁範圍
+        <input type="text" id="splitRange" placeholder="例如 1-3,5（留空就用勾選的頁）">
+        <small>用上面的順序編號，不是原檔案頁碼。</small>
+      </label>
+      <label class="field">壓縮品質
+        <select id="compressQuality" style="min-height:50px;border-radius:12px;background:rgba(4,12,24,.72);color:#fff;border:1px solid var(--line);font:inherit;padding:10px 14px">
+          <option value="clear">清晰（畫質優先，檔案較大）</option>
+          <option value="small">小檔案（體積優先，畫質較糊）</option>
+        </select>
+        <small>掃描檔、照片多的 PDF 壓縮效果最明顯；純文字 PDF 可能變大。</small>
+      </label>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="splitBtn" type="button">分割另存新 PDF</button>
+      <button class="btn" id="compressBtn" type="button">壓縮版下載</button>
+      <button class="btn" id="toImagesBtn" type="button">全部頁轉 PNG 打包下載</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <span class="step">步驟 4 · 一條龍出口</span>
+    <h2>選一種方式把成品送出去</h2>
+    <div class="exports">
+      <div class="export-box">
+        <h3>① 下載到裝置</h3>
+        <p>直接把合併好的 PDF 存到你的電腦或手機，不經過任何伺服器。</p>
+        <button class="btn btn-primary" id="downloadBtn" type="button">下載 PDF</button>
+        <p class="status" id="downloadStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="export-box">
+        <h3>② 上傳到雲空間拿連結</h3>
+        <p>存到 share.iiuume.com，拿到分享連結傳給別人。單檔上限 2 GB，連結 1 天後到期。</p>
+        <button class="btn" id="shareBtn" type="button">上傳並取得分享連結</button>
+        <div class="linkrow" id="shareLinkRow" hidden>
+          <input type="text" id="shareLink" readonly aria-label="分享連結">
+          <button class="btn btn-small" id="copyShareBtn" type="button">複製連結</button>
+        </div>
+        <p class="status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="export-box">
+        <h3>③ 用臨時信箱寄出</h3>
+        <p>不用註冊的臨時信箱，60 分鐘有效。附件限 PDF，合計不可超過 5 MB；超過請改用左邊的雲空間連結。</p>
+        <button class="btn" id="mailboxBtn" type="button">建立臨時信箱</button>
+        <div id="mailboxInfo" hidden>
+          <div class="mail-addr mono" id="mailboxAddr"></div>
+          <div class="note">剩餘時間 <b id="mailboxCountdown">--:--</b> · 還可寄 <b id="sendRemaining">5</b> 封</div>
+          <div class="linkrow" style="margin-top:8px">
+            <button class="btn btn-small" id="copyMailboxBtn" type="button">複製信箱地址</button>
+            <button class="btn btn-small" id="refreshInboxBtn" type="button">重新整理收件匣</button>
+          </div>
+        </div>
+        <p class="status" id="mailboxStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="inboxArea" hidden>
+      <h2 style="margin-top:22px">臨時收件匣</h2>
+      <p class="note">把上面的信箱地址給別人，請對方把 PDF 寄過來；收到後點「匯入編輯區」，附件就會變成上面的頁面。每 8 秒自動更新一次。</p>
+      <div id="inboxList"><div class="empty">還沒有收到信。</div></div>
+      <h2 style="margin-top:22px">把編輯好的 PDF 寄出去</h2>
+      <div class="form-grid">
+        <label class="field">收件人信箱
+          <input type="email" id="mailTo" placeholder="name@example.com" autocomplete="off">
+        </label>
+        <label class="field">主旨
+          <input type="text" id="mailSubject" value="PDF 檔案寄給你" maxlength="200">
+        </label>
+      </div>
+      <label class="field" style="margin-top:14px">內文
+        <textarea id="mailText">你好，編輯好的 PDF 在附件裡，請查收。</textarea>
+      </label>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="sendMailBtn" type="button">把成品當附件寄出</button>
+      </div>
+      <p class="status" id="sendStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>常見問題</h2>
+    <p><b>檔案會被上傳嗎？</b><br><span class="note">合併、排序、旋轉、浮水印都在你的瀏覽器裡完成，不上傳。只有你按下上傳雲空間或寄信，成品才會送出去。</span></p>
+    <p><b>雲空間連結能放多久？</b><br><span class="note">1 天。到期後連結失效，檔案也會被刪除，重要檔案請自己另存一份。</span></p>
+    <p><b>臨時信箱為什麼只能寄 5 MB？</b><br><span class="note">這是臨時信箱服務的附件上限。大檔案請改用雲空間連結，再把連結貼進信件內文寄出。</span></p>
+    <p><b>信箱到期後信還在嗎？</b><br><span class="note">不在。60 分鐘一到，信箱、信件與附件全部失效，請在到期前把需要的附件匯入或下載保存。</span></p>
+    <p><b>可以像 Adobe 一樣直接改 PDF 裡的原文嗎？</b><br><span class="note">可以，這是我們自創的原位編輯引擎：點文字框改字，深度真編輯模式會真正移除原文文字物件再寫入新字，不是白塊遮蓋，複製貼上不會露餡。本機快速模式則是智慧疊字、免上傳，但原文還在底下。兩種模式的差別在步驟 3 講得很清楚，自己選。掃描成圖片的 PDF 沒有文字層，要等下一期的中文辨識（OCR）。</span></p>
+    <p><b>有密碼的 PDF 打不開怎麼辦？</b><br><span class="note">加密 PDF 要先用你知道的密碼解密才能編輯，本站不會、也不能幫你破解別人的密碼。</span></p>
+    <p><b>掃描的 PDF 可以辨識文字嗎？</b><br><span class="note">中文 OCR 文字辨識列在下一期，現在可以先用畫筆、螢光筆和遮蓋重打處理掃描檔。</span></p>
+    <p><b>簽名會被上傳或外洩嗎？</b><br><span class="note">不會。簽名只存在你這台裝置的瀏覽器裡（localStorage），不上傳；共用電腦請用完按刪除把常用簽名清掉。</span></p>
+  </section>
+  <footer><span>© 2026 iiuume. All rights reserved.</span><span>PDF Studio · Drag it in. Fix it. Send it out.</span></footer>
+</div>
+
+<div class="editor" id="editor" hidden role="dialog" aria-label="單頁大圖編輯">
+  <div class="editor-inner">
+    <div class="editor-top">
+      <b id="editorTitle">編輯這一頁</b>
+      <button class="btn btn-small" id="prevPageBtn" type="button">上一頁</button>
+      <button class="btn btn-small" id="nextPageBtn" type="button">下一頁</button>
+      <button class="btn btn-small" id="undoBtn" type="button">復原一步</button>
+      <button class="btn btn-small" id="pageToPngBtn" type="button">這一頁轉 PNG</button>
+      <button class="btn btn-primary btn-small" id="closeEditorBtn" type="button">完成，回頁面牆</button>
+    </div>
+    <div class="tools" id="toolBar">
+      <button class="tool" type="button" data-tool="pointtext">點字編輯</button>
+      <button class="tool on" type="button" data-tool="select">選取／移動</button>
+      <button class="tool" type="button" data-tool="text">加文字</button>
+      <button class="tool" type="button" data-tool="cover">遮蓋重打</button>
+      <button class="tool" type="button" data-tool="pen">畫筆</button>
+      <button class="tool" type="button" data-tool="highlight">螢光筆</button>
+      <button class="tool" type="button" data-tool="sign">簽名</button>
+      <button class="tool" type="button" data-tool="stamp">蓋章</button>
+    </div>
+    <p class="note" id="toolHint" style="margin:4px 0">點選標註可以拖曳移動，下方清單可以逐一刪除。</p>
+    <div class="tool-settings" id="toolSettings">
+      <label id="textField">文字內容
+        <input type="text" id="annoText" value="新文字" maxlength="120">
+      </label>
+      <label>字級
+        <select id="annoSize">
+          <option value="12">小 12</option>
+          <option value="16" selected>中 16</option>
+          <option value="22">大 22</option>
+          <option value="32">特大 32</option>
+        </select>
+      </label>
+      <label>顏色
+        <input type="color" id="annoColor" value="#111827">
+      </label>
+      <button class="swatch on" type="button" data-color="#111827" style="background:#111827" aria-label="黑色"></button>
+      <button class="swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="紅色"></button>
+      <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="藍色"></button>
+      <label id="penWidthField">粗細
+        <select id="penWidth">
+          <option value="2">細</option>
+          <option value="4" selected>粗</option>
+        </select>
+      </label>
+      <label id="stampField">章的文字
+        <select id="stampPreset">
+          <option value="已審核">已審核</option>
+          <option value="已付款">已付款</option>
+          <option value="作廢">作廢</option>
+          <option value="副本">副本</option>
+          <option value="custom">自訂文字</option>
+        </select>
+        <input type="text" id="stampCustom" placeholder="自訂章文字" maxlength="12" style="width:150px">
+        <select id="stampShape">
+          <option value="rect">方章</option>
+          <option value="circle">圓章</option>
+        </select>
+      </label>
+    </div>
+    <div class="stage" id="stage">
+      <canvas class="page-canvas" id="pageCanvas"></canvas>
+      <canvas class="anno-canvas" id="annoCanvas"></canvas>
+      <div class="text-edit-layer" id="textEditLayer"></div>
+    </div>
+    <h2 id="textEditListTitle" style="margin-top:18px;font-size:18px;display:none">這一頁改過的原文</h2>
+    <div class="anno-list" id="textEditList"></div>
+    <h2 style="margin-top:18px;font-size:18px">這一頁的標註</h2>
+    <div class="anno-list" id="annoList"></div>
+    <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="modal" id="signModal" hidden role="dialog" aria-label="手寫簽名">
+  <div class="modal-box">
+    <h2>手寫簽名</h2>
+    <p class="note">在下面白框裡用滑鼠或手指簽名。簽名只存在你這台裝置，不上傳；共用電腦用完請刪除常用簽名。</p>
+    <canvas id="signPad" width="900" height="330"></canvas>
+    <div class="toolbar">
+      <button class="btn" id="signClearBtn" type="button">清除重簽</button>
+      <button class="btn" id="signUseBtn" type="button">放到這一頁</button>
+      <button class="btn btn-primary" id="signSaveUseBtn" type="button">存成常用簽名並放到這一頁</button>
+      <button class="btn" id="signCancelBtn" type="button">取消</button>
+    </div>
+    <h2 style="font-size:17px;margin-top:16px">常用簽名（點一下放到這一頁）</h2>
+    <div class="saved-signs" id="savedSigns"></div>
+    <p class="status" id="signStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+"use strict";
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+var SHARE_API = "https://share.iiuume.com";
+var BLINK_API = "https://blink-api.dududu.kdns.fr";
+var pages = [];
+var sources = {};
+var seq = 0;
+var mailbox = null, pollTimer = null, countdownTimer = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function setStatus(id, text, kind){
+  var el = $(id); el.textContent = text || "";
+  el.className = "status" + (kind ? " " + kind : "");
+}
+function fmtSize(n){
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1024 / 1024).toFixed(2) + " MB";
+}
+function outFileName(){
+  var name = $("outName").value.trim() || "合併完成.pdf";
+  if (!/\.pdf$/i.test(name)) name += ".pdf";
+  return name;
+}
+
+var dropZone = $("dropZone"), fileInput = $("fileInput");
+dropZone.addEventListener("click", function(){ fileInput.click(); });
+dropZone.addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+});
+["dragenter","dragover"].forEach(function(ev){
+  dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.add("over"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.remove("over"); });
+});
+dropZone.addEventListener("drop", function(e){
+  addFiles(Array.prototype.slice.call(e.dataTransfer.files || []));
+});
+fileInput.addEventListener("change", function(){
+  addFiles(Array.prototype.slice.call(fileInput.files || []));
+  fileInput.value = "";
+});
+
+function addFiles(files){
+  if (!files.length) return;
+  setStatus("addStatus", "正在讀取 " + files.length + " 個檔案…");
+  var chain = Promise.resolve(), added = 0, failed = [];
+  files.forEach(function(file){
+    chain = chain.then(function(){
+      return file.arrayBuffer().then(function(buf){
+        return addBytes(file.name, new Uint8Array(buf), file.type);
+      }).then(function(n){ added += n; }).catch(function(){
+        failed.push(file.name);
+      });
+    });
+  });
+  chain.then(function(){
+    renderPages();
+    if (failed.length) {
+      setStatus("addStatus", "已加入 " + added + " 頁。這些檔案讀不進來（可能有密碼或格式不支援）：" + failed.join("、"), "err");
+    } else {
+      setStatus("addStatus", "已加入 " + added + " 頁，目前共 " + pages.length + " 頁。", "ok");
+    }
+  });
+}
+
+function addBytes(name, bytes, mime){
+  var isPdf = /\.pdf$/i.test(name) || mime === "application/pdf";
+  var isImg = /\.(jpe?g|png)$/i.test(name) || mime === "image/jpeg" || mime === "image/png";
+  if (!isPdf && !isImg) return Promise.reject(new Error("unsupported"));
+  var sourceId = "s" + (++seq);
+  if (isImg) {
+    sources[sourceId] = { name: name, bytes: bytes, kind: "image",
+      mime: /\.png$/i.test(name) || mime === "image/png" ? "image/png" : "image/jpeg" };
+    var url = URL.createObjectURL(new Blob([bytes], { type: sources[sourceId].mime }));
+    pages.push({ id: "p" + (++seq), sourceId: sourceId, sourceName: name,
+      sourcePage: 1, kind: "image", rotation: 0, intrinsicRot: 0, checked: false,
+      thumb: url, annotations: [], textEdits: [], dispW: 595, dispH: 842 });
+    return Promise.resolve(1);
+  }
+  sources[sourceId] = { name: name, bytes: bytes, kind: "pdf", mime: "application/pdf" };
+  return pdfjsLib.getDocument({ data: bytes.slice() }).promise.then(function(doc){
+    var jobs = [];
+    for (var i = 1; i <= doc.numPages; i++) {
+      (function(pageNo){
+        jobs.push(doc.getPage(pageNo).then(function(page){
+          var viewport = page.getViewport({ scale: 0.4 });
+          var full = page.getViewport({ scale: 1 });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise
+            .then(function(){ return canvas.toDataURL("image/png"); })
+            .then(function(thumb){
+              return { id: "p" + (++seq), sourceId: sourceId, sourceName: name,
+                sourcePage: pageNo, kind: "pdf", rotation: 0,
+                intrinsicRot: page.rotate || 0, checked: false, thumb: thumb,
+                annotations: [], textEdits: [], dispW: full.width, dispH: full.height,
+                pageW: page.view[2] - page.view[0], pageH: page.view[3] - page.view[1] };
+            });
+        }));
+      })(i);
+    }
+    return Promise.all(jobs).then(function(newPages){
+      newPages.sort(function(a, b){ return a.sourcePage - b.sourcePage; });
+      pages = pages.concat(newPages);
+      return newPages.length;
+    });
+  });
+}
+
+function renderPages(){
+  var grid = $("pageGrid");
+  $("emptyState").style.display = pages.length ? "none" : "block";
+  var checkedCount = pages.filter(function(p){ return p.checked; }).length;
+  $("pageCount").textContent = "目前 " + pages.length + " 頁" +
+    (checkedCount ? "，已勾選 " + checkedCount + " 頁（匯出只含勾選頁）" : "（未勾選時匯出全部）");
+  grid.innerHTML = "";
+  pages.forEach(function(p, idx){
+    var card = document.createElement("div");
+    card.className = "page" + (p.checked ? " checked" : "");
+    card.draggable = true;
+    var annoCount = (p.annotations || []).length;
+    var textEditCount = (p.textEdits || []).length;
+    card.innerHTML =
+      '<div class="thumb" data-act="edit" title="點一下進入大圖編輯">' +
+      (textEditCount ? '<span class="anno-badge">改字 ' + textEditCount + "</span>" :
+        annoCount ? '<span class="anno-badge">標註 ' + annoCount + "</span>" : "") +
+      '<img alt="第 ' + (idx + 1) + ' 頁縮圖" src="' + p.thumb +
+      '" style="transform:rotate(' + p.rotation + 'deg)"></div>' +
+      '<div class="meta"><b>順序 ' + (idx + 1) + "</b> · " + esc(p.sourceName) +
+      "<br>原第 " + p.sourcePage + " 頁" + (p.rotation ? " · 已旋轉 " + p.rotation + " 度" : "") +
+      (annoCount ? " · 已加 " + annoCount + " 個標註" : "") +
+      (textEditCount ? " · 已改 " + textEditCount + " 處原文" : "") + "</div>" +
+      '<div class="page-actions">' +
+      '<button type="button" data-act="editbtn" class="wide">編輯這一頁（點字改原文／簽名／蓋章）</button>' +
+      '<button type="button" data-act="left">左移</button>' +
+      '<button type="button" data-act="right">右移</button>' +
+      '<button type="button" data-act="rotate">旋轉</button>' +
+      '<button type="button" data-act="del">刪除</button>' +
+      "</div>" +
+      '<label class="checkrow"><input type="checkbox" data-act="check"' +
+      (p.checked ? " checked" : "") + "> 勾選這一頁</label>";
+    card.querySelector('[data-act="edit"]').addEventListener("click", function(){ openEditor(idx); });
+    card.querySelector('[data-act="editbtn"]').addEventListener("click", function(){ openEditor(idx); });
+    card.querySelector('[data-act="left"]').addEventListener("click", function(){ movePage(idx, -1); });
+    card.querySelector('[data-act="right"]').addEventListener("click", function(){ movePage(idx, 1); });
+    card.querySelector('[data-act="rotate"]').addEventListener("click", function(){
+      p.rotation = (p.rotation + 90) % 360; renderPages();
+    });
+    card.querySelector('[data-act="del"]').addEventListener("click", function(){
+      pages.splice(idx, 1); renderPages();
+    });
+    card.querySelector('[data-act="check"]').addEventListener("change", function(e){
+      p.checked = e.target.checked; renderPages();
+    });
+    card.addEventListener("dragstart", function(e){
+      card.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", String(idx));
+      e.dataTransfer.effectAllowed = "move";
+    });
+    card.addEventListener("dragend", function(){ card.classList.remove("dragging"); });
+    card.addEventListener("dragover", function(e){ e.preventDefault(); });
+    card.addEventListener("drop", function(e){
+      e.preventDefault();
+      var from = Number(e.dataTransfer.getData("text/plain"));
+      if (isNaN(from) || from === idx) return;
+      var item = pages.splice(from, 1)[0];
+      pages.splice(idx, 0, item);
+      renderPages();
+    });
+    grid.appendChild(card);
+  });
+  updateExportModeNote();
+}
+function movePage(idx, delta){
+  var to = idx + delta;
+  if (to < 0 || to >= pages.length) return;
+  var item = pages.splice(idx, 1)[0];
+  pages.splice(to, 0, item);
+  renderPages();
+}
+$("checkAllBtn").addEventListener("click", function(){
+  pages.forEach(function(p){ p.checked = true; }); renderPages();
+});
+$("uncheckAllBtn").addEventListener("click", function(){
+  pages.forEach(function(p){ p.checked = false; }); renderPages();
+});
+$("clearBtn").addEventListener("click", function(){ pages = []; renderPages(); });
+
+function selectedPages(){
+  var checked = pages.filter(function(p){ return p.checked; });
+  return checked.length ? checked : pages.slice();
+}
+function watermarkPngBytes(text){
+  var canvas = document.createElement("canvas");
+  canvas.width = 1200; canvas.height = 300;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = "900 150px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(90,110,140,0.55)";
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2, canvas.width - 40);
+  return new Promise(function(resolve){
+    canvas.toBlob(function(blob){
+      blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); });
+    }, "image/png");
+  });
+}
+function buildPdfBase(listOverride, includeLocalTextEdits){
+  var list = listOverride || selectedPages();
+  if (!list.length) return Promise.reject(new Error("還沒有頁面，請先加入 PDF 或圖片。"));
+  var PDFLib = window.PDFLib;
+  var doc, font, wmImage = null;
+  var loadedSources = {};
+  return PDFLib.PDFDocument.create().then(function(d){
+    doc = d;
+    return doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  }).then(function(f){
+    font = f;
+    if ($("watermarkOn").checked && $("watermarkText").value.trim()) {
+      return watermarkPngBytes($("watermarkText").value.trim()).then(function(bytes){
+        return doc.embedPng(bytes);
+      }).then(function(img){ wmImage = img; });
+    }
+  }).then(function(){
+    var chain = Promise.resolve();
+    list.forEach(function(p){
+      chain = chain.then(function(){
+        var src = sources[p.sourceId];
+        if (p.kind === "image") {
+          var embed = src.mime === "image/png" ? doc.embedPng(src.bytes) : doc.embedJpg(src.bytes);
+          return embed.then(function(img){
+            var landscape = img.width > img.height;
+            var pageW = landscape ? 842 : 595, pageH = landscape ? 595 : 842;
+            var scale = Math.min((pageW - 48) / img.width, (pageH - 48) / img.height);
+            var w = img.width * scale, h = img.height * scale;
+            var page = doc.addPage([pageW, pageH]);
+            page.drawImage(img, { x: (pageW - w) / 2, y: (pageH - h) / 2, width: w, height: h });
+            if (p.rotation) page.setRotation(PDFLib.degrees(p.rotation));
+          });
+        }
+        var load = loadedSources[p.sourceId]
+          ? Promise.resolve(loadedSources[p.sourceId])
+          : PDFLib.PDFDocument.load(src.bytes).then(function(d){
+              loadedSources[p.sourceId] = d; return d;
+            });
+        return load.then(function(srcDoc){
+          return doc.copyPages(srcDoc, [p.sourcePage - 1]);
+        }).then(function(copied){
+          var page = doc.addPage(copied[0]);
+          if (p.rotation) {
+            var current = page.getRotation().angle || 0;
+            page.setRotation(PDFLib.degrees((current + p.rotation) % 360));
+          }
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    var outPages = doc.getPages();
+    var chain = Promise.resolve();
+    outPages.forEach(function(page, i){
+      var p = list[i];
+      var extraAnnos = includeLocalTextEdits ? textEditAnnos(p) : [];
+      if (!p || (!(p.annotations || []).length && !extraAnnos.length)) return;
+      chain = chain.then(function(){
+        var size = page.getSize();
+        var rot = ((page.getRotation().angle || 0) % 360 + 360) % 360;
+        var dispW = (rot === 90 || rot === 270) ? size.height : size.width;
+        var dispH = (rot === 90 || rot === 270) ? size.width : size.height;
+        return renderAnnotationOverlay(p, dispW, dispH, extraAnnos).then(function(pngBytes){
+          return doc.embedPng(pngBytes);
+        }).then(function(img){
+          var t = overlayTransform(rot, size.width, size.height);
+          page.drawImage(img, {
+            x: t.x, y: t.y, width: t.width, height: t.height,
+            rotate: PDFLib.degrees(t.rotateDeg)
+          });
+        });
+      });
+    });
+    return chain.then(function(){
+      outPages.forEach(function(page, i){
+        var size = page.getSize();
+        if (wmImage) {
+          var w = Math.min(size.width * 0.8, 520);
+          var h = w * (wmImage.height / wmImage.width);
+          page.drawImage(wmImage, {
+            x: size.width / 2 - w / 2, y: size.height / 2 - h / 2,
+            width: w, height: h, rotate: PDFLib.degrees(-30), opacity: 0.5
+          });
+        }
+        if ($("pageNumOn").checked) {
+          var label = String(i + 1) + " / " + outPages.length;
+          var textW = font.widthOfTextAtSize(label, 11);
+          page.drawText(label, {
+            x: (size.width - textW) / 2, y: 24, size: 11, font: font,
+            color: PDFLib.rgb(0.35, 0.42, 0.52)
+          });
+        }
+      });
+      return doc.save();
+    });
+  }).then(function(bytes){
+    return { bytes: bytes, blob: new Blob([bytes], { type: "application/pdf" }),
+             name: outFileName(), count: list.length };
+  });
+}
+
+
+function buildPdf(listOverride){
+  var list = listOverride || selectedPages();
+  var edits = allTextEdits(list);
+  if (exportMode() === "deep" && edits.length) {
+    return buildPdfBase(list, false).then(function(baseOut){
+      return deepEditPdf(baseOut, edits);
+    });
+  }
+  return buildPdfBase(list, true);
+}
+Array.prototype.forEach.call(document.querySelectorAll('input[name="exportMode"]'), function(r){
+  r.addEventListener("change", updateExportModeNote);
+});
+var SAMPLE_PDF_B64 =
+  "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy" +
+  "Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiswIDggMCBSIC9GMyswIDEyIDAgUiAvRjQgMyAw" +
+  "IFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9X" +
+  "aW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+Pgpl" +
+  "bmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2lu" +
+  "QW5zaUVuY29kaW5nIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5k" +
+  "b2JqCjQgMCBvYmoKPDwKL0NvbnRlbnRzIDE2IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1IDg0MiBd" +
+  "IC9QYXJlbnQgMTUgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERG" +
+  "IC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoK" +
+  "Pj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0ZpbHRlciBbIC9GbGF0ZURl" +
+  "Y29kZSBdIC9MZW5ndGggNzU0Cj4+CnN0cmVhbQp4nH3Vy27aQBiG4T1X4WWrqgLPfwIpQuIoZdG0" +
+  "KrkBAk6KFAwyZJG773zzocaqqiIlfjFj+/EBZri4X963h2s1/NGddpvmWj0f2n3XXE5v3a6pnpqX" +
+  "QzuoU7U/7K63d+X/7rg9D4Z548375doc79vn0+Durhr+zB9ert179WlWXl8eTtfTZtteHhdf56fX" +
+  "/efB8Hu3b7pD+/KfIZu38/m1OTbttRoNptNq3zzng33bnh+2x6Ya/nu7j1GP7+emSuV9TfTutG8u" +
+  "5+2u6bbtSzO4G42m1V2sp4Om3f/1WZ3G3Obpefdr293GjvJrmrvObZNYohN6NQ+0oMdSoxWdpIy3" +
+  "3B6jCdpzT9zK+sCY2hfoMVrWY/Qkt9yONcs9ni3m6Dn2M5cVeoHxNiu9xD7H+TC5VzgnX5X1a6yv" +
+  "l/DUozJGYa7hj5WUTmX/Ixy3lo9zrLXX1mvvdfR63OtJr2e9nvd60etlr1e9Xn904vVPpWs2zisl" +
+  "dkLTnxe56c+L3PQnXJ9Ef17kpj/h3iX6E65Doj/hfiX68yI3/Qn3ItGfcO8S/QnXM9GfcP0T/Xkx" +
+  "yLezdHkehP7ynAj9Ar/QL/AL/QK/0C/wC/0Cv9Av8Av9Ar/QL/AL/QK/0C/wC/0Cv9Bfngehvzxj" +
+  "Qr/Ar/Qr/Eq/wq/0K/xKv8Kv9Cv8Sr/Cr/Qr/Eq/wq/0K/xKv8Kv9Cv8Sr/Cr/Qr/Ep/ebaVfoVf" +
+  "6Vf4jf7yvTP6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3" +
+  "+g1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p7/8djn9Dr/T7/A7" +
+  "/Q5/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/3l9zzoD/iD" +
+  "/tsMcZsJMFdg2vszEe3eui7PUWVuLBMPppxD2/yZPs+nM7bC32+So6YBZW5kc3RyZWFtCmVuZG9i" +
+  "ago2IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDExMDE4IC9MZW5n" +
+  "dGgxIDE1OTE2Cj4+CnN0cmVhbQp4nJV7B3wc1Zn4ezNbpG3a3nvvvUirVe911S1LliVZki3ZlixL" +
+  "cgPbGGwINjbNph4hEEMChBBiAiEJByFwtHChXBIgIckdgSTkaCHAhSCN/t/MroqB5Je/9vd23rzy" +
+  "va+XWQ3CCCE+OoJIFM52h6JnVEv3wcgj0EbGpkdnBZ8IX0II66Ept+08sPV3HU/BPBFHKHzX5MTo" +
+  "uPea7csIRV+H9clJGBCwCp5AKCaHe/vk9MJ+w0PKr8J9Mex/ZueusdGmC8uuRigB0+gP06P7Z9Fz" +
+  "BMBL/AnuzTOj0xOXtd8DGCULEOIuzu6aX1i+DEURKmfR87NzE7OTnJOXwr0d7rmIRf6KeASxAZ8T" +
+  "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" +
+  "j1/UPzD9yGAHo0c7mFNGGR3ZwrzLR2sNjTW928ngO85wbBtD3SzgMA86VQozHXC/BzhiBhkG4bsx" +
+  "jxMNt5Whg6aVhtwAeyfgsyMPswYwpDHfCZ8pRudLV+U+znB5J7OKxmWagUqvykHcldONH9//wPM/" +
+  "e/NHd5x75gX09MLj/cw5tGR2gaQO5PmzDcaageZ2wMD89J0/UT+F8xg0r66cyGtTy8q6exXPLP7H" +
+  "B3krG2Wg5KicgO8Jxj5oKueZE+mRBUZic4zMaNjzAJWmgH5rcicjHQ9waI7hUQuz2wz82cPQmrPm" +
+  "WZjdhbbD3RjDv1FGuybzmkGP0WdtA2gHGAmYGQumV+beyZzKa9GKZTgZfdnLYDWa52bujHE4d2x1" +
+  "ZY7vbbBmnuHuKKMPtCTp9yt7wDK7QHPM24RX/2nH2MnvrcP1fDj/SFO+yDPP/4fnWmConYBezl/M" +
+  "n+eruhktXYDdo4x2rVhiTqMmGC3JWdUKp+fW2V030NUK1yxzwsx5kFvPg0Bz/vOeJ8L4lCDjoSa/" +
+  "9Nw1v7AX2tQ6bVjvi0eZc6tQJ9NfAJ6YV/kzn+fQPEClbWWW4V+QwWInXGmvsA3mswCh9XNc/df2" +
+  "fJmX2wAYTjHv+C7Q1QD9t3yU/v+UL/49jJcvvZ91Cv0/uCbsVGVuZHN0cmVhbQplbmRvYmoKNyAw" +
+  "IG9iago8PAovQXNjZW50IDg4MCAvQ2FwSGVpZ2h0IDczMyAvRGVzY2VudCAtMTIwIC9GbGFncyAy" +
+  "NjIxNDggL0ZvbnRCQm94IFsgLTEwMTMgLTEwNDYgMjkyNiAxODA2IF0gL0ZvbnRGaWxlMiA2IDAg" +
+  "UiAKICAvRm9udE5hbWUgL0FBQUFBQStOb3RvU2Fuc1RDLUJvbGQgL0l0YWxpY0FuZ2xlIDAgL01p" +
+  "c3NpbmdXaWR0aCAxMDAwIC9TdGVtViAxNjUgL1R5cGUgL0ZvbnREZXNjcmlwdG9yCj4+CmVuZG9i" +
+  "ago4IDAgb2JqCjw8Ci9CYXNlRm9udCAvQUFBQUFBK05vdG9TYW5zVEMtQm9sZCAvRmlyc3RDaGFy" +
+  "IDAgL0ZvbnREZXNjcmlwdG9yIDcgMCBSIC9MYXN0Q2hhciAxMjcgL05hbWUgL0YyKzAgL1N1YnR5" +
+  "cGUgL1RydWVUeXBlIAogIC9Ub1VuaWNvZGUgNSAwIFIgL1R5cGUgL0ZvbnQgL1dpZHRocyBbIDEw" +
+  "MDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgCiAgMTAwMCAx" +
+  "MDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAKICAxMDAwIDEwMDAg" +
+  "MTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIAogIDEwMDAgMTAwMCAyMjcg" +
+  "MzcwIDU3NCA1OTAgNTkwIDk2MyA3NDAgMzI1IAogIDM3OCAzNzggNTA3IDU5MCAzMjUgMzcwIDMy" +
+  "NSAzODcgNTkwIDU5MCAKICA1OTAgNTkwIDU5MCA1OTAgNTkwIDU5MCA1OTAgNTkwIDMyNSAzMjUg" +
+  "CiAgNTkwIDU5MCA1OTAgNTE0IDEwMDcgNjQxIDY4MSA2NTYgNzE0IDYxNSAKICA1ODUgNzE3IDc1" +
+  "NyAzMzAgNTY4IDY4NiA1NzggODUzIDc0OSA3NzAgCiAgNjY3IDc3MCA2ODIgNjI0IDYyNSA3NDgg" +
+  "NjE5IDkxNSA2MjcgNTgwIAogIDYxMyAzNzggMzg3IDM3OCA1OTAgNTY3IDYyNiA1OTEgNjQ0IDUy" +
+  "NyAKICA2NDQgNTgxIDM3MiA1OTcgNjQwIDMwNCAzMDYgNjA0IDMxNSA5NjQgCiAgNjQxIDYyNiA2" +
+  "NDQgNjQ0IDQzNyA0OTUgNDIxIDYzNyA1NzYgODYzIAogIDU2MiA1NzQgNTExIDM3OCAyOTYgMzc4" +
+  "IDU5MCAxMDAwIF0KPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0ZpbHRlciBbIC9GbGF0ZURlY29kZSBd" +
+  "IC9MZW5ndGggNzgzCj4+CnN0cmVhbQp4nH3VzWrbQBQF4L2fQsuWUqyZ+ydDMEhyDFn0hyYv4NpK" +
+  "amhkIzuLvH115oQWCq3B5ng0c+fTWMld9nebu/F4rZZfp9P+frhWj8fxMA2X08u0H6rvw9NxXKRc" +
+  "HY7769u38rl/3p0Xy3nx/evlOjzfjY+nxc1Ntfw2X7xcp9fqXVteHz6frqf73Xh56D/O115+7qb3" +
+  "i+WX6TBMx/Hp/7PuX87nn8PzMF6rerFeV4fhcd7y0+78efc8VMt/Lv0z8eH1PFS5fE/U70+H4XLe" +
+  "7YdpNz4Ni5u6Xlc3sV0vhvHw17WUG675/rj/sZve5tbzaz3nNGfr2oyc5+xZHFkwrvUGWVG7lYRs" +
+  "c95uU4vsGJemQw7M7+stcoM6Xt8irzBn05X6bamzWSF3Zbwt9fs5N10E8gZrg/veombm/C1yvUJO" +
+  "8DetYN+USu5LLn7remQpdRI8Cf6VG+43wW/JsVeC3ySXOfB7JzCnptxjXerAv6o53hZPW+p0Za9y" +
+  "Vqkv56bFAH/cNmUt/E3flXH4pa5xDpnnn1EnJ2acbc7MZY4wC7IyK7IxG7Izw5CDGfeVG+YGecWM" +
+  "c8stM3673DHDlntmmPOGGeefb5lx73nLjLMS+gV+ob88G0K/wC/0C/xCv8Av9Av8Qn85Q6Ff4Bf6" +
+  "BX6hX+AX+gV+ob88A0K/wC/0C/xCf/nthH6BX+lX+JV+hV/pV/iVfoVf6Vf4lX6FX+lX+JV+hV/p" +
+  "V/iVfoVf6Vf4lf7yzCj9Cr/Sr/Ar/Qq/0q/wG/3leTb6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j" +
+  "3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3+g1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p9/hd/rL37XT" +
+  "7/A7/Q6/0+/wO/0Ov9Pv8Dv9Dr/T7/A7/Q5/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/3lf2DQ" +
+  "H/AH/QF/0B/wB/0Bf9Af8Af9AX/QH/AH/W8d4q0ToFeg//3uRfuXaZrbVGmSpfGg5RzH4XcfPZ/O" +
+  "WIX3L/XCrC1lbmRzdHJlYW0KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvRmxhdGVEZWNv" +
+  "ZGUgXSAvTGVuZ3RoIDEzODQxIC9MZW5ndGgxIDIwMDMyCj4+CnN0cmVhbQp4nLV8Z2Ac1bnoOTPb" +
+  "e++9S9pdbV9tkVZarVarblmWJVuyZdmWJTdJ7jbNxthAjGmmQ4CE0MKFxISEECA8IJQUSpIbSooT" +
+  "EkqouSQkgRDv6H0zuyp2yH33/biSzsyZmXO+8/VyZrUII4SE6BAiUahvoD5y4oPyi3DncWjrNmwf" +
+  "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" +
+  "IcBwM/OFYLvpPUDmZ+4ies/9X38ewXNHT7IuR/8XyU7Y0mVuZHN0cmVhbQplbmRvYmoKMTEgMCBv" +
+  "YmoKPDwKL0FzY2VudCA4ODAgL0NhcEhlaWdodCA3MzMgL0Rlc2NlbnQgLTEyMCAvRmxhZ3MgNCAv" +
+  "Rm9udEJCb3ggWyAtMTAwMiAtMTA0OCAyOTI4IDE4MDggXSAvRm9udEZpbGUyIDEwIDAgUiAKICAv" +
+  "Rm9udE5hbWUgL0FBQUFBQStOb3RvU2Fuc1RDLVJlZ3VsYXIgL0l0YWxpY0FuZ2xlIDAgL01pc3Np" +
+  "bmdXaWR0aCAxMDAwIC9TdGVtViA4NyAvVHlwZSAvRm9udERlc2NyaXB0b3IKPj4KZW5kb2JqCjEy" +
+  "IDAgb2JqCjw8Ci9CYXNlRm9udCAvQUFBQUFBK05vdG9TYW5zVEMtUmVndWxhciAvRmlyc3RDaGFy" +
+  "IDAgL0ZvbnREZXNjcmlwdG9yIDExIDAgUiAvTGFzdENoYXIgMTI3IC9OYW1lIC9GMyswIC9TdWJ0" +
+  "eXBlIC9UcnVlVHlwZSAKICAvVG9Vbmljb2RlIDkgMCBSIC9UeXBlIC9Gb250IC9XaWR0aHMgWyAx" +
+  "MDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIAogIDEwMDAg" +
+  "MTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgCiAgMTAwMCAxMDAw" +
+  "IDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAKICAxMDAwIDEwMDAgMjI0" +
+  "IDMyMyA0NzQgNTU1IDU1NSA5MjEgNjgwIDI3OCAKICAzMzggMzM4IDQ2NyA1NTUgMjc4IDM0NyAy" +
+  "NzggMzkyIDU1NSA1NTUgCiAgNTU1IDU1NSA1NTUgNTU1IDU1NSA1NTUgNTU1IDU1NSAyNzggMjc4" +
+  "IAogIDU1NSA1NTUgNTU1IDQ3NCA5NDYgNjA4IDY1NyA2MzggNjg4IDU4OSAKICA1NTIgNjg5IDcy" +
+  "OCAyOTMgNTM1IDY0NiA1NDMgODEyIDcyMyA3NDIgCiAgNjMzIDc0MiA2MzUgNTk2IDU5OSA3MjEg" +
+  "NTc1IDg3OCA1NzMgNTMxIAogIDYwMyAzMzggMzkyIDMzOCA1NTUgNTU5IDYwNiA1NjMgNjE4IDUx" +
+  "MCAKICA2MjAgNTU0IDMyNSA1NjQgNjA3IDI3NSAyNzUgNTUyIDI4NCA5MjYgCiAgNjEwIDYwNiA2" +
+  "MjAgNjIwIDM4OCA0NjggMzc3IDYwNyA1MjEgODAyIAogIDQ5OCA1MjEgNDc1IDMzOCAyNzAgMzM4" +
+  "IDU1NSAxMDAwIF0KPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFn" +
+  "ZXMgMTUgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxNCAwIG9iago8PAovQXV0aG9yIChh" +
+  "bm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjExNjEyMjYrMDAnMDAnKSAvQ3JlYXRv" +
+  "ciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMjExNjEyMjYrMDAn" +
+  "MDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAK" +
+  "ICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxz" +
+  "ZQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9Q" +
+  "YWdlcwo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0" +
+  "ZURlY29kZSBdIC9MZW5ndGggNDg2Cj4+CnN0cmVhbQpHYXNhbTlpJllcJSkpQzpwcVdTTlhNZGxe" +
+  "RnJaV3AkVVAsPmdndShnS1txPD8raU0uWWplRlpnLUFqXiJPbz40VUNvOmlCcGktIlZsQS4mNVNS" +
+  "NDFYT0YmLS9QcCg/RT0wQUtkVitSXGxvXlEpYmAkcWwlQytSLkBkYz1BaS4lX24yWF4hOW4wUypy" +
+  "KkpRWihhQ0RNZEIkdW5iLCZTSC9ZbVokIllZR1ZJJUlQI0dIL1dFcjhLMUs0c3MvTUJpPTVwaUso" +
+  "MkZuK0g8ZShSTEhgb1lqYGUyZkQhQ2I6RmIsIjxTZ2c4OWMwNVxWbiYlbDlvTW9dbzNsXVszJ2Nn" +
+  "JWJIOyYzdVBoXDdzXG8kMnNyRnA1PypwbGAqOGAzQTZrZ2NlLURMV1QmXW1xaVxUbElQckM3LFU1" +
+  "KktMSGNBck4pQk01PW9bRDFWdUgmTilpVjBtN0g/aD0lVi1EVU8zSldHUiIwV0VhYDNOYGFULnFO" +
+  "IXQ0cFVQVzQiVVtbUlE2PS00ITY3RW48UjRqM0hmJEktcSkpcVgvY0VwLj4iVkpEPXJOTjdcKSZV" +
+  "VlZUdGxjYGdcKy4/JHQoMElrWVwoWVE9OFg0Rkk5aSMiRVptQmplPUojPVxmakpeSTE9S28tcmlo" +
+  "ImRLfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAw" +
+  "MDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMjM0IDAwMDAwIG4gCjAw" +
+  "MDAwMDAzNDYgMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAxMzcwIDAwMDAwIG4g" +
+  "CjAwMDAwMTI0ODAgMDAwMDAgbiAKMDAwMDAxMjcxMyAwMDAwMCBuIAowMDAwMDEzNDc0IDAwMDAw" +
+  "IG4gCjAwMDAwMTQzMzIgMDAwMDAgbiAKMDAwMDAyODI2NiAwMDAwMCBuIAowMDAwMDI4NDk4IDAw" +
+  "MDAwIG4gCjAwMDAwMjkyNjMgMDAwMDAgbiAKMDAwMDAyOTMzMyAwMDAwMCBuIAowMDAwMDI5NTk1" +
+  "IDAwMDAwIG4gCjAwMDAwMjk2NTUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YmRlODg2N2Ez" +
+  "NGU2N2RmYzhkNjFiNjYzZTE4NjIyOWE+PGJkZTg4NjdhMzRlNjdkZmM4ZDYxYjY2M2UxODYyMjlh" +
+  "Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3Vy" +
+  "Y2UpCgovSW5mbyAxNCAwIFIKL1Jvb3QgMTMgMCBSCi9TaXplIDE3Cj4+CnN0YXJ0eHJlZgozMDIz" +
+  "MgolJUVPRgo=";;
+$("sampleBtn").addEventListener("click", function(){
+  setStatus("addStatus", "正在載入範例請款單…");
+  var bin = atob(SAMPLE_PDF_B64.replace(/\s/g, ""));
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var before = pages.length;
+  addBytes("範例請款單.pdf", bytes, "application/pdf").then(function(n){
+    renderPages();
+    setStatus("addStatus", "範例已載入，點文字框試改客戶名稱或金額。", "ok");
+    openEditor(before);
+    setTool("pointtext");
+  }).catch(function(){
+    setStatus("addStatus", "範例載入失敗，請重新整理再試。", "err");
+  });
+});
+
+$("downloadBtn").addEventListener("click", function(){
+  setStatus("downloadStatus", "正在合併…");
+  buildPdf().then(function(out){
+    var url = URL.createObjectURL(out.blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = out.name; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    setStatus("downloadStatus", "已下載「" + out.name + "」，共 " + out.count + " 頁、" + fmtSize(out.blob.size) +
+      (out.deep ? "。深度真編輯完成，原文已真移除。" : "。"), "ok");
+  }).catch(function(e){ setStatus("downloadStatus", e.message || "匯出失敗，請再試一次。", "err"); });
+});
+
+$("shareBtn").addEventListener("click", function(){
+  setStatus("shareStatus", "正在合併並上傳到雲空間…");
+  $("shareLinkRow").hidden = true;
+  buildPdf().then(function(out){
+    return getTurnstileToken().then(function(token){
+      return fetch(SHARE_API + "/upload?name=" + encodeURIComponent(out.name), {
+        method: "POST",
+        headers: { "Content-Type": "application/pdf", "X-Turnstile-Token": token },
+        body: out.blob
+      });
+    }).then(function(r){
+      return r.text().then(function(text){
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        if (!r.ok) throw new Error("share-http-" + r.status);
+        return data;
+      });
+    }).then(function(data){
+      var link = data && (data.url || data.direct_url);
+      if (!link) throw new Error("share-no-link");
+      $("shareLink").value = link;
+      $("shareLinkRow").hidden = false;
+      setStatus("shareStatus", "上傳成功，連結 1 天後到期，請盡快傳給對方。", "ok");
+    });
+  }).catch(function(e){
+    if (e && /還沒有頁面/.test(e.message || "")) {
+      setStatus("shareStatus", e.message, "err");
+      return;
+    }
+    setStatus("shareStatus",
+      (e && e.message === "not-iiuume-origin")
+        ? "上傳雲空間要在 iiuume.com 網站上才能用（人機驗證只認這個網域）。先用「下載 PDF」，或從 iiuume.com 網站開啟再上傳拿連結。"
+        : "上傳失敗，可能是人機驗證沒通過或網路問題。請重新整理再試，或先下載 PDF 再到 share.iiuume.com 手動上傳。",
+      "warn");
+  });
+});
+$("copyShareBtn").addEventListener("click", function(){
+  copyText($("shareLink").value, "shareStatus", "分享連結已複製。");
+});
+function copyText(text, statusId, okText){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      function(){ setStatus(statusId, okText, "ok"); },
+      function(){ setStatus(statusId, "複製失敗，請手動複製。", "err"); });
+  } else {
+    setStatus(statusId, "複製失敗，請手動複製。", "err");
+  }
+}
+
+$("mailboxBtn").addEventListener("click", function(){
+  setStatus("mailboxStatus", "正在建立臨時信箱…");
+  fetch(BLINK_API + "/api/mailboxes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({})
+  }).then(function(r){
+    return r.json().then(function(j){
+      if (!r.ok) throw new Error((j && j.error) || "無法建立臨時信箱。");
+      return j;
+    });
+  }).then(function(mb){
+    if (!mb.id || !mb.token || !mb.address) throw new Error("信箱服務回傳格式異常。");
+    mailbox = mb;
+    $("mailboxAddr").textContent = mb.address;
+    $("sendRemaining").textContent = String(typeof mb.sendLimit === "number" ? mb.sendLimit : 5);
+    $("mailboxInfo").hidden = false;
+    $("inboxArea").hidden = false;
+    $("mailboxBtn").textContent = "換一個新信箱";
+    setStatus("mailboxStatus", "臨時信箱已建立，60 分鐘內有效。", "ok");
+    startMailboxTimers();
+    refreshInbox();
+  }).catch(function(e){
+    setStatus("mailboxStatus", (e && e.message) || "信箱服務暫時無法使用，請稍後再試。", "err");
+  });
+});
+function startMailboxTimers(){
+  if (pollTimer) clearInterval(pollTimer);
+  if (countdownTimer) clearInterval(countdownTimer);
+  pollTimer = setInterval(refreshInbox, 8000);
+  countdownTimer = setInterval(function(){
+    if (!mailbox) return;
+    var left = Math.max(0, Math.floor((mailbox.expiresAt - Date.now()) / 1000));
+    $("mailboxCountdown").textContent =
+      String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+    if (left <= 0) {
+      clearInterval(pollTimer); clearInterval(countdownTimer);
+      setStatus("mailboxStatus", "信箱已到期，信件與附件已失效。需要再用請按「換一個新信箱」。", "warn");
+      mailbox = null;
+    }
+  }, 1000);
+}
+$("copyMailboxBtn").addEventListener("click", function(){
+  if (mailbox) copyText(mailbox.address, "mailboxStatus", "信箱地址已複製。");
+});
+$("refreshInboxBtn").addEventListener("click", refreshInbox);
+
+function refreshInbox(){
+  if (!mailbox) return;
+  fetch(BLINK_API + "/api/messages?mailboxId=" + encodeURIComponent(mailbox.id), {
+    headers: { "x-mailbox-token": mailbox.token, "Accept": "application/json" },
+    cache: "no-store"
+  }).then(function(r){
+    return r.json().then(function(j){
+      if (!r.ok) throw new Error((j && j.error) || "無法更新收件匣。");
+      return j;
+    });
+  }).then(function(j){
+    if (typeof j.sendRemaining === "number") {
+      $("sendRemaining").textContent = String(j.sendRemaining);
+    }
+    renderInbox(j.messages || []);
+  }).catch(function(){
+    setStatus("mailboxStatus", "讀取收件匣失敗，稍後會自動再試。", "err");
+  });
+}
+function renderInbox(messages){
+  var box = $("inboxList");
+  var inbound = messages.filter(function(m){ return m.direction !== "outbound"; });
+  if (!inbound.length) {
+    box.innerHTML = '<div class="empty">還沒有收到信。把信箱地址給對方，請對方寄 PDF 過來。</div>';
+    return;
+  }
+  box.innerHTML = "";
+  inbound.forEach(function(m){
+    var div = document.createElement("div");
+    div.className = "msg";
+    div.innerHTML = "<b>" + esc(m.subject || "（無主旨）") + "</b>" +
+      "<span>寄件人：" + esc(m.fromAddress || "未知寄件人") + "</span>";
+    (m.attachments || []).forEach(function(att){
+      var isPdf = /\.pdf$/i.test(att.filename || "");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-small";
+      btn.style.margin = "8px 8px 0 0";
+      btn.textContent = (isPdf ? "匯入編輯區：" : "下載附件：") + (att.filename || "附件");
+      btn.addEventListener("click", function(){ importAttachment(att, isPdf); });
+      div.appendChild(btn);
+    });
+    if (!(m.attachments || []).length) {
+      var s = document.createElement("span");
+      s.textContent = "這封信沒有附件。";
+      div.appendChild(s);
+    }
+    box.appendChild(div);
+  });
+}
+function importAttachment(att, isPdf){
+  if (!mailbox) return;
+  setStatus("mailboxStatus", "正在取得附件「" + (att.filename || "附件") + "」…");
+  fetch(BLINK_API + "/api/attachments?mailboxId=" + encodeURIComponent(mailbox.id) +
+        "&attachmentId=" + encodeURIComponent(att.id), {
+    headers: { "x-mailbox-token": mailbox.token }
+  }).then(function(r){
+    if (!r.ok) throw new Error("附件下載失敗，請稍後再試。");
+    return r.arrayBuffer();
+  }).then(function(buf){
+    if (!isPdf) {
+      var url = URL.createObjectURL(new Blob([buf]));
+      var a = document.createElement("a");
+      a.href = url; a.download = att.filename || "attachment"; a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      setStatus("mailboxStatus", "附件已下載。", "ok");
+      return;
+    }
+    return addBytes(att.filename || "信件附件.pdf", new Uint8Array(buf), "application/pdf")
+      .then(function(n){
+        renderPages();
+        setStatus("mailboxStatus", "已把附件匯入編輯區，共 " + n + " 頁，往上捲就能整理。", "ok");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+  }).catch(function(e){
+    setStatus("mailboxStatus", (e && e.message) || "附件取得失敗。", "err");
+  });
+}
+
+$("sendMailBtn").addEventListener("click", function(){
+  if (!mailbox) { setStatus("sendStatus", "請先建立臨時信箱。", "err"); return; }
+  var to = $("mailTo").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+    setStatus("sendStatus", "收件人信箱格式不對，請檢查後再寄。", "err");
+    return;
+  }
+  setStatus("sendStatus", "正在合併成品…");
+  buildPdf().then(function(out){
+    if (out.blob.size > 5 * 1024 * 1024) {
+      setStatus("sendStatus",
+        "成品有 " + fmtSize(out.blob.size) + "，超過臨時信箱附件上限 5 MB，寄不出去。" +
+        "請改用上方「上傳到雲空間拿連結」，再把連結貼進信件內文寄給對方（連結 1 天到期）。",
+        "warn");
+      return null;
+    }
+    var fd = new FormData();
+    fd.set("mailboxId", mailbox.id);
+    fd.set("token", mailbox.token);
+    fd.set("to", to);
+    fd.set("subject", $("mailSubject").value.trim() || "PDF 檔案寄給你");
+    fd.set("text", $("mailText").value);
+    fd.append("attachments", out.blob, out.name);
+    setStatus("sendStatus", "正在寄出…");
+    return fetch(BLINK_API + "/api/send", { method: "POST", body: fd })
+      .then(function(r){
+        return r.json().then(function(j){
+          if (!r.ok) throw new Error((j && j.error) || "寄信失敗。");
+          return j;
+        });
+      })
+      .then(function(j){
+        if (typeof j.sendRemaining === "number") {
+          $("sendRemaining").textContent = String(j.sendRemaining);
+        }
+        setStatus("sendStatus", "已寄出給 " + to + "，附件「" + out.name + "」（" + fmtSize(out.blob.size) + "）。", "ok");
+        refreshInbox();
+      });
+  }).catch(function(e){
+    setStatus("sendStatus", (e && e.message) || "寄信失敗，請稍後再試。", "err");
+  });
+});
+
+/* ===== v2 大圖編輯：標註模型與座標換算 =====
+   標註座標一律用「顯示頁面」正規化座標：x、y 為 0~1，左上角為原點，
+   與使用者在畫面上看到的方向一致。匯出時把整頁標註畫成一張透明 PNG，
+   再依頁面旋轉角度用 overlayTransform 貼回未旋轉的 PDF 座標空間，
+   所以文字、遮蓋、畫線、簽名、章的位置與方向都會正確。 */
+function overlayTransform(rot, W, H){
+  rot = ((rot % 360) + 360) % 360;
+  if (rot === 90)  return { x: W, y: 0, width: H, height: W, rotateDeg: 90 };
+  if (rot === 180) return { x: W, y: H, width: W, height: H, rotateDeg: 180 };
+  if (rot === 270) return { x: 0, y: H, width: H, height: W, rotateDeg: 270 };
+  return { x: 0, y: 0, width: W, height: H, rotateDeg: 0 };
+}
+function normToPdfPoint(dx, dy, rot, W, H){
+  rot = ((rot % 360) + 360) % 360;
+  if (rot === 90)  return { x: dy * W, y: dx * H };
+  if (rot === 180) return { x: (1 - dx) * W, y: dy * H };
+  if (rot === 270) return { x: (1 - dy) * W, y: (1 - dx) * H };
+  return { x: dx * W, y: (1 - dy) * H };
+}
+function parseRange(str, total){
+  if (!str || !str.trim()) return null;
+  var parts = str.split(/[,，、\s]+/).filter(Boolean);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++) {
+    var m = parts[i].match(/^(\d+)(?:-(\d+))?$/);
+    if (!m) return null;
+    var a = Number(m[1]), b = m[2] ? Number(m[2]) : a;
+    if (a < 1 || b < a || b > total) return null;
+    for (var n = a; n <= b; n++) {
+      if (!seen[n]) { seen[n] = true; out.push(n - 1); }
+    }
+  }
+  return out.length ? out : null;
+}
+var annoImgCache = {};
+function annoImage(dataUrl){
+  if (!annoImgCache[dataUrl]) {
+    var img = new Image();
+    img.onload = function(){ if (editorPage) redrawAnnoLayer(); };
+    img.src = dataUrl;
+    annoImgCache[dataUrl] = img;
+  }
+  return annoImgCache[dataUrl];
+}
+var measureCtx = document.createElement("canvas").getContext("2d");
+function textAnnoSize(a, dispW, dispH){
+  measureCtx.font = "700 " + a.size + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  var lines = String(a.text || "").split("\n");
+  var wPt = 10;
+  lines.forEach(function(line){
+    wPt = Math.max(wPt, measureCtx.measureText(line || " ").width);
+  });
+  return { w: Math.min(0.98, (wPt + 6) / dispW), h: (a.size * 1.35 * lines.length) / dispH };
+}
+function annoBBox(a, dispW, dispH){
+  if (a.type === "draw") {
+    var xs = a.points.map(function(p){ return p.x; });
+    var ys = a.points.map(function(p){ return p.y; });
+    var pad = 0.012;
+    return { x: Math.min.apply(null, xs) - pad, y: Math.min.apply(null, ys) - pad,
+             w: Math.max.apply(null, xs) - Math.min.apply(null, xs) + pad * 2,
+             h: Math.max.apply(null, ys) - Math.min.apply(null, ys) + pad * 2 };
+  }
+  if (a.type === "text") {
+    var s = textAnnoSize(a, dispW, dispH);
+    return { x: a.x, y: a.y, w: s.w, h: s.h };
+  }
+  return { x: a.x, y: a.y, w: a.w, h: a.h };
+}
+function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
+  var sx = Wpx / dispW, sy = Hpx / dispH;
+  annos.forEach(function(a){
+    ctx.save();
+    if (a.type === "textedit") {
+      ctx.fillStyle = a.bg || "#ffffff";
+      ctx.fillRect(a.x * Wpx - 1, a.y * Hpx - 1, a.w * Wpx + 2, a.h * Hpx + 2);
+      ctx.fillStyle = a.color;
+      ctx.font = "700 " + (a.fontsizePt * sx) + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(a.text, a.x * Wpx, (a.y + a.h * 0.77) * Hpx);
+    } else if (a.type === "cover") {
+      ctx.fillStyle = a.color || "#ffffff";
+      ctx.fillRect(a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+    } else if (a.type === "draw") {
+      ctx.strokeStyle = a.color;
+      ctx.lineWidth = Math.max(1, a.widthPt * sx);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      if (a.highlight) ctx.globalAlpha = 0.42;
+      ctx.beginPath();
+      a.points.forEach(function(p, i){
+        if (i === 0) ctx.moveTo(p.x * Wpx, p.y * Hpx);
+        else ctx.lineTo(p.x * Wpx, p.y * Hpx);
+      });
+      if (a.points.length === 1) ctx.lineTo(a.points[0].x * Wpx + 0.1, a.points[0].y * Hpx + 0.1);
+      ctx.stroke();
+    } else if (a.type === "text") {
+      ctx.fillStyle = a.color;
+      ctx.font = "700 " + (a.size * sx) + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      ctx.textBaseline = "top";
+      String(a.text || "").split("\n").forEach(function(line, i){
+        ctx.fillText(line, a.x * Wpx, a.y * Hpx + i * a.size * 1.35 * sy);
+      });
+    } else if (a.type === "image") {
+      var img = annoImage(a.dataUrl);
+      if (img.complete && img.naturalWidth) {
+        ctx.drawImage(img, a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+      }
+    } else if (a.type === "stamp") {
+      var cx = (a.x + a.w / 2) * Wpx, cy = (a.y + a.h / 2) * Hpx;
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.09);
+      ctx.strokeStyle = "#c81e1e"; ctx.fillStyle = "#c81e1e";
+      ctx.lineWidth = Math.max(2, 2.6 * sx);
+      var w = a.w * Wpx, h = a.h * Hpx;
+      if (a.shape === "circle") {
+        ctx.beginPath(); ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, 0, w / 2 - 5 * sx, h / 2 - 5 * sy, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(1, 1.2 * sx); ctx.stroke();
+      } else {
+        ctx.strokeRect(-w / 2, -h / 2, w, h);
+        ctx.lineWidth = Math.max(1, 1.2 * sx);
+        ctx.strokeRect(-w / 2 + 4 * sx, -h / 2 + 4 * sy, w - 8 * sx, h - 8 * sy);
+      }
+      var fontSize = h * 0.44;
+      ctx.font = "900 " + fontSize + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      var tw = ctx.measureText(a.text).width;
+      if (tw > w * 0.86) {
+        fontSize = fontSize * (w * 0.86) / tw;
+        ctx.font = "900 " + fontSize + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      }
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.globalAlpha = 0.92;
+      ctx.fillText(a.text, 0, 1);
+    }
+    ctx.restore();
+    if (selectedId && a.id === selectedId) {
+      var b = annoBBox(a, dispW, dispH);
+      ctx.save();
+      ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = Math.max(2, 1.6 * sx);
+      ctx.setLineDash([7 * sx, 5 * sx]);
+      ctx.strokeRect(b.x * Wpx, b.y * Hpx, b.w * Wpx, b.h * Hpx);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#22d3ee";
+      var hs = Math.max(14, 11 * sx);
+      ctx.fillRect((b.x + b.w) * Wpx - hs / 2, (b.y + b.h) * Hpx - hs / 2, hs, hs);
+      ctx.restore();
+    }
+  });
+}
+function renderAnnotationOverlay(p, dispW, dispH, extraAnnos){
+  var scale = Math.min(2.6, 2000 / dispW);
+  var canvas = document.createElement("canvas");
+  canvas.width = Math.round(dispW * scale);
+  canvas.height = Math.round(dispH * scale);
+  var annos = (p.annotations || []).concat(extraAnnos || []);
+  var waits = annos.filter(function(a){ return a.type === "image"; }).map(function(a){
+    return new Promise(function(resolve){
+      var img = annoImage(a.dataUrl);
+      if (img.complete && img.naturalWidth) resolve();
+      else { img.addEventListener("load", resolve); img.addEventListener("error", resolve); }
+    });
+  });
+  return Promise.all(waits).then(function(){
+    drawAnnotations(canvas.getContext("2d"), annos, canvas.width, canvas.height, dispW, dispH, null);
+    return new Promise(function(resolve){
+      canvas.toBlob(function(blob){
+        blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); });
+      }, "image/png");
+    });
+  });
+}
+window.addEventListener("resize", function(){
+  if (editorPage) renderTextEditLayer();
+});
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+}
+
+/* ===== 原位編輯整合：點字編輯＋匯出雙模式 =====
+   點字編輯：pdf.js 偵測文字段落，點框改字，記錄編輯清單。
+   匯出雙模式：本機快速（智慧疊字，免上傳，原文仍在底下）／
+   深度真編輯（送引擎端點真移除原文，處理完不保留）。 */
+var ENGINE_API = "https://share.iiuume.com/pdf-edit";
+var TS_SITEKEY = "0x4AAAAAAGwMpI-EAGDyN8YK";
+var textSegments = [];       // 目前大圖頁偵測到的文字段落（顯示座標，單位 pt）
+var textSegCache = {};
+var tsWidget = null, tsToken = null, tsWaiters = [], tsLoading = false;
+
+function totalRotation(p){ return (((p.intrinsicRot || 0) + (p.rotation || 0)) % 360 + 360) % 360; }
+function pageUnrotatedSize(p){
+  if (p.pageW && p.pageH) return { w: p.pageW, h: p.pageH };
+  var odd = totalRotation(p) === 90 || totalRotation(p) === 270;
+  return odd ? { w: p.dispH, h: p.dispW } : { w: p.dispW, h: p.dispH };
+}
+/* 顯示座標（旋轉後、左上原點、正規化 0~1）與引擎座標
+   （未旋轉、左上原點、pt）互換。PDF 旋轉為順時針。 */
+function dispNormToEngineNorm(dx, dy, rot){
+  rot = ((rot % 360) + 360) % 360;
+  if (rot === 90)  return { x: dy, y: 1 - dx };
+  if (rot === 180) return { x: 1 - dx, y: 1 - dy };
+  if (rot === 270) return { x: 1 - dy, y: dx };
+  return { x: dx, y: dy };
+}
+function engineNormToDispNorm(ex, ey, rot){
+  rot = ((rot % 360) + 360) % 360;
+  if (rot === 90)  return { x: 1 - ey, y: ex };
+  if (rot === 180) return { x: 1 - ex, y: 1 - ey };
+  if (rot === 270) return { x: ey, y: 1 - ex };
+  return { x: ex, y: ey };
+}
+function dispRectToEngineRect(r, rot, W, H){
+  var a = dispNormToEngineNorm(r.x, r.y, rot);
+  var b = dispNormToEngineNorm(r.x + r.w, r.y + r.h, rot);
+  return [Math.min(a.x, b.x) * W, Math.min(a.y, b.y) * H,
+          Math.max(a.x, b.x) * W, Math.max(a.y, b.y) * H];
+}
+function engineRectToDispNorm(rect, rot, W, H){
+  var a = engineNormToDispNorm(rect[0] / W, rect[1] / H, rot);
+  var b = engineNormToDispNorm(rect[2] / W, rect[3] / H, rot);
+  return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y),
+           w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y) };
+}
+function dispPointToEnginePoint(dx, dy, rot, W, H){
+  var n = dispNormToEngineNorm(dx, dy, rot);
+  return [n.x * W, n.y * H];
+}
+/* 把 pdf.js 文字片段（顯示座標 pt，y 為基準線）合併成同行段落 */
+function groupTextItems(items){
+  var sorted = items.filter(function(it){ return it.str && it.str.trim(); })
+    .slice().sort(function(a, b){
+      return (Math.abs(a.y - b.y) > Math.max(a.fontsize, b.fontsize) * 0.5)
+        ? a.y - b.y : a.x - b.x;
+    });
+  var segs = [];
+  sorted.forEach(function(it){
+    var last = segs[segs.length - 1];
+    var gap = last ? it.x - (last.x + last.width) : 999;
+    if (last && Math.abs(it.y - last.y) < Math.max(1, it.fontsize * 0.35) &&
+        Math.abs(it.fontsize - last.fontsize) < 1.5 &&
+        gap >= -2 && gap <= it.fontsize * 0.8) {
+      if (gap > it.fontsize * 0.32 && !/\s$/.test(last.text)) last.text += " ";
+      last.text += it.str;
+      last.width = (it.x + it.width) - last.x;
+    } else {
+      segs.push({ text: it.str, x: it.x, y: it.y, width: it.width,
+                  fontsize: it.fontsize });
+    }
+  });
+  segs.forEach(function(s, i){
+    s.id = "seg" + i;
+    s.rect = { x: s.x, y: s.y - s.fontsize * 0.85,
+               w: s.width, h: s.fontsize * 1.1 };
+  });
+  return segs;
+}
+function allTextEdits(list){
+  var out = [];
+  (list || pages).forEach(function(p, i){
+    (p.textEdits || []).forEach(function(e){
+      out.push({ page: i, rect: e.rect, origin: e.origin,
+                 old_text: e.old_text, new_text: e.new_text,
+                 fontsize: e.fontsize, color: e.color, bold: !!e.bold });
+    });
+  });
+  return out;
+}
+function exportMode(){
+  var r = document.querySelector('input[name="exportMode"]:checked');
+  return r ? r.value : "local";
+}
+function updateExportModeNote(){
+  var n = allTextEdits(selectedPages()).length;
+  var el = $("exportModeNote");
+  if (!el) return;
+  el.textContent = n
+    ? "目前有 " + n + " 筆點字編輯，匯出時會依上面選的模式處理。"
+    : "還沒有點字編輯。點任一頁進大圖，選「點字編輯」工具，點文字框就能改原文。";
+}
+function textEditAnnos(p){
+  var size = pageUnrotatedSize(p), rot = totalRotation(p);
+  return (p.textEdits || []).map(function(e){
+    var r = engineRectToDispNorm(e.rect, rot, size.w, size.h);
+    return { id: e.id, type: "textedit", x: r.x, y: r.y, w: r.w, h: r.h,
+             text: e.new_text, fontsizePt: e.fontsize,
+             color: rgbToHex(e.color), bg: e.bg || "#ffffff" };
+  });
+}
+function rgbToHex(c){
+  function h(v){ return ("0" + Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16)).slice(-2); }
+  return "#" + h(c[0]) + h(c[1]) + h(c[2]);
+}
+function hexToRgb(hex){
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return [0, 0, 0];
+  var n = parseInt(m[1], 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+/* 從大圖畫布取樣：邊框中位數當背景色，框內離背景最遠的像素當文字色 */
+function sampleTextColors(normRect){
+  var canvas = $("pageCanvas");
+  var fallback = { bg: "#ffffff", color: [0.07, 0.09, 0.15] };
+  try {
+    var x0 = Math.max(0, Math.floor(normRect.x * canvas.width));
+    var y0 = Math.max(0, Math.floor(normRect.y * canvas.height));
+    var w = Math.max(2, Math.floor(normRect.w * canvas.width));
+    var h = Math.max(2, Math.floor(normRect.h * canvas.height));
+    var data = canvas.getContext("2d").getImageData(x0, y0, w, h).data;
+    var border = [], inner = [];
+    for (var yy = 0; yy < h; yy++) {
+      for (var xx = 0; xx < w; xx++) {
+        var i = (yy * w + xx) * 4;
+        var px = [data[i], data[i + 1], data[i + 2]];
+        if (xx === 0 || yy === 0 || xx === w - 1 || yy === h - 1) border.push(px);
+        else inner.push(px);
+      }
+    }
+    function medianPx(list){
+      return [0, 1, 2].map(function(k){
+        var vals = list.map(function(p){ return p[k]; }).sort(function(a, b){ return a - b; });
+        return vals[Math.floor(vals.length / 2)];
+      });
+    }
+    var bg = medianPx(border);
+    var far = inner.map(function(px){
+      var d = Math.abs(px[0] - bg[0]) + Math.abs(px[1] - bg[1]) + Math.abs(px[2] - bg[2]);
+      return { px: px, d: d };
+    }).filter(function(o){ return o.d > 90; })
+      .sort(function(a, b){ return b.d - a.d; });
+    var color = fallback.color;
+    if (far.length) {
+      var top = far.slice(0, Math.max(1, Math.floor(far.length * 0.2)));
+      color = [0, 1, 2].map(function(k){
+        return top.reduce(function(s, o){ return s + o.px[k]; }, 0) / top.length / 255;
+      });
+    }
+    return { bg: rgbToHex([bg[0] / 255, bg[1] / 255, bg[2] / 255]), color: color };
+  } catch (e) { return fallback; }
+}
+function loadTextSegments(){
+  var p = editorPage;
+  textSegments = [];
+  renderTextEditLayer();
+  if (!p) return Promise.resolve([]);
+  if (p.kind !== "pdf") {
+    setStatus("editorStatus", "這頁是圖片，沒有文字可改。可以用「加文字」或「遮蓋重打」。", "warn");
+    return Promise.resolve([]);
+  }
+  var rot = totalRotation(p);
+  var cacheKey = p.id + ":" + rot;
+  if (textSegCache[cacheKey]) {
+    textSegments = textSegCache[cacheKey];
+    afterSegmentsLoaded();
+    return Promise.resolve(textSegments);
+  }
+  setStatus("editorStatus", "正在偵測這一頁的文字…");
+  var src = sources[p.sourceId];
+  if (!pdfDocCache[p.sourceId]) {
+    pdfDocCache[p.sourceId] = pdfjsLib.getDocument({ data: src.bytes.slice() }).promise;
+  }
+  return pdfDocCache[p.sourceId].then(function(doc){
+    return doc.getPage(p.sourcePage);
+  }).then(function(page){
+    var viewport = page.getViewport({ scale: 1, rotation: rot });
+    return page.getTextContent().then(function(tc){
+      var items = tc.items.map(function(it){
+        var tx = pdfjsLib.Util.transform(viewport.transform, it.transform);
+        var fontsize = Math.hypot(tx[2], tx[3]) || it.height || 12;
+        var dirLen = Math.hypot(tx[0], tx[1]) || fontsize;
+        var dir = { x: tx[0] / dirLen, y: tx[1] / dirLen };
+        // 只處理水平文字（方向接近左右）；直式/斜向先跳過，避免座標錯位
+        if (Math.abs(dir.y) > 0.2) return null;
+        var width = Math.abs(it.width || 0);
+        var x = dir.x >= 0 ? tx[4] : tx[4] - width;
+        return { str: it.str, x: x, y: tx[5], width: width, fontsize: fontsize };
+      }).filter(Boolean);
+      textSegments = groupTextItems(items);
+      textSegCache[cacheKey] = textSegments;
+      afterSegmentsLoaded();
+      return textSegments;
+    });
+  }).catch(function(){
+    setStatus("editorStatus", "文字偵測失敗，請改用「遮蓋重打」。", "err");
+    return [];
+  });
+}
+function afterSegmentsLoaded(){
+  renderTextEditLayer();
+  if (!textSegments.length) {
+    setStatus("editorStatus",
+      "這頁是圖片（掃描檔），沒有文字可改。可以用「加文字」或「遮蓋重打」，中文辨識（OCR）列在下一期。", "warn");
+  } else {
+    setStatus("editorStatus",
+      "偵測到 " + textSegments.length + " 段文字，點框就能改。改完在下方清單可以還原，匯出模式在步驟 3 選。", "ok");
+  }
+}
+function findTextEdit(seg){
+  if (!editorPage) return null;
+  return (editorPage.textEdits || []).filter(function(e){ return e.segKey === segKey(seg); })[0] || null;
+}
+function segKey(seg){
+  return [Math.round(seg.rect.x), Math.round(seg.rect.y), seg.text].join("|");
+}
+function renderTextEditLayer(){
+  var layer = $("textEditLayer");
+  if (!layer) return;
+  layer.innerHTML = "";
+  if (!editorPage) return;
+  var stageW = $("stage").clientWidth || 600;
+  var scale = stageW / editorDispW;
+  var showSegs = currentTool === "pointtext";
+  layer.style.pointerEvents = showSegs ? "auto" : "none";
+  if (showSegs) {
+    textSegments.forEach(function(seg){
+      var edit = findTextEdit(seg);
+      var box = document.createElement("button");
+      box.type = "button";
+      box.className = "text-seg" + (edit ? " edited" : "");
+      box.style.left = (seg.rect.x / editorDispW * 100) + "%";
+      box.style.top = (seg.rect.y / editorDispH * 100) + "%";
+      box.style.width = (seg.rect.w / editorDispW * 100) + "%";
+      box.style.height = (seg.rect.h / editorDispH * 100) + "%";
+      box.style.fontSize = Math.max(10, seg.fontsize * scale) + "px";
+      if (edit) {
+        box.style.background = edit.bg || "#ffffff";
+        box.style.color = rgbToHex(edit.color);
+        box.textContent = edit.new_text;
+      }
+      box.title = "點一下改這段文字";
+      box.setAttribute("aria-label", "改文字：" + seg.text);
+      box.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        startInlineEdit(seg, box, scale);
+      });
+      layer.appendChild(box);
+    });
+  } else {
+    // 非點字模式：只顯示已改文字的預覽（蓋住舊字）
+    textEditAnnos(editorPage).forEach(function(a){
+      var div = document.createElement("div");
+      div.className = "text-edit-preview";
+      div.style.left = (a.x * 100) + "%";
+      div.style.top = (a.y * 100) + "%";
+      div.style.width = (a.w * 100) + "%";
+      div.style.height = (a.h * 100) + "%";
+      div.style.background = a.bg;
+      div.style.color = a.color;
+      div.style.fontSize = Math.max(10, a.fontsizePt * scale) + "px";
+      div.textContent = a.text;
+      layer.appendChild(div);
+    });
+  }
+}
+function startInlineEdit(seg, box, scale){
+  var existing = findTextEdit(seg);
+  var input = document.createElement("input");
+  input.type = "text";
+  input.className = "text-seg-input";
+  input.value = existing ? existing.new_text : seg.text;
+  input.style.left = box.style.left;
+  input.style.top = box.style.top;
+  input.style.width = Math.max(parseFloat(box.style.width), 18) + "%";
+  input.style.height = box.style.height;
+  input.style.fontSize = Math.max(14, seg.fontsize * scale) + "px";
+  box.replaceWith(input);
+  input.focus();
+  input.select();
+  var done = false;
+  function commit(save){
+    if (done) return;
+    done = true;
+    if (save) saveTextEdit(seg, input.value);
+    renderTextEditLayer();
+    renderTextEditList();
+    updateExportModeNote();
+  }
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); commit(true); }
+    else if (e.key === "Escape") { e.preventDefault(); commit(false); }
+    e.stopPropagation();
+  });
+  input.addEventListener("blur", function(){ commit(true); });
+  input.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  input.addEventListener("click", function(e){ e.stopPropagation(); });
+}
+function saveTextEdit(seg, newText){
+  var p = editorPage;
+  p.textEdits = p.textEdits || [];
+  var key = segKey(seg);
+  var idx = -1;
+  p.textEdits.forEach(function(e, i){ if (e.segKey === key) idx = i; });
+  if (!newText.trim() || newText === seg.text) {
+    if (idx >= 0) p.textEdits.splice(idx, 1);
+    setStatus("editorStatus", "已還原原文。", "ok");
+    return;
+  }
+  var size = pageUnrotatedSize(p), rot = totalRotation(p);
+  var normRect = { x: seg.rect.x / editorDispW, y: seg.rect.y / editorDispH,
+                   w: seg.rect.w / editorDispW, h: seg.rect.h / editorDispH };
+  var sampled = sampleTextColors(normRect);
+  var edit = {
+    id: idx >= 0 ? p.textEdits[idx].id : "te" + (++seq),
+    segKey: key,
+    rect: dispRectToEngineRect(normRect, rot, size.w, size.h),
+    origin: dispPointToEnginePoint(seg.x / editorDispW, seg.y / editorDispH, rot, size.w, size.h),
+    old_text: seg.text, new_text: newText,
+    fontsize: seg.fontsize, color: sampled.color, bold: false, bg: sampled.bg
+  };
+  if (idx >= 0) p.textEdits[idx] = edit; else p.textEdits.push(edit);
+  setStatus("editorStatus",
+    "已改「" + seg.text.slice(0, 12) + "」→「" + newText.slice(0, 12) +
+    "」。匯出模式在步驟 3：本機快速免上傳，深度真編輯會真移除原文。", "ok");
+}
+function renderTextEditList(){
+  var box = $("textEditList");
+  if (!box) return;
+  var edits = editorPage ? (editorPage.textEdits || []) : [];
+  $("textEditListTitle").style.display = edits.length ? "" : "none";
+  box.innerHTML = "";
+  edits.forEach(function(e){
+    var chip = document.createElement("span");
+    chip.className = "anno-chip";
+    chip.innerHTML = esc("「" + e.old_text.slice(0, 10) + "」→「" + e.new_text.slice(0, 10) + "」");
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = "還原";
+    del.setAttribute("aria-label", "還原這一筆文字編輯");
+    del.addEventListener("click", function(){
+      editorPage.textEdits = editorPage.textEdits.filter(function(x){ return x.id !== e.id; });
+      renderTextEditLayer(); renderTextEditList(); updateExportModeNote();
+      setStatus("editorStatus", "已還原原文。", "ok");
+    });
+    chip.appendChild(del);
+    box.appendChild(chip);
+  });
+}
+/* Turnstile token（深度真編輯與雲空間上傳共用；只在 iiuume.com 網域有效） */
+function tsReady(){
+  if (!window.turnstile || tsWidget !== null) return;
+  tsWidget = turnstile.render("#tsBox", {
+    sitekey: TS_SITEKEY, theme: "dark", size: "compact",
+    appearance: "interaction-only",
+    callback: function(token){
+      tsToken = token;
+      var waiters = tsWaiters; tsWaiters = [];
+      waiters.forEach(function(w){ w.resolve(token); });
+    },
+    "error-callback": function(){
+      var waiters = tsWaiters; tsWaiters = [];
+      waiters.forEach(function(w){ w.reject(new Error("ts-error")); });
+    }
+  });
+}
+function getTurnstileToken(){
+  if (location.hostname !== "iiuume.com" && location.hostname !== "www.iiuume.com" &&
+      location.hostname !== "share.iiuume.com") {
+    return Promise.reject(new Error("not-iiuume-origin"));
+  }
+  return new Promise(function(resolve, reject){
+    var timer = setTimeout(function(){ reject(new Error("ts-timeout")); }, 20000);
+    tsWaiters.push({
+      resolve: function(t){ clearTimeout(timer); resolve(t); },
+      reject: function(e){ clearTimeout(timer); reject(e); }
+    });
+    if (tsToken) {
+      var t = tsToken; tsToken = null;
+      var waiters = tsWaiters; tsWaiters = [];
+      waiters.forEach(function(w){ w.resolve(t); });
+      if (window.turnstile && tsWidget !== null) turnstile.reset(tsWidget);
+      return;
+    }
+    if (!tsLoading && !window.turnstile) {
+      tsLoading = true;
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit";
+      s.async = true; s.defer = true;
+      s.onerror = function(){
+        var waiters = tsWaiters; tsWaiters = [];
+        waiters.forEach(function(w){ w.reject(new Error("ts-load")); });
+      };
+      document.head.appendChild(s);
+    } else if (window.turnstile) {
+      tsReady();
+      if (tsWidget !== null) turnstile.reset(tsWidget);
+    }
+  });
+}
+function bytesToBase64(bytes){
+  var bin = "", chunk = 0x8000;
+  for (var i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+function deepEditPdf(baseOut, edits){
+  return getTurnstileToken().then(function(token){
+    return fetch(ENGINE_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Turnstile-Token": token },
+      body: JSON.stringify({ pdf_base64: bytesToBase64(baseOut.bytes), edits: edits })
+    });
+  }).then(function(r){
+    if (!r.ok) {
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        throw new Error((j && j.error) || ("深度真編輯失敗（" + r.status + "），請改用本機快速模式。"));
+      });
+    }
+    var report = null;
+    try {
+      var h = r.headers.get("X-Edit-Report");
+      if (h) report = JSON.parse(decodeURIComponent(escape(atob(h))));
+    } catch (e) {}
+    return r.arrayBuffer().then(function(buf){
+      var bytes = new Uint8Array(buf);
+      return { bytes: bytes, blob: new Blob([bytes], { type: "application/pdf" }),
+               name: baseOut.name, count: baseOut.count, report: report, deep: true };
+    });
+  }).catch(function(e){
+    if (e && e.message === "not-iiuume-origin") {
+      throw new Error("深度真編輯要在 iiuume.com 網站上才能用（人機驗證只認這個網域）。" +
+        "先用本機快速模式，或從 iiuume.com 網站開啟再用深度模式。");
+    }
+    if (e && /^ts-/.test(e.message || "")) {
+      throw new Error("人機驗證沒通過或逾時，請重新整理頁面再試，或先用本機快速模式。");
+    }
+    throw e;
+  });
+}
+
+/* ===== v2 大圖編輯器 ===== */
+var editorIdx = -1, editorPage = null, editorDispW = 595, editorDispH = 842;
+var currentTool = "select", selectedAnnoId = null, dragState = null;
+var pdfDocCache = {};
+var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
+var toolHints = {
+  pointtext: "藍色虛線框是偵測到的原文，點框直接改字，Enter 確認、Esc 取消。改好的會變實線框，下方清單可以還原。",
+  select: "點選標註可以拖曳移動，拖右下角小方塊可以縮放，下方清單可以逐一刪除。",
+  text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
+  cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
+  pen: "按住在頁面上畫線標註，粗細與顏色在上方選。",
+  highlight: "按住拖曳畫半透明螢光筆，像在紙上劃重點一樣。",
+  sign: "點「簽名」會打開簽名板；也可以用存好的常用簽名，一點就放到頁面上再拖曳縮放。",
+  stamp: "選好章的文字與形狀，再點頁面任意位置蓋上去，可以拖曳移動、拖右下角縮放。"
+};
+function annoLabel(a){
+  if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
+  if (a.type === "cover") return "遮蓋區塊";
+  if (a.type === "draw") return a.highlight ? "螢光筆" : "畫筆線條";
+  if (a.type === "image") return "簽名";
+  if (a.type === "stamp") return "章「" + a.text + "」";
+  return "標註";
+}
+function pushHistory(){
+  if (!editorPage) return;
+  editorPage.history = editorPage.history || [];
+  editorPage.history.push(JSON.stringify(editorPage.annotations || []));
+  if (editorPage.history.length > 50) editorPage.history.shift();
+}
+function selectedAnno(){
+  if (!editorPage) return null;
+  return (editorPage.annotations || []).filter(function(a){ return a.id === selectedAnnoId; })[0] || null;
+}
+function setTool(tool){
+  currentTool = tool;
+  Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool"), function(btn){
+    btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
+  });
+  $("toolHint").textContent = toolHints[tool] || "";
+  $("toolSettings").style.display = tool === "pointtext" ? "none" : "";
+  if (toolColors[tool]) $("annoColor").value = toolColors[tool];
+  $("textField").style.display = (tool === "text" || tool === "cover" || tool === "select") ? "" : "none";
+  $("penWidthField").style.display = (tool === "pen" || tool === "highlight") ? "" : "none";
+  $("stampField").style.display = tool === "stamp" ? "" : "none";
+  if (tool === "sign") openSignModal();
+  if (editorPage) {
+    if (tool === "pointtext") loadTextSegments();
+    else renderTextEditLayer();
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool"), function(btn){
+  btn.addEventListener("click", function(){ setTool(btn.getAttribute("data-tool")); });
+});
+Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(btn){
+  btn.addEventListener("click", function(){
+    $("annoColor").value = btn.getAttribute("data-color");
+    onColorChange();
+  });
+});
+function onColorChange(){
+  var color = $("annoColor").value;
+  if (toolColors[currentTool]) toolColors[currentTool] = color;
+  Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(btn){
+    btn.classList.toggle("on", btn.getAttribute("data-color") === color);
+  });
+  var a = selectedAnno();
+  if (a && (a.type === "text" || a.type === "cover" || a.type === "draw")) {
+    a.color = color; redrawAnnoLayer();
+  }
+}
+$("annoColor").addEventListener("input", onColorChange);
+$("annoText").addEventListener("input", function(){
+  var a = selectedAnno();
+  if (a && a.type === "text") { a.text = $("annoText").value; redrawAnnoLayer(); renderAnnoList(); }
+});
+$("annoSize").addEventListener("change", function(){
+  var a = selectedAnno();
+  if (a && a.type === "text") { a.size = Number($("annoSize").value); redrawAnnoLayer(); }
+});
+$("penWidth").addEventListener("change", function(){
+  var a = selectedAnno();
+  if (a && a.type === "draw") {
+    a.widthPt = Number($("penWidth").value) * (a.highlight ? 5 : 1);
+    redrawAnnoLayer();
+  }
+});
+
+function openEditor(idx){
+  if (idx < 0 || idx >= pages.length) return;
+  editorIdx = idx;
+  editorPage = pages[idx];
+  editorPage.annotations = editorPage.annotations || [];
+  selectedAnnoId = null;
+  $("editor").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("editorTitle").textContent = "編輯順序 " + (idx + 1) + " / " + pages.length +
+    " · " + editorPage.sourceName + " 原第 " + editorPage.sourcePage + " 頁";
+  setStatus("editorStatus", "正在載入大圖…");
+  textSegments = [];
+  renderTextEditLayer();
+  renderTextEditList();
+  renderEditorPage().then(function(){
+    setStatus("editorStatus", editorPage.rotation
+      ? "提醒：這一頁已旋轉 " + editorPage.rotation + " 度，標註位置以目前畫面為準，匯出會自動校正方向。"
+      : "", editorPage.rotation ? "warn" : "");
+    redrawAnnoLayer();
+    renderAnnoList();
+    renderTextEditList();
+    if (currentTool === "pointtext") loadTextSegments();
+    else renderTextEditLayer();
+  }).catch(function(){
+    setStatus("editorStatus", "這一頁的大圖載入失敗，請回頁面牆再試一次。", "err");
+  });
+}
+function closeEditor(){
+  $("textEditLayer").innerHTML = "";
+  $("editor").hidden = true;
+  document.body.style.overflow = "";
+  editorPage = null; editorIdx = -1; selectedAnnoId = null;
+  renderPages();
+}
+$("closeEditorBtn").addEventListener("click", closeEditor);
+$("prevPageBtn").addEventListener("click", function(){ openEditor(editorIdx - 1); });
+$("nextPageBtn").addEventListener("click", function(){ openEditor(editorIdx + 1); });
+$("undoBtn").addEventListener("click", function(){
+  if (!editorPage || !(editorPage.history || []).length) {
+    setStatus("editorStatus", "沒有可以復原的步驟。", "warn");
+    return;
+  }
+  editorPage.annotations = JSON.parse(editorPage.history.pop());
+  selectedAnnoId = null;
+  redrawAnnoLayer(); renderAnnoList();
+  setStatus("editorStatus", "已復原一步。", "ok");
+});
+function renderEditorPage(){
+  var p = editorPage;
+  var stage = $("stage"), pageCanvas = $("pageCanvas"), annoCanvas = $("annoCanvas");
+  function finish(dispW, dispH){
+    editorDispW = dispW; editorDispH = dispH;
+    annoCanvas.width = pageCanvas.width;
+    annoCanvas.height = pageCanvas.height;
+    var maxW = Math.min(860, window.innerWidth - 28);
+    stage.style.width = maxW + "px";
+  }
+  if (p.kind === "image") {
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      img.onload = function(){
+        var landscape = img.naturalWidth > img.naturalHeight;
+        var baseW = landscape ? 842 : 595, baseH = landscape ? 595 : 842;
+        var off = document.createElement("canvas");
+        off.width = baseW * 2; off.height = baseH * 2;
+        var octx = off.getContext("2d");
+        octx.fillStyle = "#ffffff"; octx.fillRect(0, 0, off.width, off.height);
+        var scale = Math.min((baseW - 48) / img.naturalWidth, (baseH - 48) / img.naturalHeight);
+        var w = img.naturalWidth * scale * 2, h = img.naturalHeight * scale * 2;
+        octx.drawImage(img, (off.width - w) / 2, (off.height - h) / 2, w, h);
+        var odd = p.rotation === 90 || p.rotation === 270;
+        pageCanvas.width = (odd ? baseH : baseW) * 2;
+        pageCanvas.height = (odd ? baseW : baseH) * 2;
+        var ctx = pageCanvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.translate(pageCanvas.width / 2, pageCanvas.height / 2);
+        ctx.rotate(p.rotation * Math.PI / 180);
+        ctx.drawImage(off, -off.width / 2, -off.height / 2);
+        finish(odd ? baseH : baseW, odd ? baseW : baseH);
+        resolve();
+      };
+      img.onerror = reject;
+      img.src = p.thumb;
+    });
+  }
+  var src = sources[p.sourceId];
+  if (!pdfDocCache[p.sourceId]) {
+    pdfDocCache[p.sourceId] = pdfjsLib.getDocument({ data: src.bytes.slice() }).promise;
+  }
+  return pdfDocCache[p.sourceId].then(function(doc){
+    return doc.getPage(p.sourcePage);
+  }).then(function(page){
+    var rotation = ((p.intrinsicRot || 0) + p.rotation) % 360;
+    var base = page.getViewport({ scale: 1, rotation: rotation });
+    var scale = Math.min(3, 1500 / base.width);
+    var viewport = page.getViewport({ scale: scale, rotation: rotation });
+    pageCanvas.width = Math.ceil(viewport.width);
+    pageCanvas.height = Math.ceil(viewport.height);
+    var ctx = pageCanvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+    return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function(){
+      finish(base.width, base.height);
+    });
+  });
+}
+function redrawAnnoLayer(){
+  if (!editorPage) return;
+  var canvas = $("annoCanvas");
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawAnnotations(ctx, editorPage.annotations || [], canvas.width, canvas.height,
+    editorDispW, editorDispH, selectedAnnoId);
+}
+function renderAnnoList(){
+  var box = $("annoList");
+  var annos = editorPage ? (editorPage.annotations || []) : [];
+  if (!annos.length) {
+    box.innerHTML = '<span class="note">還沒有標註。用上方工具加文字、畫線、簽名或蓋章。</span>';
+    return;
+  }
+  box.innerHTML = "";
+  annos.forEach(function(a){
+    var chip = document.createElement("span");
+    chip.className = "anno-chip" + (a.id === selectedAnnoId ? " on" : "");
+    chip.innerHTML = esc(annoLabel(a));
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = "刪除";
+    del.setAttribute("aria-label", "刪除" + annoLabel(a));
+    del.addEventListener("click", function(e){
+      e.stopPropagation();
+      pushHistory();
+      editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+      if (selectedAnnoId === a.id) selectedAnnoId = null;
+      redrawAnnoLayer(); renderAnnoList();
+    });
+    chip.appendChild(del);
+    chip.addEventListener("click", function(){ selectAnno(a.id); });
+    box.appendChild(chip);
+  });
+}
+function selectAnno(id){
+  selectedAnnoId = id;
+  var a = selectedAnno();
+  if (a && a.type === "text") {
+    $("annoText").value = a.text;
+    $("annoSize").value = String(a.size);
+    $("annoColor").value = a.color;
+  }
+  redrawAnnoLayer(); renderAnnoList();
+}
+function stagePoint(e){
+  var rect = $("stage").getBoundingClientRect();
+  return {
+    x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+    y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height))
+  };
+}
+function hitAnno(pt){
+  var annos = editorPage.annotations || [];
+  for (var i = annos.length - 1; i >= 0; i--) {
+    var b = annoBBox(annos[i], editorDispW, editorDispH);
+    if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) return annos[i];
+  }
+  return null;
+}
+function nearResizeHandle(pt, a){
+  if (!a || a.type === "draw" || a.type === "text") return false;
+  var b = annoBBox(a, editorDispW, editorDispH);
+  return Math.abs(pt.x - (b.x + b.w)) < 0.045 && Math.abs(pt.y - (b.y + b.h)) < 0.045;
+}
+var stageEl = $("stage");
+stageEl.addEventListener("pointerdown", function(e){
+  if (!editorPage || currentTool === "pointtext") return;
+  e.preventDefault();
+  stageEl.setPointerCapture(e.pointerId);
+  var pt = stagePoint(e);
+  if (currentTool === "select") {
+    var sel = selectedAnno();
+    if (sel && nearResizeHandle(pt, sel)) {
+      pushHistory();
+      dragState = { mode: "resize", anno: sel, start: pt, origW: sel.w, origH: sel.h };
+      return;
+    }
+    var hit = hitAnno(pt);
+    if (hit) {
+      selectAnno(hit.id);
+      pushHistory();
+      dragState = { mode: "move", anno: hit, start: pt,
+        origX: hit.x, origY: hit.y,
+        origPoints: hit.type === "draw" ? hit.points.map(function(p){ return { x: p.x, y: p.y }; }) : null };
+    } else {
+      selectedAnnoId = null;
+      redrawAnnoLayer(); renderAnnoList();
+    }
+    return;
+  }
+  if (currentTool === "text") {
+    pushHistory();
+    var a = { id: "a" + (++seq), type: "text", x: pt.x, y: pt.y,
+      text: $("annoText").value || "新文字",
+      size: Number($("annoSize").value), color: toolColors.text };
+    editorPage.annotations.push(a);
+    selectAnno(a.id);
+    setStatus("editorStatus", "文字已放上。切到「選取／移動」可以拖曳位置，改上方文字內容會即時更新。", "ok");
+    return;
+  }
+  if (currentTool === "cover") {
+    pushHistory();
+    var cover = { id: "a" + (++seq), type: "cover", x: pt.x, y: pt.y, w: 0.001, h: 0.001,
+      color: toolColors.cover };
+    editorPage.annotations.push(cover);
+    dragState = { mode: "cover", anno: cover, start: pt };
+    selectAnno(cover.id);
+    return;
+  }
+  if (currentTool === "pen" || currentTool === "highlight") {
+    pushHistory();
+    var hl = currentTool === "highlight";
+    var stroke = { id: "a" + (++seq), type: "draw", highlight: hl,
+      color: toolColors[currentTool],
+      widthPt: Number($("penWidth").value) * (hl ? 5 : 1),
+      points: [pt] };
+    editorPage.annotations.push(stroke);
+    dragState = { mode: "draw", anno: stroke };
+    selectAnno(stroke.id);
+    return;
+  }
+  if (currentTool === "stamp") {
+    pushHistory();
+    var preset = $("stampPreset").value;
+    var text = preset === "custom" ? ($("stampCustom").value.trim() || "已審核") : preset;
+    var shape = $("stampShape").value;
+    var wNorm = shape === "circle" ? 0.2 : 0.26;
+    var hNorm = wNorm * (editorDispW / editorDispH) * (shape === "circle" ? 1 : 0.42);
+    var stamp = { id: "a" + (++seq), type: "stamp", text: text, shape: shape,
+      x: Math.min(0.95 - wNorm, Math.max(0, pt.x - wNorm / 2)),
+      y: Math.min(0.95 - hNorm, Math.max(0, pt.y - hNorm / 2)),
+      w: wNorm, h: hNorm };
+    editorPage.annotations.push(stamp);
+    selectAnno(stamp.id);
+    setStatus("editorStatus", "章已蓋上。切到「選取／移動」可以拖曳位置、拖右下角縮放。", "ok");
+    return;
+  }
+  if (currentTool === "sign") openSignModal();
+});
+stageEl.addEventListener("pointermove", function(e){
+  if (!dragState || !editorPage) return;
+  e.preventDefault();
+  var pt = stagePoint(e), a = dragState.anno;
+  if (dragState.mode === "move") {
+    var dx = pt.x - dragState.start.x, dy = pt.y - dragState.start.y;
+    if (a.type === "draw") {
+      a.points = dragState.origPoints.map(function(p){
+        return { x: Math.min(1, Math.max(0, p.x + dx)), y: Math.min(1, Math.max(0, p.y + dy)) };
+      });
+    } else {
+      a.x = Math.min(0.98, Math.max(-0.05, dragState.origX + dx));
+      a.y = Math.min(0.98, Math.max(-0.05, dragState.origY + dy));
+    }
+  } else if (dragState.mode === "resize") {
+    var nw = Math.max(0.03, dragState.origW + (pt.x - dragState.start.x));
+    var nh = Math.max(0.02, dragState.origH + (pt.y - dragState.start.y));
+    if (a.kind === "sign" || a.shape === "circle") {
+      nh = nw * (dragState.origH / dragState.origW);
+    }
+    a.w = Math.min(1, nw); a.h = Math.min(1, nh);
+  } else if (dragState.mode === "cover") {
+    a.x = Math.min(dragState.start.x, pt.x);
+    a.y = Math.min(dragState.start.y, pt.y);
+    a.w = Math.max(0.005, Math.abs(pt.x - dragState.start.x));
+    a.h = Math.max(0.005, Math.abs(pt.y - dragState.start.y));
+  } else if (dragState.mode === "draw") {
+    var last = a.points[a.points.length - 1];
+    if (Math.abs(pt.x - last.x) + Math.abs(pt.y - last.y) > 0.002) a.points.push(pt);
+  }
+  redrawAnnoLayer();
+});
+stageEl.addEventListener("pointerup", function(){
+  if (!dragState || !editorPage) return;
+  var mode = dragState.mode, a = dragState.anno;
+  dragState = null;
+  if (mode === "cover") {
+    if (a.w < 0.02 || a.h < 0.012) {
+      editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+      setStatus("editorStatus", "遮蓋區塊太小了，請拖出一個能蓋住舊字的範圍。", "warn");
+    } else {
+      var t = { id: "a" + (++seq), type: "text",
+        x: a.x + 0.008, y: a.y + Math.max(0, (a.h - Number($("annoSize").value) * 1.35 / editorDispH) / 2),
+        text: $("annoText").value || "新文字",
+        size: Number($("annoSize").value), color: toolColors.text };
+      editorPage.annotations.push(t);
+      selectAnno(t.id);
+      setTool("select");
+      $("annoText").focus();
+      $("annoText").select();
+      setStatus("editorStatus", "舊字已遮住，新文字已放上。直接打字改內容，拖曳可以微調位置。", "ok");
+    }
+  }
+  redrawAnnoLayer(); renderAnnoList();
+});
+$("pageToPngBtn").addEventListener("click", function(){
+  if (!editorPage) return;
+  var pageCanvas = $("pageCanvas");
+  var out = document.createElement("canvas");
+  out.width = pageCanvas.width; out.height = pageCanvas.height;
+  var ctx = out.getContext("2d");
+  ctx.drawImage(pageCanvas, 0, 0);
+  drawAnnotations(ctx, editorPage.annotations || [], out.width, out.height,
+    editorDispW, editorDispH, null);
+  out.toBlob(function(blob){
+    downloadBlob(blob, "第" + (editorIdx + 1) + "頁.png");
+    setStatus("editorStatus", "這一頁已轉成 PNG 下載（包含標註）。", "ok");
+  }, "image/png");
+});
+
+/* ===== v2 手寫簽名 ===== */
+var SIGN_KEY = "iiuumePdfSignatures";
+var signDrawing = false, signHasInk = false, signLast = null;
+function savedSignatures(){
+  try { return JSON.parse(localStorage.getItem(SIGN_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function openSignModal(){
+  if (!editorPage) { setStatus("editorStatus", "請先點一頁進入大圖編輯再簽名。", "warn"); return; }
+  $("signModal").hidden = false;
+  renderSavedSigns();
+}
+function closeSignModal(){ $("signModal").hidden = true; }
+$("signCancelBtn").addEventListener("click", closeSignModal);
+function signPoint(e){
+  var pad = $("signPad"), rect = pad.getBoundingClientRect();
+  return { x: (e.clientX - rect.left) / rect.width * pad.width,
+           y: (e.clientY - rect.top) / rect.height * pad.height };
+}
+var signPad = $("signPad");
+signPad.addEventListener("pointerdown", function(e){
+  e.preventDefault();
+  signPad.setPointerCapture(e.pointerId);
+  signDrawing = true; signHasInk = true; signLast = signPoint(e);
+});
+signPad.addEventListener("pointermove", function(e){
+  if (!signDrawing) return;
+  e.preventDefault();
+  var pt = signPoint(e), ctx = signPad.getContext("2d");
+  ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 5;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(signLast.x, signLast.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+  signLast = pt;
+});
+signPad.addEventListener("pointerup", function(){ signDrawing = false; });
+$("signClearBtn").addEventListener("click", function(){
+  signPad.getContext("2d").clearRect(0, 0, signPad.width, signPad.height);
+  signHasInk = false;
+  setStatus("signStatus", "已清除，請重新簽名。");
+});
+function trimmedSignature(){
+  if (!signHasInk) return null;
+  var ctx = signPad.getContext("2d");
+  var data = ctx.getImageData(0, 0, signPad.width, signPad.height).data;
+  var minX = signPad.width, minY = signPad.height, maxX = -1, maxY = -1;
+  for (var y = 0; y < signPad.height; y++) {
+    for (var x = 0; x < signPad.width; x++) {
+      if (data[(y * signPad.width + x) * 4 + 3] > 10) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  var padPx = 14;
+  minX = Math.max(0, minX - padPx); minY = Math.max(0, minY - padPx);
+  maxX = Math.min(signPad.width - 1, maxX + padPx);
+  maxY = Math.min(signPad.height - 1, maxY + padPx);
+  var out = document.createElement("canvas");
+  out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+  out.getContext("2d").drawImage(signPad, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return { dataUrl: out.toDataURL("image/png"), aspect: out.height / out.width };
+}
+function placeSignature(dataUrl, aspect){
+  if (!editorPage) return;
+  pushHistory();
+  var wNorm = 0.34;
+  var hNorm = wNorm * (editorDispW / editorDispH) * aspect;
+  var a = { id: "a" + (++seq), type: "image", kind: "sign", dataUrl: dataUrl,
+    x: (1 - wNorm) / 2, y: Math.max(0.02, 0.86 - hNorm), w: wNorm, h: hNorm };
+  editorPage.annotations.push(a);
+  annoImage(dataUrl);
+  closeSignModal();
+  setTool("select");
+  selectAnno(a.id);
+  setStatus("editorStatus", "簽名已放到這一頁下方，拖曳移動、拖右下角小方塊縮放。", "ok");
+}
+$("signUseBtn").addEventListener("click", function(){
+  var sig = trimmedSignature();
+  if (!sig) { setStatus("signStatus", "還沒有簽名，請先在白框裡簽。", "warn"); return; }
+  placeSignature(sig.dataUrl, sig.aspect);
+});
+$("signSaveUseBtn").addEventListener("click", function(){
+  var sig = trimmedSignature();
+  if (!sig) { setStatus("signStatus", "還沒有簽名，請先在白框裡簽。", "warn"); return; }
+  var list = savedSignatures();
+  list.unshift(sig.dataUrl);
+  list = list.slice(0, 6);
+  try { localStorage.setItem(SIGN_KEY, JSON.stringify(list)); }
+  catch (e) { setStatus("signStatus", "常用簽名存不進去（瀏覽器儲存空間不足），但這次簽名照樣能用。", "warn"); }
+  placeSignature(sig.dataUrl, sig.aspect);
+});
+function renderSavedSigns(){
+  var box = $("savedSigns");
+  var list = savedSignatures();
+  if (!list.length) {
+    box.innerHTML = '<span class="note">還沒有常用簽名。簽好後按「存成常用簽名並放到這一頁」，下次一點就能用。</span>';
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach(function(dataUrl, i){
+    var wrap = document.createElement("span");
+    wrap.className = "saved-sign";
+    wrap.title = "點一下放到這一頁";
+    var img = document.createElement("img");
+    img.src = dataUrl; img.alt = "常用簽名 " + (i + 1);
+    wrap.appendChild(img);
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = "×";
+    del.setAttribute("aria-label", "刪除這個常用簽名");
+    del.addEventListener("click", function(e){
+      e.stopPropagation();
+      var next = savedSignatures();
+      next.splice(i, 1);
+      try { localStorage.setItem(SIGN_KEY, JSON.stringify(next)); } catch (err) {}
+      renderSavedSigns();
+      setStatus("signStatus", "常用簽名已刪除。", "ok");
+    });
+    wrap.appendChild(del);
+    wrap.addEventListener("click", function(){
+      var probe = new Image();
+      probe.onload = function(){
+        placeSignature(dataUrl, probe.naturalHeight / probe.naturalWidth);
+      };
+      probe.src = dataUrl;
+    });
+    box.appendChild(wrap);
+  });
+}
+
+/* ===== v2 分割、壓縮、轉圖片 ===== */
+$("splitBtn").addEventListener("click", function(){
+  if (!pages.length) { setStatus("toolStatus", "還沒有頁面，請先加入 PDF 或圖片。", "err"); return; }
+  var rangeText = $("splitRange").value.trim();
+  var list;
+  if (rangeText) {
+    var idxs = parseRange(rangeText, pages.length);
+    if (!idxs) {
+      setStatus("toolStatus", "頁範圍看不懂或超出範圍。請用這種寫法：1-3,5（目前共 " + pages.length + " 頁）。", "err");
+      return;
+    }
+    list = idxs.map(function(i){ return pages[i]; });
+  } else {
+    list = pages.filter(function(p){ return p.checked; });
+    if (!list.length) {
+      setStatus("toolStatus", "請先輸入頁範圍，或在上面勾選要另存的頁面。", "warn");
+      return;
+    }
+  }
+  setStatus("toolStatus", "正在分割另存 " + list.length + " 頁…");
+  buildPdf(list).then(function(out){
+    var name = out.name.replace(/\.pdf$/i, "") + "-分割.pdf";
+    downloadBlob(out.blob, name);
+    setStatus("toolStatus", "已另存「" + name + "」，共 " + list.length + " 頁、" + fmtSize(out.blob.size) + "。原頁面沒有被改動。", "ok");
+  }).catch(function(e){
+    setStatus("toolStatus", (e && e.message) || "分割失敗，請再試一次。", "err");
+  });
+});
+function renderBuiltPages(out, scale){
+  return pdfjsLib.getDocument({ data: out.bytes.slice() }).promise.then(function(doc){
+    var jobs = [];
+    for (var i = 1; i <= doc.numPages; i++) {
+      (function(pageNo){
+        jobs.push(doc.getPage(pageNo).then(function(page){
+          var base = page.getViewport({ scale: 1 });
+          var viewport = page.getViewport({ scale: scale });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function(){
+            return { canvas: canvas, baseW: base.width, baseH: base.height, pageNo: pageNo };
+          });
+        }));
+      })(i);
+    }
+    return Promise.all(jobs);
+  });
+}
+$("compressBtn").addEventListener("click", function(){
+  var mode = $("compressQuality").value;
+  var scale = mode === "clear" ? 2 : 1.15;
+  var quality = mode === "clear" ? 0.82 : 0.58;
+  setStatus("toolStatus", "正在壓縮（把每頁變成圖片重組，文字會變成圖片、不能選取複製）…");
+  buildPdf().then(function(out){
+    return renderBuiltPages(out, scale).then(function(rendered){
+      return window.PDFLib.PDFDocument.create().then(function(doc){
+        var chain = Promise.resolve();
+        rendered.forEach(function(r){
+          chain = chain.then(function(){
+            return new Promise(function(resolve){
+              r.canvas.toBlob(function(blob){
+                blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); });
+              }, "image/jpeg", quality);
+            }).then(function(jpgBytes){
+              return doc.embedJpg(jpgBytes);
+            }).then(function(img){
+              var page = doc.addPage([r.baseW, r.baseH]);
+              page.drawImage(img, { x: 0, y: 0, width: r.baseW, height: r.baseH });
+            });
+          });
+        });
+        return chain.then(function(){ return doc.save(); }).then(function(bytes){
+          return { out: out, bytes: bytes };
+        });
+      });
+    });
+  }).then(function(res){
+    var blob = new Blob([res.bytes], { type: "application/pdf" });
+    var name = res.out.name.replace(/\.pdf$/i, "") + "-壓縮版.pdf";
+    downloadBlob(blob, name);
+    var diff = res.out.blob.size - blob.size;
+    setStatus("toolStatus",
+      "壓縮版已下載「" + name + "」：" + fmtSize(res.out.blob.size) + " → " + fmtSize(blob.size) +
+      (diff > 0 ? "，省了 " + fmtSize(diff) + "。" : "，這份檔案壓完沒有變小（純文字 PDF 常見），建議用原本的下載。") +
+      "提醒：壓縮版文字是圖片，不能選取複製。",
+      diff > 0 ? "ok" : "warn");
+  }).catch(function(e){
+    setStatus("toolStatus", (e && e.message) || "壓縮失敗，請再試一次。", "err");
+  });
+});
+$("toImagesBtn").addEventListener("click", function(){
+  if (!window.JSZip) {
+    setStatus("toolStatus", "打包工具載入失敗，請重新整理頁面再試。", "err");
+    return;
+  }
+  setStatus("toolStatus", "正在把每一頁轉成 PNG 並打包…");
+  buildPdf().then(function(out){
+    return renderBuiltPages(out, 2).then(function(rendered){
+      var zip = new JSZip();
+      var chain = Promise.resolve();
+      rendered.forEach(function(r){
+        chain = chain.then(function(){
+          return new Promise(function(resolve){
+            r.canvas.toBlob(function(blob){ resolve(blob); }, "image/png");
+          }).then(function(blob){
+            zip.file("第" + String(r.pageNo).padStart(2, "0") + "頁.png", blob);
+          });
+        });
+      });
+      return chain.then(function(){ return zip.generateAsync({ type: "blob" }); })
+        .then(function(zipBlob){ return { out: out, zipBlob: zipBlob, count: rendered.length }; });
+    });
+  }).then(function(res){
+    var name = res.out.name.replace(/\.pdf$/i, "") + "-圖片.zip";
+    downloadBlob(res.zipBlob, name);
+    setStatus("toolStatus", "已下載「" + name + "」，裡面有 " + res.count + " 張 PNG（包含你的標註）。", "ok");
+  }).catch(function(e){
+    setStatus("toolStatus", (e && e.message) || "轉圖片失敗，請再試一次。", "err");
+  });
+});
+setTool("select");
+renderPages();
+</script>
+</body>
+</html>
