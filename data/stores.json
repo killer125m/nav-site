@@ -2066,5 +2066,27 @@
     "rateLabel": null,
     "addressShort": "台中市南屯區環中路五段200號",
     "priceLevel": 2
+  },
+  {
+    "name": "燒臘教父-中清店",
+    "search": "燒臘教父 中清店",
+    "tags": "台中北屯區 港式燒臘・燒臘飯 台中市北屯區中清路二段120號",
+    "category": "港式燒臘",
+    "tag": "港式燒臘・燒臘飯",
+    "area": "台中・北屯區",
+    "areaShort": "台中北屯區",
+    "address": "台中市北屯區中清路二段120號",
+    "info": "港式燒臘・燒臘飯",
+    "rating": null,
+    "reviews": null,
+    "photo": "",
+    "mapsQuery": "燒臘教父-中清店 台中市北屯區中清路二段120號",
+    "type": "港式燒臘・燒臘飯",
+    "hours": "每日 10:30–03:00",
+    "extra": "港式燒臘・燒臘飯",
+    "note": "港式燒臘，黯然銷魂飯、叉燒、燒鴨、油雞、脆皮燒肉飯。",
+    "rateLabel": "Google 評分待補",
+    "addressShort": "台中市北屯區中清路二段120號",
+    "priceLevel": 1
   }
 ]
