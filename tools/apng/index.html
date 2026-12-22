@@ -84,6 +84,13 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .frame.excluded::after{content:"已排除";position:absolute;inset:auto 0 0 0;background:rgba(10,18,16,.8);
   color:var(--warn);font-size:12.5px;font-weight:800;text-align:center;padding:2px}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--faint);margin-top:14px}
+.liveprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.liveprev .screen{width:176px;aspect-ratio:320/270;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
+  background-size:18px 18px;display:flex;align-items:center;justify-content:center}
+.liveprev img{width:100%;height:100%;object-fit:contain;display:block}
+.liveprev p{margin:0;color:var(--muted);font-size:14px;max-width:34em}
+.ctl input[type="range"]{width:132px}
 .stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
 .previewbox{flex:0 1 360px}
 .previewbox .screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;
@@ -208,11 +215,17 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
           <option value="none">不去背</option>
         </select>
       </label>
-      <label class="ctl">容差 <input type="range" id="tolRange" min="10" max="140" value="60"> <span id="tolVal">60</span></label>
-      <label class="ctl">羽化 <input type="range" id="featherRange" min="0" max="80" value="28"> <span id="featherVal">28</span></label>
+      <label class="ctl">容差 <input type="range" id="tolRange" min="0" max="100" step="1" value="32"> <span id="tolVal">32</span></label>
+      <label class="ctl">羽化 <input type="range" id="featherRange" min="0" max="60" step="1" value="12"> <span id="featherVal">12</span></label>
+      <label class="ctl">去綠邊 <input type="range" id="despillRange" min="0" max="100" step="5" value="95"> <span id="despillVal">95</span></label>
+      <label class="ctl"><input type="checkbox" id="shrinkChk" checked> 邊緣收縮 1 px</label>
       <label class="ctl">貼圖白邊 <input type="range" id="outlineRange" min="0" max="12" value="0"> <span id="outlineVal">關閉</span></label>
       <button class="btn btn-primary" id="applyBgBtn" type="button" disabled>套用去背</button>
       <button class="btn" id="resetBgBtn" type="button" disabled>還原原幀</button>
+    </div>
+    <div class="liveprev" id="livePrev" hidden>
+      <div class="screen"><img id="livePrevImg" alt="第一幀去背即時預覽"></div>
+      <p><b>第一幀即時預覽</b><br>調容差、羽化、去綠邊會馬上更新。綠幕建議先用容差 32、羽化 12、去綠邊 95；羽化調高是邊緣更柔和，去綠邊會把綠暈壓掉。還綠就把去綠邊拉到 100、邊緣收縮打開。看好再按「套用去背」處理全部幀。</p>
     </div>
     <div class="progress" id="bgProgress"><i></i></div>
     <p class="status" id="bgStatus" role="status" aria-live="polite"></p>
@@ -320,7 +333,7 @@ function wireDrop(dropId,inputId,handler){
 }
 function setFrames(canvases,label){
   frames=canvases.slice(0,20).map(function(c){return {src:c,cut:null,include:true};});
-  renderFrames();updateCheck();refreshPreview();
+  renderFrames();updateCheck();refreshPreview();scheduleLivePreview();
   setStatus("srcStatus",label+"，共 "+frames.length+" 幀。點縮圖可排除不要的幀。","ok");
   $("applyBgBtn").disabled=!frames.length;
   $("resetBgBtn").disabled=!frames.length;
@@ -485,8 +498,27 @@ wireDrop("splitDrop","splitFile",function(files){
 });
 
 /* ---------- 去背 ---------- */
-[["tolRange","tolVal"],["featherRange","featherVal"]].forEach(function(p){
-  $(p[0]).addEventListener("input",function(){$(p[1]).textContent=this.value;});});
+[["tolRange","tolVal"],["featherRange","featherVal"],["despillRange","despillVal"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){$(p[1]).textContent=this.value;scheduleLivePreview();});});
+$("shrinkChk").addEventListener("change",scheduleLivePreview);
+$("bgMode").addEventListener("change",scheduleLivePreview);
+function chromaParams(){
+  return {tol:Number($("tolRange").value),feather:Number($("featherRange").value),
+    despill:Number($("despillRange").value)/100,shrink:$("shrinkChk").checked};
+}
+var liveTimer=null;
+function scheduleLivePreview(){
+  clearTimeout(liveTimer);
+  liveTimer=setTimeout(updateLivePreview,70);
+}
+function updateLivePreview(){
+  var box=$("livePrev");
+  if(!frames.length||$("bgMode").value!=="auto"){box.hidden=true;return;}
+  var f=includedFrames()[0]||frames[0],par=chromaParams();
+  var cut=chromaCut(f.src,par.tol,par.feather,par.despill,par.shrink);
+  $("livePrevImg").src=cut.toDataURL("image/png");
+  box.hidden=false;
+}
 $("outlineRange").addEventListener("input",function(){
   $("outlineVal").textContent=Number(this.value)?this.value+" px":"關閉";
   refreshPreview();});
@@ -497,22 +529,113 @@ function cornerColor(data,w,h){
     sum[0]+=data[i];sum[1]+=data[i+1];sum[2]+=data[i+2];});
   return [sum[0]/pts.length,sum[1]/pts.length,sum[2]/pts.length];
 }
-function chromaCut(src,tol,feather){
+function chromaCut(src,tol,feather,despill,shrink){
+  if(despill==null)despill=0.95;
   var w=src.width,h=src.height,c=mkCanvas(w,h),ctx=c.getContext("2d",{willReadFrequently:true});
   ctx.drawImage(src,0,0);
   var id=ctx.getImageData(0,0,w,h),d=id.data,key=cornerColor(d,w,h);
   var chi=key[1]>=key[0]&&key[1]>=key[2]?1:(key[2]>=key[0]?2:-1);
-  for(var p=0;p<w*h;p++){
-    var i=p*4,dr=d[i]-key[0],dg=d[i+1]-key[1],db=d[i+2]-key[2];
-    var dist=Math.sqrt(dr*dr+dg*dg+db*db),a;
-    if(dist<=tol)a=0;
-    else if(dist>=tol+feather)a=255;
-    else a=Math.round(255*(dist-tol)/Math.max(1,feather));
-    if(chi>=0&&a>0&&a<255){ /* 去色邊 */
-      var target=Math.max(d[i+(chi+1)%3],d[i+(chi+2)%3]);
-      if(d[i+chi]>target)d[i+chi]=target;
+  var keyDom=chi>=0?key[chi]-Math.max(key[(chi+1)%3],key[(chi+2)%3]):0;
+  var useDom=chi>=0&&keyDom>35;
+  var n=w*h,p,i,x,y;
+  var score=new Float32Array(n); /* 越大越像背景 */
+  for(p=0;p<n;p++){
+    i=p*4;
+    if(useDom){
+      score[p]=d[i+chi]-Math.max(d[i+(chi+1)%3],d[i+(chi+2)%3]);
+    }else{
+      var dr=d[i]-key[0],dg=d[i+1]-key[1],db=d[i+2]-key[2];
+      score[p]=140-Math.sqrt(dr*dr+dg*dg+db*db);
     }
-    d[i+3]=Math.min(d[i+3],a);
+  }
+  /* 容差 0 也能去純色幕：門檻下限壓低，靠主導色判讀而非只比 RGB 距離。
+     羽化只控制過渡帶寬度；過渡像素一律強去色邊，所以調高是更柔和，不是綠暈擴散。 */
+  var inner=useDom?Math.max(6,tol*0.85):140-(tol+8);
+  var outer=inner+6+feather*1.15;
+  var cand=new Uint8Array(n);
+  for(p=0;p<n;p++)cand[p]=score[p]>inner?1:0;
+  /* 只移除與畫面邊界連通的背景，角色身上的同色衣物不被挖掉 */
+  var conn=new Uint8Array(n),stack=[];
+  function seed(px){if(cand[px]&&!conn[px]){conn[px]=1;stack.push(px);}}
+  for(x=0;x<w;x++){seed(x);seed((h-1)*w+x);}
+  for(y=0;y<h;y++){seed(y*w);seed(y*w+w-1);}
+  while(stack.length){
+    p=stack.pop();x=p%w;y=(p/w)|0;
+    if(x>0)seed(p-1);
+    if(x<w-1)seed(p+1);
+    if(y>0)seed(p-w);
+    if(y<h-1)seed(p+w);
+  }
+  /* 文字筆畫、手臂與身體圍住的背景小洞：顏色幾乎等於幕色就清掉；
+     角色身上的綠色衣物顏色與幕色差很多，不會被挖掉 */
+  var seen=new Uint8Array(n);
+  for(p=0;p<n;p++){
+    if(!cand[p]||conn[p]||seen[p])continue;
+    var comp=[],sumScore=0,sumR=0,sumG=0,sumB=0;
+    stack=[p];seen[p]=1;
+    while(stack.length){
+      var q=stack.pop();comp.push(q);sumScore+=score[q];
+      var qi=q*4;sumR+=d[qi];sumG+=d[qi+1];sumB+=d[qi+2];
+      var qx=q%w,qy=(q/w)|0;
+      var nb=[qx>0?q-1:-1,qx<w-1?q+1:-1,qy>0?q-w:-1,qy<h-1?q+w:-1];
+      for(var ni=0;ni<4;ni++){
+        var np=nb[ni];
+        if(np>=0&&cand[np]&&!conn[np]&&!seen[np]){seen[np]=1;stack.push(np);}
+      }
+    }
+    var meanScore=sumScore/comp.length;
+    var mdr=sumR/comp.length-key[0],mdg=sumG/comp.length-key[1],mdb=sumB/comp.length-key[2];
+    var meanDist=Math.sqrt(mdr*mdr+mdg*mdg+mdb*mdb);
+    if(meanScore>Math.max(45,keyDom*0.45)&&meanDist<85)
+      comp.forEach(function(q){conn[q]=1;});
+  }
+  var alpha=new Uint8ClampedArray(n);
+  for(p=0;p<n;p++){
+    i=p*4;
+    var a=255;
+    if(conn[p]){
+      if(score[p]>=outer)a=0;
+      else a=Math.round(255*(outer-score[p])/(outer-inner));
+    }
+    alpha[p]=Math.min(d[i+3],a);
+  }
+  if(shrink){
+    var eroded=new Uint8ClampedArray(alpha);
+    for(y=0;y<h;y++)for(x=0;x<w;x++){
+      p=y*w+x;
+      if(alpha[p]===0)continue;
+      var m=alpha[p];
+      if(x>0)m=Math.min(m,alpha[p-1]);
+      if(x<w-1)m=Math.min(m,alpha[p+1]);
+      if(y>0)m=Math.min(m,alpha[p-w]);
+      if(y<h-1)m=Math.min(m,alpha[p+w]);
+      eroded[p]=m;
+    }
+    alpha=eroded;
+  }
+  /* 邊緣帶：半透明像素，或 3px 內有透明像素 */
+  var edge=new Uint8Array(n);
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    p=y*w+x;
+    if(alpha[p]===0)continue;
+    if(alpha[p]<255){edge[p]=1;continue;}
+    var near=false;
+    for(var oy=-3;oy<=3&&!near;oy++)for(var ox=-3;ox<=3;ox++){
+      var nx=x+ox,ny=y+oy;
+      if(nx<0||ny<0||nx>=w||ny>=h)continue;
+      if(alpha[ny*w+nx]<250){near=true;break;}
+    }
+    if(near)edge[p]=1;
+  }
+  for(p=0;p<n;p++){
+    i=p*4;
+    if(chi>=0&&despill>0&&alpha[p]>0&&edge[p]){
+      var cap=Math.max(d[i+(chi+1)%3],d[i+(chi+2)%3]);
+      if(d[i+chi]>cap)
+        d[i+chi]=Math.round(cap+(d[i+chi]-cap)*(1-despill));
+    }
+    d[i+3]=alpha[p];
+    if(alpha[p]===0){d[i]=0;d[i+1]=0;d[i+2]=0;}
   }
   ctx.putImageData(id,0,0);
   return c;
@@ -576,7 +699,7 @@ $("applyBgBtn").addEventListener("click",function(){
   if(mode==="none"){frames.forEach(function(f){f.cut=null;});
     renderFrames();refreshPreview();setStatus("bgStatus","已設為不去背。","ok");return;}
   busy=true;this.disabled=true;
-  var tol=Number($("tolRange").value),feather=Number($("featherRange").value);
+  var par=chromaParams();
   var chain=Promise.resolve();
   if(mode==="ai")chain=getAiSession();
   chain.then(function(session){
@@ -592,7 +715,7 @@ $("applyBgBtn").addEventListener("click",function(){
       setStatus("bgStatus","去背中… "+(i+1)+" / "+frames.length);
       var f=frames[i++];
       var p=mode==="ai"?aiCut(f.src,session)
-        :Promise.resolve(chromaCut(f.src,tol,feather));
+        :Promise.resolve(chromaCut(f.src,par.tol,par.feather,par.despill,par.shrink));
       p.then(function(cut){f.cut=cut;step();})
        .catch(function(){busy=false;$("applyBgBtn").disabled=false;
          setProgress("bgProgress",null);
@@ -643,12 +766,13 @@ function canvasPngBytes(canvas){
   });
 }
 /* ---------- APNG 組裝（自寫） ---------- */
-function buildApng(pngFrames,w,h,delayMs,loops){
+function buildApng(pngFrames,w,h,delayMs,loops,globalChunks){
   var parts=[PNG_SIG],seq=0;
   var first=parsePngChunks(pngFrames[0].buffer.slice(
     pngFrames[0].byteOffset,pngFrames[0].byteOffset+pngFrames[0].byteLength));
   var ihdr=first.filter(function(c){return c.type==="IHDR";})[0].data;
   parts.push(pngChunk("IHDR",ihdr));
+  (globalChunks||[]).forEach(function(ch){parts.push(ch);});
   var actl=new Uint8Array(8),adv=new DataView(actl.buffer);
   adv.setUint32(0,pngFrames.length);adv.setUint32(4,loops);
   parts.push(pngChunk("acTL",actl));
@@ -684,6 +808,180 @@ function makeApngBlob(posterize){
   return Promise.all(inc.map(function(f){
     return canvasPngBytes(renderOutFrame(f,size.w,size.h,posterize));}))
     .then(function(pngs){return buildApng(pngs,size.w,size.h,delayMs,loops);});
+}
+/* ---------- 索引色壓縮（全幀共用調色盤，真的壓進 1 MB） ---------- */
+function deflateBytes(bytes){
+  if(!window.CompressionStream)return Promise.reject(new Error("no-deflate"));
+  var stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Response(stream).arrayBuffer().then(function(b){return new Uint8Array(b);});
+}
+function medianCutPalette(samples,maxColors){
+  if(!samples.length)return [[0,0,0,0]];
+  var boxes=[samples];
+  function rangeOf(box){
+    var mn=[255,255,255,255],mx=[0,0,0,0];
+    box.forEach(function(px){for(var c=0;c<4;c++){
+      if(px[c]<mn[c])mn[c]=px[c];if(px[c]>mx[c])mx[c]=px[c];}});
+    var best=0,bestRange=-1;
+    for(var c=0;c<4;c++){
+      var r=(mx[c]-mn[c])*(c===3?0.7:1);
+      if(r>bestRange){bestRange=r;best=c;}
+    }
+    return {ch:best,range:bestRange};
+  }
+  while(boxes.length<maxColors-1){
+    var bi=-1,br=-1,bch=0;
+    boxes.forEach(function(box,i){
+      if(box.length<2)return;
+      var r=rangeOf(box);
+      if(r.range>br){br=r.range;bi=i;bch=r.ch;}
+    });
+    if(bi<0||br<=0)break;
+    var box=boxes.splice(bi,1)[0];
+    box.sort(function(a,b){return a[bch]-b[bch];});
+    var mid=Math.floor(box.length/2);
+    boxes.push(box.slice(0,mid),box.slice(mid));
+  }
+  var palette=[[0,0,0,0]];
+  boxes.forEach(function(box){
+    var sum=[0,0,0,0];
+    box.forEach(function(px){for(var c=0;c<4;c++)sum[c]+=px[c];});
+    palette.push(sum.map(function(v){return Math.round(v/box.length);}));
+  });
+  return palette;
+}
+function indexedPngBytes(canvas,palette,cache){
+  var w=canvas.width,h=canvas.height;
+  var data=canvas.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  var idx=new Uint8Array(w*h);
+  for(var p=0;p<w*h;p++){
+    var i=p*4,r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+    if(a<12){idx[p]=0;continue;}
+    var key=((r>>3)<<15)|((g>>3)<<10)|((b>>3)<<5)|(a>>4);
+    var hit=cache.get(key);
+    if(hit===undefined){
+      var best=1,bestD=Infinity;
+      for(var k=1;k<palette.length;k++){
+        var pc=palette[k],dr=r-pc[0],dg=g-pc[1],db=b-pc[2],da=(a-pc[3])*0.8;
+        var dist=dr*dr+dg*dg+db*db+da*da;
+        if(dist<bestD){bestD=dist;best=k;}
+      }
+      hit=best;cache.set(key,hit);
+    }
+    idx[p]=hit;
+  }
+  /* 每列挑壓縮友善的 filter */
+  var raw=new Uint8Array(h*(w+1));
+  for(var y=0;y<h;y++){
+    var rowOff=y*w,outOff=y*(w+1),bestType=0,bestScore=Infinity,bestRow=null;
+    [0,1,2,4].forEach(function(type){
+      var row=new Uint8Array(w),score=0;
+      for(var x=0;x<w;x++){
+        var cur=idx[rowOff+x];
+        var left=x>0?idx[rowOff+x-1]:0;
+        var up=y>0?idx[rowOff-w+x]:0;
+        var upLeft=(x>0&&y>0)?idx[rowOff-w+x-1]:0;
+        var pred=0;
+        if(type===1)pred=left;
+        else if(type===2)pred=up;
+        else if(type===4){
+          var pp=left+up-upLeft,pa=Math.abs(pp-left),pb=Math.abs(pp-up),pc2=Math.abs(pp-upLeft);
+          pred=(pa<=pb&&pa<=pc2)?left:(pb<=pc2?up:upLeft);
+        }
+        var v=(cur-pred)&255;row[x]=v;
+        score+=v<128?v:256-v;
+      }
+      if(score<bestScore){bestScore=score;bestType=type;bestRow=row;}
+    });
+    raw[outOff]=bestType;raw.set(bestRow,outOff+1);
+  }
+  return deflateBytes(raw).then(function(idat){
+    var ihdr=new Uint8Array(13),dv=new DataView(ihdr.buffer);
+    dv.setUint32(0,w);dv.setUint32(4,h);
+    ihdr[8]=8;ihdr[9]=3; /* 8-bit indexed */
+    return concatBytes([PNG_SIG,pngChunk("IHDR",ihdr),pngChunk("IDAT",idat),
+      pngChunk("IEND",new Uint8Array(0))]);
+  });
+}
+function makeIndexedApng(canvases,paletteSize){
+  var size=outSize(),dur=Number($("durationSel").value),loops=Number($("loopsSel").value);
+  var delayMs=Math.max(10,Math.round(dur*1000/canvases.length));
+  var total=canvases.length*size.w*size.h;
+  var step=Math.max(1,Math.floor(total/140000)),samples=[];
+  canvases.forEach(function(cv){
+    var data=cv.getContext("2d",{willReadFrequently:true})
+      .getImageData(0,0,size.w,size.h).data;
+    for(var p=0;p<size.w*size.h;p+=step){
+      var i=p*4;
+      if(data[i+3]>=12)samples.push([data[i],data[i+1],data[i+2],data[i+3]]);
+    }
+  });
+  var palette=medianCutPalette(samples,paletteSize);
+  var plte=new Uint8Array(palette.length*3),trns=new Uint8Array(palette.length);
+  palette.forEach(function(pc,i){
+    plte[i*3]=pc[0];plte[i*3+1]=pc[1];plte[i*3+2]=pc[2];trns[i]=pc[3];
+  });
+  var trnsLen=trns.length;
+  while(trnsLen>0&&trns[trnsLen-1]===255)trnsLen--;
+  var globalChunks=[pngChunk("PLTE",plte)];
+  if(trnsLen>0)globalChunks.push(pngChunk("tRNS",trns.subarray(0,trnsLen)));
+  var cache=new Map();
+  return Promise.all(canvases.map(function(cv){
+    return indexedPngBytes(cv,palette,cache);}))
+    .then(function(pngs){
+      return buildApng(pngs,size.w,size.h,delayMs,loops,globalChunks);});
+}
+function makeBestApng(onProgress){
+  var inc=includedFrames(),size=outSize();
+  var canvases=inc.map(function(f){return renderOutFrame(f,size.w,size.h,0);});
+  return makeApngBlob(0).then(function(blob){
+    if(blob.size<=1048576||!$("compressChk").checked)
+      return {blob:blob,note:"",frames:inc.length};
+    var sizes=[256,192,128,96,64,48,32,24],smallest=null;
+    function attempt(i){
+      if(i>=sizes.length){
+        if(inc.length>10){
+          var sub=[];
+          for(var k=0;k<10;k++)sub.push(canvases[Math.round(k*(canvases.length-1)/9)]);
+          if(onProgress)onProgress("還是太大，自動改用 10 幀再壓…");
+          return makeIndexedApng(sub,64).then(function(b2){
+            if(b2.size<=1048576)
+              return {blob:b2,frames:10,
+                note:"，已自動減色並改用 10 幀壓到 1 MB 以內（原本 "+inc.length+" 幀）。"};
+            return makeIndexedApng(sub,32).then(function(b3){
+              return {blob:b3,frames:10,
+                note:b3.size<=1048576?"，已自動減色並改用 10 幀壓到 1 MB 以內（原本 "+inc.length+" 幀）。"
+                  :"，仍超過 1 MB，請排除幾幀或關小白邊再試。"};
+            });
+          });
+        }
+        return {blob:smallest,frames:inc.length,
+          note:"，仍超過 1 MB，請排除幾幀、關小白邊，或縮短動作幅度再試。"};
+      }
+      if(onProgress)onProgress("檔案 "+fmtSize(blob.size)+" 超過 1 MB，減色壓縮中（"+sizes[i]+" 色）…");
+      return makeIndexedApng(canvases,sizes[i]).then(function(b){
+        if(!smallest||b.size<smallest.size)smallest=b;
+        if(b.size<=1048576)
+          return {blob:b,frames:inc.length,
+            note:"，已自動減色（"+sizes[i]+" 色）壓到 1 MB 以內。"};
+        return attempt(i+1);
+      }).catch(function(){
+        /* 瀏覽器不支援 CompressionStream 時退回色階壓縮 */
+        var levels=[6,5,4,3];
+        function fb(j){
+          if(j>=levels.length)return {blob:smallest||blob,frames:inc.length,
+            note:"，仍超過 1 MB，請排除幾幀再試。"};
+          return makeApngBlob(levels[j]).then(function(b){
+            if(b.size<=1048576)return {blob:b,frames:inc.length,
+              note:"，已自動減色壓到 1 MB 以內。"};
+            return fb(j+1);
+          });
+        }
+        return fb(0);
+      });
+    }
+    return attempt(0);
+  });
 }
 function downloadBlob(blob,name){
   var a=document.createElement("a");
@@ -728,7 +1026,7 @@ function refreshPreview(){
     var job=purpose==="tab"
       ?canvasPngBytes(renderOutFrame(inc[0],size.w,size.h,0))
           .then(function(b){return new Blob([b],{type:"image/png"});})
-      :makeApngBlob(0);
+      :makeBestApng().then(function(r){return r.blob;});
     job.then(function(blob){
       lastBlob=blob;
       if(previewUrl)URL.revokeObjectURL(previewUrl);
@@ -748,7 +1046,7 @@ $("purposeRadios").addEventListener("click",function(e){
   $("makeBtn").textContent=purpose==="tab"?"產生並下載 tab.png":"產生並下載 APNG";
   refreshPreview();
 });
-["durationSel","loopsSel"].forEach(function(id){
+["durationSel","loopsSel","compressChk"].forEach(function(id){
   $(id).addEventListener("change",refreshPreview);});
 /* ---------- 產生與下載 ---------- */
 $("makeBtn").addEventListener("click",function(){
@@ -769,20 +1067,11 @@ $("makeBtn").addEventListener("click",function(){
       .then(function(b){finish(new Blob([b],{type:"image/png"}));});
     return;
   }
-  var levels=$("compressChk").checked?[0,7,6,5,4]:[0];
-  (function tryLevel(i){
-    makeApngBlob(levels[i]).then(function(blob){
-      if(blob.size<=1048576||i>=levels.length-1){
-        finish(blob,blob.size>1048576?"，仍超過 1 MB，建議排除幾幀再試。":
-          (levels[i]?"，已自動減色壓到 1 MB 以內。":""));
-      }else{
-        setStatus("outStatus","檔案 "+fmtSize(blob.size)+" 超過 1 MB，減色壓縮中…");
-        tryLevel(i+1);
-      }
-    }).catch(function(){
+  makeBestApng(function(msg){setStatus("outStatus",msg);})
+    .then(function(r){finish(r.blob,r.note);})
+    .catch(function(){
       busy=false;$("makeBtn").disabled=false;
       setStatus("outStatus","產生失敗，請減少幀數再試。","err");});
-  })(0);
 });
 $("zipBtn").addEventListener("click",function(){
   if(!frames.length||!window.JSZip)return;
@@ -800,7 +1089,7 @@ $("zipBtn").addEventListener("click",function(){
 updateCheck();
 /* 測試掛鉤（本機驗證用，不影響使用） */
 window.__apng={setFrames:setFrames,makeApngBlob:makeApngBlob,splitApng:splitApng,
-  chromaCut:chromaCut,frames:function(){return frames;},
+  chromaCut:chromaCut,makeBestApng:makeBestApng,frames:function(){return frames;},
   setPurpose:function(p){purpose=p;}};
 </script>
 </body>
