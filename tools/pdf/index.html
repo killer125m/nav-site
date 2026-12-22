@@ -653,6 +653,61 @@ footer{color:#8f8f8f}
   .tool.on{background:#e3eefc}
   .zoom-bar{background:#fff}
 }
+
+/* ===== 去 AI 感調整（2026-12-22）：真人工具站的排印與主次，保留 Adobe 佈局 ===== */
+/* 標題不靠英文小標撐場面，字重與間距回到日常工具頁 */
+.hero-eyebrow{letter-spacing:.02em;font-weight:600;font-size:12.5px;text-transform:none}
+.hero h1{font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.hero-sub{line-height:1.65;color:#555;text-wrap:pretty}
+.card h2,.ai-entry-text b{text-wrap:balance}
+.card p,.note,.hero-sub{text-wrap:pretty}
+/* 上傳卡去陰影、圓角收斂，像文件工具不像行銷卡片 */
+.adobe-drop{border:1px dashed #c4c4c4;border-radius:8px;box-shadow:none;background:#fff}
+.adobe-pick{border-radius:6px;font-weight:600;padding:8px 22px}
+/* 勾勾徽章列改成一行平實說明，不再四個藍勾排排站 */
+.hero .badges{font-weight:400;color:#6e6e6e;gap:2px 10px}
+.hero .badges span::before{content:"·";color:#b5b5b5;font-weight:400}
+.hero .badges span:first-child::before{content:""}
+/* 左欄拿掉卡片外框與數字圓圈，改文件目錄式：細線、灰字、目前項左邊一條藍線 */
+.toc{background:transparent;border:0;border-radius:0;box-shadow:none;padding:6px 0 0}
+.toc-title{letter-spacing:.02em;font-weight:600;font-size:12.5px;border-bottom:0;padding-bottom:2px;margin:0 10px 6px}
+.toc a{border-radius:0;padding:7px 10px;font-weight:500;color:#505050;border-left:2px solid transparent}
+.toc a:hover{background:transparent;color:#2c2c2c}
+.toc a:is(:target-current,.target-current){background:transparent;color:#2c2c2c;font-weight:700;border-left-color:var(--red)}
+.toc a .no{background:transparent;color:#9a9a9a;font-weight:600;width:18px;height:18px;border-radius:0}
+.toc a:is(:target-current,.target-current) .no{background:transparent;color:var(--red2)}
+.toc a small{display:none}
+.toc-note{margin:12px 10px 2px;font-weight:400;color:#9a9a9a}
+/* STEP 卡片去模板感：無陰影、小圓角、標籤不加藍點不拉字距 */
+.card{border-color:#e3e3e3;border-radius:8px;box-shadow:none;padding:20px 22px;margin:0 0 14px}
+.card h2{font-size:18px;font-weight:700;margin-top:2px}
+.step{letter-spacing:.03em;font-size:12px;font-weight:600;color:#8a8a8a}
+.step::before{display:none}
+/* AI 入口降為次要：一條分隔線＋外框按鈕，不跟上傳主按鈕搶 */
+.ai-entry{background:transparent;border:0;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;
+  border-radius:0;box-shadow:none;padding:14px 2px;margin:0 0 18px}
+.ai-entry-text b{font-size:15.5px}
+.ai-entry-btn{background:#fff;color:var(--red2);border:1.5px solid #b9cfe8;border-radius:6px;font-weight:600}
+.ai-entry-btn:hover{background:#eef5fe;color:var(--red2)}
+/* 按鈕主次：只有主動作實心藍，其餘外框；膠囊全改小圓角 */
+.btn{border-radius:6px;font-weight:600;border-color:#c4c4c4}
+.btn-primary{font-weight:700}
+.drop{border-radius:8px;border-color:#c9c9c9;background:#fcfcfc}
+.drop b{color:#2c2c2c}
+.anno-chip{border-radius:6px}
+.ed-btn,.fmt-btn{border-radius:6px}
+.mode-box,.export-box,.page,.empty,.msg,.img-studio,.img-return{border-radius:8px}
+.export-box{border-top:1px solid #e3e3e3}
+:focus-visible{outline:2px solid rgba(20,115,230,.55);outline-offset:2px}
+@media(max-width:900px){
+  .toc{background:#f5f5f5;padding:8px 0}
+  .toc a{border-left:0;border-bottom:2px solid transparent;padding:8px 10px}
+  .toc a:is(:target-current,.target-current){border-bottom-color:var(--red)}
+}
+@media(max-width:760px){
+  .card{padding:16px}
+  .ai-entry{padding:12px 2px}
+}
 </style>
 </head>
 <body>
@@ -660,7 +715,7 @@ footer{color:#8f8f8f}
   <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span aria-hidden="true">←</span>回導航站</a>
   <header class="hero">
     <div class="hero-inner">
-      <p class="hero-eyebrow">IIUUME PDF STUDIO</p>
+      <p class="hero-eyebrow">iiuume 工具</p>
       <h1><span class="pdf">PDF</span> 工作站</h1>
       <p class="hero-sub">拖進來，改好，寄出去。點文字直接改原文，也能簽名、蓋章、合併、分割。</p>
       <div class="adobe-drop" id="heroDrop" role="button" tabindex="0" aria-label="選取或拖放 PDF 檔案">
@@ -687,7 +742,7 @@ footer{color:#8f8f8f}
         <li><a href="#chap-edit"><span class="no">2</span>整理與編輯<small>STEP 02</small></a></li>
         <li><a href="#chap-export"><span class="no">3</span>匯出方式<small>STEP 03</small></a></li>
         <li><a href="#chap-send"><span class="no">4</span>寄出<small>STEP 04</small></a></li>
-        <li><a href="/tools/bg/"><span class="no">圖</span>AI 簡報改字</a></li>
+        <li><a href="/tools/bg/#studio"><span class="no">圖</span>AI 簡報改字</a></li>
         <li><a href="#chap-faq"><span class="no">?</span>常見問題<small>FAQ</small></a></li>
         <li><a href="https://iiuume.com/"><span class="no">←</span>回導航站</a></li>
       </ol>
@@ -699,7 +754,7 @@ footer{color:#8f8f8f}
       <b>AI 生成的簡報圖片要改字？</b>
       <span>把簡報 PNG／PDF 整頁送去編修工作台，改文字、移除不要的物件、拆圖層</span>
     </div>
-    <a class="ai-entry-btn" id="img-heroLink" href="/tools/bg/">去編修工作台 →</a>
+    <a class="ai-entry-btn" id="img-heroLink" href="/tools/bg/#studio">去編修工作台 →</a>
   </div>
   <section class="card" id="chap-add" tabindex="-1">
     <span class="step">STEP 01 · 加入檔案</span>
@@ -793,7 +848,7 @@ footer{color:#8f8f8f}
       <p class="note" id="img-pageHint">先在上面加入 PDF，這裡就能把整頁送去編修</p>
       <div class="toolbar">
         <button class="btn btn-primary" id="img-sendBtn" type="button">整頁轉圖片，去編修工作台改字</button>
-        <a class="btn" id="img-studioLink" href="/tools/bg/">直接開編修工作台</a>
+        <a class="btn" id="img-studioLink" href="/tools/bg/#studio">直接開編修工作台</a>
         <button class="btn" id="img-downloadBtn" type="button" hidden>下載這一頁 PNG</button>
       </div>
       <p class="status" id="img-status" role="status" aria-live="polite"></p>
@@ -2464,6 +2519,22 @@ function renderFormatPanel(){
   var panel = $("formatPanel");
   if (!panel) return;
   panel.innerHTML = "";
+  var annoSel = (typeof selectedAnno === "function" && currentTool !== "pointtext")
+    ? selectedAnno() : null;
+  if (annoSel) {
+    var ap = document.createElement("p");
+    ap.className = "fmt-hint";
+    ap.textContent = "已選取「" + annoLabel(annoSel) + "」，按 Delete 或 Backspace 刪除，Ctrl+Z 可以復原。";
+    panel.appendChild(ap);
+    var aRow = document.createElement("div"); aRow.className = "fmt-row";
+    var aDel = document.createElement("button");
+    aDel.type = "button"; aDel.className = "fmt-btn fmt-del";
+    aDel.textContent = "刪除這個物件"; aDel.title = "刪除選取的物件（Delete）";
+    aDel.addEventListener("click", function(e){ e.stopPropagation(); deleteSelectedAnno(); });
+    aRow.appendChild(aDel);
+    panel.appendChild(aRow);
+    return;
+  }
   var target = (currentTool === "pointtext" || currentTool === "select") ? barTarget() : null;
   if (!target) {
     var p = document.createElement("p");
@@ -2570,12 +2641,12 @@ function renderFormatPanel(){
   r2.appendChild(swWrap);
   var r3 = row();
   btn(r3, "複製", "複製一段到下方", copyCurrent);
-  btn(r3, "刪除", "刪除這段文字", deleteCurrent, "fmt-del");
+  btn(r3, "刪除", "刪除這段文字（Delete）", deleteCurrent, "fmt-del");
   if (target.kind === "seg" && findTextEdit(target.seg))
     btn(r3, "還原", "還原原文", restoreCurrent);
   var hint = document.createElement("p");
   hint.className = "fmt-hint";
-  hint.textContent = "Enter 換行、Tab 跳到下一格，一個框填整排；框右下角可拖曳調整寬度。Ctrl+B 粗體、Ctrl+I 斜體、Ctrl+U 底線。";
+  hint.textContent = "Enter 換行、Tab 跳到下一格，一個框填整排；框右下角可拖曳調整寬度。Ctrl+B 粗體、Ctrl+I 斜體、Ctrl+U 底線。選取後按 Delete 刪除。";
   panel.appendChild(hint);
 }
 function changeLineHeight(delta){
@@ -2831,6 +2902,7 @@ function renderTextEditLayer(){
           if (!added && !edit) return;
           if (added) { selectedAddedId = added.id; selectedSegKey = null; }
           else { selectedSegKey = edit.segKey; selectedAddedId = null; }
+          if (selectedAnnoId) { selectedAnnoId = null; redrawAnnoLayer(); renderAnnoList(); }
           Array.prototype.forEach.call(layer.querySelectorAll(".text-edit-preview"), function(el){
             el.classList.remove("selected");
           });
@@ -2889,6 +2961,39 @@ function renderTextEditLayer(){
     });
     if (movable) renderFloatBar(layer, stageW, stageH, scale);
   }
+  renderAnnoFloatBar(layer, stageW, stageH);
+}
+/* 標註物件選取時的浮動刪除鈕（手機沒有鍵盤也好按） */
+function renderAnnoFloatBar(layer, stageW, stageH){
+  if (typeof selectedAnno !== "function" || currentTool === "pointtext") return;
+  var a = selectedAnno();
+  if (!a) return;
+  var b = annoBBox(a, editorDispW, editorDispH);
+  var bar = document.createElement("div");
+  bar.className = "float-bar anno-float-bar";
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", annoLabel(a) + "工具");
+  bar.style.pointerEvents = "auto";
+  var lab = document.createElement("span");
+  lab.className = "fb-size";
+  lab.textContent = annoLabel(a);
+  bar.appendChild(lab);
+  var del = document.createElement("button");
+  del.type = "button"; del.className = "fb-del";
+  del.textContent = "刪除";
+  del.title = "刪除這個物件（Delete）";
+  del.setAttribute("aria-label", "刪除" + annoLabel(a));
+  del.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  del.addEventListener("click", function(e){ e.stopPropagation(); deleteSelectedAnno(); });
+  bar.appendChild(del);
+  layer.appendChild(bar);
+  var bw = bar.offsetWidth || 180, bh = bar.offsetHeight || 52;
+  var left = Math.min(Math.max(0, b.x * stageW), Math.max(0, stageW - bw));
+  var top = b.y * stageH - bh - 8;
+  if (top < 0) top = (b.y + b.h) * stageH + 8;
+  if (top + bh > stageH) top = Math.max(0, b.y * stageH - bh - 8);
+  bar.style.left = left + "px";
+  bar.style.top = top + "px";
 }
 /* 浮動小工具列：選取或編輯中時浮在文字框上方 */
 function floatBarAnchor(stageW, stageH, scale){
@@ -2977,7 +3082,7 @@ function renderFloatBar(layer, stageW, stageH, scale){
   colorLab.appendChild(colorIn);
   bar.appendChild(colorLab);
   btn("複製", "複製一段到下方", copyCurrent);
-  btn("刪除", "刪除這段文字", deleteCurrent, "fb-del");
+  btn("刪除", "刪除這段文字（Delete）", deleteCurrent, "fb-del");
   if (edited) btn("還原", "還原原文", restoreCurrent);
   btn("＋新增文字", "在頁面加新文字", beginAddText, "fb-add");
   layer.appendChild(bar);
@@ -3034,10 +3139,33 @@ function deleteCurrent(){
     setStatus("editorStatus", "新增文字已刪除。Ctrl+Z 可以復原。", "ok");
   } else {
     saveTextEdit(target.seg, "", segCurrentFont(target.seg), true);
-    setStatus("editorStatus", "這段文字已刪除，匯出時原文會真移除。Ctrl+Z 或工具列「還原」可以救回。", "ok");
+    selectedSegKey = null;
+    setStatus("editorStatus", "這段文字已刪除，匯出時原文會真移除。Ctrl+Z 可以復原。", "ok");
   }
   inlineState = null;
   refreshEditUI();
+}
+function deleteSelectedAnno(){
+  var a = (typeof selectedAnno === "function") ? selectedAnno() : null;
+  if (!a) return false;
+  pushHistory();
+  editorPage.annotations = (editorPage.annotations || []).filter(function(x){ return x.id !== a.id; });
+  selectedAnnoId = null;
+  redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
+  setStatus("editorStatus", "已刪除「" + annoLabel(a) + "」。Ctrl+Z 可以復原。", "ok");
+  return true;
+}
+/* Delete／Backspace 統一刪除選取物件：文字框、段落、各種標註 */
+function deleteSelectedObject(){
+  if (!editorPage || inlineState) return false;
+  var signModal = $("signModal");
+  if (signModal && !signModal.hidden) return false;
+  var anno = (typeof selectedAnno === "function") ? selectedAnno() : null;
+  var textTarget = barTarget();
+  if (currentTool === "pointtext" && textTarget) { deleteCurrent(); return true; }
+  if (anno) return deleteSelectedAnno();
+  if (textTarget) { deleteCurrent(); return true; }
+  return false;
 }
 function restoreCurrent(){
   var target = barTarget();
@@ -3091,6 +3219,7 @@ function copyCurrent(){
   editorPage.addedTexts.push(copy);
   selectedAddedId = copy.id;
   selectedSegKey = null;
+  if (typeof selectedAnnoId !== "undefined") selectedAnnoId = null;
   setStatus("editorStatus", "已複製一段到下方，點它可以直接改字，也可以拖曳移動。", "ok");
   refreshEditUI();
 }
@@ -3131,6 +3260,9 @@ function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew)
   var fontInfo = kind === "added" ? addedFont(added) : segFont(seg);
   selectedSegKey = kind === "seg" ? segKey(seg) : null;
   selectedAddedId = kind === "added" ? added.id : null;
+  if (typeof selectedAnnoId !== "undefined" && selectedAnnoId) {
+    selectedAnnoId = null; redrawAnnoLayer(); renderAnnoList();
+  }
   renderTextEditLayer();
   var input = document.createElement("textarea");
   input.rows = 1;
@@ -3473,10 +3605,9 @@ document.addEventListener("keydown", function(e){
     return;
   }
   if (typing || inlineState) return;
-  if (e.key === "Delete" && currentTool === "pointtext" &&
-      (selectedSegKey || selectedAddedId)) {
-    e.preventDefault();
-    deleteCurrent();
+  if ((e.key === "Delete" || e.key === "Backspace") &&
+      !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (deleteSelectedObject()) e.preventDefault();
   } else if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) &&
              (selectedSegKey || selectedAddedId) &&
              (currentTool === "select" || currentTool === "pointtext")) {
@@ -3503,12 +3634,16 @@ document.addEventListener("keydown", function(e){
       }
     }
     renderTextEditLayer();
-  } else if (e.key === "Escape" && (selectedSegKey || selectedAddedId || addTextMode)) {
+  } else if (e.key === "Escape" &&
+             (selectedSegKey || selectedAddedId || selectedAnnoId || addTextMode)) {
     selectedSegKey = null;
     selectedAddedId = null;
+    selectedAnnoId = null;
     addTextMode = false;
+    redrawAnnoLayer(); renderAnnoList();
     renderTextEditLayer();
     renderSegList();
+    renderFormatPanel();
   }
 });
 $("addTextBtn").addEventListener("click", beginAddText);
@@ -3666,8 +3801,8 @@ var currentTool = "select", selectedAnnoId = null, dragState = null;
 var pdfDocCache = {};
 var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
 var toolHints = {
-  pointtext: "點文字直接改，點空白處完成。Enter 換行、Tab 跳到下一格，一個框填整排。",
-  select: "點選標註或文字框可以拖曳移動，文字框雙擊編輯、方向鍵微調；標註拖右下角小方塊可以縮放。",
+  pointtext: "點文字直接改，點空白處完成。Enter 換行、Tab 跳到下一格，一個框填整排。選取文字框按 Delete 刪除。",
+  select: "點選標註或文字框可以拖曳移動，文字框雙擊編輯、方向鍵微調；標註拖右下角小方塊可以縮放。選取後按 Delete 或 Backspace 刪除。",
   text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
   pen: "按住在頁面上畫線標註，粗細與顏色在上方選。",
@@ -3718,6 +3853,7 @@ function undoStep(){
   applySnapshot(editorPage.history.pop());
   selectedAnnoId = null;
   selectedAddedId = null;
+  selectedSegKey = null;
   redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
   setStatus("editorStatus", "已復原一步。", "ok");
 }
@@ -3732,6 +3868,7 @@ function redoStep(){
   applySnapshot(editorPage.redoStack.pop());
   selectedAnnoId = null;
   selectedAddedId = null;
+  selectedSegKey = null;
   redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
   setStatus("editorStatus", "已重做一步。", "ok");
 }
@@ -3943,7 +4080,7 @@ function renderAnnoList(){
       pushHistory();
       editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
       if (selectedAnnoId === a.id) selectedAnnoId = null;
-      redrawAnnoLayer(); renderAnnoList();
+      redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
     });
     chip.appendChild(del);
     chip.addEventListener("click", function(){ selectAnno(a.id); });
@@ -3952,6 +4089,8 @@ function renderAnnoList(){
 }
 function selectAnno(id){
   selectedAnnoId = id;
+  selectedSegKey = null;
+  selectedAddedId = null;
   var a = selectedAnno();
   if (a && a.type === "text") {
     $("annoText").value = a.text;
@@ -3959,6 +4098,7 @@ function selectAnno(id){
     $("annoColor").value = a.color;
   }
   redrawAnnoLayer(); renderAnnoList();
+  renderTextEditLayer(); renderFormatPanel();
 }
 function stagePoint(e){
   var rect = $("stage").getBoundingClientRect();
@@ -4003,6 +4143,7 @@ stageEl.addEventListener("pointerdown", function(e){
     } else {
       selectedAnnoId = null;
       redrawAnnoLayer(); renderAnnoList();
+      renderTextEditLayer(); renderFormatPanel();
     }
     return;
   }
@@ -4094,6 +4235,7 @@ stageEl.addEventListener("pointerup", function(){
   if (mode === "cover") {
     if (a.w < 0.02 || a.h < 0.012) {
       editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+      if (selectedAnnoId === a.id) selectedAnnoId = null;
       setStatus("editorStatus", "遮蓋區塊太小了，請拖出一個能蓋住舊字的範圍。", "warn");
     } else {
       var t = { id: "a" + (++seq), type: "text",
@@ -4108,7 +4250,7 @@ stageEl.addEventListener("pointerup", function(){
       setStatus("editorStatus", "舊字已遮住，新文字已放上。直接打字改內容，拖曳可以微調位置。", "ok");
     }
   }
-  redrawAnnoLayer(); renderAnnoList();
+  redrawAnnoLayer(); renderAnnoList(); renderTextEditLayer(); renderFormatPanel();
 });
 $("pageToPngBtn").addEventListener("click", function(){
   if (!editorPage) return;
