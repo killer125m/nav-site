@@ -322,6 +322,72 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
   .quicknav{top:8px;padding-right:132px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 2026-12-22 去 AI 感：克制顏色、拿掉漸層發光與膠囊牆、英文小標收斂 */
+:root{--faint:#b49a7c;--checker-a:#ddd2c0;--checker-b:#c3b198;--shadow:0 10px 28px rgba(0,0,0,.34)}
+body{background:#1a120b}
+.hero{text-align:left;max-width:860px;margin:0 auto}
+.eyebrow{display:none}
+.hero h1{font-size:clamp(38px,5.4vw,54px);letter-spacing:0}
+.hero h1 .ai{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--amber2)}
+.slogan{justify-content:flex-start;font-size:clamp(19px,3vw,24px);font-weight:800}
+.slogan i{color:var(--faint)}
+.lede{margin-left:0}
+.badges{justify-content:flex-start;margin-bottom:18px}
+.badges span{border-radius:8px;background:transparent;padding:5px 11px}
+.badges b{display:none}
+.picker{grid-template-columns:1.12fr .88fr}
+.pick{border-radius:14px;background:var(--panel);box-shadow:none}
+.pick:hover{transform:none;border-color:var(--amber)}
+.pick .no{width:auto;height:auto;border-radius:0;background:none;color:var(--amber);font-size:15px;padding-top:3px}
+.pick.is-current{box-shadow:0 0 0 1px var(--amber) inset}
+.ba{border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.38)}
+.ba-before{background:#e9a26b}
+.ba-sun{background:#fff1d6}
+.ba-hill{background:#9c4a2e;opacity:1}
+.ba-hill.h2{background:#7e3a24}
+.ba-floor{background:rgba(110,44,26,.35)}
+.ba-subject{filter:none}
+.ba-after .ba-subject{filter:drop-shadow(0 0 2px #fff)}
+.ba-tag{border-radius:6px;letter-spacing:.06em;padding:4px 10px}
+.ba-handle::before{box-shadow:0 0 0 1px rgba(140,80,30,.3)}
+.ba-grip{width:48px;height:48px;background:#fff8ee;color:#7a4310;box-shadow:0 4px 14px rgba(60,30,5,.35),0 0 0 1px rgba(140,80,30,.35)}
+.ba-hint{border-radius:8px;letter-spacing:0}
+.ba-caption{display:none}
+.flow::before{background:var(--line)}
+.flow-step::before{box-shadow:none;background:var(--bg)}
+.flow-step small{display:none}
+.card{border-radius:14px;background:var(--panel);box-shadow:none}
+.step{background:none;color:var(--amber2);border:1px solid var(--line);border-radius:8px;letter-spacing:.06em}
+.card-head .en{display:none}
+.drop{border-radius:12px;background:rgba(255,170,90,.03)}
+.drop.over{background:rgba(246,169,59,.12);border-color:var(--amber)}
+.btn{border-radius:12px;background:transparent}
+.btn:hover{background:rgba(255,170,90,.08)}
+.btn-primary{background:var(--amber);color:#3d2005;box-shadow:none}
+.btn-primary:hover{background:var(--amber2)}
+.mode,.item,.export,.wb-group,.wb-side,.swatches{border-radius:12px}
+.mode[aria-pressed="true"],.item.sel{box-shadow:0 0 0 1px var(--amber) inset}
+.mode[aria-pressed="true"]::before{background:var(--coral)}
+.progress i{background:var(--amber)}
+.stage{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(140,90,40,.35)}
+.stage .note{color:#6f4a24}
+.sw,.wb-tools button,.wb-mini{border-radius:10px}
+.sw[aria-pressed="true"],.wb-tools button[aria-pressed="true"]{box-shadow:none;background:rgba(246,169,59,.18)}
+.wb-group-title{letter-spacing:.06em}
+.wb-pdf-link{display:inline-flex;align-items:center;min-height:44px}
+.quicknav{border-radius:14px}
+.quicknav a{border-radius:10px}
+.quicknav a.is-current,.quicknav a:target-current{background:var(--amber);color:#3d2005}
+.back{border-radius:12px;box-shadow:none}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,196,107,.28)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--amber2);border:2px solid #3d2005;margin-top:-9px;cursor:pointer}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,196,107,.28)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--amber2);border:2px solid #3d2005;cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4px}
+@media(max-width:640px){.picker{grid-template-columns:1fr}.hero h1{font-size:38px}}
+@media(min-width:1400px){.quicknav{border-radius:14px}}
 </style>
 </head>
 <body>
@@ -417,7 +483,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </header>
 
 <section class="card" id="remove" tabindex="-1">
-  <div class="card-head"><span class="step">STEP 01</span><h2>加入照片</h2><span class="en">ADD PHOTOS</span></div>
+  <div class="card-head"><span class="step">步驟 1</span><h2>加入照片</h2><span class="en">ADD PHOTOS</span></div>
   <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入照片">
     <b>拖進來，或點一下選照片</b>
     <span>JPG · PNG · WebP · 可多張 · 不上傳</span>
@@ -432,7 +498,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </section>
 
 <section class="card">
-  <div class="card-head"><span class="step">STEP 02</span><h2>選模式，去背</h2><span class="en">REMOVE</span></div>
+  <div class="card-head"><span class="step">步驟 2</span><h2>選模式，去背</h2><span class="en">REMOVE</span></div>
   <div class="modes" id="modes">
     <button class="mode" type="button" data-mode="fast" aria-pressed="true"><b>快速通用</b><span>什麼都能去 · 模型 4.4 MB</span></button>
     <button class="mode" type="button" data-mode="portrait" aria-pressed="false"><b>人像專用</b><span>髮絲邊緣細 · 模型 13 MB</span></button>
@@ -456,7 +522,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </section>
 
 <section class="card" id="editCard" tabindex="-1">
-  <div class="card-head"><span class="step">STEP 03</span><h2>換背景，加工</h2><span class="en">EDIT CANVAS</span></div>
+  <div class="card-head"><span class="step">步驟 3</span><h2>換背景，加工</h2><span class="en">EDIT CANVAS</span></div>
   <div class="stage" id="stage"><span class="note" id="stageHint">點上方照片看成品</span><canvas id="preview" hidden></canvas></div>
   <div class="swatches" id="bgSwatches">
     <button class="sw" type="button" data-bg="transparent" aria-pressed="true"><i style="background:conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0);background-size:8px 8px"></i>透明</button>
@@ -479,7 +545,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </section>
 
 <section class="card" id="wb-card" tabindex="-1"><span id="studio" aria-hidden="true"></span>
-  <div class="card-head"><span class="step">STUDIO</span><h2>編修工作台</h2><span class="en">EDIT STUDIO</span></div>
+  <div class="card-head"><span class="step">工作台</span><h2>編修工作台</h2><span class="en">EDIT STUDIO</span></div>
   <p class="note">AI 簡報圖、去背成品，拖進來繼續改：拆圖層、改文字、移除不要的物件。全在本機處理，不上傳。</p>
   <p class="note"><a class="wb-pdf-link" href="/tools/pdf/">AI 簡報是 PDF？去 PDF 工作站點字改</a></p>
   <div class="drop wb-drop" id="wb-drop" role="button" tabindex="0" aria-label="載入圖片到編修工作台">
@@ -520,7 +586,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
       <label class="ctl">顏色 <input type="color" id="wb-color" value="#ff7a59"></label>
       <label class="ctl">筆刷大小 <input type="range" id="wb-brush-size" min="4" max="140" value="36"></label>
       <div class="wb-group">
-        <p class="wb-group-title">MAGIC WAND · 魔術棒</p>
+        <p class="wb-group-title">魔術棒</p>
         <label class="ctl">容差 <input type="range" id="wb-tolerance" min="4" max="80" value="32"></label>
         <label class="ctl">羽化 <input type="range" id="wb-feather" min="0" max="12" value="2"></label>
         <div class="toolbar">
@@ -530,7 +596,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
         </div>
       </div>
       <div class="wb-group">
-        <p class="wb-group-title">TEXT · 加文字</p>
+        <p class="wb-group-title">加文字</p>
         <div class="toolbar">
           <input type="text" id="wb-text-input" placeholder="輸入文字" aria-label="要加入的文字">
           <button class="btn btn-small" id="wb-add-text" type="button">加文字層</button>
@@ -542,7 +608,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
         </div>
       </div>
       <div class="wb-group">
-        <p class="wb-group-title">FILTER · 濾鏡（選取圖層）</p>
+        <p class="wb-group-title">濾鏡（選取圖層）</p>
         <label class="ctl">亮度 <input type="range" id="wb-filter-b" min="30" max="180" value="100"></label>
         <label class="ctl">對比 <input type="range" id="wb-filter-c" min="30" max="180" value="100"></label>
         <label class="ctl">飽和 <input type="range" id="wb-filter-s" min="0" max="220" value="100"></label>
@@ -550,7 +616,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
       </div>
     </div>
     <aside class="wb-side">
-      <p class="wb-group-title">LAYERS · 圖層</p>
+      <p class="wb-group-title">圖層</p>
       <div id="wb-layer-list"></div>
       <label class="ctl">透明度 <input type="range" id="wb-layer-opacity" min="5" max="100" value="100"></label>
       <label class="ctl">縮放 <input type="range" id="wb-layer-scale" min="10" max="300" value="100"></label>
@@ -558,7 +624,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
         <button class="btn btn-small" id="wb-layer-duplicate" type="button">複製圖層</button>
         <button class="btn btn-small" id="wb-layer-delete" type="button">刪除圖層</button>
       </div>
-      <p class="wb-group-title">EXPORT · 匯出</p>
+      <p class="wb-group-title">匯出</p>
       <div class="toolbar wb-export-col">
         <button class="btn btn-primary" id="wb-dl-png" type="button">下載 PNG</button>
         <button class="btn" id="wb-dl-jpg" type="button">下載 JPG</button>
@@ -571,7 +637,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </section>
 
 <section class="card" id="export" tabindex="-1">
-  <div class="card-head"><span class="step">STEP 04</span><h2>拿走成品</h2><span class="en">EXPORT</span></div>
+  <div class="card-head"><span class="step">步驟 4</span><h2>拿走成品</h2><span class="en">EXPORT</span></div>
   <div class="exports">
     <div class="export">
       <h3>直接下載</h3><p>原尺寸 PNG</p>
@@ -596,7 +662,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 </section>
 
 <section class="card faq" id="faq" tabindex="-1">
-  <div class="card-head"><span class="step">FAQ</span><h2>Good to know</h2><span class="en">FAQ</span></div>
+  <div class="card-head"><span class="step">問答</span><h2>常見問題</h2><span class="en">FAQ</span></div>
   <details><summary>Are my photos uploaded</summary><p>No. Removal runs in your browser; a file only leaves your device when you press upload or send. The AI model downloads once and stays cached.</p></details>
   <details><summary>Is it free, any watermark</summary><p>Free, no sign-in, no limits. Transparent PNG, no watermark.</p></details>
   <details><summary>Which mode should I pick</summary><p>Fast for everyday photos, Portrait for hair detail, High quality for products, pets and complex edges (43 MB first download, slower). If edges look rough, rerun with High quality.</p></details>
