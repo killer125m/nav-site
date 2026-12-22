@@ -766,9 +766,11 @@ footer{color:#8f8f8f}
 .editor-shell{grid-template:"top top top" 56px "thumbs doc side" minmax(0,1fr) "zoom zoom zoom" 52px / 164px minmax(0,1fr) 248px}
 .thumb-rail{padding:12px 10px;gap:10px}
 .rail-head{display:grid;gap:6px}
-.rail-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.rail-btn{min-height:40px;padding:7px 8px;border-radius:6px;border:1px solid #c9c9c9;
-  background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.rail-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.rail-head{min-width:0}
+.rail-btn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rail-btn{min-height:40px;padding:7px 2px;font-size:13px;border-radius:6px;border:1px solid #c9c9c9;
+  background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .rail-btn:hover{background:#f5f5f5;border-color:#8f8f8f}
 .rail-btn:disabled{opacity:.45;cursor:default}
 .rail-btn.danger{color:var(--err)}
@@ -789,7 +791,20 @@ footer{color:#8f8f8f}
   width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,.92);
   border:1px solid #c9c9c9;cursor:pointer}
 .thumb-check input{width:20px;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
+/* ===== 批次B：裁切／空白頁／頁首頁尾 ===== */
+.crop-overlay{position:absolute;z-index:4;pointer-events:none;border:2px dashed #1473e6;
+  box-shadow:0 0 0 9999px rgba(20,30,50,.45);box-sizing:border-box}
+.crop-overlay[hidden]{display:none}
+.crop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.crop-grid label{display:grid;gap:4px;font-weight:700;font-size:13.5px}
+.crop-grid input{min-height:42px;font:inherit;font-size:15px;padding:6px 8px;border:1px solid #c9c9c9;
+  border-radius:8px;background:#fff;color:var(--ink);box-sizing:border-box;width:100%}
+.hf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.rail-select{width:100%;min-width:0;min-height:40px;font:inherit;font-size:13.5px;padding:6px;border:1px solid #c9c9c9;
+  border-radius:6px;background:#fff;color:var(--ink);box-sizing:border-box}
 @media(max-width:760px){
+  .hf-grid{grid-template-columns:1fr}
+  .rail-select{order:2;flex:0 0 auto;width:auto;min-height:44px}
   .editor-shell{grid-template:"top" 52px "thumbs" auto "doc" minmax(0,1fr) "side" auto "zoom" 52px / minmax(0,1fr)}
   .thumb-rail{display:flex;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;
     padding:8px;gap:8px;border-right:0;border-bottom:1px solid #d6d6d6;
@@ -893,6 +908,46 @@ footer{color:#8f8f8f}
       <label class="switchrow"><input type="checkbox" id="watermarkOn"> 加上浮水印</label>
       <label class="switchrow"><input type="checkbox" id="pageNumOn" checked> 加上頁碼（每頁底部置中）</label>
     </div>
+    <h2 style="margin-top:24px">頁首、頁尾</h2>
+    <p class="note">可用變數：{page} 目前頁碼、{pages} 總頁數、{date} 今天日期。中文直接打，匯出會正確印出。</p>
+    <label class="switchrow"><input type="checkbox" id="hfOn"> 加上頁首／頁尾</label>
+    <div class="hf-grid">
+      <label class="field">頁首左<input type="text" id="hfHeaderLeft" maxlength="60" placeholder="例如：公司名稱"></label>
+      <label class="field">頁首中<input type="text" id="hfHeaderCenter" maxlength="60" placeholder="例如：會議紀錄"></label>
+      <label class="field">頁首右<input type="text" id="hfHeaderRight" maxlength="60" placeholder="例如：{date}"></label>
+      <label class="field">頁尾左<input type="text" id="hfFooterLeft" maxlength="60" placeholder="例如：僅供內部使用"></label>
+      <label class="field">頁尾中<input type="text" id="hfFooterCenter" maxlength="60" placeholder="例如：第 {page} 頁／共 {pages} 頁"></label>
+      <label class="field">頁尾右<input type="text" id="hfFooterRight" maxlength="60" placeholder="例如：{date}"></label>
+    </div>
+    <div class="form-grid" style="margin-top:12px">
+      <label class="field">字級
+        <select id="hfSize"><option value="9">小 9</option><option value="11" selected>中 11</option><option value="14">大 14</option></select>
+      </label>
+      <label class="field">顏色<input type="color" id="hfColor" value="#505050"></label>
+      <label class="field">套用範圍
+        <select id="hfScope">
+          <option value="all">全部頁</option>
+          <option value="checked">只勾選頁</option>
+          <option value="odd">只奇數頁</option>
+          <option value="even">只偶數頁</option>
+        </select>
+      </label>
+      <label class="switchrow"><input type="checkbox" id="hfSkipFirst"> 首頁不加</label>
+    </div>
+    <p class="note" id="hfNote"></p>
+    <h2 style="margin-top:24px">抽出頁面</h2>
+    <p class="note">勾選頁抽出成新 PDF；沒勾選時抽出目前頁（編輯器最後看的那頁）。原文件不會被改動。</p>
+    <div class="form-grid">
+      <label class="field">抽出頁碼範圍
+        <input type="text" id="extractRange" placeholder="例如 1,3-5">
+        <small>依編輯器縮圖順序編號</small>
+      </label>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="extractCheckedBtn" type="button">抽出勾選頁下載</button>
+      <button class="btn" id="extractRangeBtn" type="button">依範圍抽出下載</button>
+    </div>
+    <p class="status" id="extractStatus" role="status" aria-live="polite"></p>
     <h2 style="margin-top:24px">分割、壓縮、轉圖片</h2>
     <p class="note">壓縮後文字變圖片，不能選取複製</p>
     <div class="form-grid">
@@ -1027,6 +1082,16 @@ footer{color:#8f8f8f}
           <button class="rail-btn" id="rotatePageBtn" type="button" title="旋轉目前頁 90 度">旋轉頁</button>
           <button class="rail-btn danger" id="deletePageBtn" type="button" title="刪除目前頁">刪除頁</button>
         </div>
+        <span class="rail-note">插入空白頁尺寸</span>
+        <select class="rail-select" id="blankSize" aria-label="空白頁尺寸">
+          <option value="current">跟目前頁一樣大</option>
+          <option value="a4">A4</option>
+          <option value="letter">Letter</option>
+        </select>
+        <div class="rail-row">
+          <button class="rail-btn" id="insertBlankBeforeBtn" type="button" title="在目前頁前面插入空白頁">空白（前）</button>
+          <button class="rail-btn" id="insertBlankAfterBtn" type="button" title="在目前頁後面插入空白頁">空白（後）</button>
+        </div>
         <button class="rail-btn danger" id="clearBtn" type="button">清空全部頁面</button>
         <p class="rail-count" id="pageCount">目前 0 頁</p>
         <p class="rail-note">點縮圖切頁，拖曳縮圖排序。勾選後只匯出勾選頁，沒勾選匯出全部。</p>
@@ -1040,6 +1105,7 @@ footer{color:#8f8f8f}
           <canvas class="page-canvas" id="pageCanvas"></canvas>
           <canvas class="anno-canvas" id="annoCanvas"></canvas>
           <div class="text-edit-layer" id="textEditLayer"></div>
+          <div class="crop-overlay" id="cropOverlay" hidden></div>
         </div>
       </div>
       <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
@@ -1061,6 +1127,7 @@ footer{color:#8f8f8f}
           <button class="tool" type="button" data-tool="shape"><span class="tool-ico">◇</span>形狀</button>
           <button class="tool" type="button" data-tool="sticky"><span class="tool-ico">▤</span>便利貼</button>
           <button class="tool" type="button" data-tool="mark"><span class="tool-ico">U</span>劃記</button>
+          <button class="tool" type="button" data-tool="crop"><span class="tool-ico">⌗</span>裁切頁面</button>
         </div>
       </div>
       <div class="side-sec tool-settings-sec" id="toolSettingsSec">
@@ -1174,6 +1241,24 @@ footer{color:#8f8f8f}
             </label>
             <label>劃記顏色<input type="color" id="markColor" value="#dc2626"></label>
             <p class="set-hint"><b>點一段原文</b>直接劃記，或<b>拖曳框選</b>要劃的範圍。選取劃記後可改顏色、換方式或刪除。</p>
+          </div>
+          <div id="cropField" style="display:none;gap:12px">
+            <p class="set-hint"><b>在文件上拖曳框選</b>要保留的範圍，或改下面四邊百分比微調，再按「套用裁切」。灰色部分匯出時會被裁掉。</p>
+            <div class="crop-grid">
+              <label>上邊裁掉 %<input type="number" id="cropTop" min="0" max="90" step="1" value="0"></label>
+              <label>下邊裁掉 %<input type="number" id="cropBottom" min="0" max="90" step="1" value="0"></label>
+              <label>左邊裁掉 %<input type="number" id="cropLeft" min="0" max="90" step="1" value="0"></label>
+              <label>右邊裁掉 %<input type="number" id="cropRight" min="0" max="90" step="1" value="0"></label>
+            </div>
+            <label>套用範圍
+              <select id="cropScope">
+                <option value="current">只裁目前頁</option>
+                <option value="all">裁全部頁（同比例）</option>
+              </select>
+            </label>
+            <button class="set-btn" type="button" id="cropApplyBtn">套用裁切</button>
+            <button class="set-btn" type="button" id="cropRestoreBtn">還原裁切</button>
+            <p class="set-hint" id="cropState"></p>
           </div>
           <p class="set-hint" id="signField" style="display:none">按「簽名」會打開簽名板，簽好或點常用簽名就放到頁面上，之後拖曳移動、選取後可刪除。</p>
         </div>
@@ -1386,7 +1471,8 @@ function renderPages(){
   ["checkAllBtn", "uncheckAllBtn", "clearBtn"].forEach(function(id){
     var b = $(id); if (b) b.disabled = !hasPages;
   });
-  ["movePageLeftBtn", "movePageRightBtn", "rotatePageBtn", "deletePageBtn"].forEach(function(id){
+  ["movePageLeftBtn", "movePageRightBtn", "rotatePageBtn", "deletePageBtn",
+   "insertBlankBeforeBtn", "insertBlankAfterBtn"].forEach(function(id){
     var b = $(id); if (b) b.disabled = !hasCurrent;
   });
   var resume = $("resumeEditBtn");
@@ -1463,12 +1549,103 @@ function watermarkPngBytes(text){
     }, "image/png");
   });
 }
+/* ===== 批次B：裁切／頁首頁尾共用換算 =====
+   crop 存顯示座標正規化矩形 {x,y,w,h}（左上原點，含旋轉後的畫面）。
+   匯出換成未旋轉 PDF 座標的 CropBox；標註疊圖仍蓋滿整頁，裁切自然剪掉外圍。 */
+function validCrop(c){
+  return c && c.w >= 0.05 && c.h >= 0.05 && c.x >= 0 && c.y >= 0 &&
+         c.x + c.w <= 1.001 && c.y + c.h <= 1.001;
+}
+function cropEngineRect(crop, rot, W, H){
+  return dispRectToEngineRect(crop, rot, W, H);
+}
+function visiblePdfRect(info){
+  if (!validCrop(info.crop)) return { x: info.mbx, y: info.mby, w: info.W, h: info.H };
+  var r = cropEngineRect(info.crop, info.rot, info.W, info.H);
+  return { x: info.mbx + r[0], y: info.mby + (info.H - r[3]),
+           w: r[2] - r[0], h: r[3] - r[1] };
+}
+function applyCropBox(page, info){
+  if (!validCrop(info.crop)) return;
+  var v = visiblePdfRect(info);
+  try { page.setCropBox(v.x, v.y, v.w, v.h); } catch (e) {}
+}
+function hfSettings(){
+  var on = $("hfOn");
+  if (!on) return null;
+  var vals = {
+    header: [$("hfHeaderLeft").value.trim(), $("hfHeaderCenter").value.trim(), $("hfHeaderRight").value.trim()],
+    footer: [$("hfFooterLeft").value.trim(), $("hfFooterCenter").value.trim(), $("hfFooterRight").value.trim()]
+  };
+  var any = vals.header.concat(vals.footer).some(function(t){ return !!t; });
+  return { on: on.checked && any, anyFooter: vals.footer.some(function(t){ return !!t; }),
+           header: vals.header, footer: vals.footer,
+           size: Number($("hfSize").value) || 11, color: $("hfColor").value || "#505050",
+           scope: $("hfScope").value, skipFirst: $("hfSkipFirst").checked };
+}
+function hfApplies(hf, pg, idx){
+  if (!hf || !hf.on) return false;
+  if (hf.skipFirst && idx === 0) return false;
+  if (hf.scope === "checked" && !(pg && pg.checked)) return false;
+  if (hf.scope === "odd" && (idx + 1) % 2 === 0) return false;
+  if (hf.scope === "even" && (idx + 1) % 2 === 1) return false;
+  return true;
+}
+function hfText(t, idx, total){
+  var d = new Date();
+  var date = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+             String(d.getDate()).padStart(2, "0");
+  return String(t || "").split("{page}").join(String(idx + 1))
+    .split("{pages}").join(String(total)).split("{date}").join(date);
+}
+function headerFooterPngBytes(hf, crop, dispW, dispH, idx, total){
+  var scale = Math.min(2.6, 2000 / dispW);
+  var canvas = document.createElement("canvas");
+  canvas.width = Math.round(dispW * scale);
+  canvas.height = Math.round(dispH * scale);
+  var ctx = canvas.getContext("2d");
+  var cx0 = validCrop(crop) ? crop.x * dispW : 0;
+  var cy0 = validCrop(crop) ? crop.y * dispH : 0;
+  var cx1 = validCrop(crop) ? (crop.x + crop.w) * dispW : dispW;
+  var cy1 = validCrop(crop) ? (crop.y + crop.h) * dispH : dispH;
+  var margin = 36;
+  ctx.fillStyle = hf.color;
+  ctx.font = "400 " + (hf.size * scale) + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  function drawRow(texts, baselineY){
+    var xs = [cx0 + margin, (cx0 + cx1) / 2, cx1 - margin];
+    var aligns = ["left", "center", "right"];
+    texts.forEach(function(t, i){
+      var text = hfText(t, idx, total);
+      if (!text) return;
+      ctx.textAlign = aligns[i];
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(text, xs[i] * scale, baselineY * scale);
+    });
+  }
+  drawRow(hf.header, cy0 + margin);
+  drawRow(hf.footer, cy1 - 24);
+  return new Promise(function(resolve){
+    canvas.toBlob(function(blob){
+      blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); });
+    }, "image/png");
+  });
+}
+function updateHfNote(){
+  var el = $("hfNote");
+  if (!el) return;
+  var hf = hfSettings();
+  el.textContent = (hf && hf.on && hf.anyFooter && $("pageNumOn").checked)
+    ? "提醒：已設定頁尾，匯出時會用頁尾取代底部置中的自動頁碼，避免兩排字重疊。要頁碼請在頁尾中打 {page}／{pages}。"
+    : "";
+}
 function buildPdfBase(listOverride, includeLocalTextEdits){
   var list = listOverride || selectedPages();
   if (!list.length) return Promise.reject(new Error("還沒有頁面，請先上傳 PDF 或圖片。"));
   var PDFLib = window.PDFLib;
   var doc, font, wmImage = null;
   var loadedSources = {};
+  var pageInfos = [];
+  var hf = hfSettings();
   return PDFLib.PDFDocument.create().then(function(d){
     doc = d;
     return doc.embedFont(PDFLib.StandardFonts.Helvetica);
@@ -1484,6 +1661,16 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
     list.forEach(function(p){
       chain = chain.then(function(){
         var src = sources[p.sourceId];
+        if (p.kind === "blank") {
+          var bw = p.pageW || p.dispW || 595, bh = p.pageH || p.dispH || 842;
+          var bpage = doc.addPage([bw, bh]);
+          if (p.rotation) bpage.setRotation(PDFLib.degrees(p.rotation));
+          var binfo = { W: bw, H: bh, mbx: 0, mby: 0,
+                        rot: ((p.rotation || 0) % 360 + 360) % 360, crop: p.crop || null };
+          pageInfos.push(binfo);
+          applyCropBox(bpage, binfo);
+          return;
+        }
         if (p.kind === "image") {
           var embed = src.mime === "image/png" ? doc.embedPng(src.bytes) : doc.embedJpg(src.bytes);
           return embed.then(function(img){
@@ -1494,6 +1681,10 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
             var page = doc.addPage([pageW, pageH]);
             page.drawImage(img, { x: (pageW - w) / 2, y: (pageH - h) / 2, width: w, height: h });
             if (p.rotation) page.setRotation(PDFLib.degrees(p.rotation));
+            var iinfo = { W: pageW, H: pageH, mbx: 0, mby: 0,
+                          rot: ((p.rotation || 0) % 360 + 360) % 360, crop: p.crop || null };
+            pageInfos.push(iinfo);
+            applyCropBox(page, iinfo);
           });
         }
         var load = loadedSources[p.sourceId]
@@ -1509,6 +1700,12 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
             var current = page.getRotation().angle || 0;
             page.setRotation(PDFLib.degrees((current + p.rotation) % 360));
           }
+          var mb = page.getMediaBox();
+          var info = { W: mb.width, H: mb.height, mbx: mb.x, mby: mb.y,
+                       rot: ((page.getRotation().angle || 0) % 360 + 360) % 360,
+                       crop: p.crop || null };
+          pageInfos.push(info);
+          applyCropBox(page, info);
         });
       });
     });
@@ -1518,40 +1715,56 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
     var chain = Promise.resolve();
     outPages.forEach(function(page, i){
       var p = list[i];
+      var info = pageInfos[i] || { W: 595, H: 842, mbx: 0, mby: 0, rot: 0, crop: null };
+      var rot = info.rot;
+      var dispW = (rot === 90 || rot === 270) ? info.H : info.W;
+      var dispH = (rot === 90 || rot === 270) ? info.W : info.H;
       var extraAnnos = includeLocalTextEdits ? textEditAnnos(p) : [];
-      if (!p || (!(p.annotations || []).length && !extraAnnos.length)) return;
-      chain = chain.then(function(){
-        var size = page.getSize();
-        var rot = ((page.getRotation().angle || 0) % 360 + 360) % 360;
-        var dispW = (rot === 90 || rot === 270) ? size.height : size.width;
-        var dispH = (rot === 90 || rot === 270) ? size.width : size.height;
-        return renderAnnotationOverlay(p, dispW, dispH, extraAnnos).then(function(pngBytes){
-          return doc.embedPng(pngBytes);
-        }).then(function(img){
-          var t = overlayTransform(rot, size.width, size.height);
-          page.drawImage(img, {
-            x: t.x, y: t.y, width: t.width, height: t.height,
-            rotate: PDFLib.degrees(t.rotateDeg)
+      if (p && ((p.annotations || []).length || extraAnnos.length)) {
+        chain = chain.then(function(){
+          return renderAnnotationOverlay(p, dispW, dispH, extraAnnos).then(function(pngBytes){
+            return doc.embedPng(pngBytes);
+          }).then(function(img){
+            var t = overlayTransform(rot, info.W, info.H);
+            page.drawImage(img, {
+              x: t.x + info.mbx, y: t.y + info.mby, width: t.width, height: t.height,
+              rotate: PDFLib.degrees(t.rotateDeg)
+            });
           });
         });
-      });
+      }
+      if (hfApplies(hf, p, i)) {
+        chain = chain.then(function(){
+          return headerFooterPngBytes(hf, info.crop, dispW, dispH, i, outPages.length)
+            .then(function(pngBytes){ return doc.embedPng(pngBytes); })
+            .then(function(img){
+              var t = overlayTransform(rot, info.W, info.H);
+              page.drawImage(img, {
+                x: t.x + info.mbx, y: t.y + info.mby, width: t.width, height: t.height,
+                rotate: PDFLib.degrees(t.rotateDeg)
+              });
+            });
+        });
+      }
     });
     return chain.then(function(){
+      var suppressPageNum = hf && hf.on && hf.anyFooter;
       outPages.forEach(function(page, i){
-        var size = page.getSize();
+        var info = pageInfos[i] || { W: 595, H: 842, mbx: 0, mby: 0, rot: 0, crop: null };
+        var vis = visiblePdfRect(info);
         if (wmImage) {
-          var w = Math.min(size.width * 0.8, 520);
+          var w = Math.min(vis.w * 0.8, 520);
           var h = w * (wmImage.height / wmImage.width);
           page.drawImage(wmImage, {
-            x: size.width / 2 - w / 2, y: size.height / 2 - h / 2,
+            x: vis.x + vis.w / 2 - w / 2, y: vis.y + vis.h / 2 - h / 2,
             width: w, height: h, rotate: PDFLib.degrees(-30), opacity: 0.5
           });
         }
-        if ($("pageNumOn").checked) {
+        if ($("pageNumOn").checked && !suppressPageNum) {
           var label = String(i + 1) + " / " + outPages.length;
           var textW = font.widthOfTextAtSize(label, 11);
           page.drawText(label, {
-            x: (size.width - textW) / 2, y: 24, size: 11, font: font,
+            x: vis.x + (vis.w - textW) / 2, y: vis.y + 24, size: 11, font: font,
             color: PDFLib.rgb(0.35, 0.42, 0.52)
           });
         }
@@ -2538,7 +2751,9 @@ function loadTextSegments(){
   renderTextEditLayer();
   if (!p) return Promise.resolve([]);
   if (p.kind !== "pdf") {
-    setStatus("editorStatus", "這頁是圖片，沒有文字可改。可以用「加文字」或「遮蓋重打」。", "warn");
+    setStatus("editorStatus", p.kind === "blank"
+      ? "這是空白頁，沒有原文。用「＋新增文字」、插入圖片或蓋章在上面加內容。"
+      : "這頁是圖片，沒有文字可改。可以用「加文字」或「遮蓋重打」。", "warn");
     return Promise.resolve([]);
   }
   var rot = totalRotation(p);
@@ -2790,6 +3005,11 @@ function renderThumbRail(){
     img.alt = "";
     img.draggable = false;
     if (pg.rotation) img.style.transform = "rotate(" + pg.rotation + "deg)";
+    if (validCrop(pg.crop)) {
+      img.style.clipPath = "inset(" + (pg.crop.y * 100) + "% " +
+        ((1 - pg.crop.x - pg.crop.w) * 100) + "% " +
+        ((1 - pg.crop.y - pg.crop.h) * 100) + "% " + (pg.crop.x * 100) + "%)";
+    }
     var cap = document.createElement("span");
     cap.className = "thumb-cap";
     cap.textContent = "第 " + (i + 1) + " 頁";
@@ -2797,11 +3017,16 @@ function renderThumbRail(){
     main.appendChild(cap);
     var annoCount = (pg.annotations || []).length;
     var textEditCount = (pg.textEdits || []).length;
-    if (textEditCount || annoCount || pg.rotation) {
+    var badgeParts = [];
+    if (pg.kind === "blank") badgeParts.push("空白頁");
+    if (validCrop(pg.crop)) badgeParts.push("已裁切");
+    if (textEditCount) badgeParts.push("改字 " + textEditCount);
+    else if (annoCount) badgeParts.push("標註 " + annoCount);
+    else if (pg.rotation) badgeParts.push("旋轉 " + pg.rotation + "°");
+    if (badgeParts.length) {
       var badge = document.createElement("span");
       badge.className = "thumb-badge";
-      badge.textContent = textEditCount ? "改字 " + textEditCount
-        : annoCount ? "標註 " + annoCount : "旋轉 " + pg.rotation + "°";
+      badge.textContent = badgeParts.join("・");
       main.appendChild(badge);
     }
     main.addEventListener("click", function(){ if (i !== editorIdx) openEditor(i); });
@@ -4498,7 +4723,8 @@ var toolHints = {
   image: "選圖片檔或把圖片拖到文件頁面上。放好後拖曳移動、拖右下角縮放，選取後可旋轉、換圖或刪除。",
   shape: "選好形狀、邊框顏色與粗細，在文件上拖曳畫出矩形、圓形、直線或箭頭。畫好後點它選取，可移動、縮放、複製或刪除。",
   sticky: "先打好便利貼內容，再點文件位置貼上。頁面上是小圖示，雙擊展開看內容，匯出會印出完整便利貼。",
-  mark: "點一段原文加底線或刪除線，也可以拖曳框選範圍劃記。選取劃記後可改顏色、換方式或刪除。"
+  mark: "點一段原文加底線或刪除線，也可以拖曳框選範圍劃記。選取劃記後可改顏色、換方式或刪除。",
+  crop: "在文件上拖曳框選要保留的範圍，或用右欄四邊百分比微調，再按「套用裁切」。灰色部分匯出時會被裁掉，可隨時還原。"
 };
 function annoLabel(a){
   if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
@@ -4577,14 +4803,14 @@ function setTool(tool){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
-  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1 };
+  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1, crop: 1 };
   var showSettings = !!settingsTools[tool];
   $("toolSettings").style.display = showSettings ? "" : "none";
   var settingsSec = $("toolSettingsSec");
   if (settingsSec) settingsSec.style.display = showSettings ? "" : "none";
   var toolNames = { text: "文字標註設定", cover: "遮蓋重打設定", pen: "畫筆設定",
     highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名",
-    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定" };
+    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定", crop: "裁切頁面" };
   $("toolSettingsTitle").textContent = toolNames[tool] || "工具設定";
   var setHints = {
     text: "先在這裡打好文字，再<b>點文件位置</b>放上去。",
@@ -4596,7 +4822,8 @@ function setTool(tool){
     image: "<b>選圖片檔</b>，或把圖片直接<b>拖到文件頁面</b>上。",
     shape: "選好形狀與邊框，在文件上<b>拖曳畫出形狀</b>。",
     sticky: "先打好內容，再<b>點文件位置</b>貼上便利貼。",
-    mark: "<b>點一段原文</b>劃記，或<b>拖曳框選</b>範圍。"
+    mark: "<b>點一段原文</b>劃記，或<b>拖曳框選</b>範圍。",
+    crop: "<b>拖曳框選</b>要保留的範圍，再按套用裁切。"
   };
   $("toolSettingsHint").innerHTML = setHints[tool] || "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
@@ -4613,6 +4840,9 @@ function setTool(tool){
   $("shapeField").style.display = tool === "shape" ? "grid" : "none";
   $("stickyField").style.display = tool === "sticky" ? "grid" : "none";
   $("markField").style.display = tool === "mark" ? "grid" : "none";
+  $("cropField").style.display = tool === "crop" ? "grid" : "none";
+  if (tool === "crop") syncCropControls();
+  updateCropOverlay();
   if (showSettings && settingsSec) {
     /* 設定就在工具正下方，點工具立刻捲到看得見並閃一下，不用往下拉找 */
     var pane = settingsSec.closest(".side-pane");
@@ -4772,6 +5002,7 @@ function openEditor(idx){
   if (idx < 0 || idx >= pages.length) return;
   editorIdx = idx;
   editorPage = pages[idx];
+  cropDraft = null;
   editorPage.annotations = editorPage.annotations || [];
   selectedAnnoId = null;
   editorZoom = 1; selectedSegKey = null; selectedAddedId = null;
@@ -4841,6 +5072,17 @@ function renderEditorPage(){
     stage.style.width = zoomStageWidth(editorBaseW, editorZoom) + "px";
     $("stageScroll").classList.toggle("zoomed", editorZoom > 1);
   }
+  if (p.kind === "blank") {
+    var bw0 = p.pageW || p.dispW || 595, bh0 = p.pageH || p.dispH || 842;
+    var bodd = p.rotation === 90 || p.rotation === 270;
+    pageCanvas.width = (bodd ? bh0 : bw0) * 2;
+    pageCanvas.height = (bodd ? bw0 : bh0) * 2;
+    var bctx = pageCanvas.getContext("2d");
+    bctx.fillStyle = "#ffffff";
+    bctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+    finish(bodd ? bh0 : bw0, bodd ? bw0 : bh0);
+    return Promise.resolve();
+  }
   if (p.kind === "image") {
     return new Promise(function(resolve, reject){
       var img = new Image();
@@ -4897,6 +5139,7 @@ function redrawAnnoLayer(){
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawAnnotations(ctx, editorPage.annotations || [], canvas.width, canvas.height,
     editorDispW, editorDispH, selectedAnnoId);
+  if (typeof updateCropOverlay === "function") updateCropOverlay();
 }
 function renderAnnoList(){
   var box = $("annoList");
@@ -4966,6 +5209,12 @@ stageEl.addEventListener("pointerdown", function(e){
   e.preventDefault();
   stageEl.setPointerCapture(e.pointerId);
   var pt = stagePoint(e);
+  if (currentTool === "crop") {
+    cropDraft = { x: pt.x, y: pt.y, w: 0.001, h: 0.001 };
+    dragState = { mode: "crop", anno: null, start: pt };
+    updateCropOverlay();
+    return;
+  }
   if (currentTool === "select") {
     var sel = selectedAnno();
     if (sel && nearResizeHandle(pt, sel)) {
@@ -5131,6 +5380,15 @@ stageEl.addEventListener("pointermove", function(e){
   if (!dragState || !editorPage) return;
   e.preventDefault();
   var pt = stagePoint(e), a = dragState.anno;
+  if (dragState.mode === "crop") {
+    cropDraft = { x: Math.min(dragState.start.x, pt.x),
+                  y: Math.min(dragState.start.y, pt.y),
+                  w: Math.max(0.001, Math.abs(pt.x - dragState.start.x)),
+                  h: Math.max(0.001, Math.abs(pt.y - dragState.start.y)) };
+    syncCropInputs(cropDraft);
+    updateCropOverlay();
+    return;
+  }
   if (dragState.mode === "move") {
     var dx = pt.x - dragState.start.x, dy = pt.y - dragState.start.y;
     if (a.type === "draw") {
@@ -5188,6 +5446,17 @@ stageEl.addEventListener("pointerup", function(){
   var mode = dragState.mode, a = dragState.anno;
   var dragStateStartPt = dragState.start;
   dragState = null;
+  if (mode === "crop") {
+    if (!validCrop(cropDraft)) {
+      cropDraft = null;
+      setStatus("editorStatus", "框選範圍太小了，請拖出要保留的範圍，或改右欄四邊百分比。", "warn");
+    } else {
+      setStatus("editorStatus", "已框選保留範圍，確認後按右欄「套用裁切」。", "ok");
+    }
+    syncCropControls();
+    updateCropOverlay();
+    return;
+  }
   if (mode === "cover") {
     if (a.w < 0.02 || a.h < 0.012) {
       editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
@@ -5633,6 +5902,160 @@ function renderSavedSigns(){
     box.appendChild(wrap);
   });
 }
+
+/* ===== 批次B：裁切頁面／插入空白頁／抽出頁面／頁首頁尾 ===== */
+var cropDraft = null;
+function currentCropRect(){
+  if (validCrop(cropDraft)) return cropDraft;
+  if (editorPage && validCrop(editorPage.crop)) return editorPage.crop;
+  return null;
+}
+function updateCropOverlay(){
+  var ov = $("cropOverlay");
+  if (!ov) return;
+  var r = (typeof currentTool !== "undefined" && currentTool === "crop")
+    ? currentCropRect()
+    : (editorPage && validCrop(editorPage.crop) ? editorPage.crop : null);
+  if (!r || !editorPage) { ov.hidden = true; return; }
+  ov.hidden = false;
+  ov.style.left = (r.x * 100) + "%";
+  ov.style.top = (r.y * 100) + "%";
+  ov.style.width = (r.w * 100) + "%";
+  ov.style.height = (r.h * 100) + "%";
+}
+function syncCropInputs(r){
+  if (!r) return;
+  $("cropLeft").value = Math.round(r.x * 100);
+  $("cropTop").value = Math.round(r.y * 100);
+  $("cropRight").value = Math.round((1 - r.x - r.w) * 100);
+  $("cropBottom").value = Math.round((1 - r.y - r.h) * 100);
+}
+function cropFromInputs(){
+  var l = Math.min(90, Math.max(0, Number($("cropLeft").value) || 0)) / 100;
+  var t = Math.min(90, Math.max(0, Number($("cropTop").value) || 0)) / 100;
+  var rgt = Math.min(90, Math.max(0, Number($("cropRight").value) || 0)) / 100;
+  var b = Math.min(90, Math.max(0, Number($("cropBottom").value) || 0)) / 100;
+  return { x: l, y: t, w: 1 - l - rgt, h: 1 - t - b };
+}
+function syncCropControls(){
+  var r = currentCropRect();
+  if (r) syncCropInputs(r);
+  else { $("cropLeft").value = 0; $("cropTop").value = 0;
+         $("cropRight").value = 0; $("cropBottom").value = 0; }
+  var st = $("cropState");
+  if (st) st.textContent = editorPage && validCrop(editorPage.crop)
+    ? "這一頁已裁切（保留寬 " + Math.round(editorPage.crop.w * 100) + "%、高 " +
+      Math.round(editorPage.crop.h * 100) + "%）。按「還原裁切」可恢復整頁。"
+    : "這一頁尚未裁切。";
+}
+["cropTop", "cropBottom", "cropLeft", "cropRight"].forEach(function(id){
+  $(id).addEventListener("input", function(){
+    var r = cropFromInputs();
+    cropDraft = validCrop(r) ? r : null;
+    updateCropOverlay();
+  });
+});
+$("cropApplyBtn").addEventListener("click", function(){
+  if (!editorPage) return;
+  var r = validCrop(cropDraft) ? cropDraft : cropFromInputs();
+  if (!validCrop(r)) {
+    setStatus("editorStatus", "裁切範圍太小或四邊加起來超過整頁，請調整框選或百分比。", "warn");
+    return;
+  }
+  var targets = $("cropScope").value === "all" ? pages : [editorPage];
+  targets.forEach(function(pg){
+    pg.crop = { x: r.x, y: r.y, w: r.w, h: r.h };
+  });
+  cropDraft = null;
+  syncCropControls();
+  updateCropOverlay();
+  renderPages();
+  setStatus("editorStatus", targets.length > 1
+    ? "已套用裁切到全部 " + targets.length + " 頁，匯出時灰色部分會被裁掉。"
+    : "這一頁已裁切，匯出時灰色部分會被裁掉。左側縮圖有「已裁切」標示。", "ok");
+});
+$("cropRestoreBtn").addEventListener("click", function(){
+  if (!editorPage) return;
+  var targets = $("cropScope").value === "all" ? pages : [editorPage];
+  var n = 0;
+  targets.forEach(function(pg){ if (pg.crop) { pg.crop = null; n++; } });
+  cropDraft = null;
+  syncCropControls();
+  updateCropOverlay();
+  renderPages();
+  setStatus("editorStatus", n
+    ? "已還原裁切" + (targets.length > 1 ? "（共 " + n + " 頁）" : "") + "，恢復整頁。"
+    : "這一頁本來就沒有裁切。", n ? "ok" : "warn");
+});
+function blankThumb(w, h){
+  var c = document.createElement("canvas");
+  c.width = 200; c.height = Math.max(60, Math.round(200 * h / w));
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "#c9c9c9"; ctx.strokeRect(1, 1, c.width - 2, c.height - 2);
+  ctx.fillStyle = "#8a8a8a";
+  ctx.font = "700 22px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("空白頁", c.width / 2, c.height / 2);
+  return c.toDataURL("image/png");
+}
+function insertBlankPage(where){
+  var mode = $("blankSize").value;
+  var w = 595, h = 842;
+  if (mode === "letter") { w = 612; h = 792; }
+  else if (mode === "current" && editorPage) {
+    var d = pageDispSize(editorPage);
+    w = Math.round(d.w); h = Math.round(d.h);
+  }
+  var pg = { id: "p" + (++seq), sourceId: null, sourceName: "空白頁",
+             sourcePage: 1, kind: "blank", rotation: 0, intrinsicRot: 0,
+             checked: false, thumb: blankThumb(w, h),
+             annotations: [], textEdits: [], addedTexts: [],
+             dispW: w, dispH: h, pageW: w, pageH: h, crop: null };
+  var at = (typeof editorIdx === "number" && editorIdx >= 0)
+    ? editorIdx + (where === "after" ? 1 : 0) : pages.length;
+  pages.splice(at, 0, pg);
+  editorFlash = "已插入空白頁（" + w + "×" + h + " pt）。用「＋新增文字」、插入圖片或蓋章加內容。";
+  openEditor(at);
+}
+$("insertBlankBeforeBtn").addEventListener("click", function(){ insertBlankPage("before"); });
+$("insertBlankAfterBtn").addEventListener("click", function(){ insertBlankPage("after"); });
+function extractPages(list, statusId){
+  setStatus(statusId, "正在抽出 " + list.length + " 頁…");
+  buildPdf(list).then(function(out){
+    var name = out.name.replace(/\.pdf$/i, "") + "-抽出.pdf";
+    downloadBlob(out.blob, name);
+    setStatus(statusId, "已抽出「" + name + "」，共 " + list.length + " 頁、" +
+      fmtSize(out.blob.size) + "。原文件沒有被改動。", "ok");
+  }).catch(function(e){
+    setStatus(statusId, (e && e.message) || "抽出失敗，請再試一次。", "err");
+  });
+}
+$("extractCheckedBtn").addEventListener("click", function(){
+  if (!pages.length) { setStatus("extractStatus", "還沒有頁面，請先上傳 PDF 或圖片。", "err"); return; }
+  var list = pages.filter(function(p){ return p.checked; });
+  if (!list.length) {
+    var idx = Math.min(Math.max(0, lastEditorIdx), pages.length - 1);
+    list = [pages[idx]];
+    setStatus("extractStatus", "沒有勾選頁，先抽出目前頁（第 " + (idx + 1) + " 頁）…");
+  }
+  extractPages(list, "extractStatus");
+});
+$("extractRangeBtn").addEventListener("click", function(){
+  if (!pages.length) { setStatus("extractStatus", "還沒有頁面，請先上傳 PDF 或圖片。", "err"); return; }
+  var idxs = parseRange($("extractRange").value.trim(), pages.length);
+  if (!idxs) {
+    setStatus("extractStatus", "頁碼範圍看不懂或超出範圍。請用這種寫法：1,3-5（目前共 " + pages.length + " 頁）。", "err");
+    return;
+  }
+  extractPages(idxs.map(function(i){ return pages[i]; }), "extractStatus");
+});
+["hfOn", "hfHeaderLeft", "hfHeaderCenter", "hfHeaderRight",
+ "hfFooterLeft", "hfFooterCenter", "hfFooterRight", "pageNumOn"].forEach(function(id){
+  $(id).addEventListener("input", updateHfNote);
+  $(id).addEventListener("change", updateHfNote);
+});
+updateHfNote();
 
 /* ===== v2 分割、壓縮、轉圖片 ===== */
 $("splitBtn").addEventListener("click", function(){
