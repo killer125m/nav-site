@@ -344,6 +344,15 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .float-bar button:active{background:var(--red)}
 .float-bar .fb-size{min-width:52px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
 .float-bar .fb-del{color:#ffb4a2}
+.float-bar button.on{background:#e8f0fe;border-color:#1a73e8;color:#1a73e8}
+.float-bar .fb-color{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:2px solid #d6d6d6;cursor:pointer}
+.float-bar .fb-color input[type=color]{position:absolute;inset:-8px;width:64px;height:64px;border:0;padding:0;cursor:pointer}
+.fmt-btn.fmt-b{font-weight:900}.fmt-btn.fmt-i{font-style:italic;font-family:Georgia,serif}
+.fmt-btn.fmt-u{text-decoration:underline}
+.text-seg span{width:100%}
+.fmt-swatches{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fmt-swatch{width:36px;height:36px;border-radius:50%;border:2px solid #d6d6d6;padding:0;cursor:pointer}
+.fmt-swatch.on{box-shadow:0 0 0 3px #1a73e8}
 @media(max-width:760px){.float-bar button{min-height:44px;padding:6px 8px;font-size:13.5px}}
 .text-edit-preview{position:absolute;font-weight:400;line-height:1.35;white-space:pre;pointer-events:none;display:block}
 .text-edit-preview.movable{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
@@ -1656,7 +1665,7 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
       }
       ctx.fillStyle = a.color;
       var fontPx = a.fontsizePt * sx;
-      var weight = a.bold ? "700 " : "400 ";
+      var weight = (a.italic ? "italic " : "") + (a.bold ? "700 " : "400 ");
       ctx.font = weight + fontPx + "px " + fontStack(a.fontFamily);
       var avail = Wpx - a.x * Wpx - 2;
       var lines = textLines(a.text);
@@ -1671,8 +1680,16 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
       var firstBase = a.topBaseline
         ? a.y * Hpx + a.fontsizePt * 0.85 * sy
         : (a.y + a.h * 0.77) * Hpx - (lines.length - 1) * lhPx;
+      var boxWPx = Math.max(a.w * Wpx, tw);
       lines.forEach(function(line, li){
-        if (line) ctx.fillText(line, a.x * Wpx, firstBase + li * lhPx);
+        if (!line) return;
+        var lw = ctx.measureText(line).width;
+        var off = a.align === "center" ? (boxWPx - lw) / 2
+                : a.align === "right" ? boxWPx - lw : 0;
+        var lx = a.x * Wpx + Math.max(0, off);
+        var ly = firstBase + li * lhPx;
+        ctx.fillText(line, lx, ly);
+        if (a.underline) ctx.fillRect(lx, ly + fontPx * 0.14, lw, Math.max(1, fontPx * 0.07));
       });
     } else if (a.type === "cover") {
       ctx.fillStyle = a.color || "#ffffff";
@@ -2001,7 +2018,8 @@ function groupTextItems(items){
     var gap = last ? it.x - (last.x + last.width) : 999;
     if (last && Math.abs(it.y - last.y) < Math.max(1, it.fontsize * 0.35) &&
         Math.abs(it.fontsize - last.fontsize) < 1.5 &&
-        !!last.bold === !!it.bold && (last.fontFamily || "noto") === (it.fontFamily || "noto") &&
+        !!last.bold === !!it.bold && !!last.italic === !!it.italic &&
+        (last.fontFamily || "noto") === (it.fontFamily || "noto") &&
         gap >= -2 && gap <= it.fontsize * 0.8) {
       if (gap > it.fontsize * 0.32 && !/\s$/.test(last.text)) last.text += " ";
       last.text += it.str;
@@ -2009,7 +2027,7 @@ function groupTextItems(items){
     } else {
       segs.push({ text: it.str, x: it.x, y: it.y, width: it.width,
                   fontsize: it.fontsize, fontFamily: it.fontFamily || "noto",
-                  bold: !!it.bold });
+                  bold: !!it.bold, italic: !!it.italic });
     }
   });
   segs.forEach(function(s, i){
@@ -2036,9 +2054,20 @@ function allTextEdits(list){
         var on = engineNormToDispNorm(e.origin[0] / size.w, e.origin[1] / size.h, rot);
         origin = dispPointToEnginePoint(on.x + dx / disp.w, on.y + dy / disp.h, rot, size.w, size.h);
       }
-      out.push({ page: i, rect: e.rect, origin: origin,
+      var segBoxW = Math.max(e.boxW || 0, Math.abs(e.rect[2] - e.rect[0]),
+                             measureLinesPx(e.new_text, e.fontsize, e.fontFamily, e.bold, e.italic));
+      function shiftOrigin(org, line){
+        var off = alignOffsetPt(e.align, segBoxW,
+                    measureTextPx(line || "", e.fontsize, e.fontFamily, e.bold, e.italic));
+        if (!off) return org;
+        var dn = engineNormToDispNorm(org[0] / size.w, org[1] / size.h, rot);
+        return dispPointToEnginePoint(dn.x + off / disp.w, dn.y, rot, size.w, size.h);
+      }
+      out.push({ page: i, rect: e.rect, origin: shiftOrigin(origin, lines[0] || ""),
                  old_text: e.old_text, new_text: lines[0] || "",
-                 fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
+                 fontsize: e.fontsize, color: e.color, bold: !!e.bold,
+                 italic: !!e.italic, underline: !!e.underline, align: normAlign(e.align),
+                 fontFamily: e.fontFamily || "noto" });
       if (lines.length > 1) {
         var r = engineRectToDispNorm(e.rect, rot, size.w, size.h);
         var baseNormY = r.y + dy / disp.h + e.fontsize * 0.85 / disp.h;
@@ -2046,23 +2075,31 @@ function allTextEdits(list){
           if (!line) return;
           var oy = baseNormY + lh * (li + 1) / disp.h;
           var org = dispPointToEnginePoint(r.x + dx / disp.w, oy, rot, size.w, size.h);
-          out.push({ page: i, rect: [org[0], org[1], org[0], org[1]],
-                     origin: org, old_text: "", new_text: line,
-                     fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
+          var sorg = shiftOrigin(org, line);
+          out.push({ page: i, rect: [sorg[0], sorg[1], sorg[0], sorg[1]],
+                     origin: sorg, old_text: "", new_text: line,
+                     fontsize: e.fontsize, color: e.color, bold: !!e.bold,
+                     italic: !!e.italic, underline: !!e.underline, align: normAlign(e.align),
+                     fontFamily: e.fontFamily || "noto" });
         });
       }
     });
     (p.addedTexts || []).forEach(function(a){
       if (!a.text || !a.text.trim()) return;
       var lh = addedLineHeight(a);
+      var addBoxW = Math.max((a.w || 0) * disp.w,
+                             measureLinesPx(a.text, a.fontsize, a.fontFamily, a.bold, a.italic));
       textLines(a.text).forEach(function(line, li){
         if (!line) return;
+        var off = alignOffsetPt(a.align, addBoxW,
+                    measureTextPx(line, a.fontsize, a.fontFamily, a.bold, a.italic));
         var baseY = a.y + (a.fontsize * 0.85 + lh * li) / disp.h;
-        var origin = dispPointToEnginePoint(a.x, baseY, rot, size.w, size.h);
+        var origin = dispPointToEnginePoint(a.x + off / disp.w, baseY, rot, size.w, size.h);
         out.push({ page: i, rect: [origin[0], origin[1], origin[0], origin[1]],
                    origin: origin, old_text: "", new_text: line,
                    fontsize: a.fontsize, color: hexToRgb(a.color || "#111827"),
-                   bold: !!a.bold, fontFamily: a.fontFamily || "noto" });
+                   bold: !!a.bold, italic: !!a.italic, underline: !!a.underline,
+                   align: normAlign(a.align), fontFamily: a.fontFamily || "noto" });
       });
     });
   });
@@ -2090,10 +2127,12 @@ function textEditAnnos(p){
     return { id: e.id, type: "textedit", segKey: e.segKey,
              x: r.x + (e.dx || 0) / disp.w, y: r.y + (e.dy || 0) / disp.h,
              bgX: r.x, bgY: r.y, bgW: r.w, bgH: Math.max(r.h, hPt / disp.h),
-             w: Math.max(r.w, measureLinesPx(e.new_text, e.fontsize, e.fontFamily, e.bold) / disp.w),
+             w: Math.max(r.w, (e.boxW || 0) / disp.w,
+                         measureLinesPx(e.new_text, e.fontsize, e.fontFamily, e.bold, e.italic) / disp.w),
              h: hPt / disp.h, text: e.new_text, fontsizePt: e.fontsize,
              lineHeightPt: lh, topBaseline: true,
              fontFamily: e.fontFamily || "noto", bold: !!e.bold,
+             italic: !!e.italic, underline: !!e.underline, align: normAlign(e.align),
              color: rgbToHex(e.color), bg: e.bg || "#ffffff" };
   });
   (p.addedTexts || []).forEach(function(a){
@@ -2101,10 +2140,12 @@ function textEditAnnos(p){
     var lh = addedLineHeight(a);
     var nLines = textLines(a.text).length;
     out.push({ id: a.id, type: "textedit", x: a.x, y: a.y,
-               w: Math.max(0.02, measureLinesPx(a.text, a.fontsize, a.fontFamily, a.bold) / disp.w),
+               w: Math.max(0.02, a.w || 0,
+                           measureLinesPx(a.text, a.fontsize, a.fontFamily, a.bold, a.italic) / disp.w),
                h: (lh * (nLines - 1) + a.fontsize * 1.1) / disp.h, text: a.text,
                fontsizePt: a.fontsize, lineHeightPt: lh, topBaseline: true,
                fontFamily: a.fontFamily || "noto", bold: !!a.bold,
+               italic: !!a.italic, underline: !!a.underline, align: normAlign(a.align),
                color: a.color || "#111827", noBg: true });
   });
   return out;
@@ -2204,7 +2245,7 @@ function loadTextSegments(){
         } catch (e) {}
         var fs = detectFontStyle(realName);
         return { str: it.str, x: x, y: tx[5], width: width, fontsize: fontsize,
-                 fontFamily: fs.fontFamily, bold: fs.bold };
+                 fontFamily: fs.fontFamily, bold: fs.bold, italic: fs.italic };
       }).filter(Boolean);
       textSegments = groupTextItems(items);
       textSegCache[cacheKey] = textSegments;
@@ -2239,10 +2280,11 @@ function segKey(seg){
 /* 顯示縮放換算：所有框/輸入框/預覽尺寸都依 stage 實際寬度換算，
    不用固定下限撐高（窄畫面行高只有約 9px，下限會把框撐成數倍）。 */
 var measureCtx = null;
-function measureTextPx(text, fontPx, fontFamily, bold){
+function measureTextPx(text, fontPx, fontFamily, bold, italic){
   if (typeof document !== "undefined") {
     if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
-    measureCtx.font = (bold ? "700 " : "400 ") + fontPx + "px " + fontStack(fontFamily);
+    measureCtx.font = (italic ? "italic " : "") + (bold ? "700 " : "400 ") +
+                      fontPx + "px " + fontStack(fontFamily);
     return measureCtx.measureText(text).width;
   }
   var w = 0;
@@ -2336,6 +2378,7 @@ function fontStack(id){
 function detectFontStyle(realName){
   var n = String(realName || "");
   var bold = /bold|black|heavy|semibold|demi/i.test(n);
+  var italic = /italic|oblique/i.test(n);
   var id = "noto";
   if (/kai/i.test(n)) id = "kai";
   else if (/times/i.test(n)) id = "times";
@@ -2345,21 +2388,50 @@ function detectFontStyle(realName){
   else if (/jheng|microsoft.*hei/i.test(n)) id = "jhenghei";
   else if (/ming|song|serif/i.test(n)) id = "ming";
   else if (/noto|source/i.test(n)) id = "noto";
-  return { fontFamily: id, bold: bold };
+  return { fontFamily: id, bold: bold, italic: italic };
 }
-function addedFont(a){ return { fontFamily: a.fontFamily || "noto", bold: !!a.bold }; }
+function addedFont(a){
+  return { fontFamily: a.fontFamily || "noto", bold: !!a.bold,
+           italic: !!a.italic, underline: !!a.underline, align: normAlign(a.align) };
+}
 function segFont(seg){
   var e = findTextEdit(seg);
   if (e) return { fontFamily: e.fontFamily || seg.fontFamily || "noto",
-                  bold: e.bold != null ? !!e.bold : !!seg.bold };
-  return { fontFamily: seg.fontFamily || "noto", bold: !!seg.bold };
+                  bold: e.bold != null ? !!e.bold : !!seg.bold,
+                  italic: e.italic != null ? !!e.italic : !!seg.italic,
+                  underline: !!e.underline, align: normAlign(e.align) };
+  return { fontFamily: seg.fontFamily || "noto", bold: !!seg.bold,
+           italic: !!seg.italic, underline: false, align: "left" };
 }
-function measureLinesPx(text, fontPx, fontFamily, bold){
+function currentStyle(){
+  if (inlineState) return { fontFamily: inlineState.fontFamily, bold: !!inlineState.bold,
+    italic: !!inlineState.italic, underline: !!inlineState.underline,
+    align: normAlign(inlineState.align) };
+  var target = barTarget();
+  if (!target) return { fontFamily: "noto", bold: false, italic: false,
+                        underline: false, align: "left" };
+  return target.kind === "added" ? addedFont(findAdded(target.addedId))
+                                 : segFont(target.seg);
+}
+function measureLinesPx(text, fontPx, fontFamily, bold, italic){
   var w = 0;
   textLines(text).forEach(function(line){
-    w = Math.max(w, measureTextPx(line || " ", fontPx, fontFamily, bold));
+    w = Math.max(w, measureTextPx(line || " ", fontPx, fontFamily, bold, italic));
   });
   return w;
+}
+function normAlign(a){ return (a === "center" || a === "right") ? a : "left"; }
+function alignOffsetPt(align, boxW, lineW){
+  if (align === "center") return Math.max(0, (boxW - lineW) / 2);
+  if (align === "right") return Math.max(0, boxW - lineW);
+  return 0;
+}
+function applyTextStyle(el, st){
+  el.style.fontFamily = fontStack(st.fontFamily);
+  el.style.fontWeight = st.bold ? "700" : "400";
+  el.style.fontStyle = st.italic ? "italic" : "normal";
+  el.style.textDecoration = st.underline ? "underline" : "none";
+  el.style.textAlign = normAlign(st.align);
 }
 function refreshEditUI(){
   renderTextEditLayer();
@@ -2392,7 +2464,7 @@ function renderFormatPanel(){
   var panel = $("formatPanel");
   if (!panel) return;
   panel.innerHTML = "";
-  var target = (currentTool === "pointtext") ? barTarget() : null;
+  var target = (currentTool === "pointtext" || currentTool === "select") ? barTarget() : null;
   if (!target) {
     var p = document.createElement("p");
     p.className = "fmt-empty";
@@ -2403,7 +2475,8 @@ function renderFormatPanel(){
   var fontsize = inlineState ? inlineState.fontsize
     : target.kind === "added" ? findAdded(target.addedId).fontsize
     : segCurrentFont(target.seg);
-  var color = target.kind === "added"
+  var color = inlineState ? (inlineState.color || "#111827")
+    : target.kind === "added"
     ? (findAdded(target.addedId).color || "#111827")
     : (findTextEdit(target.seg) ? rgbToHex(findTextEdit(target.seg).color) : "#111827");
   function row(){ var d = document.createElement("div"); d.className = "fmt-row"; panel.appendChild(d); return d; }
@@ -2433,9 +2506,7 @@ function renderFormatPanel(){
   lhEl.textContent = Math.round(lhVal) + "pt";
   rLh.appendChild(lhEl);
   btn(rLh, "行距＋", "行與行拉開一點，對齊表格列高", function(){ changeLineHeight(1); renderFormatPanel(); });
-  var curFont = inlineState ? { fontFamily: inlineState.fontFamily, bold: inlineState.bold }
-    : target.kind === "added" ? addedFont(findAdded(target.addedId))
-    : segFont(target.seg);
+  var curFont = currentStyle();
   var rFont = row();
   var fontSel = document.createElement("select");
   fontSel.className = "fmt-select";
@@ -2451,9 +2522,19 @@ function renderFormatPanel(){
     changeFontFamily(fontSel.value); renderFormatPanel();
   });
   rFont.appendChild(fontSel);
-  var boldBtn = btn(rFont, "粗體", "切換粗體", function(){ changeBold(); renderFormatPanel(); },
-                    curFont.bold ? "on" : "");
-  boldBtn.style.fontWeight = "900";
+  var boldBtn = btn(rFont, "粗體", "切換粗體（Ctrl+B）", function(){ changeBold(); renderFormatPanel(); },
+                    "fmt-b" + (curFont.bold ? " on" : ""));
+  var rStyle = row();
+  btn(rStyle, "斜體", "切換斜體（Ctrl+I）", function(){ changeItalic(); renderFormatPanel(); },
+      "fmt-i" + (curFont.italic ? " on" : ""));
+  btn(rStyle, "底線", "切換底線（Ctrl+U）", function(){ changeUnderline(); renderFormatPanel(); },
+      "fmt-u" + (curFont.underline ? " on" : ""));
+  btn(rStyle, "靠左", "文字靠左對齊", function(){ changeAlign("left"); renderFormatPanel(); },
+      curFont.align === "left" ? "on" : "");
+  btn(rStyle, "置中", "文字置中對齊", function(){ changeAlign("center"); renderFormatPanel(); },
+      curFont.align === "center" ? "on" : "");
+  btn(rStyle, "靠右", "文字靠右對齊", function(){ changeAlign("right"); renderFormatPanel(); },
+      curFont.align === "right" ? "on" : "");
   if (curFont.fontFamily !== "noto") {
     var deepNote = document.createElement("p");
     deepNote.className = "fmt-hint";
@@ -2471,6 +2552,22 @@ function renderFormatPanel(){
   colorInput.addEventListener("change", function(){ changeTextColor(colorInput.value); });
   lab.appendChild(colorInput);
   r2.appendChild(lab);
+  var swWrap = document.createElement("span");
+  swWrap.className = "fmt-swatches";
+  ["#111827", "#c81e1e", "#1a73e8", "#137333", "#e8710a", "#9334e6"].forEach(function(hex){
+    var sw = document.createElement("button");
+    sw.type = "button";
+    sw.className = "fmt-swatch" + (color.toLowerCase() === hex ? " on" : "");
+    sw.style.background = hex;
+    sw.title = "文字顏色 " + hex;
+    sw.setAttribute("aria-label", "文字顏色 " + hex);
+    sw.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+    sw.addEventListener("click", function(e){
+      e.stopPropagation(); changeTextColor(hex); renderFormatPanel();
+    });
+    swWrap.appendChild(sw);
+  });
+  r2.appendChild(swWrap);
   var r3 = row();
   btn(r3, "複製", "複製一段到下方", copyCurrent);
   btn(r3, "刪除", "刪除這段文字", deleteCurrent, "fmt-del");
@@ -2478,7 +2575,7 @@ function renderFormatPanel(){
     btn(r3, "還原", "還原原文", restoreCurrent);
   var hint = document.createElement("p");
   hint.className = "fmt-hint";
-  hint.textContent = "Enter 換行、Tab 跳到下一格，一個框填整排；框右下角可拖曳調整寬度。";
+  hint.textContent = "Enter 換行、Tab 跳到下一格，一個框填整排；框右下角可拖曳調整寬度。Ctrl+B 粗體、Ctrl+I 斜體、Ctrl+U 底線。";
   panel.appendChild(hint);
 }
 function changeLineHeight(delta){
@@ -2516,37 +2613,48 @@ function changeFontFamily(id){
   } else {
     var f = segFont(target.seg);
     saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
-                 true, null, segLineHeight(target.seg), null, id, f.bold);
+                 true, null, segLineHeight(target.seg), null, id, f.bold,
+                 false, f.italic, f.underline, f.align);
   }
   refreshEditUI();
 }
-function changeBold(){
+function changeStyleField(field, value){
   var target = barTarget();
   if (!target) return;
   if (inlineState) {
-    inlineState.bold = !inlineState.bold;
-    inlineState.input.style.fontWeight = inlineState.bold ? "700" : "400";
+    inlineState[field] = value;
+    applyTextStyle(inlineState.input, currentStyle());
     sizeInlineInput();
+    refreshFloatBar();
     inlineState.input.focus();
     return;
   }
   pushHistory();
   if (target.kind === "added") {
-    var a = findAdded(target.addedId);
-    a.bold = !a.bold;
+    findAdded(target.addedId)[field] = value;
   } else {
     var f = segFont(target.seg);
+    f[field] = value;
     saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
-                 true, null, segLineHeight(target.seg), null, f.fontFamily, !f.bold);
+                 true, null, segLineHeight(target.seg), null, f.fontFamily, f.bold,
+                 false, f.italic, f.underline, f.align);
   }
   refreshEditUI();
 }
+function changeBold(){ changeStyleField("bold", !currentStyle().bold); }
+function changeItalic(){ changeStyleField("italic", !currentStyle().italic); }
+function changeUnderline(){ changeStyleField("underline", !currentStyle().underline); }
+function changeAlign(align){ changeStyleField("align", normAlign(align)); }
 function changeTextColor(hex){
   var target = barTarget();
   if (!target) return;
-  if (inlineState) commitInline();
-  target = barTarget();
-  if (!target) return;
+  if (inlineState) {
+    inlineState.color = hex;
+    inlineState.input.style.color = hex;
+    refreshFloatBar();
+    inlineState.input.focus();
+    return;
+  }
   pushHistory();
   if (target.kind === "added") {
     findAdded(target.addedId).color = hex;
@@ -2606,8 +2714,7 @@ function renderTextEditLayer(){
         box.style.lineHeight = lhPx + "px";
         box.style.setProperty("--editbg", edit.bg || "#ffffff");
         box.style.color = rgbToHex(edit.color);
-        box.style.fontFamily = fontStack(edit.fontFamily || seg.fontFamily);
-        box.style.fontWeight = (edit.bold != null ? edit.bold : seg.bold) ? "700" : "400";
+        applyTextStyle(box, segFont(seg));
         var span = document.createElement("span");
         span.textContent = edit.new_text;
         box.appendChild(span);
@@ -2645,8 +2752,7 @@ function renderTextEditLayer(){
       box.style.height = (lhPx * nLines) + "px";
       box.style.fontSize = fontPx + "px";
       box.style.lineHeight = lhPx + "px";
-      box.style.fontFamily = fontStack(a.fontFamily);
-      box.style.fontWeight = a.bold ? "700" : "400";
+      applyTextStyle(box, addedFont(a));
       box.style.color = a.color || "#111827";
       var span = document.createElement("span");
       span.textContent = a.text;
@@ -2709,8 +2815,7 @@ function renderTextEditLayer(){
       div.style.lineHeight = lhPx + "px";
       if (!a.noBg) div.style.background = movable ? "transparent" : a.bg;
       div.style.color = a.color;
-      div.style.fontFamily = fontStack(a.fontFamily);
-      div.style.fontWeight = a.bold ? "700" : "400";
+      applyTextStyle(div, a);
       div.style.fontSize = fit.fontPx + "px";
       div.textContent = a.text;
       if (movable) {
@@ -2730,6 +2835,7 @@ function renderTextEditLayer(){
             el.classList.remove("selected");
           });
           div.classList.add("selected");
+          renderFormatPanel();
           var sx = ev.clientX, sy = ev.clientY, moved = false, pushed = false;
           var ox = added ? added.x : (edit.dx || 0);
           var oy = added ? added.y : (edit.dy || 0);
@@ -2781,6 +2887,7 @@ function renderTextEditLayer(){
       }
       layer.appendChild(div);
     });
+    if (movable) renderFloatBar(layer, stageW, stageH, scale);
   }
 }
 /* 浮動小工具列：選取或編輯中時浮在文字框上方 */
@@ -2835,23 +2942,62 @@ function renderFloatBar(layer, stageW, stageH, scale){
     bar.appendChild(b);
     return b;
   }
+  var st = currentStyle();
   btn("字級－", "字變小", function(){ changeFontSize(-1); });
   var sizeEl = document.createElement("span");
   sizeEl.className = "fb-size";
   sizeEl.textContent = Math.round(fontsize) + "pt";
   bar.appendChild(sizeEl);
   btn("字級＋", "字變大", function(){ changeFontSize(1); });
+  var bBtn = btn("B", "粗體（Ctrl+B）", function(){ changeBold(); renderFormatPanel(); },
+                 st.bold ? "on" : "");
+  bBtn.style.fontWeight = "900";
+  var iBtn = btn("I", "斜體（Ctrl+I）", function(){ changeItalic(); renderFormatPanel(); },
+                 st.italic ? "on" : "");
+  iBtn.style.fontStyle = "italic"; iBtn.style.fontFamily = "Georgia,serif";
+  var uBtn = btn("U", "底線（Ctrl+U）", function(){ changeUnderline(); renderFormatPanel(); },
+                 st.underline ? "on" : "");
+  uBtn.style.textDecoration = "underline";
+  var curColor = inlineState ? (inlineState.color || "#111827")
+    : target.kind === "added" ? (findAdded(target.addedId).color || "#111827")
+    : (findTextEdit(target.seg) ? rgbToHex(findTextEdit(target.seg).color) : "#111827");
+  var colorLab = document.createElement("label");
+  colorLab.className = "fb-color";
+  colorLab.title = "文字顏色";
+  colorLab.style.background = curColor;
+  var colorIn = document.createElement("input");
+  colorIn.type = "color";
+  colorIn.value = curColor;
+  colorIn.setAttribute("aria-label", "文字顏色");
+  colorIn.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  colorIn.addEventListener("click", function(e){ e.stopPropagation(); });
+  colorIn.addEventListener("change", function(){
+    changeTextColor(colorIn.value); renderFormatPanel();
+  });
+  colorLab.appendChild(colorIn);
+  bar.appendChild(colorLab);
   btn("複製", "複製一段到下方", copyCurrent);
   btn("刪除", "刪除這段文字", deleteCurrent, "fb-del");
   if (edited) btn("還原", "還原原文", restoreCurrent);
   btn("＋新增文字", "在頁面加新文字", beginAddText, "fb-add");
   layer.appendChild(bar);
   var bw = bar.offsetWidth || 360;
+  var bh = bar.offsetHeight || 52;
   var left = Math.min(Math.max(0, anchor.left), Math.max(0, stageW - bw));
-  var top = anchor.top - (bar.offsetHeight || 52) - 8;
+  var top = anchor.top - bh - 8;
   if (top < 0) top = anchor.top + anchor.h + 8;
+  if (top + bh > stageH) top = Math.max(0, anchor.top - bh - 8);
   bar.style.left = left + "px";
   bar.style.top = top + "px";
+}
+function refreshFloatBar(){
+  var layer = $("textEditLayer");
+  if (!layer) return;
+  var old = layer.querySelector(".float-bar");
+  if (old) old.remove();
+  var stageW = $("stage").clientWidth || 600;
+  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+  renderFloatBar(layer, stageW, stageH, stageW / editorDispW);
 }
 function changeFontSize(delta){
   var target = barTarget();
@@ -2917,12 +3063,13 @@ function copyCurrent(){
   if (target.kind === "added") {
     var a = findAdded(target.addedId);
     if (!inlineState) { text = a.text; fontsize = a.fontsize; }
-    color = a.color || "#111827";
+    color = inlineState && inlineState.color ? inlineState.color : (a.color || "#111827");
     x = a.x + 24 / disp.w; y = a.y + (fontsize * 1.9) / disp.h;
   } else {
     if (!inlineState) { text = segCurrentText(target.seg); fontsize = segCurrentFont(target.seg); }
     var e = findTextEdit(target.seg);
-    color = e ? rgbToHex(e.color) : "#111827";
+    color = inlineState && inlineState.color ? inlineState.color
+          : e ? rgbToHex(e.color) : "#111827";
     x = (target.seg.rect.x + ((e && e.dx) || 0) + 24) / editorDispW;
     y = (target.seg.rect.y + ((e && e.dy) || 0) + fontsize * 1.9) / editorDispH;
   }
@@ -2939,9 +3086,8 @@ function copyCurrent(){
                fontFamily: inlineState ? inlineState.fontFamily
                  : target.kind === "added" ? (findAdded(target.addedId).fontFamily || "noto")
                  : segFont(target.seg).fontFamily,
-               bold: inlineState ? !!inlineState.bold
-                 : target.kind === "added" ? !!findAdded(target.addedId).bold
-                 : segFont(target.seg).bold };
+               bold: currentStyle().bold, italic: currentStyle().italic,
+               underline: currentStyle().underline, align: currentStyle().align };
   editorPage.addedTexts.push(copy);
   selectedAddedId = copy.id;
   selectedSegKey = null;
@@ -2966,7 +3112,8 @@ function createAddedAt(normX, normY){
   var a = { id: "at" + (++seq), x: Math.min(0.95, Math.max(0, normX)),
             y: Math.min(0.97, Math.max(0, normY)), text: "",
             fontsize: 16, color: "#111827", lineHeight: defaultLineHeight(16), w: null,
-            fontFamily: "noto", bold: false };
+            fontFamily: "noto", bold: false, italic: false,
+            underline: false, align: "left" };
   editorPage.addedTexts.push(a);
   addTextMode = false;
   $("addTextBtn").classList.remove("on");
@@ -2993,14 +3140,18 @@ function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew)
   input.autocomplete = "off";
   if (color) input.style.color = color;
   if (bg) input.style.background = bg;
-  input.style.fontFamily = fontStack(fontInfo.fontFamily);
-  input.style.fontWeight = fontInfo.bold ? "700" : "400";
+  applyTextStyle(input, fontInfo);
   inlineState = { kind: kind, seg: seg, addedId: added ? added.id : null,
                   input: input, fontsize: fontsize, origText: text,
                   origFontsize: fontsize, lineHeight: lineHeight,
                   origLineHeight: lineHeight, manualW: null,
                   fontFamily: fontInfo.fontFamily, bold: fontInfo.bold,
+                  italic: !!fontInfo.italic, underline: !!fontInfo.underline,
+                  align: normAlign(fontInfo.align), color: color || "#111827",
                   origFontFamily: fontInfo.fontFamily, origBold: fontInfo.bold,
+                  origItalic: !!fontInfo.italic, origUnderline: !!fontInfo.underline,
+                  origAlign: normAlign(fontInfo.align),
+                  origColor: color || "#111827",
                   anchor: anchor, isNew: !!isNew, done: false };
   layer.appendChild(input);
   var dupBar = layer.querySelector(".float-bar");
@@ -3034,6 +3185,12 @@ function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew)
       input.value = input.value.slice(0, st) + TAB_JUMP + input.value.slice(en);
       input.selectionStart = input.selectionEnd = st + TAB_JUMP.length;
       sizeInlineInput();
+    } else if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) {
+      e.preventDefault();
+      if (/^b$/i.test(e.key)) changeBold();
+      else if (/^i$/i.test(e.key)) changeItalic();
+      else changeUnderline();
+      renderFormatPanel();
     } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
       e.preventDefault(); commitInline();
     } else if (e.key === "Escape") { e.preventDefault(); cancelInline(); }
@@ -3059,7 +3216,7 @@ function sizeInlineInput(){
   var nLines = textLines(input.value).length;
   var h = lhPx * nLines;
   var left = Math.max(0, inlineState.anchor.left);
-  var contentW = measureLinesPx(input.value || "字", fontPx, inlineState.fontFamily, inlineState.bold) + 18;
+  var contentW = measureLinesPx(input.value || "字", fontPx, inlineState.fontFamily, inlineState.bold, inlineState.italic) + 32;
   var w = inlineState.manualW
     ? Math.min(stageW - left, Math.max(90, inlineState.manualW))
     : Math.min(stageW - left, Math.max(120, inlineState.anchor.w + 18, contentW));
@@ -3092,13 +3249,19 @@ function commitInline(){
         setStatus("editorStatus", "空白文字框已取消。", "ok");
       } else if (value !== st.origText || st.fontsize !== st.origFontsize ||
                  st.lineHeight !== st.origLineHeight || st.manualW || st.isNew ||
-                 st.fontFamily !== st.origFontFamily || st.bold !== st.origBold) {
+                 st.fontFamily !== st.origFontFamily || st.bold !== st.origBold ||
+                 st.italic !== st.origItalic || st.underline !== st.origUnderline ||
+                 st.align !== st.origAlign || st.color !== st.origColor) {
         if (!st.isNew) pushHistory();
         a.text = value;
         a.fontsize = st.fontsize;
         a.lineHeight = st.lineHeight;
         a.fontFamily = st.fontFamily;
         a.bold = st.bold;
+        a.italic = !!st.italic;
+        a.underline = !!st.underline;
+        a.align = normAlign(st.align);
+        if (st.color) a.color = st.color;
         a.w = boxWpt ? boxWpt / editorDispW : a.w;
         setStatus("editorStatus", "文字已放好，匯出時會寫入 PDF。點它可以再改或拖曳移動。", "ok");
       }
@@ -3106,10 +3269,14 @@ function commitInline(){
   } else {
     if (value !== st.origText || st.fontsize !== st.origFontsize ||
         st.lineHeight !== st.origLineHeight || st.manualW ||
-        st.fontFamily !== st.origFontFamily || st.bold !== st.origBold) {
+        st.fontFamily !== st.origFontFamily || st.bold !== st.origBold ||
+        st.italic !== st.origItalic || st.underline !== st.origUnderline ||
+        st.align !== st.origAlign || st.color !== st.origColor) {
       pushHistory();
-      saveTextEdit(st.seg, value, st.fontsize, true, null, st.lineHeight, boxWpt,
-                   st.fontFamily, st.bold);
+      saveTextEdit(st.seg, value, st.fontsize, true,
+                   st.color !== st.origColor ? hexToRgb(st.color) : null,
+                   st.lineHeight, boxWpt, st.fontFamily, st.bold,
+                   false, st.italic, st.underline, st.align);
     }
   }
   refreshEditUI();
@@ -3157,7 +3324,7 @@ function startInlineEditAdded(a, clickEv, isNew){
                  centerY: a.y * stageH + addedLineHeight(a) * scale / 2 };
   openInline("added", null, a, anchor, fontPx, a.color || "#111827", "#ffffff", clickEv, isNew);
 }
-function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW, fontFamily, bold, forceKeep){
+function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW, fontFamily, bold, forceKeep, italic, underline, align){
   var p = editorPage;
   p.textEdits = p.textEdits || [];
   var key = segKey(seg);
@@ -3169,7 +3336,9 @@ function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHe
       (!lineHeight || Math.abs(lineHeight - defaultLineHeight(fontsize)) < 0.6) &&
       (!fontFamily || fontFamily === (seg.fontFamily || "noto")) &&
       !forceKeep && !(prevEdit && (prevEdit.dx || prevEdit.dy)) &&
-      (bold == null || !!bold === !!seg.bold)) {
+      (bold == null || !!bold === !!seg.bold) &&
+      (italic == null || !!italic === !!seg.italic) &&
+      !underline && normAlign(align) === "left") {
     if (idx >= 0) p.textEdits.splice(idx, 1);
     setStatus("editorStatus", "已還原原文。", "ok");
     return;
@@ -3192,6 +3361,9 @@ function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHe
     dx: prev ? (prev.dx || 0) : 0, dy: prev ? (prev.dy || 0) : 0,
     fontFamily: fontFamily || (prev ? prev.fontFamily : null) || seg.fontFamily || "noto",
     bold: bold != null ? !!bold : (prev && prev.bold != null ? !!prev.bold : !!seg.bold),
+    italic: italic != null ? !!italic : (prev && prev.italic != null ? !!prev.italic : !!seg.italic),
+    underline: underline != null ? !!underline : !!(prev && prev.underline),
+    align: normAlign(align != null ? align : (prev ? prev.align : "left")),
     bg: prev ? prev.bg : sampled.bg
   };
   if (idx >= 0) p.textEdits[idx] = edit; else p.textEdits.push(edit);
@@ -3291,6 +3463,15 @@ document.addEventListener("keydown", function(e){
     undoStep();
     return;
   }
+  if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key) && !typing &&
+      (selectedSegKey || selectedAddedId)) {
+    e.preventDefault();
+    if (/^b$/i.test(e.key)) changeBold();
+    else if (/^i$/i.test(e.key)) changeItalic();
+    else changeUnderline();
+    renderFormatPanel();
+    return;
+  }
   if (typing || inlineState) return;
   if (e.key === "Delete" && currentTool === "pointtext" &&
       (selectedSegKey || selectedAddedId)) {
@@ -3314,7 +3495,8 @@ document.addEventListener("keydown", function(e){
         var ed = findTextEdit(seg);
         if (!ed) {
           saveTextEdit(seg, seg.text, seg.fontsize, true, null,
-                       segLineHeight(seg), null, seg.fontFamily, seg.bold, true);
+                       segLineHeight(seg), null, seg.fontFamily, seg.bold, true,
+                       seg.italic, false, "left");
           ed = findTextEdit(seg);
         }
         if (ed) { ed.dx = (ed.dx || 0) + ddx; ed.dy = (ed.dy || 0) + ddy; }
