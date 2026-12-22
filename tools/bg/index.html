@@ -254,7 +254,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 .wb-honest{font-size:13.5px;color:var(--faint)}
 .wb-progress{display:block}
 .wb-progress[hidden]{display:none}
-.wb-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.wb-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 .wb-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .wb-tools button{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--line-soft);
   background:rgba(23,16,10,.5);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
@@ -266,12 +266,13 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
 .wb-group{border:1px solid var(--line-soft);border-radius:18px;padding:14px 16px;margin:14px 0;
   background:rgba(23,16,10,.4)}
 .wb-group-title{color:var(--faint);letter-spacing:.2em;font-size:11px;font-weight:800;margin:6px 0 10px}
-.wb-side{border:1px solid var(--line-soft);border-radius:18px;padding:16px;background:rgba(23,16,10,.4)}
-.wb-layer{display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;margin-bottom:6px;
+.wb-side{border:1px solid var(--line-soft);border-radius:18px;padding:16px;background:rgba(23,16,10,.4);min-width:0}
+.wb-layer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:12px;margin-bottom:6px;
   border:1px solid transparent}
 .wb-layer.sel{border-color:var(--amber);background:rgba(246,169,59,.12)}
-.wb-layer-name{flex:1;min-width:0;min-height:44px;text-align:left;background:none;border:none;
-  color:var(--text);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-layer-name{flex:1 1 150px;min-width:0;min-height:44px;text-align:left;background:none;border:none;
+  color:var(--text);font:inherit;font-weight:700;cursor:pointer;white-space:normal;overflow:visible;
+  overflow-wrap:anywhere;line-height:1.35;padding:4px 2px}
 .wb-mini{min-height:44px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-soft);
   background:var(--panel3);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .wb-mini:disabled{opacity:.35;cursor:not-allowed}
@@ -1641,12 +1642,39 @@ function loadOcr(){
   }).catch(function(err){ocrLoading=null;ocrProgress(null);throw err;});
   return ocrLoading;
 }
-function parseOcrLines(data){
+/* ocr-filter-fix 20261222：照片紋理常被誤判成單字或橫條，建文字層前先過濾 */
+function isPlausibleOcrLine(text,bbox,conf,imgW,imgH){
+  if(!bbox)return false;
+  var w=bbox.x1-bbox.x0,h=bbox.y1-bbox.y0;
+  if(!(w>0&&h>0))return false;
+  var compact=text.replace(/\s/g,"");
+  var meaningful=(compact.match(/[0-9A-Za-z\u3400-\u9fff\uf900-\ufaff]/g)||[]).length;
+  if(!meaningful)return false;
+  if(meaningful/compact.length<0.5)return false;
+  var confidence=(typeof conf==="number"&&isFinite(conf))?conf:0;
+  var minConf=meaningful===1?85:(meaningful===2?70:55);
+  /* AI 簡報大標題常被 Tesseract 低估信心：字夠大、排版密度正常就救援 */
+  var density=w/(meaningful*h);
+  var largeTitle=meaningful>=3&&imgH&&h>=imgH*0.045&&density<=1.45&&
+    meaningful/compact.length>=0.8&&confidence>=30;
+  if(confidence<minConf&&!largeTitle)return false;
+  var minH=Math.max(10,(imgH||0)*0.009);
+  if(h<minH)return false;
+  if(imgW&&imgH&&(w*h)<imgW*imgH*0.00008)return false;
+  var ratio=w/h;
+  if(ratio>20||ratio<0.22)return false;
+  if(meaningful===1){
+    if(h<Math.max(22,(imgH||0)*0.025))return false;
+    if(ratio>2.4||ratio<0.3)return false;
+  }
+  if(w>meaningful*h*2.4&&confidence<80)return false;
+  return true;
+}
+function parseOcrLines(data,imgW,imgH){
   var lines=[];
   function push(text,bbox,conf){
     text=String(text||"").replace(/\s+/g," ").trim();
-    if(!text||!bbox)return;
-    if(typeof conf==="number"&&conf<35)return;
+    if(!text||!isPlausibleOcrLine(text,bbox,conf,imgW,imgH))return;
     lines.push({text:text,x0:bbox.x0,y0:bbox.y0,x1:bbox.x1,y1:bbox.y1,conf:conf});
   }
   if(data&&data.blocks&&data.blocks.length){
@@ -1667,7 +1695,7 @@ function runOcr(sourceCanvas){
     return worker.recognize(sourceCanvas,{},{blocks:true,text:true});
   }).then(function(ret){
     ocrProgress(null);
-    return parseOcrLines(ret.data);
+    return parseOcrLines(ret.data,sourceCanvas.width,sourceCanvas.height);
   }).catch(function(err){
     ocrProgress(null);
     throw new Error("文字辨識載入或執行失敗，可能是網路問題。請檢查網路後再試一次，其他編修功能不受影響。");
