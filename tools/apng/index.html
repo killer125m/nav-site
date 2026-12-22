@@ -232,11 +232,6 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
           <button class="radio" type="button" data-purpose="sticker" aria-pressed="true">動態貼圖<small>320 × 270 APNG</small></button>
           <button class="radio" type="button" data-purpose="main" aria-pressed="false">主圖 main.png<small>240 × 240 APNG</small></button>
           <button class="radio" type="button" data-purpose="tab" aria-pressed="false">標籤 tab.png<small>96 × 74 靜態 PNG</small></button>
-          <button class="radio" type="button" data-purpose="custom" aria-pressed="false">自訂尺寸<small>一般動圖用</small></button>
-        </div>
-        <div class="controls" id="customSize" hidden>
-          <label class="ctl">寬 <input type="number" id="customW" min="16" max="1024" value="320"></label>
-          <label class="ctl">高 <input type="number" id="customH" min="16" max="1024" value="270"></label>
         </div>
         <div class="controls">
           <label class="ctl">一輪秒數
@@ -295,7 +290,7 @@ var $=function(id){return document.getElementById(id);};
 var frames=[]; /* {src:canvas, cut:canvas|null, include:bool} */
 var purpose="sticker", lastVideoFile=null, busy=false;
 var PURPOSES={sticker:{w:320,h:270,apng:true,name:"sticker"},main:{w:240,h:240,apng:true,name:"main"},
-  tab:{w:96,h:74,apng:false,name:"tab"},custom:{w:320,h:270,apng:true,name:"animated"}};
+  tab:{w:96,h:74,apng:false,name:"tab"}};
 function setStatus(id,msg,kind){var el=$(id);el.textContent=msg||"";el.className="status"+(kind?" "+kind:"");}
 function fmtSize(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB";}
 function setProgress(id,frac){var p=$(id);p.style.display=frac==null?"none":"block";
@@ -303,8 +298,6 @@ function setProgress(id,frac){var p=$(id);p.style.display=frac==null?"none":"blo
 function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
 function includedFrames(){return frames.filter(function(f){return f.include;});}
 function outSize(){
-  if(purpose==="custom")return {w:Math.max(16,Math.min(1024,Number($("customW").value)||320)),
-    h:Math.max(16,Math.min(1024,Number($("customH").value)||270))};
   var p=PURPOSES[purpose];return {w:p.w,h:p.h};
 }
 
@@ -701,7 +694,7 @@ function downloadBlob(blob,name){
 
 /* ---------- 規格檢查與預覽 ---------- */
 function updateCheck(){
-  var inc=includedFrames(),size=outSize(),isLine=purpose!=="custom";
+  var inc=includedFrames(),size=outSize(),isLine=true;
   var dur=Number($("durationSel").value),loops=Number($("loopsSel").value);
   var rows=[];
   function row(state,text){rows.push({state:state,text:text});}
@@ -752,11 +745,10 @@ $("purposeRadios").addEventListener("click",function(e){
   purpose=b.dataset.purpose;
   Array.prototype.forEach.call(this.children,function(el){
     el.setAttribute("aria-pressed",el===b?"true":"false");});
-  $("customSize").hidden=purpose!=="custom";
   $("makeBtn").textContent=purpose==="tab"?"產生並下載 tab.png":"產生並下載 APNG";
   refreshPreview();
 });
-["durationSel","loopsSel","customW","customH"].forEach(function(id){
+["durationSel","loopsSel"].forEach(function(id){
   $(id).addEventListener("change",refreshPreview);});
 /* ---------- 產生與下載 ---------- */
 $("makeBtn").addEventListener("click",function(){
