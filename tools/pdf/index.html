@@ -318,6 +318,11 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .text-seg span{position:relative;display:block;white-space:pre}
 .text-seg.multi{align-items:flex-start}
 .text-seg.multi::before{top:0;height:100%;transform:none}
+/* 已編輯/新增文字框：元素本身就是文字框，框線與文字同基準不偏移 */
+.text-seg.edited,.text-seg.added{align-items:flex-start}
+.text-seg.edited::before,.text-seg.added::before{top:0;height:100%;transform:none}
+.text-seg.added{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.text-seg.added.dragging{cursor:grabbing}
 .text-seg.selected::before{border:2.5px solid var(--blue);background:rgba(39,76,119,.20)}
 .text-seg.edited.selected::before{background:var(--editbg,#fff);box-shadow:0 0 0 3px rgba(39,76,119,.45)}
 .text-seg.deleted{color:var(--err)}
@@ -326,9 +331,10 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .text-seg.added{color:#29241d}
 .text-seg.added::before{border:1.8px solid var(--blue);background:rgba(255,255,255,.92)}
 .text-seg.editing{visibility:hidden}
-.inline-input{position:absolute;z-index:6;border:2.5px solid var(--blue);border-radius:3px;
-  background:#fff;color:#29241d;font:inherit;font-weight:400;line-height:1.35;padding:2px 6px;
-  box-shadow:0 10px 28px rgba(0,0,0,.45);outline:none;box-sizing:border-box;min-width:90px;
+/* 輸入框與文字框同一座標：無 padding/border 撐偏移，框線用 outline 不佔版面 */
+.inline-input{position:absolute;z-index:6;border:0;border-radius:0;
+  background:#fff;color:#29241d;font:inherit;font-weight:400;line-height:1.35;padding:0;margin:0;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);outline:2.5px solid var(--blue);outline-offset:0;box-sizing:border-box;min-width:90px;min-height:0;
   white-space:pre;overflow:auto;resize:both}
 .float-bar{position:absolute;z-index:7;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
   background:#29241d;color:#f7f1e3;border-radius:6px;padding:5px 6px;max-width:96%;
@@ -339,7 +345,12 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .float-bar .fb-size{min-width:52px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
 .float-bar .fb-del{color:#ffb4a2}
 @media(max-width:760px){.float-bar button{min-height:44px;padding:6px 8px;font-size:13.5px}}
-.text-edit-preview{position:absolute;font-weight:400;line-height:1.35;white-space:pre;pointer-events:none;display:flex;align-items:flex-start}
+.text-edit-preview{position:absolute;font-weight:400;line-height:1.35;white-space:pre;pointer-events:none;display:block}
+.text-edit-preview.movable{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+  outline:1.8px dashed rgba(20,115,230,.75);outline-offset:0;background:rgba(255,255,255,.92)}
+.text-edit-preview.movable:hover{background:#eef5fe}
+.text-edit-preview.movable.selected{outline:2.5px solid var(--red);background:#fff}
+.text-edit-preview.movable.dragging{cursor:grabbing}
 .stage-scroll{position:relative}
 .stage-scroll{overflow:visible}
 .stage-scroll.zoomed .stage{margin:0 auto}
@@ -457,36 +468,67 @@ h2{font-family:var(--sans);font-size:20px;font-weight:700}
   box-shadow:none;color:var(--ink2);font-weight:600}
 .back-link:hover{background:#eaeaea;color:var(--ink)}
 /* 主頁 Hero：置中標題＋白色上傳卡 */
-.hero{margin:6px 0 22px}
-.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:26px 16px 4px}
-.hero-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
-.hero h1{font-family:var(--sans);font-size:clamp(34px,4.6vw,46px);font-weight:800;letter-spacing:0;margin:8px 0 6px}
+.hero{margin:2px 0 14px}
+.hero-inner{max-width:820px;margin:0 auto;text-align:center;padding:10px 16px 0}
+.hero-eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
+.hero h1{font-family:var(--sans);font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:0;margin:4px 0 2px}
 .hero h1 .pdf{box-shadow:none;color:var(--ink)}
-.hero-sub{margin:0 auto 22px;max-width:620px;color:var(--ink2);font-size:17px;line-height:1.6}
-.adobe-drop{background:#fff;border:1.5px dashed #b9b9b9;border-radius:10px;padding:34px 24px 28px;
-  display:grid;justify-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hero-sub{margin:0 auto 12px;max-width:620px;color:var(--ink2);font-size:15px;line-height:1.5}
+.adobe-drop{background:#fff;border:1.5px dashed #b9b9b9;border-radius:10px;padding:16px 20px 14px;
+  display:grid;justify-items:center;gap:5px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .adobe-drop.over{border-color:var(--red);background:#eef5fe}
-.adobe-drop b{font-size:19px;font-weight:700;color:var(--ink)}
-.adobe-drop>span{color:var(--muted);font-size:14px}
-.adobe-pick{min-height:46px;padding:10px 30px;border:0;border-radius:23px;background:var(--red);
-  color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.adobe-drop-ico{width:34px;height:34px}
+.adobe-drop b{font-size:17px;font-weight:700;color:var(--ink)}
+.adobe-drop>span{color:var(--muted);font-size:13px}
+.adobe-pick{min-height:42px;padding:8px 26px;border:0;border-radius:21px;background:var(--red);
+  color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .adobe-pick:hover{background:var(--red2)}
-.adobe-drop small{color:var(--muted);font-size:13px}
-.hero .badges{justify-content:center;margin-top:16px;font-size:14px;color:var(--ink2);font-weight:600}
+.adobe-drop small{color:var(--muted);font-size:12.5px}
+.hero .badges{justify-content:center;margin-top:10px;font-size:13px;color:var(--ink2);font-weight:600;gap:2px 16px}
 .hero .badges span::before{border:0;color:var(--red);width:auto;height:auto}
-.hero-index{justify-content:center;border-top:0;margin-top:14px;padding-top:0}
+.hero-index{justify-content:center;border-top:0;margin-top:5px;padding-top:0;gap:2px 18px}
+.hero-index span{font-size:12.5px}
 .hero-index b{color:var(--muted)}
-/* 版面：拿掉目錄軌，卡片置中 */
-.desk{display:block}
-.toc{display:none}
-.card{background:#fff;border:1px solid #e1e1e1;border-radius:10px;padding:24px 28px;margin:0 0 18px;
+/* 版面：左側快速選取欄（sticky）＋右側卡片，Adobe 淺色 */
+.desk{display:grid;grid-template-columns:208px minmax(0,1fr);gap:22px;align-items:start}
+.toc{display:block;position:sticky;top:16px;background:#fff;border:1px solid #e1e1e1;border-radius:10px;
+  padding:14px 12px 10px;box-shadow:0 1px 4px rgba(0,0,0,.05);transform:none}
+.toc-title{margin:0 6px 8px;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted);
+  border-bottom:1px solid #e6e6e6;padding-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;scroll-target-group:auto}
+.toc li{border-bottom:0}
+.toc a{display:flex;align-items:center;gap:9px;padding:9px 8px;color:var(--ink);border-radius:8px;
+  text-decoration:none;font-family:var(--sans);font-weight:600;font-size:14.5px}
+.toc a:hover{background:#f0f0f0;color:var(--ink)}
+.toc a:is(:target-current,.target-current){background:#e3eefc;color:var(--red2);font-weight:800}
+.toc a .no{display:grid;place-items:center;flex:0 0 auto;width:24px;height:24px;
+  background:#eef5fe;color:var(--red2);font-size:12px;font-weight:800;border-radius:50%;transform:none}
+.toc a:is(:target-current,.target-current) .no{background:var(--red);color:#fff}
+.toc a small{margin-left:auto;font-family:var(--sans);font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.toc-note{margin:10px 6px 2px;color:var(--muted);font-family:var(--sans);font-weight:600;font-size:12.5px;transform:none}
+.card{scroll-margin-top:16px}
+.card{background:#fff;border:1px solid #e1e1e1;border-radius:10px;padding:18px 24px;margin:0 0 16px;
   box-shadow:0 1px 4px rgba(0,0,0,.05);background-image:none}
 .card::before{display:none}
+.card h2{font-family:var(--sans);font-size:20px}
 .step{color:var(--muted);letter-spacing:.14em}
 .step::before{background:var(--red);border-radius:50%;transform:none}
-.drop{border:1.5px dashed #b9b9b9;border-radius:10px;background:#fafafa;background-image:none;padding:32px 18px}
+/* STEP 01 不再放第二個大拖放框：小尺寸再加入檔案列，仍可拖放/點選 */
+.drop{border:1.5px dashed #b9b9b9;border-radius:10px;background:#fafafa;background-image:none;
+  padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
 .drop.over{border-color:var(--red);background:#eef5fe}
-.drop b{font-family:var(--sans);font-size:18px;font-weight:700}
+.drop b{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--red2)}
+.drop span{color:var(--muted);font-size:13px}
+/* AI 簡報圖片改字入口小卡：一看就懂 */
+.ai-entry{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #e1e1e1;
+  border-left:4px solid var(--red);border-radius:10px;padding:12px 18px;margin:0 0 16px;
+  box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ai-entry-text{flex:1 1 auto;min-width:0}
+.ai-entry-text b{display:block;font-size:16px;color:var(--ink)}
+.ai-entry-text span{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.ai-entry-btn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;
+  border-radius:22px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.ai-entry-btn:hover{background:var(--red2)}
 .btn{min-height:46px;border:1.5px solid #c9c9c9;border-radius:23px;background:#fff;color:var(--ink);
   font-weight:700;box-shadow:none;padding:9px 22px}
 .btn:hover{border-color:#8f8f8f;color:var(--ink);transform:none;background:#f5f5f5}
@@ -558,7 +600,7 @@ footer{color:#8f8f8f}
 .text-seg:hover::before{background:rgba(20,115,230,.16)}
 .text-seg.selected::before{border:2.5px solid var(--red);background:rgba(20,115,230,.16)}
 .text-seg.edited.selected::before{box-shadow:0 0 0 3px rgba(20,115,230,.35)}
-.inline-input{border-color:var(--red);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.inline-input{outline-color:var(--red);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .float-bar{background:#fff;color:var(--ink);border:1px solid #d6d6d6;border-radius:10px;
   box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .float-bar button{border:1px solid #d6d6d6;background:#fff;color:var(--ink);border-radius:8px;font-weight:600}
@@ -573,13 +615,30 @@ footer{color:#8f8f8f}
 #bottomEditInput{border-color:var(--red);border-radius:8px}
 .modal{background:rgba(0,0,0,.5)}
 .modal-box{background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+@media(max-width:900px){
+  /* 左欄收成頂部橫向膠囊列，sticky 不遮內容 */
+  .desk{display:block}
+  .toc{position:sticky;top:0;z-index:30;padding:8px;margin:0 0 14px;border-radius:10px}
+  .toc-title{display:none}
+  .toc ol{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc li{flex:0 0 auto}
+  .toc a{padding:8px 12px;border:1px solid #e1e1e1;border-radius:999px;font-size:13.5px;white-space:nowrap}
+  .toc a .no{width:20px;height:20px;font-size:11px}
+  .toc a small{display:none}
+  .toc-note{display:none}
+  .card{scroll-margin-top:72px}
+}
 @media(max-width:760px){
   .wrap{padding:10px 14px 44px}
-  .hero-inner{padding:18px 4px 2px}
-  .hero h1{font-size:32px}
-  .hero-sub{font-size:15.5px;margin-bottom:16px}
-  .adobe-drop{padding:26px 18px 22px}
-  .card{padding:20px 18px;border-radius:10px;background-image:none}
+  .hero-inner{padding:8px 4px 0}
+  .hero h1{font-size:27px}
+  .hero-sub{font-size:14.5px;margin-bottom:10px}
+  .adobe-drop{padding:14px 16px 12px}
+  .adobe-drop-ico{width:30px;height:30px}
+  .ai-entry{flex-wrap:wrap;gap:10px;padding:12px 14px}
+  .ai-entry-btn{width:100%;justify-content:center}
+  .card{padding:16px 16px;border-radius:10px;background-image:none}
   .side-pane{background:#fff;border-top:1px solid #d6d6d6}
   .tool{border-color:#d6d6d6;background:#fff}
   .tool.on{background:#e3eefc}
@@ -608,34 +667,37 @@ footer{color:#8f8f8f}
         <span>免安裝免登入</span>
         <span>手機可用</span>
       </div>
-      <div class="hero-index">
-        <span><b>EDIT</b>點字改原文 · 簽名 · 蓋章</span>
-        <span><b>ORGANIZE</b>合併 · 分割 · 壓縮</span>
-        <span><b>SEND</b>下載 · 雲連結 · 信箱</span>
-        <span><b>IMAGE EDIT</b><a id="img-heroLink" href="/tools/bg/">AI 簡報 PNG 二次編輯 →</a></span>
-      </div>
     </div>
   </header>
 
   <div class="desk">
-    <nav class="toc" aria-label="文件目錄">
-      <p class="toc-title">CONTENTS · 目錄</p>
+    <nav class="toc" aria-label="快速選取">
+      <p class="toc-title">快速選取</p>
       <ol>
-        <li><a href="#chap-add"><span class="no">一</span>加入檔案<small>ADD</small></a></li>
-        <li><a href="#chap-edit"><span class="no">二</span>整理與編輯<small>EDIT</small></a></li>
-        <li><a href="#chap-export"><span class="no">三</span>匯出設定<small>EXPORT</small></a></li>
-        <li><a href="#chap-send"><span class="no">四</span>寄出<small>SEND</small></a></li>
-        <li><a href="#chap-faq"><span class="no">附</span>Good to know<small>FAQ</small></a></li>
+        <li><a href="#chap-add"><span class="no">1</span>加入檔案<small>STEP 01</small></a></li>
+        <li><a href="#chap-edit"><span class="no">2</span>整理與編輯<small>STEP 02</small></a></li>
+        <li><a href="#chap-export"><span class="no">3</span>匯出方式<small>STEP 03</small></a></li>
+        <li><a href="#chap-send"><span class="no">4</span>寄出<small>STEP 04</small></a></li>
+        <li><a href="/tools/bg/"><span class="no">圖</span>AI 簡報改字</a></li>
+        <li><a href="#chap-faq"><span class="no">?</span>常見問題<small>FAQ</small></a></li>
+        <li><a href="https://iiuume.com/"><span class="no">←</span>回導航站</a></li>
       </ol>
       <p class="toc-note">改好再寄出 ✓</p>
     </nav>
     <main class="sheets">
-  <section class="card" id="chap-add">
+  <div class="ai-entry">
+    <div class="ai-entry-text">
+      <b>AI 生成的簡報圖片要改字？</b>
+      <span>把簡報 PNG／PDF 整頁送去編修工作台，改文字、移除不要的物件、拆圖層</span>
+    </div>
+    <a class="ai-entry-btn" id="img-heroLink" href="/tools/bg/">去編修工作台 →</a>
+  </div>
+  <section class="card" id="chap-add" tabindex="-1">
     <span class="step">STEP 01 · 加入檔案</span>
-    <h2>拖放 PDF 或圖片進來</h2>
-    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="加入 PDF 或圖片">
-      <b>把 PDF、JPG、PNG 拖到這裡，或點一下選檔案</b>
-      <span>可多選 · 圖片變一頁 · 加密 PDF 無法開啟</span>
+    <h2>已加入的檔案</h2>
+    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="再加入 PDF 或圖片">
+      <b>＋ 再加入檔案</b>
+      <span>拖放或點一下選檔案 · 可多選 · 圖片變一頁 · 加密 PDF 無法開啟</span>
     </div>
     <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
     <p class="status" id="addStatus" role="status" aria-live="polite"></p>
@@ -651,7 +713,7 @@ footer{color:#8f8f8f}
     </div>
   </section>
 
-  <section class="card" id="chap-edit">
+  <section class="card" id="chap-edit" tabindex="-1">
     <span class="step">STEP 02 · 整理與編輯</span>
     <h2>點縮圖進大圖編輯</h2>
     <p class="note">拖曳排序 · 勾選才匯出勾選頁</p>
@@ -665,7 +727,7 @@ footer{color:#8f8f8f}
     <div class="grid" id="pageGrid"></div>
   </section>
 
-  <section class="card" id="chap-export">
+  <section class="card" id="chap-export" tabindex="-1">
     <span class="step">STEP 03 · 匯出設定</span>
     <h2>點字編輯的匯出模式</h2>
     <div class="mode-grid" role="radiogroup" aria-label="點字編輯匯出模式">
@@ -729,7 +791,7 @@ footer{color:#8f8f8f}
     </div>
   </section>
 
-  <section class="card" id="chap-send">
+  <section class="card" id="chap-send" tabindex="-1">
     <span class="step">STEP 04 · 寄出</span>
     <h2>三個出口自己選</h2>
     <div class="exports">
@@ -788,7 +850,7 @@ footer{color:#8f8f8f}
     </div>
   </section>
 
-  <section class="card faq" id="chap-faq">
+  <section class="card faq" id="chap-faq" tabindex="-1">
     <h2>Good to know</h2>
     <details><summary>Are my files uploaded</summary><p>No. Editing, merging and annotating run in your browser. A file only leaves your device when you press upload, send, or pick Deep edit mode.</p></details>
     <details><summary>Local vs Deep edit mode</summary><p>Local mode overlays new text on your device, so the original text stays underneath. Deep mode sends the file to our engine, which truly removes the original text and writes the new text in place; the file is deleted right after processing. Limit 20 MB, 100 pages.</p></details>
@@ -1588,7 +1650,9 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
     if (a.type === "textedit") {
       if (!a.noBg) {
         ctx.fillStyle = a.bg || "#ffffff";
-        ctx.fillRect(a.x * Wpx - 1, a.y * Hpx - 1, a.w * Wpx + 2, a.h * Hpx + 2);
+        var bgX = a.bgX != null ? a.bgX : a.x, bgY = a.bgY != null ? a.bgY : a.y;
+        var bgW = a.bgW != null ? a.bgW : a.w, bgH = a.bgH != null ? a.bgH : a.h;
+        ctx.fillRect(bgX * Wpx - 1, bgY * Hpx - 1, bgW * Wpx + 2, bgH * Hpx + 2);
       }
       ctx.fillStyle = a.color;
       var fontPx = a.fontsizePt * sx;
@@ -1966,16 +2030,22 @@ function allTextEdits(list){
     (p.textEdits || []).forEach(function(e){
       var lines = textLines(e.new_text);
       var lh = e.lineHeight || defaultLineHeight(e.fontsize);
-      out.push({ page: i, rect: e.rect, origin: e.origin,
+      var dx = e.dx || 0, dy = e.dy || 0;
+      var origin = e.origin;
+      if (dx || dy) {
+        var on = engineNormToDispNorm(e.origin[0] / size.w, e.origin[1] / size.h, rot);
+        origin = dispPointToEnginePoint(on.x + dx / disp.w, on.y + dy / disp.h, rot, size.w, size.h);
+      }
+      out.push({ page: i, rect: e.rect, origin: origin,
                  old_text: e.old_text, new_text: lines[0] || "",
                  fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
       if (lines.length > 1) {
         var r = engineRectToDispNorm(e.rect, rot, size.w, size.h);
-        var baseNormY = r.y + e.fontsize * 0.85 / disp.h;
+        var baseNormY = r.y + dy / disp.h + e.fontsize * 0.85 / disp.h;
         lines.slice(1).forEach(function(line, li){
           if (!line) return;
           var oy = baseNormY + lh * (li + 1) / disp.h;
-          var org = dispPointToEnginePoint(r.x, oy, rot, size.w, size.h);
+          var org = dispPointToEnginePoint(r.x + dx / disp.w, oy, rot, size.w, size.h);
           out.push({ page: i, rect: [org[0], org[1], org[0], org[1]],
                      origin: org, old_text: "", new_text: line,
                      fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
@@ -2017,7 +2087,9 @@ function textEditAnnos(p){
     var lh = e.lineHeight || defaultLineHeight(e.fontsize);
     var nLines = textLines(e.new_text).length;
     var hPt = Math.max(e.fontsize * 1.1, lh * (nLines - 1) + e.fontsize * 1.1);
-    return { id: e.id, type: "textedit", x: r.x, y: r.y,
+    return { id: e.id, type: "textedit", segKey: e.segKey,
+             x: r.x + (e.dx || 0) / disp.w, y: r.y + (e.dy || 0) / disp.h,
+             bgX: r.x, bgY: r.y, bgW: r.w, bgH: Math.max(r.h, hPt / disp.h),
              w: Math.max(r.w, measureLinesPx(e.new_text, e.fontsize, e.fontFamily, e.bold) / disp.w),
              h: hPt / disp.h, text: e.new_text, fontsizePt: e.fontsize,
              lineHeightPt: lh, topBaseline: true,
@@ -2183,6 +2255,36 @@ function segDisplayBox(seg, scale){
   var centerY = (seg.y - seg.fontsize * 0.3) * scale;
   return { left: seg.rect.x * scale, top: centerY - h / 2,
            width: seg.rect.w * scale, height: h, centerY: centerY };
+}
+/* 統一文字框座標（修編輯框/選取框/預覽/匯出位置落差）：
+   模型 top = 第一行基線 - 0.85*字級（匯出 drawAnnotations 與深度 edits 同定義）。
+   DOM 文字基線在元素內容頂下方 (行高-(asc+desc))/2+asc，
+   所以元素 top 要往上移 delta，字才落在模型位置；左邊一律同 X、無 padding。 */
+var fontMetricCache = {};
+function fontMetricRatio(fontFamily, bold){
+  var key = (fontFamily || "noto") + "|" + (bold ? 1 : 0);
+  if (fontMetricCache[key]) return fontMetricCache[key];
+  var ratio = { asc: 0.91, desc: 0.21 };
+  try {
+    if (typeof document !== "undefined") {
+      if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+      measureCtx.font = (bold ? "700 " : "400 ") + "100px " + fontStack(fontFamily);
+      var m = measureCtx.measureText("Mg國");
+      if (m.fontBoundingBoxAscent)
+        ratio = { asc: m.fontBoundingBoxAscent / 100, desc: m.fontBoundingBoxDescent / 100 };
+    }
+  } catch (e) {}
+  fontMetricCache[key] = ratio;
+  return ratio;
+}
+function textBaselineDelta(fontPx, lhPx, fontFamily, bold){
+  var r = fontMetricRatio(fontFamily, bold);
+  var baselineFromTop = (lhPx - (r.asc + r.desc) * fontPx) / 2 + r.asc * fontPx;
+  return baselineFromTop - fontPx * 0.85;
+}
+function placeTextBox(el, left, modelTop, fontPx, lhPx, fontFamily, bold){
+  el.style.left = left + "px";
+  el.style.top = (modelTop - textBaselineDelta(fontPx, lhPx, fontFamily, bold)) + "px";
 }
 /* 新字預覽：先延伸寬度放得下就用原字級，超出編輯區才縮字級 */
 function fitPreview(text, fontsizePt, scale, left, stageW, origWidth){
@@ -2463,23 +2565,24 @@ function renderTextEditLayer(){
   var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
   var scale = stageW / editorDispW;
   var showSegs = currentTool === "pointtext";
-  layer.style.pointerEvents = showSegs ? "auto" : "none";
+  var movable = currentTool === "select";
+  layer.style.pointerEvents = (showSegs || movable) ? "auto" : "none";
   layer.style.cursor = addTextMode ? "text" : "";
   if (showSegs) {
     textSegments.forEach(function(seg){
       var edit = findTextEdit(seg);
       var deleted = edit && !edit.new_text;
       var d = segDisplayBox(seg, scale);
-      var tapH = Math.max(d.height, 28);
       var box = document.createElement("button");
       box.type = "button";
       box.className = "text-seg" + (edit ? " edited" : "") + (deleted ? " deleted" : "") +
         (selectedSegKey === segKey(seg) ? " selected" : "");
-      box.style.left = d.left + "px";
-      box.style.top = (d.centerY - tapH / 2) + "px";
-      box.style.height = tapH + "px";
-      box.style.setProperty("--boxh", d.height + "px");
       if (deleted) {
+        var tapH = Math.max(d.height, 28);
+        box.style.left = d.left + "px";
+        box.style.top = (d.centerY - tapH / 2) + "px";
+        box.style.height = tapH + "px";
+        box.style.setProperty("--boxh", (seg.rect.h * scale) + "px");
         box.style.width = Math.max(d.width, 64) + "px";
         box.style.fontSize = "12px";
         box.style.setProperty("--editbg", edit.bg || "#ffffff");
@@ -2489,16 +2592,18 @@ function renderTextEditLayer(){
       } else if (edit) {
         var lhPx = (edit.lineHeight || defaultLineHeight(edit.fontsize)) * scale;
         var nLines = textLines(edit.new_text).length;
-        var fit = fitPreview(edit.new_text, edit.fontsize, scale, d.left, stageW,
+        var modelLeft = (seg.rect.x + (edit.dx || 0)) * scale;
+        var modelTop = (seg.rect.y + (edit.dy || 0)) * scale;
+        var fit = fitPreview(edit.new_text, edit.fontsize, scale, modelLeft, stageW,
                              Math.max(d.width, (edit.boxW || 0) * scale));
+        if (nLines > 1) box.classList.add("multi");
+        placeTextBox(box, modelLeft, modelTop, fit.fontPx, lhPx,
+                     edit.fontFamily || seg.fontFamily,
+                     edit.bold != null ? edit.bold : seg.bold);
         box.style.width = fit.width + "px";
+        box.style.height = (lhPx * nLines) + "px";
         box.style.fontSize = fit.fontPx + "px";
         box.style.lineHeight = lhPx + "px";
-        if (nLines > 1) {
-          box.classList.add("multi");
-          box.style.top = (d.centerY - lhPx / 2) + "px";
-          box.style.height = (lhPx * nLines) + "px";
-        }
         box.style.setProperty("--editbg", edit.bg || "#ffffff");
         box.style.color = rgbToHex(edit.color);
         box.style.fontFamily = fontStack(edit.fontFamily || seg.fontFamily);
@@ -2507,6 +2612,11 @@ function renderTextEditLayer(){
         span.textContent = edit.new_text;
         box.appendChild(span);
       } else {
+        var tapH2 = Math.max(d.height, 28);
+        box.style.left = d.left + "px";
+        box.style.top = (d.centerY - tapH2 / 2) + "px";
+        box.style.height = tapH2 + "px";
+        box.style.setProperty("--boxh", (seg.rect.h * scale) + "px");
         box.style.width = d.width + "px";
         box.style.fontSize = (seg.fontsize * scale) + "px";
       }
@@ -2524,17 +2634,15 @@ function renderTextEditLayer(){
       var fontPx = a.fontsize * scale;
       var lhPx = addedLineHeight(a) * scale;
       var nLines = textLines(a.text).length;
-      var w = Math.max(40, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 10,
+      var w = Math.max(40, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 2,
                        (a.w || 0) * stageW);
       var box = document.createElement("button");
       box.type = "button";
       box.className = "text-seg added" + (nLines > 1 ? " multi" : "") +
         (selectedAddedId === a.id ? " selected" : "");
-      box.style.left = left + "px";
-      box.style.top = top + "px";
+      placeTextBox(box, left, top, fontPx, lhPx, a.fontFamily, a.bold);
       box.style.width = Math.min(w, stageW - left) + "px";
-      box.style.height = Math.max(lhPx * nLines, 30) + "px";
-      box.style.setProperty("--boxh", Math.max(lhPx, 24) + "px");
+      box.style.height = (lhPx * nLines) + "px";
       box.style.fontSize = fontPx + "px";
       box.style.lineHeight = lhPx + "px";
       box.style.fontFamily = fontStack(a.fontFamily);
@@ -2544,31 +2652,34 @@ function renderTextEditLayer(){
       span.textContent = a.text;
       box.appendChild(span);
       box.title = "點一下打字改，可拖曳移動";
-      box.setAttribute("aria-label", "新增文字：" + a.text);
+      box.setAttribute("aria-label", "新增文字：" + a.text + "。拖曳移動，方向鍵微調");
       box.addEventListener("click", function(ev){
         ev.stopPropagation();
-        if (Date.now() < suppressClickUntil || a._dragged) { a._dragged = false; return; }
+        if (Date.now() < suppressClickUntil) return;
         startInlineEditAdded(a, ev);
       });
       box.addEventListener("pointerdown", function(ev){
-        var sx = ev.clientX, sy = ev.clientY, ox = a.x, oy = a.y, moved = false;
+        if (ev.button !== 0) return;
+        var sx = ev.clientX, sy = ev.clientY, ox = a.x, oy = a.y, moved = false, pushed = false;
         function mv(e2){
+          if (!moved && Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) <= 4) return;
+          moved = true;
+          if (!pushed) { pushHistory(); pushed = true; box.classList.add("dragging"); }
           var dx = (e2.clientX - sx) / stageW, dy = (e2.clientY - sy) / stageH;
-          if (Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) > 6) moved = true;
-          if (moved) {
-            a.x = Math.min(0.97, Math.max(0, ox + dx));
-            a.y = Math.min(0.97, Math.max(0, oy + dy));
-            box.style.left = (a.x * stageW) + "px";
-            box.style.top = (a.y * stageH) + "px";
-          }
+          a.x = Math.min(0.97, Math.max(0, ox + dx));
+          a.y = Math.min(0.97, Math.max(0, oy + dy));
+          placeTextBox(box, a.x * stageW, a.y * stageH, fontPx, lhPx, a.fontFamily, a.bold);
         }
         function up(){
           document.removeEventListener("pointermove", mv);
           document.removeEventListener("pointerup", up);
-          if (moved) { a._dragged = true; suppressClickUntil = Date.now() + 300; }
+          document.removeEventListener("pointercancel", up);
+          box.classList.remove("dragging");
+          if (moved) suppressClickUntil = Date.now() + 300;
         }
         document.addEventListener("pointermove", mv);
         document.addEventListener("pointerup", up);
+        document.addEventListener("pointercancel", up);
       });
       layer.appendChild(box);
     });
@@ -2576,22 +2687,98 @@ function renderTextEditLayer(){
   } else {
     textEditAnnos(editorPage).forEach(function(a){
       var left = a.x * stageW;
+      var modelTop = a.y * stageH;
       var lhPx = (a.lineHeightPt || a.fontsizePt * 1.35) * scale;
       var h = lhPx * textLines(a.text).length;
       var fit = fitPreview(a.text, a.fontsizePt, scale, left, stageW, a.w * stageW);
+      if (!a.noBg && a.bgX != null) {
+        var bgDiv = document.createElement("div");
+        bgDiv.className = "text-edit-bg";
+        bgDiv.style.cssText = "position:absolute;pointer-events:none;background:" + a.bg +
+          ";left:" + (a.bgX * stageW - 1) + "px;top:" + (a.bgY * stageH - 1) +
+          "px;width:" + (a.bgW * stageW + 2) + "px;height:" + (a.bgH * stageH + 2) + "px";
+        layer.appendChild(bgDiv);
+      }
       var div = document.createElement("div");
-      div.className = "text-edit-preview";
-      div.style.left = left + "px";
-      div.style.top = (a.y * stageH) + "px";
+      var isAdded = !!findAdded(a.id);
+      var isSel = isAdded ? selectedAddedId === a.id : selectedSegKey === a.segKey;
+      div.className = "text-edit-preview" + (movable ? " movable" : "") + (isSel ? " selected" : "");
+      placeTextBox(div, left, modelTop, fit.fontPx, lhPx, a.fontFamily, a.bold);
       div.style.width = fit.width + "px";
       div.style.height = h + "px";
       div.style.lineHeight = lhPx + "px";
-      if (!a.noBg) div.style.background = a.bg;
+      if (!a.noBg) div.style.background = movable ? "transparent" : a.bg;
       div.style.color = a.color;
       div.style.fontFamily = fontStack(a.fontFamily);
       div.style.fontWeight = a.bold ? "700" : "400";
       div.style.fontSize = fit.fontPx + "px";
       div.textContent = a.text;
+      if (movable) {
+        div.title = "拖曳移動，雙擊編輯文字";
+        div.setAttribute("role", "button");
+        div.setAttribute("tabindex", "0");
+        div.setAttribute("aria-label", "文字框：" + a.text + "。拖曳移動，雙擊編輯，方向鍵微調");
+        div.addEventListener("pointerdown", function(ev){
+          if (ev.button !== 0) return;
+          ev.stopPropagation();
+          var added = findAdded(a.id);
+          var edit = added ? null : (editorPage.textEdits || []).filter(function(e){ return e.id === a.id; })[0];
+          if (!added && !edit) return;
+          if (added) { selectedAddedId = added.id; selectedSegKey = null; }
+          else { selectedSegKey = edit.segKey; selectedAddedId = null; }
+          Array.prototype.forEach.call(layer.querySelectorAll(".text-edit-preview"), function(el){
+            el.classList.remove("selected");
+          });
+          div.classList.add("selected");
+          var sx = ev.clientX, sy = ev.clientY, moved = false, pushed = false;
+          var ox = added ? added.x : (edit.dx || 0);
+          var oy = added ? added.y : (edit.dy || 0);
+          try { div.setPointerCapture(ev.pointerId); } catch (e) {}
+          function mv(e2){
+            if (!moved && Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) <= 4) return;
+            moved = true;
+            if (!pushed) { pushHistory(); pushed = true; div.classList.add("dragging"); }
+            if (added) {
+              added.x = Math.min(0.97, Math.max(0, ox + (e2.clientX - sx) / stageW));
+              added.y = Math.min(0.97, Math.max(0, oy + (e2.clientY - sy) / stageH));
+              placeTextBox(div, added.x * stageW, added.y * stageH, fit.fontPx, lhPx, a.fontFamily, a.bold);
+            } else {
+              edit.dx = ox + (e2.clientX - sx) / scale;
+              edit.dy = oy + (e2.clientY - sy) / scale;
+              placeTextBox(div, left + (edit.dx - ox) * scale, modelTop + (edit.dy - oy) * scale,
+                           fit.fontPx, lhPx, a.fontFamily, a.bold);
+            }
+          }
+          function up(){
+            div.removeEventListener("pointermove", mv);
+            div.removeEventListener("pointerup", up);
+            div.removeEventListener("pointercancel", up);
+            div.classList.remove("dragging");
+            if (moved) {
+              suppressClickUntil = Date.now() + 300;
+              setStatus("editorStatus", "文字框已移動，匯出位置會跟著走。雙擊可以編輯文字。", "ok");
+              renderTextEditList();
+            }
+          }
+          div.addEventListener("pointermove", mv);
+          div.addEventListener("pointerup", up);
+          div.addEventListener("pointercancel", up);
+        });
+        div.addEventListener("dblclick", function(ev){
+          ev.stopPropagation();
+          if (Date.now() < suppressClickUntil) return;
+          var added = findAdded(a.id);
+          setTool("pointtext");
+          if (added) { startInlineEditAdded(added, ev); return; }
+          loadTextSegments().then(function(){
+            var seg = textSegments.filter(function(s){ return segKey(s) === a.segKey; })[0];
+            if (seg) startInlineEdit(seg, ev);
+          });
+        });
+        div.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter") { ev.preventDefault(); div.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); }
+        });
+      }
       layer.appendChild(div);
     });
   }
@@ -2607,8 +2794,10 @@ function floatBarAnchor(stageW, stageH, scale){
   if (selectedSegKey) {
     var seg = textSegments.filter(function(x){ return segKey(x) === selectedSegKey; })[0];
     if (seg) {
-      var d = segDisplayBox(seg, scale);
-      return { left: d.left, top: d.centerY - Math.max(d.height, 28) / 2, h: Math.max(d.height, 28) };
+      var edit = findTextEdit(seg);
+      return { left: (seg.rect.x + ((edit && edit.dx) || 0)) * scale,
+               top: (seg.rect.y + ((edit && edit.dy) || 0)) * scale,
+               h: segLineHeight(seg) * scale * textLines(segCurrentText(seg)).length };
     }
   }
   return null;
@@ -2734,8 +2923,8 @@ function copyCurrent(){
     if (!inlineState) { text = segCurrentText(target.seg); fontsize = segCurrentFont(target.seg); }
     var e = findTextEdit(target.seg);
     color = e ? rgbToHex(e.color) : "#111827";
-    x = (target.seg.rect.x + 24) / editorDispW;
-    y = (target.seg.rect.y + fontsize * 1.9) / editorDispH;
+    x = (target.seg.rect.x + ((e && e.dx) || 0) + 24) / editorDispW;
+    y = (target.seg.rect.y + ((e && e.dy) || 0) + fontsize * 1.9) / editorDispH;
   }
   if (!text || !text.trim()) return;
   if (inlineState) commitInline();
@@ -2863,17 +3052,22 @@ function sizeInlineInput(){
   var input = inlineState.input;
   var stageW = $("stage").clientWidth || 600;
   var scale = stageW / editorDispW;
-  var fontPx = Math.max(inlineState.fontsize * scale, 16);
+  /* 字級與框完全同座標；手機小字級保底 16px 時改保基線對齊不跳位 */
+  var fontPx = inlineState.fontsize * scale;
+  if (window.innerWidth <= 760) fontPx = Math.max(fontPx, 16);
   var lhPx = Math.max(inlineState.lineHeight * scale, fontPx * 1.2);
   var nLines = textLines(input.value).length;
-  var h = Math.max(lhPx * nLines + 8, 38);
-  var left = Math.max(0, inlineState.anchor.left - 4);
-  var contentW = measureLinesPx(input.value || "字", fontPx, inlineState.fontFamily, inlineState.bold) + 34;
+  var h = lhPx * nLines;
+  var left = Math.max(0, inlineState.anchor.left);
+  var contentW = measureLinesPx(input.value || "字", fontPx, inlineState.fontFamily, inlineState.bold) + 18;
   var w = inlineState.manualW
     ? Math.min(stageW - left, Math.max(90, inlineState.manualW))
-    : Math.min(stageW - left, Math.max(160, inlineState.anchor.w + 30, contentW));
+    : Math.min(stageW - left, Math.max(120, inlineState.anchor.w + 18, contentW));
+  /* anchor.top 是模型 top（基線-0.85字級）；手機保底字級時基線仍對齊模型基線 */
+  var modelBaseline = inlineState.anchor.top + inlineState.fontsize * scale * 0.85;
+  var delta = textBaselineDelta(fontPx, lhPx, inlineState.fontFamily, inlineState.bold);
   input.style.left = left + "px";
-  input.style.top = Math.max(0, inlineState.anchor.top - 2) + "px";
+  input.style.top = (modelBaseline - fontPx * 0.85 - delta) + "px";
   input.style.width = w + "px";
   input.style.height = h + "px";
   input.style.fontSize = fontPx + "px";
@@ -2888,7 +3082,7 @@ function commitInline(){
   var value = st.input.value.replace(/\s+$/, "");
   var stageW = $("stage").clientWidth || 600;
   var scale = stageW / editorDispW;
-  var boxWpt = st.boxWpx ? Math.round((st.boxWpx - 16) / scale) : null;
+  var boxWpt = st.boxWpx ? Math.round(st.boxWpx / scale) : null;
   if (st.kind === "added") {
     var a = findAdded(st.addedId);
     if (a) {
@@ -2940,8 +3134,9 @@ function startInlineEdit(seg, clickEv){
   var d = segDisplayBox(seg, scale);
   var edit = findTextEdit(seg);
   var lhPx = segLineHeight(seg) * scale;
-  var anchor = { left: d.left, top: d.centerY - lhPx / 2,
-                 h: Math.max(d.height, 28),
+  var anchor = { left: (seg.rect.x + ((edit && edit.dx) || 0)) * scale,
+                 top: (seg.rect.y + ((edit && edit.dy) || 0)) * scale,
+                 h: lhPx * textLines(segCurrentText(seg)).length,
                  w: Math.max(d.width, ((edit && edit.boxW) || 0) * scale, 40),
                  centerY: d.centerY };
   openInline("seg", seg, null, anchor, segCurrentFont(seg) * scale,
@@ -2956,22 +3151,24 @@ function startInlineEditAdded(a, clickEv, isNew){
   var scale = stageW / editorDispW;
   var fontPx = a.fontsize * scale;
   var anchor = { left: a.x * stageW, top: a.y * stageH,
-                 h: Math.max(fontPx * 1.35, 30),
-                 w: Math.max(60, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 10,
+                 h: addedLineHeight(a) * scale * textLines(a.text || " ").length,
+                 w: Math.max(60, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 2,
                              (a.w || 0) * stageW),
-                 centerY: a.y * stageH + Math.max(fontPx * 1.35, 30) / 2 };
+                 centerY: a.y * stageH + addedLineHeight(a) * scale / 2 };
   openInline("added", null, a, anchor, fontPx, a.color || "#111827", "#ffffff", clickEv, isNew);
 }
-function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW, fontFamily, bold){
+function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW, fontFamily, bold, forceKeep){
   var p = editorPage;
   p.textEdits = p.textEdits || [];
   var key = segKey(seg);
   var idx = -1;
   p.textEdits.forEach(function(e, i){ if (e.segKey === key) idx = i; });
   fontsize = fontsize || seg.fontsize;
+  var prevEdit = idx >= 0 ? p.textEdits[idx] : null;
   if (newText === seg.text && Math.abs(fontsize - seg.fontsize) < 0.01 && !colorOverride &&
       (!lineHeight || Math.abs(lineHeight - defaultLineHeight(fontsize)) < 0.6) &&
       (!fontFamily || fontFamily === (seg.fontFamily || "noto")) &&
+      !forceKeep && !(prevEdit && (prevEdit.dx || prevEdit.dy)) &&
       (bold == null || !!bold === !!seg.bold)) {
     if (idx >= 0) p.textEdits.splice(idx, 1);
     setStatus("editorStatus", "已還原原文。", "ok");
@@ -2992,6 +3189,7 @@ function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHe
     lineHeight: lineHeight || (prev ? prev.lineHeight : null) || defaultLineHeight(fontsize),
     boxW: boxW || (prev ? prev.boxW : null),
     color: colorOverride || (prev ? prev.color : sampled.color),
+    dx: prev ? (prev.dx || 0) : 0, dy: prev ? (prev.dy || 0) : 0,
     fontFamily: fontFamily || (prev ? prev.fontFamily : null) || seg.fontFamily || "noto",
     bold: bold != null ? !!bold : (prev && prev.bold != null ? !!prev.bold : !!seg.bold),
     bg: prev ? prev.bg : sampled.bg
@@ -3098,6 +3296,31 @@ document.addEventListener("keydown", function(e){
       (selectedSegKey || selectedAddedId)) {
     e.preventDefault();
     deleteCurrent();
+  } else if (/^Arrow(Left|Right|Up|Down)$/.test(e.key) &&
+             (selectedSegKey || selectedAddedId) &&
+             (currentTool === "select" || currentTool === "pointtext")) {
+    e.preventDefault();
+    var step = e.shiftKey ? 10 : 1;
+    var ddx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+    var ddy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+    pushHistory();
+    if (selectedAddedId && findAdded(selectedAddedId)) {
+      var aa = findAdded(selectedAddedId);
+      aa.x = Math.min(0.97, Math.max(0, aa.x + ddx / editorDispW));
+      aa.y = Math.min(0.97, Math.max(0, aa.y + ddy / editorDispH));
+    } else if (selectedSegKey) {
+      var seg = textSegments.filter(function(s){ return segKey(s) === selectedSegKey; })[0];
+      if (seg) {
+        var ed = findTextEdit(seg);
+        if (!ed) {
+          saveTextEdit(seg, seg.text, seg.fontsize, true, null,
+                       segLineHeight(seg), null, seg.fontFamily, seg.bold, true);
+          ed = findTextEdit(seg);
+        }
+        if (ed) { ed.dx = (ed.dx || 0) + ddx; ed.dy = (ed.dy || 0) + ddy; }
+      }
+    }
+    renderTextEditLayer();
   } else if (e.key === "Escape" && (selectedSegKey || selectedAddedId || addTextMode)) {
     selectedSegKey = null;
     selectedAddedId = null;
@@ -3262,7 +3485,7 @@ var pdfDocCache = {};
 var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
 var toolHints = {
   pointtext: "點文字直接改，點空白處完成。Enter 換行、Tab 跳到下一格，一個框填整排。",
-  select: "點選標註可以拖曳移動，拖右下角小方塊可以縮放，下方清單可以逐一刪除。",
+  select: "點選標註或文字框可以拖曳移動，文字框雙擊編輯、方向鍵微調；標註拖右下角小方塊可以縮放。",
   text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
   pen: "按住在頁面上畫線標註，粗細與顏色在上方選。",
@@ -4285,6 +4508,39 @@ imgReturnInsertBtn.addEventListener("click", function(){
     var target=document.getElementById("chap-edit");
     if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   });
+})();
+/* 左側快速選取欄 scrollspy：原生 scroll-target-group + IntersectionObserver fallback */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if(!links.length) return;
+  function setCurrent(link){
+    links.forEach(function(l){
+      var on=l===link;
+      l.classList.toggle('target-current',on);
+      if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current');
+    });
+  }
+  if(window.CSS&&CSS.supports&&CSS.supports('scroll-target-group: auto')){
+    var sync=function(){
+      var cur=document.querySelector('.toc a:target-current');
+      if(cur) setCurrent(cur);
+    };
+    sync();
+    document.addEventListener('scrollend',sync);
+  }
+  if('IntersectionObserver' in window){
+    var map={};
+    links.forEach(function(l){ map[l.getAttribute('href').slice(1)]=l; });
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&map[en.target.id]) setCurrent(map[en.target.id]);
+      });
+    },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+    Object.keys(map).forEach(function(id){
+      var sec=document.getElementById(id);
+      if(sec) obs.observe(sec);
+    });
+  }
 })();
 </script>
 </body>
