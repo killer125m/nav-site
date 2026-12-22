@@ -388,6 +388,58 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4px}
 @media(max-width:640px){.picker{grid-template-columns:1fr}.hero h1{font-size:38px}}
 @media(min-width:1400px){.quicknav{border-radius:14px}}
+
+/* 2026-12-22 學 Canva 配置：左文右圖 Hero、用途交錯展示、步驟、結尾 CTA（文案素材皆自有） */
+.hero{max-width:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px;align-items:center;max-width:1060px;margin:0 auto}
+.hero-copy{min-width:0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 16px}
+.hero-cta .btn{text-decoration:none}
+.hero-visual{min-width:0}
+.hero-visual .ba{max-width:none;margin:0}
+.picker{margin-top:26px}
+.uses,.howto,.final-cta{margin:22px 0}
+.section-head{max-width:640px;margin:6px 0 20px}
+.section-head h2{font-size:27px;margin:0 0 6px}
+.section-head p{color:var(--muted);margin:0;font-size:15px}
+.use-row{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:24px 0;border-top:1px solid var(--line-soft)}
+.use-row.flip .use-visual{order:2}
+.use-copy h3{font-size:21px;margin:0 0 8px}
+.use-copy p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.use-copy a{color:var(--amber2);font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.use-visual{position:relative;min-height:210px;border-radius:14px;border:1px solid var(--line-soft);overflow:hidden;
+  background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);background-size:26px 26px}
+.use-visual .uv-tag{position:absolute;left:14px;bottom:12px;background:rgba(38,26,16,.88);color:var(--text);
+  font-size:13px;font-weight:700;padding:5px 12px;border-radius:8px}
+.uv-id{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:10px;
+  background:linear-gradient(180deg,#438edb 0 62%,#d32f2f 62% 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+.uv-id::before{content:"";position:absolute;top:26px;width:52px;height:52px;border-radius:50%;background:#fff3e2;
+  box-shadow:0 44px 0 -8px #fff3e2}
+.uv-sticker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;
+  background:#4a2a18;border:12px solid #fff;box-shadow:0 10px 24px rgba(60,30,5,.3)}
+.uv-sticker::before,.uv-sticker::after{content:"";position:absolute;top:-26px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:34px solid #fff}
+.uv-sticker::before{left:8px;transform:rotate(-14deg)}
+.uv-sticker::after{right:8px;transform:rotate(14deg)}
+.uv-batch{position:absolute;inset:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uv-batch i{border-radius:10px;background:var(--panel3);border:1px solid var(--line);position:relative}
+.uv-batch i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--amber)}
+.uv-layers{position:absolute;left:50%;top:50%;width:190px;height:130px;transform:translate(-50%,-50%)}
+.uv-layers i{position:absolute;inset:0;border-radius:10px;border:1px solid var(--line)}
+.uv-layers i:nth-child(1){background:#38271a;transform:translate(18px,16px)}
+.uv-layers i:nth-child(2){background:#5a3a20;transform:translate(9px,8px)}
+.uv-layers i:nth-child(3){background:#f3e3cb;color:#5a3a20;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.howto .flow{margin:10px auto 4px}
+.final-cta{text-align:center;padding:38px 22px;border:1px solid var(--line-soft);border-radius:14px;background:var(--panel)}
+.final-cta h2{font-size:27px;margin:0 0 8px}
+.final-cta p{color:var(--muted);margin:0 auto 18px;max-width:34em}
+.final-cta .hero-cta{justify-content:center;margin:0}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .use-row{grid-template-columns:1fr;gap:16px;padding:20px 0}
+  .use-row.flip .use-visual{order:0}
+  .use-visual{min-height:180px}
+  .section-head h2,.final-cta h2{font-size:23px}
+}
 </style>
 </head>
 <body>
@@ -404,24 +456,22 @@ input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4
 </nav>
 <header class="hero">
   <p class="eyebrow">IIUUME STUDIO · AI BACKGROUND REMOVER</p>
+  <div class="hero-grid">
+  <div class="hero-copy">
   <h1><span class="ai">AI</span> 去背</h1>
   <p class="slogan">照片拖進來<i>→</i><span class="hl">背景不見了</span><i>→</i>直接寄出去</p>
   <p class="lede">免登入、無浮水印。照片只在你的裝置處理，不上傳。這頁有兩個功能，選一個開始：</p>
-  <div class="picker" aria-label="選擇功能">
-    <a class="pick" href="#remove" data-spy="remove">
-      <span class="no" aria-hidden="true">1</span>
-      <span><b>AI 去背</b><span>照片拖進來，背景不見了。換底色、證件照、貼圖白邊。</span><span class="go">開始去背 ↓</span></span>
-    </a>
-    <a class="pick" href="#wb-card" data-spy="wb-card">
-      <span class="no" aria-hidden="true">2</span>
-      <span><b>編修工作台</b><span>AI 簡報圖改字、拆圖層、移除不要的物件。</span><span class="go">直接開工作台 ↓</span></span>
-    </a>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#remove">上傳照片，開始去背</a>
+    <a class="btn" href="#wb-card">開編修工作台</a>
   </div>
   <div class="badges">
     <span><b>FREE</b> 免登入不限次</span>
     <span><b>LOCAL</b> 本機處理</span>
     <span><b>MOBILE</b> 手機可用</span>
   </div>
+  </div>
+  <div class="hero-visual">
   <div class="ba" id="baSlider" role="slider" tabindex="0" aria-label="去背前後對照，左右拖動查看差別" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56">
     <div class="ba-layer ba-before" aria-hidden="true">
       <div class="ba-sun"></div><div class="ba-hill"></div><div class="ba-hill h2"></div><div class="ba-floor"></div>
@@ -474,11 +524,17 @@ input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4
     </span></div>
     <span class="ba-hint">左右拖動看差別</span>
   </div>
-  <p class="ba-caption">DRAG TO COMPARE · TRANSPARENT PNG</p>
-  <div class="flow" aria-label="使用流程">
-    <div class="flow-step"><small>STEP 1</small><b>去背</b><span>人像 · 商品 · 寵物 · 批次</span></div>
-    <div class="flow-step"><small>STEP 2</small><b>加工</b><span>證件底色 · 貼圖白邊 · 漸層</span></div>
-    <div class="flow-step"><small>STEP 3</small><b>寄出</b><span>下載 · 連結 · 信箱</span></div>
+  </div>
+  </div>
+  <div class="picker" aria-label="選擇功能">
+    <a class="pick" href="#remove" data-spy="remove">
+      <span class="no" aria-hidden="true">1</span>
+      <span><b>AI 去背</b><span>照片拖進來，背景不見了。換底色、證件照、貼圖白邊。</span><span class="go">開始去背 ↓</span></span>
+    </a>
+    <a class="pick" href="#wb-card" data-spy="wb-card">
+      <span class="no" aria-hidden="true">2</span>
+      <span><b>編修工作台</b><span>AI 簡報圖改字、拆圖層、移除不要的物件。</span><span class="go">直接開工作台 ↓</span></span>
+    </a>
   </div>
 </header>
 
@@ -661,6 +717,36 @@ input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4
   </div>
 </section>
 
+
+<section class="uses" id="uses" tabindex="-1">
+  <div class="section-head"><h2>去完背，順手做完</h2><p>不用再開別的軟體。底色、白邊、批次、工作台都在這一頁，本機處理不上傳。</p></div>
+  <div class="use-row">
+    <div class="use-visual" aria-hidden="true"><div class="uv-id"></div><span class="uv-tag">證件藍 · 證件紅 · 自訂底色</span></div>
+    <div class="use-copy"><h3>證件照換底色</h3><p>人像去背後一鍵換證件藍、證件紅或自備背景圖，也能加漸層與陰影，手機拍完直接做。</p><a href="#editCard">去換背景 ↓</a></div>
+  </div>
+  <div class="use-row flip">
+    <div class="use-visual" aria-hidden="true"><div class="uv-sticker"></div><span class="uv-tag">LINE 貼圖白邊</span></div>
+    <div class="use-copy"><h3>貼圖白邊一拉就有</h3><p>寵物、商品、插圖去背後拉白邊滑桿，透明 PNG 直接拿去做貼圖或上架商品圖。</p><a href="#remove">開始去背 ↓</a></div>
+  </div>
+  <div class="use-row">
+    <div class="use-visual" aria-hidden="true"><div class="uv-batch"><i></i><i></i><i></i><i></i></div><span class="uv-tag">多張排隊 · ZIP 打包</span></div>
+    <div class="use-copy"><h3>批次去背不限張</h3><p>多張照片一次拖進來排隊處理，全部打包 ZIP 下載。免登入、無浮水印，不用一張一張等。</p><a href="#remove">批次加入照片 ↓</a></div>
+  </div>
+  <div class="use-row flip">
+    <div class="use-visual" aria-hidden="true"><div class="uv-layers"><i></i><i></i><i>改字</i></div><span class="uv-tag">拆圖層 · 改文字</span></div>
+    <div class="use-copy"><h3>AI 簡報圖繼續改</h3><p>編修工作台把簡報 PNG 拆成背景、物件與可改文字層，移除不要的物件，不用整張重生。</p><a href="#wb-card">開編修工作台 ↓</a></div>
+  </div>
+</section>
+
+<section class="howto" id="howto" tabindex="-1">
+  <div class="section-head"><h2>三步就好</h2><p>拖進來、加工、寄出去。照片只在你的裝置處理。</p></div>
+  <div class="flow" aria-label="使用流程">
+    <div class="flow-step"><small>STEP 1</small><b>去背</b><span>人像 · 商品 · 寵物 · 批次</span></div>
+    <div class="flow-step"><small>STEP 2</small><b>加工</b><span>證件底色 · 貼圖白邊 · 漸層</span></div>
+    <div class="flow-step"><small>STEP 3</small><b>寄出</b><span>下載 · 連結 · 信箱</span></div>
+  </div>
+</section>
+
 <section class="card faq" id="faq" tabindex="-1">
   <div class="card-head"><span class="step">問答</span><h2>常見問題</h2><span class="en">FAQ</span></div>
   <details><summary>Are my photos uploaded</summary><p>No. Removal runs in your browser; a file only leaves your device when you press upload or send. The AI model downloads once and stays cached.</p></details>
@@ -672,6 +758,15 @@ input[type=range]:focus-visible{outline:3px solid var(--amber2);outline-offset:4
   <details><summary>Formats and licenses</summary><p>JPG, PNG and WebP work; convert HEIC to JPG first. Models U²-NetP, MODNet and ormbg are Apache-2.0; onnxruntime-web is MIT; Tesseract.js OCR is Apache-2.0.</p></details>
 </section>
 
+
+<section class="final-cta">
+  <h2>照片拖進來，背景不見了</h2>
+  <p>免登入、無浮水印、本機處理。去完背直接下載、上雲空間拿連結，或用臨時信箱寄出去。</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#remove">上傳照片，開始去背</a>
+    <a class="btn" href="#wb-card">開編修工作台</a>
+  </div>
+</section>
 <footer><span>© 2026 iiuume. All rights reserved. · AI Background Remover — Drag it in. Background gone. Send it out.</span></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
