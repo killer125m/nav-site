@@ -233,30 +233,76 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .img-return p{margin:0;color:var(--ink2);font-size:14.5px}
 .img-return .toolbar{margin-bottom:2px}
 
-/* ===== 大圖編輯：深色桌面＋紙面 ===== */
-.editor{position:fixed;inset:0;background:rgba(26,22,18,.98);z-index:60;overflow-y:auto;padding:16px 14px 44px;color:#efe7d6}
+/* ===== 大圖編輯：Acrobat 式四區版面（頂列/左縮圖/中文件/右工具/底縮放） ===== */
+.editor{position:fixed;inset:0;background:#211b15;z-index:60;color:#efe7d6;overflow:hidden}
 .editor[hidden]{display:none}
-.editor-inner{max-width:980px;margin:0 auto}
-.editor-top{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:10px}
-.editor-top b{font-family:var(--serif);font-size:19px;margin-right:auto;color:#f7f1e3}
-.editor h2{color:#f7f1e3}
-.editor .note{color:#c4b79e}
+.editor-shell{display:grid;height:100dvh;
+  grid-template:"top top top" 56px "thumbs doc side" minmax(0,1fr) "zoom zoom zoom" 52px / 128px minmax(0,1fr) 248px}
+.editor-top{grid-area:top;display:flex;align-items:center;gap:8px;padding:8px 16px;
+  background:#2a231b;border-bottom:1px solid #4a3f30;min-width:0}
+.editor-top b{font-family:var(--serif);font-size:16px;color:#f7f1e3;margin-right:auto;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-btn{min-height:40px;padding:8px 14px;border-radius:6px;border:1px solid #6d6050;
+  background:#332b23;color:#f1e9d8;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ed-btn:hover{border-color:#c9b995}
+.ed-btn:disabled{opacity:.45;cursor:default}
+.ed-done{background:var(--red);border-color:var(--red);color:#fdf6ea}
+.ed-sep{width:1px;height:24px;background:#4a3f30;flex:0 0 auto}
+.thumb-rail{grid-area:thumbs;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:12px;
+  background:#26201a;border-right:1px solid #4a3f30}
+.thumb-item{border:2px solid transparent;border-radius:6px;background:transparent;padding:4px;cursor:pointer;
+  color:#c4b79e;font:inherit;font-size:12px;font-weight:800;display:grid;gap:4px;justify-items:center}
+.thumb-item img{width:100%;height:auto;display:block;border-radius:3px;background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.thumb-item:hover{border-color:#6d6050}
+.thumb-item.on{border-color:var(--red);color:#f7f1e3}
+.doc-area{grid-area:doc;overflow:auto;padding:16px 24px 32px;background:#211b15;min-width:0}
+.doc-hint{margin:0 auto 12px;max-width:860px;text-align:center;color:#c4b79e;font-size:14px;font-weight:700}
+.doc-area .status{max-width:860px;margin:12px auto 0;text-align:center}
 .editor .status{color:#c4b79e}
 .editor .status.ok{color:#7fd6a8}.editor .status.err{color:#ffb3a6}.editor .status.warn{color:#f2cd7e}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tool{min-height:50px;padding:8px 15px;border-radius:4px;border:1.8px solid #6d6050;
-  background:#332b23;color:#f1e9d8;font:inherit;font-weight:800;cursor:pointer}
-.tool:hover{border-color:#c9b995}
+.side-pane{grid-area:side;overflow-y:auto;background:#2a231b;border-left:1px solid #4a3f30;padding:16px}
+.side-sec{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #4a3f30}
+.side-sec:last-child{border-bottom:0;margin-bottom:0}
+.side-title{margin:0 0 8px;font-size:13px;letter-spacing:.14em;color:#c4b79e;font-weight:900}
+.tools{display:grid;gap:6px}
+.tool{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:6px;
+  border:1px solid transparent;background:transparent;color:#f1e9d8;font:inherit;font-size:15px;
+  font-weight:800;cursor:pointer;text-align:left}
+.tool-ico{width:24px;text-align:center;font-size:16px;flex:0 0 auto}
+.tool:hover{background:#332b23;border-color:#6d6050}
 .tool.on{background:var(--red);border-color:var(--red);color:#fdf6ea}
-.tool-settings{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--paper);
-  color:var(--ink);border-radius:4px;padding:14px 16px;margin:10px 0;
-  box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.tool-settings label{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tool-settings input[type=text]{width:220px;min-height:48px}
-.tool-settings select{width:auto;min-height:48px;padding:6px 10px}
-.tool-settings input[type=color]{width:54px;height:48px;border:1.5px solid #c9b995;border-radius:4px;background:#fffdf7;padding:4px;cursor:pointer}
-.swatch{width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #b8a888;cursor:pointer;padding:0}
+#formatPanel{display:grid;gap:8px}
+.fmt-empty{color:#c4b79e;font-size:13.5px;line-height:1.6;margin:0}
+.fmt-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fmt-btn{min-height:44px;min-width:48px;padding:8px 12px;border-radius:6px;border:1px solid #6d6050;
+  background:#332b23;color:#f1e9d8;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.fmt-btn:hover{border-color:#c9b995}
+.fmt-btn.fmt-del{color:#ffb4a2}
+.fmt-size{min-width:56px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums;color:#f7f1e3}
+.fmt-color{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#f1e9d8}
+.fmt-color input[type=color]{width:48px;height:44px;border:1px solid #6d6050;border-radius:6px;
+  background:#332b23;padding:4px;cursor:pointer}
+.tool-settings{display:grid;gap:12px;color:#f1e9d8}
+.tool-settings label{font-weight:800;font-size:14px;display:grid;gap:6px}
+.tool-settings input[type=text]{width:100%;min-height:46px;box-sizing:border-box;border-radius:6px;
+  border:1px solid #6d6050;background:#211b15;color:#f7f1e3;padding:8px 12px;font:inherit}
+.tool-settings select{width:100%;min-height:46px;padding:6px 10px;border-radius:6px;
+  border:1px solid #6d6050;background:#211b15;color:#f7f1e3;font:inherit}
+.tool-settings input[type=color]{width:56px;height:46px;border:1px solid #6d6050;border-radius:6px;
+  background:#332b23;padding:4px;cursor:pointer}
+.swatches{display:flex;gap:8px}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid #6d6050;cursor:pointer;padding:0}
 .swatch.on{box-shadow:0 0 0 3px var(--red)}
+.side-details summary{cursor:pointer;font-weight:900;font-size:14px;color:#f1e9d8;min-height:44px;
+  display:flex;align-items:center}
+.zoom-bar{grid-area:zoom;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:6px 16px;background:#2a231b;border-top:1px solid #4a3f30;overflow-x:auto}
+.zoom-bar .zoom-label{font-weight:900;color:#f7f1e3;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom-btn{min-height:40px;min-width:48px;padding:8px 12px;border-radius:6px;border:1px solid #6d6050;
+  background:#332b23;color:#f1e9d8;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.zoom-btn:hover{border-color:#c9b995}
+.zoom-btn.on{background:var(--red);border-color:var(--red);color:#fdf6ea}
 .stage{position:relative;margin:0 auto;background:#fff;border-radius:2px;overflow:hidden;
   box-shadow:0 26px 60px rgba(0,0,0,.6);touch-action:none;user-select:none;-webkit-user-select:none}
 .stage canvas.page-canvas{display:block;width:100%;height:auto}
@@ -273,29 +319,39 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .text-seg span{position:relative;display:block;white-space:nowrap}
 .text-seg.selected::before{border:2.5px solid var(--blue);background:rgba(39,76,119,.20)}
 .text-seg.edited.selected::before{background:var(--editbg,#fff);box-shadow:0 0 0 3px rgba(39,76,119,.45)}
+.text-seg.deleted{color:var(--err)}
+.text-seg.deleted::before{border:1.8px solid var(--err);background:var(--editbg,#fff)}
+.text-seg.deleted span{font-size:12px;font-weight:800;background:rgba(255,255,255,.9);padding:0 4px}
+.text-seg.added{color:#29241d}
+.text-seg.added::before{border:1.8px solid var(--blue);background:rgba(255,255,255,.92)}
+.text-seg.editing{visibility:hidden}
+.inline-input{position:absolute;z-index:6;border:2.5px solid var(--blue);border-radius:3px;
+  background:#fff;color:#29241d;font:inherit;font-weight:700;line-height:1.2;padding:2px 6px;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);outline:none;box-sizing:border-box;min-width:90px}
+.float-bar{position:absolute;z-index:7;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
+  background:#29241d;color:#f7f1e3;border-radius:6px;padding:5px 6px;max-width:96%;
+  box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.float-bar button{min-height:40px;min-width:44px;padding:6px 10px;border:1px solid #6d6050;border-radius:4px;
+  background:#3a332a;color:#f7f1e3;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.float-bar button:active{background:var(--red)}
+.float-bar .fb-size{min-width:52px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.float-bar .fb-del{color:#ffb4a2}
+@media(max-width:760px){.float-bar button{min-height:44px;padding:6px 8px;font-size:13.5px}}
 .text-edit-preview{position:absolute;font-weight:700;line-height:1.15;white-space:nowrap;pointer-events:none;display:flex;align-items:center}
-.zoom-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.zoom-bar .zoom-label{font-weight:900;color:#f7f1e3;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
-.zoom-btn{min-height:46px;min-width:54px;padding:8px 12px;border-radius:4px;border:1.8px solid #6d6050;
-  background:#332b23;color:#f1e9d8;font:inherit;font-weight:800;cursor:pointer}
-.zoom-btn.on{background:var(--red);border-color:var(--red);color:#fdf6ea}
 .stage-scroll{position:relative}
-.stage-scroll.zoomed{overflow:auto;max-height:72vh;border-radius:2px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.stage-scroll.zoomed .stage{margin:0}
-.seg-list-wrap{margin-top:18px;background:var(--paper);color:var(--ink);border-radius:4px;
-  padding:18px 20px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.seg-list-wrap h2{color:var(--ink);font-size:18px;margin:0 0 6px}
-.seg-list-wrap .note{color:var(--muted)}
+.stage-scroll{overflow:visible}
+.stage-scroll.zoomed .stage{margin:0 auto}
+.seg-list-wrap .note{color:#c4b79e;font-size:13px;margin:4px 0}
 .seg-search{width:100%;min-height:50px;font-size:16px;margin:8px 0}
-.seg-list{max-height:264px;overflow-y:auto;display:grid;gap:6px;padding-right:2px;-webkit-overflow-scrolling:touch}
+.seg-list{max-height:320px;overflow-y:auto;display:grid;gap:6px;padding-right:2px;-webkit-overflow-scrolling:touch}
 .seg-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;
-  padding:10px 14px;border-radius:3px;border:1.5px solid var(--line);background:var(--paper2);
-  color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  padding:10px 14px;border-radius:3px;border:1px solid #6d6050;background:#332b23;
+  color:#f1e9d8;font:inherit;font-size:14px;text-align:left;cursor:pointer;border-radius:6px}
 .seg-item:hover{border-color:var(--red)}
-.seg-item.selected{border-color:var(--blue);background:#e6ecf4;box-shadow:0 0 0 1.5px var(--blue)}
+.seg-item.selected{border-color:var(--blue);background:#2c3a4d;box-shadow:0 0 0 1px var(--blue)}
 .seg-item.edited{border-color:var(--ok)}
 .seg-item .seg-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seg-item .seg-badge{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--muted)}
+.seg-item .seg-badge{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#c4b79e}
 .seg-item.edited .seg-badge{color:var(--ok)}
 .bottom-edit{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--paper);color:var(--ink);
   border-top:4px solid var(--red);padding:13px 14px calc(13px + env(safe-area-inset-bottom));
@@ -345,7 +401,7 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
   .masthead>span{white-space:nowrap}
   .masthead .file-no{letter-spacing:.12em}
   .doc-row.amount{font-size:15px;gap:10px}
-  .doc-row.amount>span:last-child{white-space:nowrap}
+  .doc-row.amount>span{white-space:nowrap}
   .hero-sheet{padding:28px 20px 24px 44px;
     background-image:linear-gradient(90deg,transparent 31px,rgba(168,50,38,.38) 31px,rgba(168,50,38,.38) 32.5px,transparent 32.5px)}
   .hero-sheet::before{left:10px;background-size:13px 84px}
@@ -365,9 +421,25 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
   .grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
   .btn{flex:1 1 auto}
   .export-box .btn{width:100%;min-height:56px}
-  .tool{flex:1 1 30%}
-  .tool-settings input[type=text]{width:100%}
-  .tool-settings label{flex:1 1 100%}
+  .editor-shell{grid-template:"top" 52px "doc" minmax(0,1fr) "side" auto "zoom" 52px / minmax(0,1fr)}
+  .thumb-rail{display:none}
+  .editor-top{padding:6px 8px;gap:6px}
+  .editor-top b{font-size:14px}
+  #pageToPngBtn{display:none}
+  .ed-btn{min-height:44px;padding:8px 10px}
+  .doc-area{padding:12px 8px 24px}
+  .side-pane{border-left:0;border-top:1px solid #4a3f30;padding:8px 12px;max-height:34dvh}
+  .side-sec{padding-bottom:8px;margin-bottom:8px}
+  .side-title{display:none}
+  .tools{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .tool{flex:0 0 auto;min-height:48px;border-color:#6d6050;background:#332b23}
+  .tool-settings{display:flex;flex-wrap:wrap;gap:8px}
+  .tool-settings label{flex:1 1 44%}
+  .seg-list{max-height:180px}
+  #prevPageBtn,#nextPageBtn,#redoBtn{display:none}
+  .side-pane{max-height:27dvh}
+  .seg-list-wrap,.side-details{display:none!important}
+  .float-bar .fb-add{display:none}
   .bottom-edit-row .btn{flex:1 1 30%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -436,10 +508,6 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
       <span>可多選 · 圖片變一頁 · 加密 PDF 無法開啟</span>
     </div>
     <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
-    <div class="toolbar">
-      <button class="btn" id="sampleBtn" type="button">載入範例請款單試改</button>
-      <span class="note" style="align-self:center">試點字編輯</span>
-    </div>
     <p class="status" id="addStatus" role="status" aria-live="polite"></p>
     <div class="img-return" id="img-returnBox" hidden>
       <span class="img-eyebrow">IMAGE EDIT · RETURN</span>
@@ -604,97 +672,122 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 </div>
 
 <div class="editor" id="editor" hidden role="dialog" aria-label="單頁大圖編輯">
-  <div class="editor-inner">
-    <div class="editor-top">
+  <div class="editor-shell">
+    <header class="editor-top">
       <b id="editorTitle">編輯這一頁</b>
-      <button class="btn btn-small" id="prevPageBtn" type="button">上一頁</button>
-      <button class="btn btn-small" id="nextPageBtn" type="button">下一頁</button>
-      <button class="btn btn-small" id="undoBtn" type="button">復原一步</button>
-      <button class="btn btn-small" id="pageToPngBtn" type="button">這一頁轉 PNG</button>
-      <button class="btn btn-primary btn-small" id="closeEditorBtn" type="button">完成，回頁面牆</button>
-    </div>
-    <div class="tools" id="toolBar">
-      <button class="tool" type="button" data-tool="pointtext">點字編輯</button>
-      <button class="tool on" type="button" data-tool="select">選取／移動</button>
-      <button class="tool" type="button" data-tool="text">加文字</button>
-      <button class="tool" type="button" data-tool="cover">遮蓋重打</button>
-      <button class="tool" type="button" data-tool="pen">畫筆</button>
-      <button class="tool" type="button" data-tool="highlight">螢光筆</button>
-      <button class="tool" type="button" data-tool="sign">簽名</button>
-      <button class="tool" type="button" data-tool="stamp">蓋章</button>
-    </div>
-    <p class="note" id="toolHint" style="margin:4px 0">點選標註可以拖曳移動，下方清單可以逐一刪除。</p>
-    <div class="tool-settings" id="toolSettings">
-      <label id="textField">文字內容
-        <input type="text" id="annoText" value="新文字" maxlength="120">
-      </label>
-      <label>字級
-        <select id="annoSize">
-          <option value="12">小 12</option>
-          <option value="16" selected>中 16</option>
-          <option value="22">大 22</option>
-          <option value="32">特大 32</option>
-        </select>
-      </label>
-      <label>顏色
-        <input type="color" id="annoColor" value="#111827">
-      </label>
-      <button class="swatch on" type="button" data-color="#111827" style="background:#111827" aria-label="黑色"></button>
-      <button class="swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="紅色"></button>
-      <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="藍色"></button>
-      <label id="penWidthField">粗細
-        <select id="penWidth">
-          <option value="2">細</option>
-          <option value="4" selected>粗</option>
-        </select>
-      </label>
-      <label id="stampField">章的文字
-        <select id="stampPreset">
-          <option value="已審核">已審核</option>
-          <option value="已付款">已付款</option>
-          <option value="作廢">作廢</option>
-          <option value="副本">副本</option>
-          <option value="custom">自訂文字</option>
-        </select>
-        <input type="text" id="stampCustom" placeholder="自訂章文字" maxlength="12" style="width:150px">
-        <select id="stampShape">
-          <option value="rect">方章</option>
-          <option value="circle">圓章</option>
-        </select>
-      </label>
-    </div>
-    <div class="zoom-bar" aria-label="放大控制">
-      <b>放大</b>
+      <button class="ed-btn" id="prevPageBtn" type="button" title="上一頁" aria-label="上一頁">‹</button>
+      <button class="ed-btn" id="nextPageBtn" type="button" title="下一頁" aria-label="下一頁">›</button>
+      <span class="ed-sep" aria-hidden="true"></span>
+      <button class="ed-btn" id="undoBtn" type="button" title="復原一步（Ctrl+Z）">↩ 復原</button>
+      <button class="ed-btn" id="redoBtn" type="button" title="重做">↪ 重做</button>
+      <button class="ed-btn" id="pageToPngBtn" type="button">這頁轉 PNG</button>
+      <button class="ed-btn ed-done" id="closeEditorBtn" type="button">完成，回頁面牆</button>
+    </header>
+    <aside class="thumb-rail" id="thumbRail" aria-label="頁面縮圖"></aside>
+    <main class="doc-area" id="docArea">
+      <p class="doc-hint" id="toolHint">點文字直接改，點右邊「＋新增文字」可在空白處打字。</p>
+      <div class="stage-scroll" id="stageScroll">
+        <div class="stage" id="stage">
+          <canvas class="page-canvas" id="pageCanvas"></canvas>
+          <canvas class="anno-canvas" id="annoCanvas"></canvas>
+          <div class="text-edit-layer" id="textEditLayer"></div>
+        </div>
+      </div>
+      <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
+    </main>
+    <aside class="side-pane" aria-label="工具窗格">
+      <div class="side-sec">
+        <h3 class="side-title">工具</h3>
+        <div class="tools" id="toolBar">
+          <button class="tool" type="button" data-tool="pointtext"><span class="tool-ico">✎</span>編輯文字</button>
+          <button class="tool" type="button" id="addTextBtn"><span class="tool-ico">＋</span>新增文字</button>
+          <button class="tool on" type="button" data-tool="select"><span class="tool-ico">⤢</span>選取／移動</button>
+          <button class="tool" type="button" data-tool="text"><span class="tool-ico">T</span>文字標註</button>
+          <button class="tool" type="button" data-tool="cover"><span class="tool-ico">▭</span>遮蓋重打</button>
+          <button class="tool" type="button" data-tool="pen"><span class="tool-ico">✒</span>畫筆</button>
+          <button class="tool" type="button" data-tool="highlight"><span class="tool-ico">▬</span>螢光筆</button>
+          <button class="tool" type="button" data-tool="sign"><span class="tool-ico">✍</span>簽名</button>
+          <button class="tool" type="button" data-tool="stamp"><span class="tool-ico">⬔</span>蓋章</button>
+        </div>
+      </div>
+      <div class="side-sec" id="formatSec">
+        <h3 class="side-title">格式</h3>
+        <div id="formatPanel"></div>
+      </div>
+      <div class="side-sec">
+        <h3 class="side-title">工具設定</h3>
+        <div class="tool-settings" id="toolSettings">
+          <label id="textField">文字內容
+            <input type="text" id="annoText" value="新文字" maxlength="120">
+          </label>
+          <label>字級
+            <select id="annoSize">
+              <option value="12">小 12</option>
+              <option value="16" selected>中 16</option>
+              <option value="22">大 22</option>
+              <option value="32">特大 32</option>
+            </select>
+          </label>
+          <label>顏色
+            <input type="color" id="annoColor" value="#111827">
+          </label>
+          <div class="swatches">
+            <button class="swatch on" type="button" data-color="#111827" style="background:#111827" aria-label="黑色"></button>
+            <button class="swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="紅色"></button>
+            <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="藍色"></button>
+          </div>
+          <label id="penWidthField">粗細
+            <select id="penWidth">
+              <option value="2">細</option>
+              <option value="4" selected>粗</option>
+            </select>
+          </label>
+          <label id="stampField">章的文字
+            <select id="stampPreset">
+              <option value="已審核">已審核</option>
+              <option value="已付款">已付款</option>
+              <option value="作廢">作廢</option>
+              <option value="副本">副本</option>
+              <option value="custom">自訂文字</option>
+            </select>
+            <input type="text" id="stampCustom" placeholder="自訂章文字" maxlength="12">
+            <select id="stampShape">
+              <option value="rect">方章</option>
+              <option value="circle">圓章</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="seg-list-wrap side-sec" id="segListWrap" style="display:none">
+        <h3 class="side-title">本頁段落</h3>
+        <p class="note" id="denseHint" style="display:none;color:var(--warn)"></p>
+        <input class="seg-search" id="segSearch" type="search" placeholder="搜尋段落文字" aria-label="搜尋段落文字">
+        <p class="note" id="segListCount"></p>
+        <div class="seg-list" id="segList"></div>
+      </div>
+      <details class="side-sec side-details">
+        <summary>這一頁的修改與標註</summary>
+        <h3 class="side-title" id="textEditListTitle" style="display:none">改過的文字</h3>
+        <div class="anno-list" id="textEditList"></div>
+        <h3 class="side-title">標註</h3>
+        <div class="anno-list" id="annoList"></div>
+      </details>
+    </aside>
+    <footer class="zoom-bar" aria-label="縮放控制">
       <button class="zoom-btn" type="button" id="zoomOutBtn" aria-label="縮小">－</button>
       <span class="zoom-label" id="zoomLabel">100%</span>
       <button class="zoom-btn" type="button" id="zoomInBtn" aria-label="放大">＋</button>
+      <span class="ed-sep" aria-hidden="true"></span>
       <button class="zoom-btn on" type="button" data-zoom="1">100%</button>
       <button class="zoom-btn" type="button" data-zoom="1.5">150%</button>
       <button class="zoom-btn" type="button" data-zoom="2">200%</button>
       <button class="zoom-btn" type="button" data-zoom="3">300%</button>
-      <span class="note">放大後拖曳畫面可以平移</span>
-    </div>
-    <div class="stage-scroll" id="stageScroll">
-    <div class="stage" id="stage">
-      <canvas class="page-canvas" id="pageCanvas"></canvas>
-      <canvas class="anno-canvas" id="annoCanvas"></canvas>
-      <div class="text-edit-layer" id="textEditLayer"></div>
-    </div>
-    </div>
-    <div class="seg-list-wrap" id="segListWrap" style="display:none">
-      <h2>本頁段落清單</h2>
-      <p class="note" id="denseHint" style="display:none;color:var(--warn)"></p>
-      <input class="seg-search" id="segSearch" type="search" placeholder="搜尋段落文字，例如金額、姓名" aria-label="搜尋段落文字">
-      <p class="note" id="segListCount" style="margin:4px 0"></p>
-      <div class="seg-list" id="segList"></div>
-    </div>
-    <h2 id="textEditListTitle" style="margin-top:18px;font-size:18px;display:none">這一頁改過的原文</h2>
-    <div class="anno-list" id="textEditList"></div>
-    <h2 style="margin-top:18px;font-size:18px">這一頁的標註</h2>
-    <div class="anno-list" id="annoList"></div>
-    <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
+      <span class="ed-sep" aria-hidden="true"></span>
+      <button class="zoom-btn" type="button" id="fitWidthBtn">符合寬度</button>
+      <button class="zoom-btn" type="button" id="fitPageBtn">整頁</button>
+    </footer>
   </div>
-  <div class="bottom-edit" id="bottomEdit" hidden>
+<div class="bottom-edit" id="bottomEdit" hidden>
     <div class="bottom-edit-inner">
       <div class="bottom-edit-orig" id="bottomEditOrig"></div>
       <div class="bottom-edit-row">
@@ -811,7 +904,7 @@ function addBytes(name, bytes, mime){
     var url = URL.createObjectURL(new Blob([bytes], { type: sources[sourceId].mime }));
     pages.push({ id: "p" + (++seq), sourceId: sourceId, sourceName: name,
       sourcePage: 1, kind: "image", rotation: 0, intrinsicRot: 0, checked: false,
-      thumb: url, annotations: [], textEdits: [], dispW: 595, dispH: 842 });
+      thumb: url, annotations: [], textEdits: [], addedTexts: [], dispW: 595, dispH: 842 });
     return Promise.resolve(1);
   }
   sources[sourceId] = { name: name, bytes: bytes, kind: "pdf", mime: "application/pdf" };
@@ -831,7 +924,7 @@ function addBytes(name, bytes, mime){
               return { id: "p" + (++seq), sourceId: sourceId, sourceName: name,
                 sourcePage: pageNo, kind: "pdf", rotation: 0,
                 intrinsicRot: page.rotate || 0, checked: false, thumb: thumb,
-                annotations: [], textEdits: [], dispW: full.width, dispH: full.height,
+                annotations: [], textEdits: [], addedTexts: [], dispW: full.width, dispH: full.height,
                 pageW: page.view[2] - page.view[0], pageH: page.view[3] - page.view[1] };
             });
         }));
@@ -1057,563 +1150,6 @@ function buildPdf(listOverride){
 }
 Array.prototype.forEach.call(document.querySelectorAll('input[name="exportMode"]'), function(r){
   r.addEventListener("change", updateExportModeNote);
-});
-var SAMPLE_PDF_B64 =
-  "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy" +
-  "Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiswIDggMCBSIC9GMyswIDEyIDAgUiAvRjQgMyAw" +
-  "IFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9X" +
-  "aW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+Pgpl" +
-  "bmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2lu" +
-  "QW5zaUVuY29kaW5nIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5k" +
-  "b2JqCjQgMCBvYmoKPDwKL0NvbnRlbnRzIDE2IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1IDg0MiBd" +
-  "IC9QYXJlbnQgMTUgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERG" +
-  "IC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoK" +
-  "Pj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0ZpbHRlciBbIC9GbGF0ZURl" +
-  "Y29kZSBdIC9MZW5ndGggNzU0Cj4+CnN0cmVhbQp4nH3Vy27aQBiG4T1X4WWrqgLPfwIpQuIoZdG0" +
-  "KrkBAk6KFAwyZJG773zzocaqqiIlfjFj+/EBZri4X963h2s1/NGddpvmWj0f2n3XXE5v3a6pnpqX" +
-  "QzuoU7U/7K63d+X/7rg9D4Z548375doc79vn0+Durhr+zB9ert179WlWXl8eTtfTZtteHhdf56fX" +
-  "/efB8Hu3b7pD+/KfIZu38/m1OTbttRoNptNq3zzng33bnh+2x6Ya/nu7j1GP7+emSuV9TfTutG8u" +
-  "5+2u6bbtSzO4G42m1V2sp4Om3f/1WZ3G3Obpefdr293GjvJrmrvObZNYohN6NQ+0oMdSoxWdpIy3" +
-  "3B6jCdpzT9zK+sCY2hfoMVrWY/Qkt9yONcs9ni3m6Dn2M5cVeoHxNiu9xD7H+TC5VzgnX5X1a6yv" +
-  "l/DUozJGYa7hj5WUTmX/Ixy3lo9zrLXX1mvvdfR63OtJr2e9nvd60etlr1e9Xn904vVPpWs2zisl" +
-  "dkLTnxe56c+L3PQnXJ9Ef17kpj/h3iX6E65Doj/hfiX68yI3/Qn3ItGfcO8S/QnXM9GfcP0T/Xkx" +
-  "yLezdHkehP7ynAj9Ar/QL/AL/QK/0C/wC/0Cv9Av8Av9Ar/QL/AL/QK/0C/wC/0Cv9Bfngehvzxj" +
-  "Qr/Ar/Qr/Eq/wq/0K/xKv8Kv9Cv8Sr/Cr/Qr/Eq/wq/0K/xKv8Kv9Cv8Sr/Cr/Qr/Ep/ebaVfoVf" +
-  "6Vf4jf7yvTP6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3" +
-  "+g1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p7/8djn9Dr/T7/A7" +
-  "/Q5/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/3l9zzoD/iD" +
-  "/tsMcZsJMFdg2vszEe3eui7PUWVuLBMPppxD2/yZPs+nM7bC32+So6YBZW5kc3RyZWFtCmVuZG9i" +
-  "ago2IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDExMDE4IC9MZW5n" +
-  "dGgxIDE1OTE2Cj4+CnN0cmVhbQp4nJV7B3wc1Zn4ezNbpG3a3nvvvUirVe911S1LliVZki3ZlixL" +
-  "cgPbGGwINjbNph4hEEMChBBiAiEJByFwtHChXBIgIckdgSTkaCHAhSCN/t/MroqB5Je/9vd23rzy" +
-  "va+XWQ3CCCE+OoJIFM52h6JnVEv3wcgj0EbGpkdnBZ8IX0II66Ept+08sPV3HU/BPBFHKHzX5MTo" +
-  "uPea7csIRV+H9clJGBCwCp5AKCaHe/vk9MJ+w0PKr8J9Mex/ZueusdGmC8uuRigB0+gP06P7Z9Fz" +
-  "BMBL/AnuzTOj0xOXtd8DGCULEOIuzu6aX1i+DEURKmfR87NzE7OTnJOXwr0d7rmIRf6KeASxAZ8T" +
-  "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" +
-  "j1/UPzD9yGAHo0c7mFNGGR3ZwrzLR2sNjTW928ngO85wbBtD3SzgMA86VQozHXC/BzhiBhkG4bsx" +
-  "jxMNt5Whg6aVhtwAeyfgsyMPswYwpDHfCZ8pRudLV+U+znB5J7OKxmWagUqvykHcldONH9//wPM/" +
-  "e/NHd5x75gX09MLj/cw5tGR2gaQO5PmzDcaageZ2wMD89J0/UT+F8xg0r66cyGtTy8q6exXPLP7H" +
-  "B3krG2Wg5KicgO8Jxj5oKueZE+mRBUZic4zMaNjzAJWmgH5rcicjHQ9waI7hUQuz2wz82cPQmrPm" +
-  "WZjdhbbD3RjDv1FGuybzmkGP0WdtA2gHGAmYGQumV+beyZzKa9GKZTgZfdnLYDWa52bujHE4d2x1" +
-  "ZY7vbbBmnuHuKKMPtCTp9yt7wDK7QHPM24RX/2nH2MnvrcP1fDj/SFO+yDPP/4fnWmConYBezl/M" +
-  "n+eruhktXYDdo4x2rVhiTqMmGC3JWdUKp+fW2V030NUK1yxzwsx5kFvPg0Bz/vOeJ8L4lCDjoSa/" +
-  "9Nw1v7AX2tQ6bVjvi0eZc6tQJ9NfAJ6YV/kzn+fQPEClbWWW4V+QwWInXGmvsA3mswCh9XNc/df2" +
-  "fJmX2wAYTjHv+C7Q1QD9t3yU/v+UL/49jJcvvZ91Cv0/uCbsVGVuZHN0cmVhbQplbmRvYmoKNyAw" +
-  "IG9iago8PAovQXNjZW50IDg4MCAvQ2FwSGVpZ2h0IDczMyAvRGVzY2VudCAtMTIwIC9GbGFncyAy" +
-  "NjIxNDggL0ZvbnRCQm94IFsgLTEwMTMgLTEwNDYgMjkyNiAxODA2IF0gL0ZvbnRGaWxlMiA2IDAg" +
-  "UiAKICAvRm9udE5hbWUgL0FBQUFBQStOb3RvU2Fuc1RDLUJvbGQgL0l0YWxpY0FuZ2xlIDAgL01p" +
-  "c3NpbmdXaWR0aCAxMDAwIC9TdGVtViAxNjUgL1R5cGUgL0ZvbnREZXNjcmlwdG9yCj4+CmVuZG9i" +
-  "ago4IDAgb2JqCjw8Ci9CYXNlRm9udCAvQUFBQUFBK05vdG9TYW5zVEMtQm9sZCAvRmlyc3RDaGFy" +
-  "IDAgL0ZvbnREZXNjcmlwdG9yIDcgMCBSIC9MYXN0Q2hhciAxMjcgL05hbWUgL0YyKzAgL1N1YnR5" +
-  "cGUgL1RydWVUeXBlIAogIC9Ub1VuaWNvZGUgNSAwIFIgL1R5cGUgL0ZvbnQgL1dpZHRocyBbIDEw" +
-  "MDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgCiAgMTAwMCAx" +
-  "MDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAKICAxMDAwIDEwMDAg" +
-  "MTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIAogIDEwMDAgMTAwMCAyMjcg" +
-  "MzcwIDU3NCA1OTAgNTkwIDk2MyA3NDAgMzI1IAogIDM3OCAzNzggNTA3IDU5MCAzMjUgMzcwIDMy" +
-  "NSAzODcgNTkwIDU5MCAKICA1OTAgNTkwIDU5MCA1OTAgNTkwIDU5MCA1OTAgNTkwIDMyNSAzMjUg" +
-  "CiAgNTkwIDU5MCA1OTAgNTE0IDEwMDcgNjQxIDY4MSA2NTYgNzE0IDYxNSAKICA1ODUgNzE3IDc1" +
-  "NyAzMzAgNTY4IDY4NiA1NzggODUzIDc0OSA3NzAgCiAgNjY3IDc3MCA2ODIgNjI0IDYyNSA3NDgg" +
-  "NjE5IDkxNSA2MjcgNTgwIAogIDYxMyAzNzggMzg3IDM3OCA1OTAgNTY3IDYyNiA1OTEgNjQ0IDUy" +
-  "NyAKICA2NDQgNTgxIDM3MiA1OTcgNjQwIDMwNCAzMDYgNjA0IDMxNSA5NjQgCiAgNjQxIDYyNiA2" +
-  "NDQgNjQ0IDQzNyA0OTUgNDIxIDYzNyA1NzYgODYzIAogIDU2MiA1NzQgNTExIDM3OCAyOTYgMzc4" +
-  "IDU5MCAxMDAwIF0KPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0ZpbHRlciBbIC9GbGF0ZURlY29kZSBd" +
-  "IC9MZW5ndGggNzgzCj4+CnN0cmVhbQp4nH3VzWrbQBQF4L2fQsuWUqyZ+ydDMEhyDFn0hyYv4NpK" +
-  "amhkIzuLvH115oQWCq3B5ng0c+fTWMld9nebu/F4rZZfp9P+frhWj8fxMA2X08u0H6rvw9NxXKRc" +
-  "HY7769u38rl/3p0Xy3nx/evlOjzfjY+nxc1Ntfw2X7xcp9fqXVteHz6frqf73Xh56D/O115+7qb3" +
-  "i+WX6TBMx/Hp/7PuX87nn8PzMF6rerFeV4fhcd7y0+78efc8VMt/Lv0z8eH1PFS5fE/U70+H4XLe" +
-  "7YdpNz4Ni5u6Xlc3sV0vhvHw17WUG675/rj/sZve5tbzaz3nNGfr2oyc5+xZHFkwrvUGWVG7lYRs" +
-  "c95uU4vsGJemQw7M7+stcoM6Xt8irzBn05X6bamzWSF3Zbwt9fs5N10E8gZrg/veombm/C1yvUJO" +
-  "8DetYN+USu5LLn7remQpdRI8Cf6VG+43wW/JsVeC3ySXOfB7JzCnptxjXerAv6o53hZPW+p0Za9y" +
-  "Vqkv56bFAH/cNmUt/E3flXH4pa5xDpnnn1EnJ2acbc7MZY4wC7IyK7IxG7Izw5CDGfeVG+YGecWM" +
-  "c8stM3673DHDlntmmPOGGeefb5lx73nLjLMS+gV+ob88G0K/wC/0C/xCv8Av9Av8Qn85Q6Ff4Bf6" +
-  "BX6hX+AX+gV+ob88A0K/wC/0C/xCf/nthH6BX+lX+JV+hV/pV/iVfoVf6Vf4lX6FX+lX+JV+hV/p" +
-  "V/iVfoVf6Vf4lf7yzCj9Cr/Sr/Ar/Qq/0q/wG/3leTb6DX6j3+A3+g1+o9/gN/oNfqPf4Df6DX6j" +
-  "3+A3+g1+o9/gN/oNfqPf4Df6DX6j3+A3+g1+p9/hd/odfqff4Xf6HX6n3+F3+h1+p9/hd/rL37XT" +
-  "7/A7/Q6/0+/wO/0Ov9Pv8Dv9Dr/T7/A7/Q5/0B/wB/0Bf9Af8Af9AX/QH/AH/QF/0B/wB/3lf2DQ" +
-  "H/AH/QF/0B/wB/0Bf9Af8Af9AX/QH/AH/W8d4q0ToFeg//3uRfuXaZrbVGmSpfGg5RzH4XcfPZ/O" +
-  "WIX3L/XCrC1lbmRzdHJlYW0KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvRmxhdGVEZWNv" +
-  "ZGUgXSAvTGVuZ3RoIDEzODQxIC9MZW5ndGgxIDIwMDMyCj4+CnN0cmVhbQp4nLV8Z2Ac1bnoOTPb" +
-  "e++9S9pdbV9tkVZarVarblmWJVuyZdmWJTdJ7jbNxthAjGmmQ4CE0MKFxISEECA8IJQUSpIbSooT" +
-  "EkqouSQkgRDv6H0zuyp2yH33/biSzsyZmXO+8/VyZrUII4SE6BAiUahvoD5y4oPyi3DncWjrNmwf" +
-  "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" +
-  "IcBwM/OFYLvpPUDmZ+4ies/9X38ewXNHT7IuR/8XyU7Y0mVuZHN0cmVhbQplbmRvYmoKMTEgMCBv" +
-  "YmoKPDwKL0FzY2VudCA4ODAgL0NhcEhlaWdodCA3MzMgL0Rlc2NlbnQgLTEyMCAvRmxhZ3MgNCAv" +
-  "Rm9udEJCb3ggWyAtMTAwMiAtMTA0OCAyOTI4IDE4MDggXSAvRm9udEZpbGUyIDEwIDAgUiAKICAv" +
-  "Rm9udE5hbWUgL0FBQUFBQStOb3RvU2Fuc1RDLVJlZ3VsYXIgL0l0YWxpY0FuZ2xlIDAgL01pc3Np" +
-  "bmdXaWR0aCAxMDAwIC9TdGVtViA4NyAvVHlwZSAvRm9udERlc2NyaXB0b3IKPj4KZW5kb2JqCjEy" +
-  "IDAgb2JqCjw8Ci9CYXNlRm9udCAvQUFBQUFBK05vdG9TYW5zVEMtUmVndWxhciAvRmlyc3RDaGFy" +
-  "IDAgL0ZvbnREZXNjcmlwdG9yIDExIDAgUiAvTGFzdENoYXIgMTI3IC9OYW1lIC9GMyswIC9TdWJ0" +
-  "eXBlIC9UcnVlVHlwZSAKICAvVG9Vbmljb2RlIDkgMCBSIC9UeXBlIC9Gb250IC9XaWR0aHMgWyAx" +
-  "MDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIAogIDEwMDAg" +
-  "MTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgCiAgMTAwMCAxMDAw" +
-  "IDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAxMDAwIDEwMDAgMTAwMCAKICAxMDAwIDEwMDAgMjI0" +
-  "IDMyMyA0NzQgNTU1IDU1NSA5MjEgNjgwIDI3OCAKICAzMzggMzM4IDQ2NyA1NTUgMjc4IDM0NyAy" +
-  "NzggMzkyIDU1NSA1NTUgCiAgNTU1IDU1NSA1NTUgNTU1IDU1NSA1NTUgNTU1IDU1NSAyNzggMjc4" +
-  "IAogIDU1NSA1NTUgNTU1IDQ3NCA5NDYgNjA4IDY1NyA2MzggNjg4IDU4OSAKICA1NTIgNjg5IDcy" +
-  "OCAyOTMgNTM1IDY0NiA1NDMgODEyIDcyMyA3NDIgCiAgNjMzIDc0MiA2MzUgNTk2IDU5OSA3MjEg" +
-  "NTc1IDg3OCA1NzMgNTMxIAogIDYwMyAzMzggMzkyIDMzOCA1NTUgNTU5IDYwNiA1NjMgNjE4IDUx" +
-  "MCAKICA2MjAgNTU0IDMyNSA1NjQgNjA3IDI3NSAyNzUgNTUyIDI4NCA5MjYgCiAgNjEwIDYwNiA2" +
-  "MjAgNjIwIDM4OCA0NjggMzc3IDYwNyA1MjEgODAyIAogIDQ5OCA1MjEgNDc1IDMzOCAyNzAgMzM4" +
-  "IDU1NSAxMDAwIF0KPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFn" +
-  "ZXMgMTUgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxNCAwIG9iago8PAovQXV0aG9yIChh" +
-  "bm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjExNjEyMjYrMDAnMDAnKSAvQ3JlYXRv" +
-  "ciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMjExNjEyMjYrMDAn" +
-  "MDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAK" +
-  "ICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAodW50aXRsZWQpIC9UcmFwcGVkIC9GYWxz" +
-  "ZQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9Q" +
-  "YWdlcwo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0" +
-  "ZURlY29kZSBdIC9MZW5ndGggNDg2Cj4+CnN0cmVhbQpHYXNhbTlpJllcJSkpQzpwcVdTTlhNZGxe" +
-  "RnJaV3AkVVAsPmdndShnS1txPD8raU0uWWplRlpnLUFqXiJPbz40VUNvOmlCcGktIlZsQS4mNVNS" +
-  "NDFYT0YmLS9QcCg/RT0wQUtkVitSXGxvXlEpYmAkcWwlQytSLkBkYz1BaS4lX24yWF4hOW4wUypy" +
-  "KkpRWihhQ0RNZEIkdW5iLCZTSC9ZbVokIllZR1ZJJUlQI0dIL1dFcjhLMUs0c3MvTUJpPTVwaUso" +
-  "MkZuK0g8ZShSTEhgb1lqYGUyZkQhQ2I6RmIsIjxTZ2c4OWMwNVxWbiYlbDlvTW9dbzNsXVszJ2Nn" +
-  "JWJIOyYzdVBoXDdzXG8kMnNyRnA1PypwbGAqOGAzQTZrZ2NlLURMV1QmXW1xaVxUbElQckM3LFU1" +
-  "KktMSGNBck4pQk01PW9bRDFWdUgmTilpVjBtN0g/aD0lVi1EVU8zSldHUiIwV0VhYDNOYGFULnFO" +
-  "IXQ0cFVQVzQiVVtbUlE2PS00ITY3RW48UjRqM0hmJEktcSkpcVgvY0VwLj4iVkpEPXJOTjdcKSZV" +
-  "VlZUdGxjYGdcKy4/JHQoMElrWVwoWVE9OFg0Rkk5aSMiRVptQmplPUojPVxmakpeSTE9S28tcmlo" +
-  "ImRLfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAw" +
-  "MDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMjM0IDAwMDAwIG4gCjAw" +
-  "MDAwMDAzNDYgMDAwMDAgbiAKMDAwMDAwMDU0MSAwMDAwMCBuIAowMDAwMDAxMzcwIDAwMDAwIG4g" +
-  "CjAwMDAwMTI0ODAgMDAwMDAgbiAKMDAwMDAxMjcxMyAwMDAwMCBuIAowMDAwMDEzNDc0IDAwMDAw" +
-  "IG4gCjAwMDAwMTQzMzIgMDAwMDAgbiAKMDAwMDAyODI2NiAwMDAwMCBuIAowMDAwMDI4NDk4IDAw" +
-  "MDAwIG4gCjAwMDAwMjkyNjMgMDAwMDAgbiAKMDAwMDAyOTMzMyAwMDAwMCBuIAowMDAwMDI5NTk1" +
-  "IDAwMDAwIG4gCjAwMDAwMjk2NTUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YmRlODg2N2Ez" +
-  "NGU2N2RmYzhkNjFiNjYzZTE4NjIyOWE+PGJkZTg4NjdhMzRlNjdkZmM4ZDYxYjY2M2UxODYyMjlh" +
-  "Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3Vy" +
-  "Y2UpCgovSW5mbyAxNCAwIFIKL1Jvb3QgMTMgMCBSCi9TaXplIDE3Cj4+CnN0YXJ0eHJlZgozMDIz" +
-  "MgolJUVPRgo=";;
-$("sampleBtn").addEventListener("click", function(){
-  setStatus("addStatus", "正在載入範例請款單…");
-  var bin = atob(SAMPLE_PDF_B64.replace(/\s/g, ""));
-  var bytes = new Uint8Array(bin.length);
-  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  var before = pages.length;
-  addBytes("範例請款單.pdf", bytes, "application/pdf").then(function(n){
-    renderPages();
-    setStatus("addStatus", "範例已載入，點文字框試改客戶名稱或金額。", "ok");
-    openEditor(before);
-    setTool("pointtext");
-  }).catch(function(){
-    setStatus("addStatus", "範例載入失敗，請重新整理再試。", "err");
-  });
 });
 
 $("downloadBtn").addEventListener("click", function(){
@@ -1920,8 +1456,10 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
   annos.forEach(function(a){
     ctx.save();
     if (a.type === "textedit") {
-      ctx.fillStyle = a.bg || "#ffffff";
-      ctx.fillRect(a.x * Wpx - 1, a.y * Hpx - 1, a.w * Wpx + 2, a.h * Hpx + 2);
+      if (!a.noBg) {
+        ctx.fillStyle = a.bg || "#ffffff";
+        ctx.fillRect(a.x * Wpx - 1, a.y * Hpx - 1, a.w * Wpx + 2, a.h * Hpx + 2);
+      }
       ctx.fillStyle = a.color;
       var fontPx = a.fontsizePt * sx;
       ctx.font = "700 " + fontPx + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
@@ -2024,9 +1562,14 @@ function renderAnnotationOverlay(p, dispW, dispH, extraAnnos){
     });
   });
 }
+function docBaseWidth(){
+  var area = $("docArea");
+  var w = area ? area.clientWidth - 48 : window.innerWidth - 28;
+  return Math.max(280, Math.min(860, w));
+}
 window.addEventListener("resize", function(){
   if (!editorPage) return;
-  editorBaseW = Math.min(860, window.innerWidth - 28);
+  editorBaseW = docBaseWidth();
   applyZoom(editorZoom, false);
 });
 function downloadBlob(blob, name){
@@ -2046,8 +1589,11 @@ var textSegments = [];       // 目前大圖頁偵測到的文字段落（顯示
 var textSegCache = {};
 var editorZoom = 1, editorBaseW = 0, selectedSegKey = null;
 var bottomEditSeg = null, panState = null, suppressClickUntil = 0;
+var inlineState = null;      // 原地編輯中：{kind, seg, addedId, input, fontsize, origText, isNew, done}
+var selectedAddedId = null;  // 選取中的新增文字框
+var addTextMode = false;     // 按了「＋新增文字」，等使用者點頁面放字
 /* dense-zoom pure helpers（單元測試抽取區） */
-function clampZoom(z){ return Math.min(3, Math.max(1, z)); }
+function clampZoom(z){ return Math.min(3, Math.max(0.4, z)); }
 function zoomStageWidth(base, z){ return Math.round(base * clampZoom(z)); }
 function medianNumber(vals){
   if (!vals.length) return 0;
@@ -2081,17 +1627,18 @@ function zoomCenterScroll(cx, cy, stageW, stageH, viewW, viewH){
 }
 /* dense-zoom pure helpers 結束 */
 function applyZoom(z, keepCenter){
+  if (inlineState) commitInline();
   editorZoom = clampZoom(z);
-  var wrap = $("stageScroll"), stage = $("stage");
+  var wrap = $("docArea"), stage = $("stage");
   if (!wrap || !stage) return;
-  var base = editorBaseW || Math.min(860, window.innerWidth - 28);
+  var base = editorBaseW || docBaseWidth();
   var cx = 0.5, cy = 0.3;
   if (wrap.classList.contains("zoomed") && stage.clientWidth) {
     cx = (wrap.scrollLeft + wrap.clientWidth / 2) / stage.clientWidth;
     cy = (wrap.scrollTop + wrap.clientHeight / 2) / stage.clientHeight;
   }
   stage.style.width = zoomStageWidth(base, editorZoom) + "px";
-  wrap.classList.toggle("zoomed", editorZoom > 1);
+  $("stageScroll").classList.toggle("zoomed", editorZoom > 1);
   Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function(btn){
     btn.classList.toggle("on", Number(btn.getAttribute("data-zoom")) === editorZoom);
   });
@@ -2105,7 +1652,7 @@ function applyZoom(z, keepCenter){
   renderTextEditLayer();
 }
 function centerOnSeg(seg){
-  var wrap = $("stageScroll"), stage = $("stage");
+  var wrap = $("docArea"), stage = $("stage");
   if (!wrap || !stage) return;
   if (editorZoom < 1.5) applyZoom(2, false);
   var cx = (seg.rect.x + seg.rect.w / 2) / editorDispW;
@@ -2113,8 +1660,7 @@ function centerOnSeg(seg){
   var pos = zoomCenterScroll(cx, cy, stage.clientWidth, stage.clientHeight,
                              wrap.clientWidth, wrap.clientHeight);
   wrap.scrollLeft = pos.left;
-  wrap.scrollTop = pos.top;
-  if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "start" });
+  wrap.scrollTop = pos.top + 40;
 }
 function renderSegList(){
   var wrap = $("segListWrap");
@@ -2134,7 +1680,7 @@ function renderSegList(){
   $("segListCount").textContent = textSegments.length
     ? "共 " + textSegments.length + " 段" +
       (filtered.length !== textSegments.length ? "，符合搜尋 " + filtered.length + " 段" : "") +
-      "，點一段就能改"
+      "，點一段直接改"
     : "這一頁沒有偵測到文字段落";
   list.innerHTML = "";
   filtered.slice(0, 400).forEach(function(seg){
@@ -2145,10 +1691,10 @@ function renderSegList(){
       (selectedSegKey === segKey(seg) ? " selected" : "");
     var t = document.createElement("span");
     t.className = "seg-text";
-    t.textContent = edit ? edit.new_text : seg.text;
+    t.textContent = edit ? (edit.new_text || "（已刪除）") : seg.text;
     var badge = document.createElement("span");
     badge.className = "seg-badge";
-    badge.textContent = edit ? "已改" : Math.round(seg.fontsize) + "pt";
+    badge.textContent = edit ? (edit.new_text ? "已改" : "已刪") : Math.round(seg.fontsize) + "pt";
     item.appendChild(t);
     item.appendChild(badge);
     item.setAttribute("aria-label", "改這一段：" + seg.text);
@@ -2163,11 +1709,8 @@ function renderSegList(){
   }
 }
 function selectSegment(seg, fromList){
-  selectedSegKey = segKey(seg);
-  renderTextEditLayer();
-  renderSegList();
   if (fromList) centerOnSeg(seg);
-  openBottomEdit(seg);
+  startInlineEdit(seg, null);
 }
 function openBottomEdit(seg){
   bottomEditSeg = seg;
@@ -2271,6 +1814,10 @@ function groupTextItems(items){
   });
   return segs;
 }
+function pageDispSize(p){
+  var odd = (p.rotation || 0) === 90 || (p.rotation || 0) === 270;
+  return odd ? { w: p.dispH, h: p.dispW } : { w: p.dispW, h: p.dispH };
+}
 function allTextEdits(list){
   var out = [];
   (list || pages).forEach(function(p, i){
@@ -2278,6 +1825,16 @@ function allTextEdits(list){
       out.push({ page: i, rect: e.rect, origin: e.origin,
                  old_text: e.old_text, new_text: e.new_text,
                  fontsize: e.fontsize, color: e.color, bold: !!e.bold });
+    });
+    var size = pageUnrotatedSize(p), rot = totalRotation(p), disp = pageDispSize(p);
+    (p.addedTexts || []).forEach(function(a){
+      if (!a.text || !a.text.trim()) return;
+      var baseY = a.y + a.fontsize / disp.h;
+      var origin = dispPointToEnginePoint(a.x, baseY, rot, size.w, size.h);
+      out.push({ page: i, rect: [origin[0], origin[1], origin[0], origin[1]],
+                 origin: origin, old_text: "", new_text: a.text,
+                 fontsize: a.fontsize, color: hexToRgb(a.color || "#111827"),
+                 bold: false });
     });
   });
   return out;
@@ -2291,17 +1848,25 @@ function updateExportModeNote(){
   var el = $("exportModeNote");
   if (!el) return;
   el.textContent = n
-    ? "目前有 " + n + " 筆點字編輯，匯出時會依上面選的模式處理。"
-    : "還沒有點字編輯。點任一頁進大圖，選「點字編輯」工具，點文字框就能改原文。";
+    ? "目前有 " + n + " 筆文字編輯（含新增文字），匯出時會依上面選的模式處理。"
+    : "還沒有文字編輯。點任一頁進大圖，選「點字編輯」，點文字直接打字改。";
 }
 function textEditAnnos(p){
-  var size = pageUnrotatedSize(p), rot = totalRotation(p);
-  return (p.textEdits || []).map(function(e){
+  var size = pageUnrotatedSize(p), rot = totalRotation(p), disp = pageDispSize(p);
+  var out = (p.textEdits || []).map(function(e){
     var r = engineRectToDispNorm(e.rect, rot, size.w, size.h);
     return { id: e.id, type: "textedit", x: r.x, y: r.y, w: r.w, h: r.h,
              text: e.new_text, fontsizePt: e.fontsize,
              color: rgbToHex(e.color), bg: e.bg || "#ffffff" };
   });
+  (p.addedTexts || []).forEach(function(a){
+    if (!a.text || !a.text.trim()) return;
+    out.push({ id: a.id, type: "textedit", x: a.x, y: a.y,
+               w: Math.max(0.02, measureTextPx(a.text, a.fontsize) / disp.w),
+               h: a.fontsize * 1.1 / disp.h, text: a.text,
+               fontsizePt: a.fontsize, color: a.color || "#111827", noBg: true });
+  });
+  return out;
 }
 function rgbToHex(c){
   function h(v){ return ("0" + Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16)).slice(-2); }
@@ -2410,7 +1975,7 @@ function afterSegmentsLoaded(){
   } else {
     setStatus("editorStatus", isDensePage(textSegments)
       ? "這頁文字很密（共 " + textSegments.length + " 段），建議放大後再點，或用下方段落清單選。"
-      : "偵測到 " + textSegments.length + " 段文字，點框或下方清單就能改。改完在下方清單可以還原，匯出模式在步驟 3 選。",
+      : "偵測到 " + textSegments.length + " 段文字，點文字直接打字改，點空白處完成。",
       isDensePage(textSegments) ? "warn" : "ok");
   }
 }
@@ -2452,9 +2017,115 @@ function fitPreview(text, fontsizePt, scale, left, stageW, origWidth){
   }
   return { fontPx: fontPx, width: w };
 }
+function segCurrentText(seg){
+  var e = findTextEdit(seg);
+  return e ? e.new_text : seg.text;
+}
+function segCurrentFont(seg){
+  var e = findTextEdit(seg);
+  return e ? e.fontsize : seg.fontsize;
+}
+function findAdded(id){
+  if (!editorPage) return null;
+  return (editorPage.addedTexts || []).filter(function(a){ return a.id === id; })[0] || null;
+}
+function refreshEditUI(){
+  renderTextEditLayer();
+  renderSegList();
+  renderTextEditList();
+  renderFormatPanel();
+  updateExportModeNote();
+}
+function renderThumbRail(){
+  var rail = $("thumbRail");
+  if (!rail) return;
+  rail.innerHTML = "";
+  pages.forEach(function(pg, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb-item" + (i === editorIdx ? " on" : "");
+    b.setAttribute("aria-label", "跳到第 " + (i + 1) + " 頁");
+    var img = document.createElement("img");
+    img.src = pg.thumb;
+    img.alt = "";
+    var cap = document.createElement("span");
+    cap.textContent = "第 " + (i + 1) + " 頁";
+    b.appendChild(img);
+    b.appendChild(cap);
+    b.addEventListener("click", function(){ if (i !== editorIdx) openEditor(i); });
+    rail.appendChild(b);
+  });
+}
+function renderFormatPanel(){
+  var panel = $("formatPanel");
+  if (!panel) return;
+  panel.innerHTML = "";
+  var target = (currentTool === "pointtext") ? barTarget() : null;
+  if (!target) {
+    var p = document.createElement("p");
+    p.className = "fmt-empty";
+    p.textContent = "點文件裡的文字，這裡會出現字級、顏色、刪除等格式選項。";
+    panel.appendChild(p);
+    return;
+  }
+  var fontsize = inlineState ? inlineState.fontsize
+    : target.kind === "added" ? findAdded(target.addedId).fontsize
+    : segCurrentFont(target.seg);
+  var color = target.kind === "added"
+    ? (findAdded(target.addedId).color || "#111827")
+    : (findTextEdit(target.seg) ? rgbToHex(findTextEdit(target.seg).color) : "#111827");
+  function row(){ var d = document.createElement("div"); d.className = "fmt-row"; panel.appendChild(d); return d; }
+  function btn(parent, label, title, fn, cls){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "fmt-btn" + (cls ? " " + cls : "");
+    b.textContent = label; b.title = title;
+    b.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+    b.addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+    parent.appendChild(b);
+    return b;
+  }
+  var r1 = row();
+  btn(r1, "字級－", "字變小", function(){ changeFontSize(-1); renderFormatPanel(); });
+  var sizeEl = document.createElement("span");
+  sizeEl.className = "fmt-size";
+  sizeEl.textContent = Math.round(fontsize) + "pt";
+  r1.appendChild(sizeEl);
+  btn(r1, "字級＋", "字變大", function(){ changeFontSize(1); renderFormatPanel(); });
+  var r2 = row();
+  var lab = document.createElement("label");
+  lab.className = "fmt-color";
+  lab.textContent = "顏色";
+  var colorInput = document.createElement("input");
+  colorInput.type = "color";
+  colorInput.value = color;
+  colorInput.setAttribute("aria-label", "文字顏色");
+  colorInput.addEventListener("change", function(){ changeTextColor(colorInput.value); });
+  lab.appendChild(colorInput);
+  r2.appendChild(lab);
+  var r3 = row();
+  btn(r3, "複製", "複製一段到下方", copyCurrent);
+  btn(r3, "刪除", "刪除這段文字", deleteCurrent, "fmt-del");
+  if (target.kind === "seg" && findTextEdit(target.seg))
+    btn(r3, "還原", "還原原文", restoreCurrent);
+}
+function changeTextColor(hex){
+  var target = barTarget();
+  if (!target) return;
+  if (inlineState) commitInline();
+  target = barTarget();
+  if (!target) return;
+  pushHistory();
+  if (target.kind === "added") {
+    findAdded(target.addedId).color = hex;
+  } else {
+    saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
+                 true, hexToRgb(hex));
+  }
+  refreshEditUI();
+}
 function renderTextEditLayer(){
   var layer = $("textEditLayer");
-  if (!layer) return;
+  if (!layer || inlineState) return;
   layer.innerHTML = "";
   if (!editorPage) return;
   var stageW = $("stage").clientWidth || 600;
@@ -2462,21 +2133,30 @@ function renderTextEditLayer(){
   var scale = stageW / editorDispW;
   var showSegs = currentTool === "pointtext";
   layer.style.pointerEvents = showSegs ? "auto" : "none";
+  layer.style.cursor = addTextMode ? "text" : "";
   if (showSegs) {
     textSegments.forEach(function(seg){
       var edit = findTextEdit(seg);
+      var deleted = edit && !edit.new_text;
       var d = segDisplayBox(seg, scale);
-      var tapH = Math.max(d.height, 28); // 點按區至少 28px，視覺框仍貼合行高置中
+      var tapH = Math.max(d.height, 28);
       var box = document.createElement("button");
       box.type = "button";
-      box.className = "text-seg" + (edit ? " edited" : "") +
+      box.className = "text-seg" + (edit ? " edited" : "") + (deleted ? " deleted" : "") +
         (selectedSegKey === segKey(seg) ? " selected" : "");
       box.style.left = d.left + "px";
       box.style.top = (d.centerY - tapH / 2) + "px";
       box.style.height = tapH + "px";
       box.style.setProperty("--boxh", d.height + "px");
-      if (edit) {
-        var fit = fitPreview(edit.new_text, seg.fontsize, scale, d.left, stageW, d.width);
+      if (deleted) {
+        box.style.width = Math.max(d.width, 64) + "px";
+        box.style.fontSize = "12px";
+        box.style.setProperty("--editbg", edit.bg || "#ffffff");
+        var ds = document.createElement("span");
+        ds.textContent = "已刪除";
+        box.appendChild(ds);
+      } else if (edit) {
+        var fit = fitPreview(edit.new_text, edit.fontsize, scale, d.left, stageW, d.width);
         box.style.width = fit.width + "px";
         box.style.fontSize = fit.fontPx + "px";
         box.style.setProperty("--editbg", edit.bg || "#ffffff");
@@ -2488,16 +2168,63 @@ function renderTextEditLayer(){
         box.style.width = d.width + "px";
         box.style.fontSize = (seg.fontsize * scale) + "px";
       }
-      box.title = "點一下改這段文字";
+      box.title = "點一下直接打字改";
       box.setAttribute("aria-label", "改文字：" + seg.text);
       box.addEventListener("click", function(ev){
         ev.stopPropagation();
-        startInlineEdit(seg, box, scale);
+        if (Date.now() < suppressClickUntil) return;
+        startInlineEdit(seg, ev);
       });
       layer.appendChild(box);
     });
+    (editorPage.addedTexts || []).forEach(function(a){
+      var left = a.x * stageW, top = a.y * stageH;
+      var fontPx = a.fontsize * scale;
+      var w = Math.max(40, measureTextPx(a.text || "新文字", fontPx) + 10);
+      var box = document.createElement("button");
+      box.type = "button";
+      box.className = "text-seg added" + (selectedAddedId === a.id ? " selected" : "");
+      box.style.left = left + "px";
+      box.style.top = top + "px";
+      box.style.width = Math.min(w, stageW - left) + "px";
+      box.style.height = Math.max(fontPx * 1.35, 30) + "px";
+      box.style.setProperty("--boxh", Math.max(fontPx * 1.25, 24) + "px");
+      box.style.fontSize = fontPx + "px";
+      box.style.color = a.color || "#111827";
+      var span = document.createElement("span");
+      span.textContent = a.text;
+      box.appendChild(span);
+      box.title = "點一下打字改，可拖曳移動";
+      box.setAttribute("aria-label", "新增文字：" + a.text);
+      box.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        if (Date.now() < suppressClickUntil || a._dragged) { a._dragged = false; return; }
+        startInlineEditAdded(a, ev);
+      });
+      box.addEventListener("pointerdown", function(ev){
+        var sx = ev.clientX, sy = ev.clientY, ox = a.x, oy = a.y, moved = false;
+        function mv(e2){
+          var dx = (e2.clientX - sx) / stageW, dy = (e2.clientY - sy) / stageH;
+          if (Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) > 6) moved = true;
+          if (moved) {
+            a.x = Math.min(0.97, Math.max(0, ox + dx));
+            a.y = Math.min(0.97, Math.max(0, oy + dy));
+            box.style.left = (a.x * stageW) + "px";
+            box.style.top = (a.y * stageH) + "px";
+          }
+        }
+        function up(){
+          document.removeEventListener("pointermove", mv);
+          document.removeEventListener("pointerup", up);
+          if (moved) { a._dragged = true; suppressClickUntil = Date.now() + 300; }
+        }
+        document.addEventListener("pointermove", mv);
+        document.addEventListener("pointerup", up);
+      });
+      layer.appendChild(box);
+    });
+    renderFloatBar(layer, stageW, stageH, scale);
   } else {
-    // 非點字模式：只顯示已改文字的預覽（只蓋原文字行，不蓋下一行）
     textEditAnnos(editorPage).forEach(function(a){
       var left = a.x * stageW;
       var centerY = (a.y + a.h / 2) * stageH;
@@ -2509,7 +2236,7 @@ function renderTextEditLayer(){
       div.style.top = (centerY - h / 2) + "px";
       div.style.width = fit.width + "px";
       div.style.height = h + "px";
-      div.style.background = a.bg;
+      if (!a.noBg) div.style.background = a.bg;
       div.style.color = a.color;
       div.style.fontSize = fit.fontPx + "px";
       div.textContent = a.text;
@@ -2517,17 +2244,321 @@ function renderTextEditLayer(){
     });
   }
 }
-function startInlineEdit(seg){
-  selectedSegKey = segKey(seg);
-  openBottomEdit(seg);
+/* 浮動小工具列：選取或編輯中時浮在文字框上方 */
+function floatBarAnchor(stageW, stageH, scale){
+  if (inlineState) return inlineState.anchor;
+  if (selectedAddedId) {
+    var a = findAdded(selectedAddedId);
+    if (a) return { left: a.x * stageW, top: a.y * stageH, h: a.fontsize * 1.35 * scale };
+    return null;
+  }
+  if (selectedSegKey) {
+    var seg = textSegments.filter(function(x){ return segKey(x) === selectedSegKey; })[0];
+    if (seg) {
+      var d = segDisplayBox(seg, scale);
+      return { left: d.left, top: d.centerY - Math.max(d.height, 28) / 2, h: Math.max(d.height, 28) };
+    }
+  }
+  return null;
 }
-function saveTextEdit(seg, newText){
+function barTarget(){
+  if (inlineState) return inlineState;
+  if (selectedAddedId && findAdded(selectedAddedId))
+    return { kind: "added", addedId: selectedAddedId };
+  if (selectedSegKey) {
+    var seg = textSegments.filter(function(x){ return segKey(x) === selectedSegKey; })[0];
+    if (seg) return { kind: "seg", seg: seg };
+  }
+  return null;
+}
+function renderFloatBar(layer, stageW, stageH, scale){
+  var anchor = floatBarAnchor(stageW, stageH, scale);
+  var target = barTarget();
+  if (!anchor || !target) return;
+  var bar = document.createElement("div");
+  bar.className = "float-bar";
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", "文字工具");
+  var fontsize = inlineState ? inlineState.fontsize
+    : target.kind === "added" ? findAdded(target.addedId).fontsize
+    : segCurrentFont(target.seg);
+  var edited = target.kind === "seg" && !!findTextEdit(target.seg);
+  function btn(label, title, fn, cls){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.title = title;
+    if (cls) b.className = cls;
+    b.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+    b.addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+    bar.appendChild(b);
+    return b;
+  }
+  btn("字級－", "字變小", function(){ changeFontSize(-1); });
+  var sizeEl = document.createElement("span");
+  sizeEl.className = "fb-size";
+  sizeEl.textContent = Math.round(fontsize) + "pt";
+  bar.appendChild(sizeEl);
+  btn("字級＋", "字變大", function(){ changeFontSize(1); });
+  btn("複製", "複製一段到下方", copyCurrent);
+  btn("刪除", "刪除這段文字", deleteCurrent, "fb-del");
+  if (edited) btn("還原", "還原原文", restoreCurrent);
+  btn("＋新增文字", "在頁面加新文字", beginAddText, "fb-add");
+  layer.appendChild(bar);
+  var bw = bar.offsetWidth || 360;
+  var left = Math.min(Math.max(0, anchor.left), Math.max(0, stageW - bw));
+  var top = anchor.top - (bar.offsetHeight || 52) - 8;
+  if (top < 0) top = anchor.top + anchor.h + 8;
+  bar.style.left = left + "px";
+  bar.style.top = top + "px";
+}
+function changeFontSize(delta){
+  var target = barTarget();
+  if (!target) return;
+  if (inlineState) {
+    inlineState.fontsize = Math.min(72, Math.max(6, inlineState.fontsize + delta));
+    sizeInlineInput();
+    var el = document.querySelector(".float-bar .fb-size");
+    if (el) el.textContent = Math.round(inlineState.fontsize) + "pt";
+    inlineState.input.focus();
+    return;
+  }
+  pushHistory();
+  if (target.kind === "added") {
+    var a = findAdded(target.addedId);
+    a.fontsize = Math.min(72, Math.max(6, a.fontsize + delta));
+  } else {
+    saveTextEdit(target.seg, segCurrentText(target.seg),
+      Math.min(72, Math.max(6, segCurrentFont(target.seg) + delta)), true);
+  }
+  refreshEditUI();
+}
+function deleteCurrent(){
+  var target = barTarget();
+  if (!target) return;
+  if (inlineState) inlineState.done = true;
+  pushHistory();
+  if (target.kind === "added") {
+    editorPage.addedTexts = (editorPage.addedTexts || []).filter(function(x){ return x.id !== target.addedId; });
+    selectedAddedId = null;
+    setStatus("editorStatus", "新增文字已刪除。Ctrl+Z 可以復原。", "ok");
+  } else {
+    saveTextEdit(target.seg, "", segCurrentFont(target.seg), true);
+    setStatus("editorStatus", "這段文字已刪除，匯出時原文會真移除。Ctrl+Z 或工具列「還原」可以救回。", "ok");
+  }
+  inlineState = null;
+  refreshEditUI();
+}
+function restoreCurrent(){
+  var target = barTarget();
+  if (!target || target.kind !== "seg") return;
+  if (inlineState) inlineState.done = true;
+  pushHistory();
+  editorPage.textEdits = (editorPage.textEdits || []).filter(function(e){
+    return e.segKey !== segKey(target.seg);
+  });
+  inlineState = null;
+  setStatus("editorStatus", "已還原原文。", "ok");
+  refreshEditUI();
+}
+function copyCurrent(){
+  var target = barTarget();
+  if (!target) return;
+  var text, fontsize, color, x, y;
+  var disp = pageDispSize(editorPage);
+  if (inlineState) {
+    text = inlineState.input.value;
+    fontsize = inlineState.fontsize;
+  }
+  if (target.kind === "added") {
+    var a = findAdded(target.addedId);
+    if (!inlineState) { text = a.text; fontsize = a.fontsize; }
+    color = a.color || "#111827";
+    x = a.x + 24 / disp.w; y = a.y + (fontsize * 1.9) / disp.h;
+  } else {
+    if (!inlineState) { text = segCurrentText(target.seg); fontsize = segCurrentFont(target.seg); }
+    var e = findTextEdit(target.seg);
+    color = e ? rgbToHex(e.color) : "#111827";
+    x = (target.seg.rect.x + 24) / editorDispW;
+    y = (target.seg.rect.y + fontsize * 1.9) / editorDispH;
+  }
+  if (!text || !text.trim()) return;
+  if (inlineState) commitInline();
+  pushHistory();
+  editorPage.addedTexts = editorPage.addedTexts || [];
+  var copy = { id: "at" + (++seq), x: Math.min(0.95, x), y: Math.min(0.95, y),
+               text: text, fontsize: fontsize, color: color };
+  editorPage.addedTexts.push(copy);
+  selectedAddedId = copy.id;
+  selectedSegKey = null;
+  setStatus("editorStatus", "已複製一段到下方，點它可以直接改字，也可以拖曳移動。", "ok");
+  refreshEditUI();
+}
+function beginAddText(){
+  if (!editorPage) return;
+  if (inlineState) commitInline();
+  if (currentTool !== "pointtext") setTool("pointtext");
+  addTextMode = true;
+  $("addTextBtn").classList.add("on");
+  selectedSegKey = null;
+  selectedAddedId = null;
+  renderFormatPanel();
+  setStatus("editorStatus", "點頁面任意位置，就在那裡新增文字框直接打字。", "ok");
+  renderTextEditLayer();
+}
+function createAddedAt(normX, normY){
+  pushHistory();
+  editorPage.addedTexts = editorPage.addedTexts || [];
+  var a = { id: "at" + (++seq), x: Math.min(0.95, Math.max(0, normX)),
+            y: Math.min(0.97, Math.max(0, normY)), text: "",
+            fontsize: 16, color: "#111827" };
+  editorPage.addedTexts.push(a);
+  addTextMode = false;
+  $("addTextBtn").classList.remove("on");
+  startInlineEditAdded(a, null, true);
+}
+/* 原地編輯：點框，框本身變輸入框 */
+function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew){
+  var layer = $("textEditLayer");
+  var stageW = $("stage").clientWidth || 600;
+  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+  var scale = stageW / editorDispW;
+  var text = kind === "added" ? added.text : segCurrentText(seg);
+  var fontsize = kind === "added" ? added.fontsize : segCurrentFont(seg);
+  selectedSegKey = kind === "seg" ? segKey(seg) : null;
+  selectedAddedId = kind === "added" ? added.id : null;
+  renderTextEditLayer();
+  var input = document.createElement("input");
+  input.type = "text";
+  input.className = "inline-input";
+  input.value = text;
+  input.setAttribute("aria-label", "直接打字修改文字");
+  input.autocomplete = "off";
+  if (color) input.style.color = color;
+  if (bg) input.style.background = bg;
+  inlineState = { kind: kind, seg: seg, addedId: added ? added.id : null,
+                  input: input, fontsize: fontsize, origText: text,
+                  origFontsize: fontsize, anchor: anchor, isNew: !!isNew, done: false };
+  layer.appendChild(input);
+  var dupBar = layer.querySelector(".float-bar");
+  if (dupBar) dupBar.remove();
+  renderFloatBar(layer, stageW, stageH, scale);
+  renderFormatPanel();
+  sizeInlineInput();
+  input.focus();
+  var idx = text.length;
+  if (clickEv && anchor.w > 0) {
+    var rect = $("stage").getBoundingClientRect();
+    var ratio = (clickEv.clientX - rect.left - anchor.left) / anchor.w;
+    idx = Math.min(text.length, Math.max(0, Math.round(ratio * text.length)));
+  }
+  try { input.setSelectionRange(idx, idx); } catch (e) {}
+  if (window.innerWidth <= 760 && input.scrollIntoView) {
+    setTimeout(function(){ input.scrollIntoView({ block: "center" }); }, 60);
+  }
+  input.addEventListener("input", sizeInlineInput);
+  input.addEventListener("keydown", function(e){
+    e.stopPropagation();
+    if (e.key === "Enter") { e.preventDefault(); commitInline(); }
+    else if (e.key === "Escape") { e.preventDefault(); cancelInline(); }
+  });
+  input.addEventListener("blur", function(){
+    setTimeout(function(){
+      if (inlineState && inlineState.input === input && !inlineState.done) commitInline();
+    }, 120);
+  });
+  input.addEventListener("click", function(e){ e.stopPropagation(); });
+  input.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+}
+function sizeInlineInput(){
+  if (!inlineState) return;
+  var input = inlineState.input;
+  var stageW = $("stage").clientWidth || 600;
+  var scale = stageW / editorDispW;
+  var fontPx = Math.max(inlineState.fontsize * scale, 16);
+  var h = Math.max(fontPx * 1.55, 38);
+  var left = Math.max(0, inlineState.anchor.left - 4);
+  var w = Math.min(stageW - left, Math.max(110, measureTextPx(input.value || "字", fontPx) + 30));
+  input.style.left = left + "px";
+  input.style.top = Math.max(0, inlineState.anchor.centerY - h / 2) + "px";
+  input.style.width = w + "px";
+  input.style.height = h + "px";
+  input.style.fontSize = fontPx + "px";
+}
+function commitInline(){
+  if (!inlineState || inlineState.done) return;
+  var st = inlineState;
+  st.done = true;
+  inlineState = null;
+  var value = st.input.value.trim();
+  if (st.kind === "added") {
+    var a = findAdded(st.addedId);
+    if (a) {
+      if (!value) {
+        editorPage.addedTexts = (editorPage.addedTexts || []).filter(function(x){ return x.id !== a.id; });
+        selectedAddedId = null;
+        setStatus("editorStatus", "空白文字框已取消。", "ok");
+      } else if (value !== st.origText || st.fontsize !== st.origFontsize || st.isNew) {
+        if (!st.isNew) pushHistory();
+        a.text = value;
+        a.fontsize = st.fontsize;
+        setStatus("editorStatus", "文字已放好，匯出時會寫入 PDF。點它可以再改或拖曳移動。", "ok");
+      }
+    }
+  } else {
+    if (value !== st.origText || st.fontsize !== st.origFontsize) {
+      pushHistory();
+      saveTextEdit(st.seg, value, st.fontsize, true);
+    }
+  }
+  refreshEditUI();
+}
+function cancelInline(){
+  if (!inlineState || inlineState.done) return;
+  var st = inlineState;
+  st.done = true;
+  inlineState = null;
+  if (st.kind === "added" && st.isNew) {
+    editorPage.addedTexts = (editorPage.addedTexts || []).filter(function(x){ return x.id !== st.addedId; });
+    selectedAddedId = null;
+  }
+  setStatus("editorStatus", "已取消，文字沒有改。", "ok");
+  refreshEditUI();
+}
+function startInlineEdit(seg, clickEv){
+  if (inlineState) commitInline();
+  closeBottomEdit();
+  var stageW = $("stage").clientWidth || 600;
+  var scale = stageW / editorDispW;
+  var d = segDisplayBox(seg, scale);
+  var edit = findTextEdit(seg);
+  var anchor = { left: d.left, top: d.centerY - Math.max(d.height, 28) / 2,
+                 h: Math.max(d.height, 28), w: Math.max(d.width, 40), centerY: d.centerY };
+  openInline("seg", seg, null, anchor, segCurrentFont(seg) * scale,
+             edit ? rgbToHex(edit.color) : null, edit ? (edit.bg || "#ffffff") : "#ffffff",
+             clickEv, false);
+}
+function startInlineEditAdded(a, clickEv, isNew){
+  if (inlineState) commitInline();
+  closeBottomEdit();
+  var stageW = $("stage").clientWidth || 600;
+  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+  var scale = stageW / editorDispW;
+  var fontPx = a.fontsize * scale;
+  var anchor = { left: a.x * stageW, top: a.y * stageH,
+                 h: Math.max(fontPx * 1.35, 30),
+                 w: Math.max(60, measureTextPx(a.text || "新文字", fontPx) + 10),
+                 centerY: a.y * stageH + Math.max(fontPx * 1.35, 30) / 2 };
+  openInline("added", null, a, anchor, fontPx, a.color || "#111827", "#ffffff", clickEv, isNew);
+}
+function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride){
   var p = editorPage;
   p.textEdits = p.textEdits || [];
   var key = segKey(seg);
   var idx = -1;
   p.textEdits.forEach(function(e, i){ if (e.segKey === key) idx = i; });
-  if (!newText.trim() || newText === seg.text) {
+  fontsize = fontsize || seg.fontsize;
+  if (newText === seg.text && Math.abs(fontsize - seg.fontsize) < 0.01 && !colorOverride) {
     if (idx >= 0) p.textEdits.splice(idx, 1);
     setStatus("editorStatus", "已還原原文。", "ok");
     return;
@@ -2536,36 +2567,64 @@ function saveTextEdit(seg, newText){
   var normRect = { x: seg.rect.x / editorDispW, y: seg.rect.y / editorDispH,
                    w: seg.rect.w / editorDispW, h: seg.rect.h / editorDispH };
   var sampled = sampleTextColors(normRect);
+  var prev = idx >= 0 ? p.textEdits[idx] : null;
   var edit = {
-    id: idx >= 0 ? p.textEdits[idx].id : "te" + (++seq),
+    id: prev ? prev.id : "te" + (++seq),
     segKey: key,
     rect: dispRectToEngineRect(normRect, rot, size.w, size.h),
     origin: dispPointToEnginePoint(seg.x / editorDispW, seg.y / editorDispH, rot, size.w, size.h),
     old_text: seg.text, new_text: newText,
-    fontsize: seg.fontsize, color: sampled.color, bold: false, bg: sampled.bg
+    fontsize: fontsize,
+    color: colorOverride || (prev ? prev.color : sampled.color), bold: false,
+    bg: prev ? prev.bg : sampled.bg
   };
   if (idx >= 0) p.textEdits[idx] = edit; else p.textEdits.push(edit);
-  setStatus("editorStatus",
-    "已改「" + seg.text.slice(0, 12) + "」→「" + newText.slice(0, 12) +
-    "」。匯出模式在步驟 3：本機快速免上傳，深度真編輯會真移除原文。", "ok");
+  if (!newText) {
+    setStatus("editorStatus", "這段文字已刪除，匯出時原文會真移除。", "ok");
+  } else {
+    setStatus("editorStatus",
+      "已改「" + seg.text.slice(0, 12) + "」→「" + newText.slice(0, 12) +
+      "」，點空白處就完成，匯出模式在步驟 3。", "ok");
+  }
 }
 function renderTextEditList(){
   var box = $("textEditList");
   if (!box) return;
   var edits = editorPage ? (editorPage.textEdits || []) : [];
-  $("textEditListTitle").style.display = edits.length ? "" : "none";
+  var added = editorPage ? (editorPage.addedTexts || []) : [];
+  $("textEditListTitle").style.display = (edits.length || added.length) ? "" : "none";
   box.innerHTML = "";
   edits.forEach(function(e){
     var chip = document.createElement("span");
     chip.className = "anno-chip";
-    chip.innerHTML = esc("「" + e.old_text.slice(0, 10) + "」→「" + e.new_text.slice(0, 10) + "」");
+    chip.innerHTML = esc(e.new_text
+      ? "「" + e.old_text.slice(0, 10) + "」→「" + e.new_text.slice(0, 10) + "」"
+      : "刪除「" + e.old_text.slice(0, 10) + "」");
     var del = document.createElement("button");
     del.type = "button"; del.textContent = "還原";
     del.setAttribute("aria-label", "還原這一筆文字編輯");
     del.addEventListener("click", function(){
+      pushHistory();
       editorPage.textEdits = editorPage.textEdits.filter(function(x){ return x.id !== e.id; });
-      renderTextEditLayer(); renderSegList(); renderTextEditList(); updateExportModeNote();
+      refreshEditUI();
       setStatus("editorStatus", "已還原原文。", "ok");
+    });
+    chip.appendChild(del);
+    box.appendChild(chip);
+  });
+  added.forEach(function(a){
+    var chip = document.createElement("span");
+    chip.className = "anno-chip";
+    chip.innerHTML = esc("新增「" + a.text.slice(0, 10) + "」");
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = "刪除";
+    del.setAttribute("aria-label", "刪除這一筆新增文字");
+    del.addEventListener("click", function(){
+      pushHistory();
+      editorPage.addedTexts = editorPage.addedTexts.filter(function(x){ return x.id !== a.id; });
+      if (selectedAddedId === a.id) selectedAddedId = null;
+      refreshEditUI();
+      setStatus("editorStatus", "新增文字已刪除。", "ok");
     });
     chip.appendChild(del);
     box.appendChild(chip);
@@ -2579,10 +2638,17 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-zoom]"), function(
   });
 });
 $("zoomInBtn").addEventListener("click", function(){
-  applyZoom(editorZoom >= 2 ? 3 : editorZoom >= 1.5 ? 2 : 1.5);
+  applyZoom(editorZoom >= 2 ? 3 : editorZoom >= 1.5 ? 2 : editorZoom >= 1 ? 1.5 : 1);
 });
 $("zoomOutBtn").addEventListener("click", function(){
-  applyZoom(editorZoom <= 1.5 ? 1 : editorZoom <= 2 ? 1.5 : 2);
+  applyZoom(editorZoom <= 0.6 ? 0.5 : editorZoom <= 1 ? 0.75 : editorZoom <= 1.5 ? 1 : editorZoom <= 2 ? 1.5 : 2);
+});
+$("fitWidthBtn").addEventListener("click", function(){ applyZoom(1); });
+$("fitPageBtn").addEventListener("click", function(){
+  var area = $("docArea");
+  if (!area || !editorDispW) return;
+  var stageH = docBaseWidth() * editorDispH / editorDispW;
+  applyZoom(Math.min(1, (area.clientHeight - 90) / stageH));
 });
 $("segSearch").addEventListener("input", renderSegList);
 $("bottomEditOk").addEventListener("click", function(){ finishBottomEdit("save"); });
@@ -2593,7 +2659,47 @@ $("bottomEditInput").addEventListener("keydown", function(e){
   else if (e.key === "Escape") { e.preventDefault(); finishBottomEdit("cancel"); }
   e.stopPropagation();
 });
-var stageScrollEl = $("stageScroll");
+document.addEventListener("keydown", function(e){
+  if (!editorPage || $("editor").hidden) return;
+  var t = e.target;
+  var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+                     t.tagName === "SELECT" || t.isContentEditable);
+  if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z") && !typing) {
+    e.preventDefault();
+    undoStep();
+    return;
+  }
+  if (typing || inlineState) return;
+  if (e.key === "Delete" && currentTool === "pointtext" &&
+      (selectedSegKey || selectedAddedId)) {
+    e.preventDefault();
+    deleteCurrent();
+  } else if (e.key === "Escape" && (selectedSegKey || selectedAddedId || addTextMode)) {
+    selectedSegKey = null;
+    selectedAddedId = null;
+    addTextMode = false;
+    renderTextEditLayer();
+    renderSegList();
+  }
+});
+$("addTextBtn").addEventListener("click", beginAddText);
+$("textEditLayer").addEventListener("click", function(e){
+  if (currentTool !== "pointtext" || !editorPage) return;
+  if (Date.now() < suppressClickUntil) return;
+  if (e.target !== $("textEditLayer")) return;
+  var rect = $("stage").getBoundingClientRect();
+  var nx = (e.clientX - rect.left) / rect.width;
+  var ny = (e.clientY - rect.top) / rect.height;
+  if (addTextMode) {
+    createAddedAt(nx, ny);
+  } else if (selectedSegKey || selectedAddedId) {
+    selectedSegKey = null;
+    selectedAddedId = null;
+    renderTextEditLayer();
+    renderSegList();
+  }
+});
+var stageScrollEl = $("docArea");
 stageScrollEl.addEventListener("pointerdown", function(e){
   if (editorZoom <= 1) return;
   panState = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
@@ -2731,7 +2837,7 @@ var currentTool = "select", selectedAnnoId = null, dragState = null;
 var pdfDocCache = {};
 var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
 var toolHints = {
-  pointtext: "虛線框是偵測到的原文，點虛線框裡的文字就能改，也可以從下方段落清單選一段，在底部編輯列改字。文字很密時先放大，放大後拖曳畫面平移。",
+  pointtext: "點文字直接改，點空白處完成。",
   select: "點選標註可以拖曳移動，拖右下角小方塊可以縮放，下方清單可以逐一刪除。",
   text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
@@ -2748,35 +2854,90 @@ function annoLabel(a){
   if (a.type === "stamp") return "章「" + a.text + "」";
   return "標註";
 }
+function snapshotState(){
+  return JSON.stringify({
+    a: editorPage.annotations || [],
+    t: editorPage.textEdits || [],
+    d: editorPage.addedTexts || []
+  });
+}
+function applySnapshot(json){
+  var snap = JSON.parse(json);
+  if (Array.isArray(snap)) {
+    editorPage.annotations = snap;
+  } else {
+    editorPage.annotations = snap.a || [];
+    editorPage.textEdits = snap.t || [];
+    editorPage.addedTexts = snap.d || [];
+  }
+}
 function pushHistory(){
   if (!editorPage) return;
+  editorPage.redoStack = [];
   editorPage.history = editorPage.history || [];
-  editorPage.history.push(JSON.stringify(editorPage.annotations || []));
+  editorPage.history.push(snapshotState());
   if (editorPage.history.length > 50) editorPage.history.shift();
+}
+function undoStep(){
+  if (!editorPage || !(editorPage.history || []).length) {
+    setStatus("editorStatus", "沒有可以復原的步驟。", "warn");
+    return;
+  }
+  if (inlineState) { inlineState.done = true; inlineState = null; }
+  editorPage.redoStack = editorPage.redoStack || [];
+  editorPage.redoStack.push(snapshotState());
+  applySnapshot(editorPage.history.pop());
+  selectedAnnoId = null;
+  selectedAddedId = null;
+  redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
+  setStatus("editorStatus", "已復原一步。", "ok");
+}
+function redoStep(){
+  if (!editorPage || !(editorPage.redoStack || []).length) {
+    setStatus("editorStatus", "沒有可以重做的步驟。", "warn");
+    return;
+  }
+  if (inlineState) { inlineState.done = true; inlineState = null; }
+  editorPage.history = editorPage.history || [];
+  editorPage.history.push(snapshotState());
+  applySnapshot(editorPage.redoStack.pop());
+  selectedAnnoId = null;
+  selectedAddedId = null;
+  redrawAnnoLayer(); renderAnnoList(); refreshEditUI();
+  setStatus("editorStatus", "已重做一步。", "ok");
 }
 function selectedAnno(){
   if (!editorPage) return null;
   return (editorPage.annotations || []).filter(function(a){ return a.id === selectedAnnoId; })[0] || null;
 }
 function setTool(tool){
+  if (!tool) return;
   currentTool = tool;
+  $("addTextBtn").classList.remove("on");
   Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool"), function(btn){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
   $("toolSettings").style.display = tool === "pointtext" ? "none" : "";
+  var settingsSec = $("toolSettings").closest(".side-sec");
+  if (settingsSec) settingsSec.style.display = tool === "pointtext" ? "none" : "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
   $("textField").style.display = (tool === "text" || tool === "cover" || tool === "select") ? "" : "none";
   $("penWidthField").style.display = (tool === "pen" || tool === "highlight") ? "" : "none";
   $("stampField").style.display = tool === "stamp" ? "" : "none";
   if (tool === "sign") openSignModal();
-  if (tool !== "pointtext") closeBottomEdit();
+  if (tool !== "pointtext") {
+    if (inlineState) commitInline();
+    addTextMode = false;
+    closeBottomEdit();
+  }
   if (editorPage) {
     if (tool === "pointtext") loadTextSegments();
     else { renderTextEditLayer(); renderSegList(); }
   }
+  renderFormatPanel();
 }
-Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool"), function(btn){
+Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool[data-tool]"), function(btn){
   btn.addEventListener("click", function(){ setTool(btn.getAttribute("data-tool")); });
 });
 Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(btn){
@@ -2819,13 +2980,17 @@ function openEditor(idx){
   editorPage = pages[idx];
   editorPage.annotations = editorPage.annotations || [];
   selectedAnnoId = null;
-  editorZoom = 1; selectedSegKey = null;
+  editorZoom = 1; selectedSegKey = null; selectedAddedId = null;
+  addTextMode = false;
+  if (inlineState) { inlineState.done = true; inlineState = null; }
   closeBottomEdit();
   $("segSearch").value = "";
   $("editor").hidden = false;
   document.body.style.overflow = "hidden";
-  $("editorTitle").textContent = "編輯順序 " + (idx + 1) + " / " + pages.length +
-    " · " + editorPage.sourceName + " 原第 " + editorPage.sourcePage + " 頁";
+  $("editorTitle").textContent = editorPage.sourceName +
+    " · 第 " + (idx + 1) + "／" + pages.length + " 頁";
+  renderThumbRail();
+  renderFormatPanel();
   setStatus("editorStatus", "正在載入大圖…");
   textSegments = [];
   renderTextEditLayer();
@@ -2845,7 +3010,10 @@ function openEditor(idx){
   });
 }
 function closeEditor(){
+  if (inlineState) commitInline();
   closeBottomEdit();
+  addTextMode = false;
+  selectedAddedId = null;
   editorZoom = 1; selectedSegKey = null;
   $("textEditLayer").innerHTML = "";
   $("editor").hidden = true;
@@ -2856,16 +3024,8 @@ function closeEditor(){
 $("closeEditorBtn").addEventListener("click", closeEditor);
 $("prevPageBtn").addEventListener("click", function(){ openEditor(editorIdx - 1); });
 $("nextPageBtn").addEventListener("click", function(){ openEditor(editorIdx + 1); });
-$("undoBtn").addEventListener("click", function(){
-  if (!editorPage || !(editorPage.history || []).length) {
-    setStatus("editorStatus", "沒有可以復原的步驟。", "warn");
-    return;
-  }
-  editorPage.annotations = JSON.parse(editorPage.history.pop());
-  selectedAnnoId = null;
-  redrawAnnoLayer(); renderAnnoList();
-  setStatus("editorStatus", "已復原一步。", "ok");
-});
+$("undoBtn").addEventListener("click", undoStep);
+$("redoBtn").addEventListener("click", redoStep);
 function renderEditorPage(){
   var p = editorPage;
   var stage = $("stage"), pageCanvas = $("pageCanvas"), annoCanvas = $("annoCanvas");
@@ -2873,7 +3033,7 @@ function renderEditorPage(){
     editorDispW = dispW; editorDispH = dispH;
     annoCanvas.width = pageCanvas.width;
     annoCanvas.height = pageCanvas.height;
-    editorBaseW = Math.min(860, window.innerWidth - 28);
+    editorBaseW = docBaseWidth();
     stage.style.width = zoomStageWidth(editorBaseW, editorZoom) + "px";
     $("stageScroll").classList.toggle("zoomed", editorZoom > 1);
   }
