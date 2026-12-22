@@ -895,6 +895,21 @@ footer{color:#8f8f8f}
     </div>
     <p class="note" id="exportModeNote"></p>
     <div id="tsBox" style="margin:8px 0"></div>
+    <h2 style="margin-top:20px">密碼保護</h2>
+    <label class="switchrow"><input type="checkbox" id="encryptOn"> 設定開啟密碼（下載、分享連結、信箱寄出都會加密）</label>
+    <div id="encryptFields" hidden>
+      <div class="form-grid">
+        <label class="field">開啟密碼
+          <input type="password" id="encryptPw" maxlength="32" autocomplete="new-password" placeholder="英文、數字、符號，至少 4 碼">
+          <small>建議 8 碼以上，英文字母＋數字混用比較難猜</small>
+        </label>
+        <label class="field">再輸入一次確認
+          <input type="password" id="encryptPw2" maxlength="32" autocomplete="new-password" placeholder="跟上面打一樣的密碼">
+          <small id="encryptStrength">密碼只在這台裝置處理，不上傳</small>
+        </label>
+      </div>
+      <p class="note" style="color:var(--warn,#b45309)">提醒：密碼忘記了就打不開，我們也沒辦法幫你救援或破解，請自己記好。密碼只能用英文、數字和符號，不能用中文。</p>
+    </div>
     <h2 style="margin-top:20px">檔名、浮水印、頁碼</h2>
     <div class="form-grid">
       <label class="field">輸出檔名
@@ -1048,6 +1063,7 @@ footer{color:#8f8f8f}
     <details><summary>Local vs Deep edit mode</summary><p>Local mode overlays new text on your device, so the original text stays underneath. Deep mode sends the file to our engine, which truly removes the original text and writes the new text in place; the file is deleted right after processing. Limit 20 MB, 100 pages.</p></details>
     <details><summary>Can it edit the original text</summary><p>Yes. Tap a text box to edit it in place. Scanned image PDFs have no text layer, so use add-text or cover-and-retype for those; Chinese OCR is planned.</p></details>
     <details><summary>Cloud link and temporary mailbox</summary><p>Cloud links last 1 day, then the file is deleted. The temporary mailbox lasts 60 minutes with a 5 MB attachment limit; use a cloud link for larger files.</p></details>
+    <details><summary>Password protection and true redaction</summary><p>Set an opening password in step 2 and every export (download, cloud link, mailbox) is encrypted on your device. If you forget the password, nobody can recover the file. True redaction boxes remove the underlying text in Deep edit mode; in Local mode they are only black covers and the text underneath can still be copied. Images under a redaction box are covered, not removed.</p></details>
     <details><summary>Password-protected PDFs and signatures</summary><p>Encrypted PDFs must be unlocked with your own password first. Signatures stay in this browser only; delete them after use on a shared computer.</p></details>
   </section>
     </main>
@@ -1128,6 +1144,7 @@ footer{color:#8f8f8f}
           <button class="tool" type="button" data-tool="sticky"><span class="tool-ico">▤</span>便利貼</button>
           <button class="tool" type="button" data-tool="mark"><span class="tool-ico">U</span>劃記</button>
           <button class="tool" type="button" data-tool="crop"><span class="tool-ico">⌗</span>裁切頁面</button>
+          <button class="tool" type="button" data-tool="redact"><span class="tool-ico">■</span>真遮蔽</button>
         </div>
       </div>
       <div class="side-sec tool-settings-sec" id="toolSettingsSec">
@@ -1259,6 +1276,12 @@ footer{color:#8f8f8f}
             <button class="set-btn" type="button" id="cropApplyBtn">套用裁切</button>
             <button class="set-btn" type="button" id="cropRestoreBtn">還原裁切</button>
             <p class="set-hint" id="cropState"></p>
+          </div>
+          <div id="redactField" style="display:none;gap:12px">
+            <p class="set-hint"><b>在文件上拖曳框選</b>不要讓別人看到的範圍（身分證字號、金額、電話等），可以框很多個。框好是黑塊預覽，選取後可拖曳移動、拖右下角縮放、刪除。框的時候請<b>框大一點</b>，把整段字完整包住。</p>
+            <p class="set-hint"><b>深度真編輯模式</b>匯出：框裡的文字會從檔案裡<b>真移除</b>，別人複製不出來。圖片只會被黑塊蓋住、沒有真移除。</p>
+            <p class="set-hint" style="color:var(--warn,#b45309)"><b>本機快速模式</b>匯出：只是黑塊遮蓋，底下文字還在，別人可能複製出來；要真移除請到步驟 2 改選深度真編輯模式。</p>
+            <p class="set-hint" id="redactCount"></p>
           </div>
           <p class="set-hint" id="signField" style="display:none">按「簽名」會打開簽名板，簽好或點常用簽名就放到頁面上，之後拖曳移動、選取後可刪除。</p>
         </div>
@@ -1778,19 +1801,126 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
 }
 
 
-function buildPdf(listOverride){
+/* ===== 批次C：真遮蔽清單＋密碼保護 =====
+   真遮蔽：標註 type=redact（顯示座標正規化），匯出換算引擎座標。
+   深度模式送引擎真移除框內文字＋黑塊；本機模式只有黑塊，匯出前跳確認。
+   密碼保護：本機加密不上傳。用 pdf-lib-plus-encrypt（MIT，pdf-lib 的
+   加密 fork）懶載入；它會覆寫 window.PDFLib，載入後立刻還原原版，
+   只借它的 PDFDocument 來加密成品。密碼限英文/數字/符號：
+   中文密碼在標準加密下會失效（實測變成無密碼可開），所以直接擋下。 */
+function allRedactions(list){
+  var out = [];
+  (list || pages).forEach(function(p, i){
+    var size = pageUnrotatedSize(p), rot = totalRotation(p);
+    (p.annotations || []).forEach(function(a){
+      if (a.type !== "redact" || !(a.w > 0) || !(a.h > 0)) return;
+      out.push({ page: i, rect: dispRectToEngineRect(a, rot, size.w, size.h) });
+    });
+  });
+  return out;
+}
+function updateRedactCount(){
+  var el = $("redactCount");
+  if (!el) return;
+  var n = allRedactions(pages).length;
+  el.textContent = n
+    ? "目前共 " + n + " 個真遮蔽區塊（全部頁面）。匯出模式在步驟 2 選。"
+    : "還沒有框選。拖曳框住不要讓別人看到的文字。";
+}
+var encLibPromise = null;
+function loadEncryptLib(){
+  if (encLibPromise) return encLibPromise;
+  encLibPromise = new Promise(function(resolve, reject){
+    var orig = window.PDFLib;
+    var script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/pdf-lib-plus-encrypt@1.1.0/dist/pdf-lib-plus-encrypt.min.js";
+    script.onload = function(){
+      var lib = window.PDFLib;
+      window.PDFLib = orig;
+      if (lib && lib.PDFDocument) resolve(lib);
+      else reject(new Error("加密工具載入失敗，請重新整理頁面再試。"));
+    };
+    script.onerror = function(){
+      window.PDFLib = orig;
+      encLibPromise = null;
+      reject(new Error("加密工具載入失敗（網路問題），請重新整理頁面再試，或先關掉密碼保護匯出。"));
+    };
+    document.head.appendChild(script);
+  });
+  return encLibPromise;
+}
+function encryptPassword(){
+  if (!$("encryptOn") || !$("encryptOn").checked) return null;
+  var pw = $("encryptPw").value, pw2 = $("encryptPw2").value;
+  if (!pw) throw new Error("已勾選設定開啟密碼，請先輸入密碼，或取消勾選。");
+  if (pw.length < 4) throw new Error("密碼太短了，至少 4 碼，建議 8 碼以上英文字母加數字。");
+  if (!/^[!-~]+$/.test(pw)) throw new Error("密碼只能用英文、數字和符號，不能用中文或空白，請換一組密碼。");
+  if (pw !== pw2) throw new Error("兩次輸入的密碼不一樣，請檢查後再匯出。");
+  return pw;
+}
+function encryptPdfOut(out, pw){
+  return loadEncryptLib().then(function(lib){
+    return lib.PDFDocument.load(out.bytes);
+  }).then(function(doc){
+    doc.encrypt({ userPassword: pw, ownerPassword: pw,
+      permissions: { printing: "highResolution", modifying: true, copying: true,
+                     annotating: true, fillingForms: true,
+                     contentAccessibility: true, documentAssembly: true } });
+    return doc.save();
+  }).then(function(bytes){
+    return { bytes: bytes, blob: new Blob([bytes], { type: "application/pdf" }),
+             name: out.name, count: out.count, deep: out.deep,
+             report: out.report, encrypted: true };
+  }).catch(function(e){
+    if (e && /加密工具/.test(e.message || "")) throw e;
+    throw new Error("加密失敗，請重新整理頁面再試，或先關掉密碼保護匯出。");
+  });
+}
+function buildPdf(listOverride, opts){
   var list = listOverride || selectedPages();
   var edits = allTextEdits(list);
-  if (exportMode() === "deep" && edits.length) {
-    return buildPdfBase(list, false).then(function(baseOut){
-      return deepEditPdf(baseOut, edits);
+  var redactions = allRedactions(list);
+  var pw = (opts && opts.skipEncrypt) ? null : encryptPassword();
+  var job;
+  if (exportMode() === "deep" && (edits.length || redactions.length)) {
+    job = buildPdfBase(list, false).then(function(baseOut){
+      return deepEditPdf(baseOut, edits, redactions);
     });
+  } else {
+    if (redactions.length && exportMode() !== "deep") {
+      var okLocal = window.confirm(
+        "提醒：你框了 " + redactions.length + " 個真遮蔽區塊，但目前是「本機快速模式」。\n\n" +
+        "本機模式只是黑塊遮蓋，底下文字還在，別人可能複製出來。\n" +
+        "要真移除，請按「取消」，到步驟 2 改選「深度真編輯模式」再匯出。\n\n" +
+        "還是要用本機模式匯出嗎？");
+      if (!okLocal) {
+        return Promise.reject(new Error("已取消匯出。改選深度真編輯模式，框裡的文字才會真移除。"));
+      }
+    }
+    job = buildPdfBase(list, true);
   }
-  return buildPdfBase(list, true);
+  if (pw) job = job.then(function(out){ return encryptPdfOut(out, pw); });
+  return job;
 }
 Array.prototype.forEach.call(document.querySelectorAll('input[name="exportMode"]'), function(r){
   r.addEventListener("change", updateExportModeNote);
 });
+$("encryptOn").addEventListener("change", function(){
+  $("encryptFields").hidden = !$("encryptOn").checked;
+  if ($("encryptOn").checked) $("encryptPw").focus();
+});
+function updateEncryptStrength(){
+  var pw = $("encryptPw").value, el = $("encryptStrength");
+  if (!pw) { el.textContent = "密碼只在這台裝置處理，不上傳"; return; }
+  var kinds = (/[a-z]/.test(pw) ? 1 : 0) + (/[A-Z]/.test(pw) ? 1 : 0) +
+              (/[0-9]/.test(pw) ? 1 : 0) + (/[^A-Za-z0-9]/.test(pw) ? 1 : 0);
+  var level = (pw.length >= 12 && kinds >= 3) ? "強"
+            : (pw.length >= 8 && kinds >= 2) ? "中" : "弱";
+  el.textContent = "密碼強度：" + level +
+    (level === "弱" ? "（建議 8 碼以上，英文字母加數字混用）" : "") +
+    "。密碼只在這台裝置處理，不上傳";
+}
+$("encryptPw").addEventListener("input", updateEncryptStrength);
 
 $("downloadBtn").addEventListener("click", function(){
   setStatus("downloadStatus", "正在合併…");
@@ -1800,7 +1930,8 @@ $("downloadBtn").addEventListener("click", function(){
     a.href = url; a.download = out.name; a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     setStatus("downloadStatus", "已下載「" + out.name + "」，共 " + out.count + " 頁、" + fmtSize(out.blob.size) +
-      (out.deep ? "。深度真編輯完成，原文已真移除。" : "。"), "ok");
+      (out.deep ? "。深度真編輯完成，原文已真移除" : "") +
+      (out.encrypted ? "。已加密，開啟時要輸入密碼，密碼忘記無法救援" : "") + "。", "ok");
   }).catch(function(e){ setStatus("downloadStatus", e.message || "匯出失敗，請再試一次。", "err"); });
 });
 
@@ -1826,7 +1957,8 @@ $("shareBtn").addEventListener("click", function(){
       if (!link) throw new Error("share-no-link");
       $("shareLink").value = link;
       $("shareLinkRow").hidden = false;
-      setStatus("shareStatus", "上傳成功，連結 1 天後到期，請盡快傳給對方。", "ok");
+      setStatus("shareStatus", "上傳成功，連結 1 天後到期，請盡快傳給對方。" +
+        (out.encrypted ? "檔案已加密，對方開啟時要輸入密碼，請另外把密碼告訴對方。" : ""), "ok");
     });
   }).catch(function(e){
     if (e && /還沒有頁面/.test(e.message || "")) {
@@ -2015,7 +2147,8 @@ $("sendMailBtn").addEventListener("click", function(){
         if (typeof j.sendRemaining === "number") {
           $("sendRemaining").textContent = String(j.sendRemaining);
         }
-        setStatus("sendStatus", "已寄出給 " + to + "，附件「" + out.name + "」（" + fmtSize(out.blob.size) + "）。", "ok");
+        setStatus("sendStatus", "已寄出給 " + to + "，附件「" + out.name + "」（" + fmtSize(out.blob.size) + "）。" +
+          (out.encrypted ? "附件已加密，對方開啟時要輸入密碼，請另外把密碼告訴對方。" : ""), "ok");
         refreshInbox();
       });
   }).catch(function(e){
@@ -2143,6 +2276,15 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId, forExpo
         ctx.fillText(line, lx, ly);
         if (a.underline) ctx.fillRect(lx, ly + fontPx * 0.14, lw, Math.max(1, fontPx * 0.07));
       });
+    } else if (a.type === "redact") {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+      if (!forExport && a.w * Wpx > 52 && a.h * Hpx > 18) {
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        ctx.font = "700 " + Math.max(10, 11 * sx) + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("真遮蔽", (a.x + a.w / 2) * Wpx, (a.y + a.h / 2) * Hpx);
+      }
     } else if (a.type === "cover") {
       ctx.fillStyle = a.color || "#ffffff";
       ctx.fillRect(a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
@@ -2655,11 +2797,18 @@ function exportMode(){
 }
 function updateExportModeNote(){
   var n = allTextEdits(selectedPages()).length;
+  var rn = allRedactions(selectedPages()).length;
   var el = $("exportModeNote");
   if (!el) return;
-  el.textContent = n
-    ? "目前有 " + n + " 筆文字編輯（含新增文字），匯出時會依選的模式處理。"
+  var parts = [];
+  if (n) parts.push(n + " 筆文字編輯（含新增文字）");
+  if (rn) parts.push(rn + " 個真遮蔽區塊");
+  el.textContent = parts.length
+    ? "目前有 " + parts.join("、") + "，匯出時會依選的模式處理。" +
+      (rn && exportMode() !== "deep"
+        ? "注意：真遮蔽在本機模式只是黑塊遮蓋，底下文字還在；要真移除請選深度真編輯模式。" : "")
     : "還沒有文字編輯。上傳後直接進編輯器，點文字就能改。";
+  updateRedactCount();
 }
 function textEditAnnos(p){
   var size = pageUnrotatedSize(p), rot = totalRotation(p), disp = pageDispSize(p);
@@ -4671,12 +4820,13 @@ function bytesToBase64(bytes){
   }
   return btoa(bin);
 }
-function deepEditPdf(baseOut, edits){
+function deepEditPdf(baseOut, edits, redactions){
   return getTurnstileToken().then(function(token){
     return fetch(ENGINE_API, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Turnstile-Token": token },
-      body: JSON.stringify({ pdf_base64: bytesToBase64(baseOut.bytes), edits: edits })
+      body: JSON.stringify({ pdf_base64: bytesToBase64(baseOut.bytes), edits: edits,
+                              redactions: redactions || [] })
     });
   }).then(function(r){
     if (!r.ok) {
@@ -4724,11 +4874,13 @@ var toolHints = {
   shape: "選好形狀、邊框顏色與粗細，在文件上拖曳畫出矩形、圓形、直線或箭頭。畫好後點它選取，可移動、縮放、複製或刪除。",
   sticky: "先打好便利貼內容，再點文件位置貼上。頁面上是小圖示，雙擊展開看內容，匯出會印出完整便利貼。",
   mark: "點一段原文加底線或刪除線，也可以拖曳框選範圍劃記。選取劃記後可改顏色、換方式或刪除。",
-  crop: "在文件上拖曳框選要保留的範圍，或用右欄四邊百分比微調，再按「套用裁切」。灰色部分匯出時會被裁掉，可隨時還原。"
+  crop: "在文件上拖曳框選要保留的範圍，或用右欄四邊百分比微調，再按「套用裁切」。灰色部分匯出時會被裁掉，可隨時還原。",
+  redact: "拖曳框選不要讓別人看到的範圍，可以框很多個。深度真編輯模式匯出會真移除框裡的文字；本機模式只是黑塊遮蓋，底下文字還在。"
 };
 function annoLabel(a){
   if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
   if (a.type === "cover") return "遮蓋區塊";
+  if (a.type === "redact") return "真遮蔽區塊";
   if (a.type === "draw") return a.highlight ? "螢光筆" : "畫筆線條";
   if (a.type === "image") return a.kind === "photo" ? "圖片" : "簽名";
   if (a.type === "shape") return { rect: "矩形", ellipse: "圓形", line: "直線", arrow: "箭頭" }[a.shape] || "形狀";
@@ -4803,14 +4955,14 @@ function setTool(tool){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
-  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1, crop: 1 };
+  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1, crop: 1, redact: 1 };
   var showSettings = !!settingsTools[tool];
   $("toolSettings").style.display = showSettings ? "" : "none";
   var settingsSec = $("toolSettingsSec");
   if (settingsSec) settingsSec.style.display = showSettings ? "" : "none";
   var toolNames = { text: "文字標註設定", cover: "遮蓋重打設定", pen: "畫筆設定",
     highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名",
-    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定", crop: "裁切頁面" };
+    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定", crop: "裁切頁面", redact: "真遮蔽" };
   $("toolSettingsTitle").textContent = toolNames[tool] || "工具設定";
   var setHints = {
     text: "先在這裡打好文字，再<b>點文件位置</b>放上去。",
@@ -4823,7 +4975,8 @@ function setTool(tool){
     shape: "選好形狀與邊框，在文件上<b>拖曳畫出形狀</b>。",
     sticky: "先打好內容，再<b>點文件位置</b>貼上便利貼。",
     mark: "<b>點一段原文</b>劃記，或<b>拖曳框選</b>範圍。",
-    crop: "<b>拖曳框選</b>要保留的範圍，再按套用裁切。"
+    crop: "<b>拖曳框選</b>要保留的範圍，再按套用裁切。",
+    redact: "<b>拖曳框選</b>要遮掉的範圍，框大一點把整段字包住。"
   };
   $("toolSettingsHint").innerHTML = setHints[tool] || "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
@@ -4841,6 +4994,8 @@ function setTool(tool){
   $("stickyField").style.display = tool === "sticky" ? "grid" : "none";
   $("markField").style.display = tool === "mark" ? "grid" : "none";
   $("cropField").style.display = tool === "crop" ? "grid" : "none";
+  $("redactField").style.display = tool === "redact" ? "grid" : "none";
+  if (tool === "redact") updateRedactCount();
   if (tool === "crop") syncCropControls();
   updateCropOverlay();
   if (showSettings && settingsSec) {
@@ -5374,6 +5529,26 @@ stageEl.addEventListener("pointerdown", function(e){
     selectAnno(mark.id);
     return;
   }
+  if (currentTool === "redact") {
+    var hitRedact = hitAnno(pt);
+    if (hitRedact && hitRedact.type === "redact") {
+      selectAnno(hitRedact.id);
+      pushHistory();
+      dragState = nearResizeHandle(pt, hitRedact)
+        ? { mode: "resize", anno: hitRedact, start: pt, origW: hitRedact.w, origH: hitRedact.h,
+            origX: hitRedact.x, origY: hitRedact.y, origEnds: null }
+        : { mode: "move", anno: hitRedact, start: pt,
+            origX: hitRedact.x, origY: hitRedact.y, origPoints: null, origEnds: null };
+      setStatus("editorStatus", "已選取真遮蔽區塊：拖曳移動、拖右下角縮放，按 Delete 或浮動列紅色刪除鈕移除。", "ok");
+      return;
+    }
+    pushHistory();
+    var redact = { id: "a" + (++seq), type: "redact", x: pt.x, y: pt.y, w: 0.001, h: 0.001 };
+    editorPage.annotations.push(redact);
+    dragState = { mode: "redact", anno: redact, start: pt };
+    selectAnno(redact.id);
+    return;
+  }
   if (currentTool === "sign") openSignModal();
 });
 stageEl.addEventListener("pointermove", function(e){
@@ -5418,7 +5593,7 @@ stageEl.addEventListener("pointermove", function(e){
       a.y1 = a.y + (dragState.origEnds.y1 - dragState.origY) * fy;
       a.y2 = a.y + (dragState.origEnds.y2 - dragState.origY) * fy;
     }
-  } else if (dragState.mode === "cover") {
+  } else if (dragState.mode === "cover" || dragState.mode === "redact") {
     a.x = Math.min(dragState.start.x, pt.x);
     a.y = Math.min(dragState.start.y, pt.y);
     a.w = Math.max(0.005, Math.abs(pt.x - dragState.start.x));
@@ -5475,6 +5650,19 @@ stageEl.addEventListener("pointerup", function(){
       setStatus("editorStatus", "舊字已遮住，新文字已放上。直接打字改內容，拖曳可以微調位置。", "ok");
     }
   }
+  if (mode === "redact") {
+    if (a.w < 0.015 || a.h < 0.01) {
+      editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+      if (selectedAnnoId === a.id) selectedAnnoId = null;
+      setStatus("editorStatus", "遮蔽範圍太小了，請拖出一個能完整包住文字的範圍，框大一點比較保險。", "warn");
+    } else {
+      updateRedactCount();
+      setStatus("editorStatus", exportMode() === "deep"
+        ? "真遮蔽區塊已框好。深度真編輯模式匯出時，框裡的文字會真移除；圖片只會被黑塊蓋住。"
+        : "真遮蔽區塊已框好。注意：目前是本機快速模式，匯出只是黑塊遮蓋，底下文字還在；要真移除請到步驟 2 改選深度真編輯模式。",
+        exportMode() === "deep" ? "ok" : "warn");
+    }
+  }
   if (mode === "shape") {
     var dist = Math.hypot(a.w * editorDispW, a.h * editorDispH);
     if (dist < 8) {
@@ -5506,6 +5694,7 @@ stageEl.addEventListener("pointerup", function(){
     }
   }
   redrawAnnoLayer(); renderAnnoList(); renderTextEditLayer(); renderFormatPanel();
+  updateExportModeNote();
 });
 /* 雙擊已蓋的章：就地改章文字（pointerdown 有 preventDefault，dblclick 可能被吃，
    所以 pointerdown 自己偵測連點兩下，dblclick 當備援） */
@@ -6113,7 +6302,7 @@ $("compressBtn").addEventListener("click", function(){
   var scale = mode === "clear" ? 2 : 1.15;
   var quality = mode === "clear" ? 0.82 : 0.58;
   setStatus("toolStatus", "正在壓縮（把每頁變成圖片重組，文字會變成圖片、不能選取複製）…");
-  buildPdf().then(function(out){
+  buildPdf(null, { skipEncrypt: true }).then(function(out){
     return renderBuiltPages(out, scale).then(function(rendered){
       return window.PDFLib.PDFDocument.create().then(function(doc){
         var chain = Promise.resolve();
@@ -6137,6 +6326,11 @@ $("compressBtn").addEventListener("click", function(){
       });
     });
   }).then(function(res){
+    var pw2 = encryptPassword();
+    if (!pw2) return res;
+    return encryptPdfOut({ bytes: res.bytes, name: res.out.name, count: res.out.count }, pw2)
+      .then(function(enc){ res.bytes = enc.bytes; res.encrypted = true; return res; });
+  }).then(function(res){
     var blob = new Blob([res.bytes], { type: "application/pdf" });
     var name = res.out.name.replace(/\.pdf$/i, "") + "-壓縮版.pdf";
     downloadBlob(blob, name);
@@ -6156,7 +6350,7 @@ $("toImagesBtn").addEventListener("click", function(){
     return;
   }
   setStatus("toolStatus", "正在把每一頁轉成 PNG 並打包…");
-  buildPdf().then(function(out){
+  buildPdf(null, { skipEncrypt: true }).then(function(out){
     return renderBuiltPages(out, 2).then(function(rendered){
       var zip = new JSZip();
       var chain = Promise.resolve();
