@@ -802,6 +802,34 @@ footer{color:#8f8f8f}
 .hf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .rail-select{width:100%;min-width:0;min-height:40px;font:inherit;font-size:13.5px;padding:6px;border:1px solid #c9c9c9;
   border-radius:6px;background:#fff;color:var(--ink);box-sizing:border-box}
+/* ===== 批次D：掃描檔 OCR ===== */
+.ocr-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  max-width:860px;margin:0 auto 12px;padding:10px 14px;background:#fff7e6;
+  border:1px solid #e3c878;border-radius:8px;color:#5c4a12;font-size:14px;font-weight:700}
+.ocr-banner[hidden]{display:none}
+.ocr-banner .ocr-banner-btn{min-height:44px;padding:8px 16px;font:inherit;font-weight:700;
+  border:1px solid var(--red);background:var(--red);color:#fff;border-radius:6px;cursor:pointer}
+.ocr-banner .ocr-banner-close{min-height:44px;padding:8px 12px;font:inherit;font-weight:700;
+  border:1px solid #c9b98a;background:#fff;color:#5c4a12;border-radius:6px;cursor:pointer}
+.ocr-layer{position:absolute;inset:0;z-index:2;overflow:hidden}
+.ocr-layer span{position:absolute;color:transparent;white-space:nowrap;line-height:1;
+  user-select:text;-webkit-user-select:text;cursor:text}
+.ocr-layer span::selection{background:rgba(20,115,230,.35)}
+.tool-settings .ocr-progress{height:12px;background:#ececec;border:1px solid #d6d6d6;
+  border-radius:6px;overflow:hidden}
+.tool-settings .ocr-progress i{display:block;height:100%;width:0;background:var(--red);
+  transition:width .25s}
+.tool-settings .ocr-btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+.tool-settings .ocr-btn-primary:disabled{opacity:.5;cursor:default}
+.tool-settings .ocr-seg-list{display:grid;gap:6px;max-height:300px;overflow-y:auto;
+  -webkit-overflow-scrolling:touch}
+.tool-settings .ocr-seg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}
+.tool-settings .ocr-seg textarea{min-height:44px;font-size:14.5px;padding:7px 8px;resize:vertical}
+.tool-settings .ocr-seg .ocr-conf{font-size:12px;font-weight:800;color:var(--muted);
+  padding-top:12px;white-space:nowrap}
+.tool-settings select.ocr-select{min-height:46px;font:inherit;font-size:15px;padding:6px 8px;
+  border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:var(--ink);width:100%;
+  box-sizing:border-box}
 @media(max-width:760px){
   .hf-grid{grid-template-columns:1fr}
   .rail-select{order:2;flex:0 0 auto;width:auto;min-height:44px}
@@ -819,6 +847,25 @@ footer{color:#8f8f8f}
   .editor-top b{font-size:13.5px}
   #addMoreBtn{padding:8px 10px}
 }
+
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.more-box{border:1px solid #e3e3e3;border-radius:8px;padding:16px;background:#fff}
+.more-box h3{margin:0 0 6px;font-size:16px}
+.more-box p{margin:0 0 10px;color:#5f6368;font-size:14px;line-height:1.6}
+.more-box .btn{margin:4px 6px 4px 0}
+.more-form{display:flex;flex-wrap:wrap;gap:8px}
+.more-form input,.more-form select,.more-box>input{padding:9px 10px;border:1px solid #dadce0;border-radius:6px;font-size:14px;min-height:40px}
+.more-list{margin-top:10px;font-size:14px;line-height:1.7;word-break:break-all}
+@media(max-width:760px){.more-grid{grid-template-columns:1fr}.more-box .btn{min-height:44px}}
+/* UI 美化：間距/字級/按鈕一致，平實不發光 */
+.card{padding:26px 28px}
+.btn{border-radius:6px;box-shadow:none}
+.btn:hover{filter:brightness(.97)}
+.btn:focus-visible,.tool:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+.side-pane .tool{border-radius:6px}
+input,select,textarea{border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#c4c7c5;border-radius:5px}
 </style>
 </head>
 <body>
@@ -854,6 +901,7 @@ footer{color:#8f8f8f}
       <ol>
         <li><a href="#chap-upload"><span class="no">1</span>上傳檔案</a></li>
         <li><a href="#chap-export"><span class="no">2</span>匯出方式</a></li>
+        <li><a href="#chap-more"><span class="no">3</span>更多工具</a></li>
         <li><a href="#chap-send"><span class="no">3</span>寄出</a></li>
         <li><a href="/tools/bg/#studio"><span class="no">圖</span>AI 簡報改字</a></li>
         <li><a href="#chap-faq"><span class="no">?</span>常見問題<small>FAQ</small></a></li>
@@ -999,6 +1047,51 @@ footer{color:#8f8f8f}
     </div>
   </section>
 
+  <section class="card" id="chap-more" tabindex="-1">
+    <h2>更多工具</h2>
+    <p class="note">先在上方加入 PDF，再用這裡的工具；全部在本機處理。PDF 轉 Word 會跑版，所以不提供。</p>
+    <div class="more-grid">
+      <div class="more-box"><h3>轉 Excel 表格</h3><p>把目前 PDF 的文字依位置排成表格，每頁一個工作表。</p>
+        <button class="btn primary" type="button" id="pdf2xlsxBtn">下載 Excel（.xlsx）</button></div>
+      <div class="more-box"><h3>Office 轉 PDF</h3><p>Word（.docx）、Excel（.xlsx）、CSV、TXT 轉成 PDF。PowerPoint 本機轉不了版面，請先在 PowerPoint 另存 PDF。</p>
+        <label class="btn" for="officeInput">選 Office 檔案</label>
+        <input type="file" id="officeInput" accept=".docx,.xlsx,.csv,.txt,.pptx" hidden></div>
+      <div class="more-box"><h3>表單欄位</h3><p>在目前 PDF 加可填欄位，或填寫既有表單。</p>
+        <div class="more-form">
+          <input id="ffName" placeholder="欄位名稱，例如 姓名">
+          <select id="ffType"><option value="text">文字框</option><option value="check">核取方塊</option><option value="drop">下拉選單</option></select>
+          <input id="ffPage" type="number" min="1" value="1" title="頁碼">
+          <input id="ffOpts" placeholder="下拉選項，逗號分隔">
+          <button class="btn" type="button" id="ffAddBtn">加入欄位清單</button>
+          <button class="btn primary" type="button" id="ffApplyBtn">產生可填表單 PDF</button>
+          <button class="btn" type="button" id="ffFillBtn">讀取既有欄位來填</button>
+        </div><div id="ffList" class="more-list"></div><div id="ffFillArea" class="more-list"></div></div>
+      <div class="more-box"><h3>待簽 PDF</h3><p>在最後一頁加簽名欄位框，產生後用下方雲空間連結或臨時信箱寄給對方簽。沒有雲端追蹤，對方簽完請他寄回。</p>
+        <input id="signWho" placeholder="簽署人姓名（可留空）">
+        <button class="btn primary" type="button" id="signReqBtn">產生待簽 PDF</button></div>
+      <div class="more-box"><h3>版本比對</h3><p>選另一份 PDF，比對文字差異。</p>
+        <label class="btn" for="cmpInput">選要比對的 PDF</label>
+        <input type="file" id="cmpInput" accept="application/pdf,.pdf" hidden>
+        <div id="cmpResult" class="more-list"></div></div>
+      <div class="more-box"><h3>無障礙檢查與朗讀</h3><p>檢查標題、語言、文字層；朗讀用瀏覽器語音。</p>
+        <button class="btn" type="button" id="a11yBtn">檢查目前 PDF</button>
+        <button class="btn" type="button" id="readBtn">朗讀全文</button>
+        <button class="btn" type="button" id="readStopBtn">停止朗讀</button>
+        <div id="a11yResult" class="more-list"></div></div>
+      <div class="more-box"><h3>書籤與連結</h3><p>加書籤跳到指定頁，或在頁面加可點連結。</p>
+        <div class="more-form">
+          <input id="bmTitle" placeholder="書籤名稱"><input id="bmPage" type="number" min="1" value="1" title="頁碼">
+          <button class="btn" type="button" id="bmAddBtn">加入書籤清單</button>
+          <button class="btn primary" type="button" id="bmApplyBtn">產生含書籤 PDF</button>
+          <input id="linkUrl" placeholder="連結網址 https://…"><input id="linkPage" type="number" min="1" value="1" title="頁碼">
+          <button class="btn primary" type="button" id="linkApplyBtn">在該頁左上加連結</button>
+        </div><div id="bmList" class="more-list"></div></div>
+      <div class="more-box"><h3>壓平</h3><p>把每頁壓成圖片，標註與欄位固定住、不能再改，檔案會變大。</p>
+        <button class="btn primary" type="button" id="flattenBtn">壓平並下載</button></div>
+    </div>
+    <p class="status" id="moreStatus" role="status" aria-live="polite"></p>
+    <p class="note">AI 問答摘要需要外部模型金鑰，目前不提供，不假裝有。</p>
+  </section>
   <section class="card" id="chap-send" tabindex="-1">
     <h2>寄出</h2>
     <div class="exports">
@@ -1061,7 +1154,7 @@ footer{color:#8f8f8f}
     <h2>Good to know</h2>
     <details><summary>Are my files uploaded</summary><p>No. Editing, merging and annotating run in your browser. A file only leaves your device when you press upload, send, or pick Deep edit mode.</p></details>
     <details><summary>Local vs Deep edit mode</summary><p>Local mode overlays new text on your device, so the original text stays underneath. Deep mode sends the file to our engine, which truly removes the original text and writes the new text in place; the file is deleted right after processing. Limit 20 MB, 100 pages.</p></details>
-    <details><summary>Can it edit the original text</summary><p>Yes. Tap a text box to edit it in place. Scanned image PDFs have no text layer, so use add-text or cover-and-retype for those; Chinese OCR is planned.</p></details>
+    <details><summary>Can it edit the original text</summary><p>Yes. Tap a text box to edit it in place. Scanned image PDFs have no text layer; open the OCR tool in the editor to recognize Traditional Chinese and English on your device, fix the segments, and export a searchable PDF with an invisible text layer, or convert the result into editable text boxes.</p></details>
     <details><summary>Cloud link and temporary mailbox</summary><p>Cloud links last 1 day, then the file is deleted. The temporary mailbox lasts 60 minutes with a 5 MB attachment limit; use a cloud link for larger files.</p></details>
     <details><summary>Password protection and true redaction</summary><p>Set an opening password in step 2 and every export (download, cloud link, mailbox) is encrypted on your device. If you forget the password, nobody can recover the file. True redaction boxes remove the underlying text in Deep edit mode; in Local mode they are only black covers and the text underneath can still be copied. Images under a redaction box are covered, not removed.</p></details>
     <details><summary>Password-protected PDFs and signatures</summary><p>Encrypted PDFs must be unlocked with your own password first. Signatures stay in this browser only; delete them after use on a shared computer.</p></details>
@@ -1116,10 +1209,16 @@ footer{color:#8f8f8f}
     </aside>
     <main class="doc-area" id="docArea">
       <p class="doc-hint" id="toolHint">點文字直接改，點右邊「＋新增文字」可在空白處打字。Enter 換行、Tab 跳到下一格，一個框填整排。</p>
+      <div class="ocr-banner" id="ocrBanner" hidden>
+        <span id="ocrBannerText">這頁看起來是掃描檔，沒有文字層，可用 OCR 辨識成可搜尋、可複製的文字。</span>
+        <button class="ocr-banner-btn" type="button" id="ocrBannerBtn">用 OCR 辨識這一頁</button>
+        <button class="ocr-banner-close" type="button" id="ocrBannerClose">先不要</button>
+      </div>
       <div class="stage-scroll" id="stageScroll">
         <div class="stage" id="stage">
           <canvas class="page-canvas" id="pageCanvas"></canvas>
           <canvas class="anno-canvas" id="annoCanvas"></canvas>
+          <div class="ocr-layer" id="ocrLayer" style="display:none"></div>
           <div class="text-edit-layer" id="textEditLayer"></div>
           <div class="crop-overlay" id="cropOverlay" hidden></div>
         </div>
@@ -1145,6 +1244,7 @@ footer{color:#8f8f8f}
           <button class="tool" type="button" data-tool="mark"><span class="tool-ico">U</span>劃記</button>
           <button class="tool" type="button" data-tool="crop"><span class="tool-ico">⌗</span>裁切頁面</button>
           <button class="tool" type="button" data-tool="redact"><span class="tool-ico">■</span>真遮蔽</button>
+          <button class="tool" type="button" data-tool="ocr"><span class="tool-ico">字</span>掃描檔 OCR</button>
         </div>
       </div>
       <div class="side-sec tool-settings-sec" id="toolSettingsSec">
@@ -1282,6 +1382,38 @@ footer{color:#8f8f8f}
             <p class="set-hint"><b>深度真編輯模式</b>匯出：框裡的文字會從檔案裡<b>真移除</b>，別人複製不出來。圖片只會被黑塊蓋住、沒有真移除。</p>
             <p class="set-hint" style="color:var(--warn,#b45309)"><b>本機快速模式</b>匯出：只是黑塊遮蓋，底下文字還在，別人可能複製出來；要真移除請到步驟 2 改選深度真編輯模式。</p>
             <p class="set-hint" id="redactCount"></p>
+          </div>
+          <div id="ocrField" style="display:none;gap:12px">
+            <p class="set-hint">掃描檔沒有文字層，用 OCR 把圖片裡的字辨識出來，變成<b>可搜尋、可複製</b>的文字。辨識在<b>這台裝置的瀏覽器</b>裡跑，檔案不上傳。</p>
+            <p class="set-hint" id="ocrSizeHint">第一次使用要下載辨識模型：繁體中文＋英文約 10 MB（只繁體中文約 6.5 MB），網路慢可能要等一兩分鐘；下載過之後瀏覽器會快取，之後每頁辨識約幾秒到幾十秒，手機會比較慢。</p>
+            <label>辨識語言
+              <select class="ocr-select" id="ocrLang">
+                <option value="chi_tra+eng" selected>繁體中文＋英文（第一次約下載 10 MB）</option>
+                <option value="chi_tra">只繁體中文（第一次約下載 6.5 MB）</option>
+              </select>
+            </label>
+            <label>辨識範圍
+              <select class="ocr-select" id="ocrScope">
+                <option value="current" selected>目前這一頁</option>
+                <option value="checked">勾選的頁面</option>
+                <option value="all">全部頁面</option>
+              </select>
+            </label>
+            <button class="set-btn ocr-btn-primary" type="button" id="ocrRunBtn">開始辨識</button>
+            <button class="set-btn" type="button" id="ocrCancelBtn" hidden>取消辨識</button>
+            <div class="ocr-progress" id="ocrProgressWrap" hidden><i id="ocrProgressBar"></i></div>
+            <p class="set-hint" id="ocrProgressText" role="status" aria-live="polite"></p>
+            <p class="set-hint" id="ocrState"></p>
+            <label class="set-check"><input type="checkbox" id="ocrLayerOn" checked>匯出 PDF 時加入可搜尋文字層（透明文字，畫面看不到）</label>
+            <div id="ocrResultBox" style="display:none;gap:10px">
+              <p class="set-hint"><b>這一頁辨識出的段落</b>（點進去可以直接改字，改完匯出文字層會用改過的）。在文件上也可以拖曳選取複製。</p>
+              <div class="ocr-seg-list" id="ocrSegList"></div>
+              <button class="set-btn" type="button" id="ocrCopyBtn">複製這一頁全文</button>
+              <button class="set-btn" type="button" id="ocrTxtBtn">下載全部已辨識文字（txt）</button>
+              <label class="set-check"><input type="checkbox" id="ocrCoverOn">轉成可編輯文字時，用白底遮住原圖文字</label>
+              <button class="set-btn" type="button" id="ocrConvertBtn">轉成可編輯文字框（這一頁）</button>
+              <button class="set-btn" type="button" id="ocrClearBtn">清除這一頁的 OCR 結果</button>
+            </div>
           </div>
           <p class="set-hint" id="signField" style="display:none">按「簽名」會打開簽名板，簽好或點常用簽名就放到頁面上，之後拖曳移動、選取後可刪除。</p>
         </div>
@@ -1771,6 +1903,9 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
       }
     });
     return chain.then(function(){
+      return drawOcrTextLayer(doc, outPages, list, pageInfos);
+    }).then(function(ocrLayerState){
+      doc.__ocrLayerState = ocrLayerState;
       var suppressPageNum = hf && hf.on && hf.anyFooter;
       outPages.forEach(function(page, i){
         var info = pageInfos[i] || { W: 595, H: 842, mbx: 0, mby: 0, rot: 0, crop: null };
@@ -1796,7 +1931,8 @@ function buildPdfBase(listOverride, includeLocalTextEdits){
     });
   }).then(function(bytes){
     return { bytes: bytes, blob: new Blob([bytes], { type: "application/pdf" }),
-             name: outFileName(), count: list.length };
+             name: outFileName(), count: list.length,
+             ocrLayer: doc.__ocrLayerState || null };
   });
 }
 
@@ -1930,6 +2066,8 @@ $("downloadBtn").addEventListener("click", function(){
     a.href = url; a.download = out.name; a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     setStatus("downloadStatus", "已下載「" + out.name + "」，共 " + out.count + " 頁、" + fmtSize(out.blob.size) +
+      (out.ocrLayer === "ok" ? "。已加入 OCR 可搜尋文字層" :
+       out.ocrLayer === "fail" ? "。注意：OCR 文字層字型載入失敗，這次匯出沒有可搜尋文字層，可改下載 txt" : "") +
       (out.deep ? "。深度真編輯完成，原文已真移除" : "") +
       (out.encrypted ? "。已加密，開啟時要輸入密碼，密碼忘記無法救援" : "") + "。", "ok");
   }).catch(function(e){ setStatus("downloadStatus", e.message || "匯出失敗，請再試一次。", "err"); });
@@ -2556,6 +2694,7 @@ function applyZoom(z, keepCenter){
     wrap.scrollTop = pos.top;
   }
   renderTextEditLayer();
+  if (typeof renderOcrLayer === "function") renderOcrLayer();
 }
 function centerOnSeg(seg){
   var wrap = $("docArea"), stage = $("stage");
@@ -2902,7 +3041,7 @@ function loadTextSegments(){
   if (p.kind !== "pdf") {
     setStatus("editorStatus", p.kind === "blank"
       ? "這是空白頁，沒有原文。用「＋新增文字」、插入圖片或蓋章在上面加內容。"
-      : "這頁是圖片，沒有文字可改。可以用「加文字」或「遮蓋重打」。", "warn");
+      : "這頁是圖片，沒有文字層，可用右邊「掃描檔 OCR」辨識；也可以用「＋新增文字」或「遮蓋重打」。", "warn");
     return Promise.resolve([]);
   }
   var rot = totalRotation(p);
@@ -2956,8 +3095,15 @@ function afterSegmentsLoaded(){
   renderTextEditLayer();
   renderSegList();
   if (!textSegments.length) {
-    setStatus("editorStatus",
-      "這頁是圖片（掃描檔），沒有文字可改。可以用「加文字」或「遮蓋重打」，中文辨識（OCR）列在下一期。", "warn");
+    if (Date.now() < ocrKeepStatusUntil) { /* 剛轉換完，保留成功訊息 */ }
+    else if (editorPage && editorPage.ocr && editorPage.ocr.segments && editorPage.ocr.segments.length) {
+      setStatus("editorStatus",
+        "這頁是掃描檔，已有 OCR 辨識結果 " + editorPage.ocr.segments.length +
+        " 段。轉成文字框的點框就能改字；要改辨識段落或重新辨識，用右邊「掃描檔 OCR」。", "ok");
+    } else {
+      setStatus("editorStatus",
+        "這頁看起來是掃描檔，沒有文字層，可用右邊「掃描檔 OCR」辨識成可搜尋文字；也可以用「＋新增文字」或「遮蓋重打」。", "warn");
+    }
   } else {
     setStatus("editorStatus", isDensePage(textSegments)
       ? "這頁文字很密（共 " + textSegments.length + " 段），建議放大後再點，或用下方段落清單選。"
@@ -4856,6 +5002,535 @@ function deepEditPdf(baseOut, edits, redactions){
   });
 }
 
+/* ===== 批次D：掃描檔中文 OCR（tesseract.js，Apache-2.0，本機辨識）=====
+懶載入：按開始才下載 tesseract.js＋WASM 核心＋繁中/英文模型
+（tessdata_fast，Apache-2.0；chi_tra 約 2.4 MB、eng 約 4.1 MB、
+核心約 3.9 MB，合計第一次約 10 MB，之後走瀏覽器快取）。
+結果存 page.ocr = { segments:[{text,x,y,w,h,conf}], lang, doneAt}
+座標為顯示頁面正規化（左上原點），與標註同一套。
+匯出文字層：透明文字（opacity 0）＋思源黑體子集字型（OFL，
+Google Fonts 依用到的字即時子集下載，通常幾十 KB），
+pdf.js／pdftotext 都抽得到；字型載入失敗時誠實回報並可下載 txt。 */
+var ocrWorker = null, ocrWorkerLang = "", ocrLibPromise = null;
+var ocrRunning = false, ocrCancelFlag = false, ocrProgressCb = null;
+var ocrBannerDismissed = {};
+var ocrKeepStatusUntil = 0;
+
+function ocrCleanText(t){
+/* 中文之間 tesseract 常加空格，清掉；英文單字間空格保留 */
+return String(t || "")
+.replace(/([　-鿿豈-﫿，。、；：？！「」『』（）])\s+(?=[　-鿿豈-﫿，。、；：？！「」『』（）])/g, "$1")
+.replace(/\s+/g, " ").trim();
+}
+function ocrSegmentsFromData(data, imgW, imgH){
+var lines = [];
+if (data && data.blocks) {
+data.blocks.forEach(function(b){
+(b.paragraphs || []).forEach(function(pa){
+(pa.lines || []).forEach(function(ln){ lines.push(ln);});
+});
+});
+}
+var segs = [], dropped = 0;
+lines.forEach(function(ln){
+var text = ocrCleanText(ln.text);
+if (!text) return;
+var conf = typeof ln.confidence === "number"? ln.confidence: 0;
+if (conf < 30) { dropped++; return;}
+var bb = ln.bbox || {};
+var x = Math.max(0, bb.x0 / imgW), y = Math.max(0, bb.y0 / imgH);
+var w = Math.min(1 - x, (bb.x1 - bb.x0) / imgW);
+var h = Math.min(1 - y, (bb.y1 - bb.y0) / imgH);
+if (!(w > 0.004) ||!(h > 0.002)) return;
+segs.push({ text: text, x: x, y: y, w: w, h: h, conf: Math.round(conf)});
+});
+segs.sort(function(a, b){ return (a.y - b.y) || (a.x - b.x);});
+return { segments: segs, dropped: dropped};
+}
+function ocrPageText(p){
+if (!p ||!p.ocr ||!p.ocr.segments) return "";
+return p.ocr.segments.map(function(sg){ return sg.text;})
+.filter(function(t){ return t && t.trim();}).join("\n");
+}
+function loadOcrLib(){
+if (window.Tesseract) return Promise.resolve(window.Tesseract);
+if (ocrLibPromise) return ocrLibPromise;
+ocrLibPromise = new Promise(function(resolve, reject){
+var script = document.createElement("script");
+script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+script.onload = function(){
+if (window.Tesseract) resolve(window.Tesseract);
+else { ocrLibPromise = null; reject(new Error("OCR 工具載入失敗，請重新整理頁面再試。"));}
+};
+script.onerror = function(){
+ocrLibPromise = null;
+reject(new Error("OCR 工具載入失敗（網路問題），請檢查網路後再試。"));
+};
+document.head.appendChild(script);
+});
+return ocrLibPromise;
+}
+function ocrStatusText(m){
+var st = m.status || "";
+var pct = Math.round((m.progress || 0) * 100);
+if (/loading tesseract core/.test(st)) return "正在載入辨識核心（第一次約下載 4 MB）… " + pct + "%";
+if (/initializing tesseract/.test(st)) return "正在啟動辨識引擎… " + pct + "%";
+if (/loading language/.test(st)) return "正在下載語言模型（第一次比較久，之後走快取）… " + pct + "%";
+if (/initializing api/.test(st)) return "正在準備辨識… " + pct + "%";
+if (/recognizing/.test(st)) return null; /* 由逐頁進度處理 */
+return st? ("處理中… " + pct + "%"): "";
+}
+function getOcrWorker(lang, onProgress){
+ocrProgressCb = onProgress;
+if (ocrWorker && ocrWorkerLang === lang) return Promise.resolve(ocrWorker);
+var old = ocrWorker;
+ocrWorker = null; ocrWorkerLang = "";
+var term = old? old.terminate().catch(function(){}): Promise.resolve();
+return term.then(loadOcrLib).then(function(T){
+return T.createWorker(lang, T.OEM.LSTM_ONLY, {
+langPath: "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main",
+gzip: false,
+logger: function(m){
+if (ocrProgressCb) ocrProgressCb(m);
+}
+});
+}).then(function(w){
+ocrWorker = w; ocrWorkerLang = lang;
+return w;
+});
+}
+/* 把一頁渲染成辨識用圖片：寬度約 2000px（大圖縮放、太小放大），
+回傳 canvas 與顯示頁面尺寸，座標可直接正規化對應。 */
+function renderPageForOcr(p){
+var targetW = 2000;
+if (p.kind === "image") {
+return new Promise(function(resolve, reject){
+var img = new Image();
+img.onload = function(){
+var landscape = img.naturalWidth > img.naturalHeight;
+var baseW = landscape? 842: 595, baseH = landscape? 595: 842;
+var odd = p.rotation === 90 || p.rotation === 270;
+var dispW = odd? baseH: baseW, dispH = odd? baseW: baseH;
+var scale = targetW / dispW;
+var off = document.createElement("canvas");
+off.width = Math.round(baseW * scale); off.height = Math.round(baseH * scale);
+var octx = off.getContext("2d");
+octx.fillStyle = "#ffffff"; octx.fillRect(0, 0, off.width, off.height);
+var fit = Math.min((baseW - 48) / img.naturalWidth, (baseH - 48) / img.naturalHeight);
+var w = img.naturalWidth * fit * scale, h = img.naturalHeight * fit * scale;
+octx.drawImage(img, (off.width - w) / 2, (off.height - h) / 2, w, h);
+var canvas = document.createElement("canvas");
+canvas.width = Math.round(dispW * scale); canvas.height = Math.round(dispH * scale);
+var ctx = canvas.getContext("2d");
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.translate(canvas.width / 2, canvas.height / 2);
+ctx.rotate((p.rotation || 0) * Math.PI / 180);
+ctx.drawImage(off, -off.width / 2, -off.height / 2);
+resolve(canvas);
+};
+img.onerror = function(){ reject(new Error("圖片讀取失敗"));};
+img.src = p.thumb;
+});
+}
+var src = sources[p.sourceId];
+if (!pdfDocCache[p.sourceId]) {
+pdfDocCache[p.sourceId] = pdfjsLib.getDocument({ data: src.bytes.slice()}).promise;
+}
+return pdfDocCache[p.sourceId].then(function(doc){
+return doc.getPage(p.sourcePage);
+}).then(function(page){
+var rot = totalRotation(p);
+var base = page.getViewport({ scale: 1, rotation: rot});
+var scale = Math.min(4, Math.max(1.2, targetW / base.width));
+var viewport = page.getViewport({ scale: scale, rotation: rot});
+var canvas = document.createElement("canvas");
+canvas.width = Math.ceil(viewport.width);
+canvas.height = Math.ceil(viewport.height);
+var ctx = canvas.getContext("2d");
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+return page.render({ canvasContext: ctx, viewport: viewport}).promise
+.then(function(){ return canvas;});
+});
+}
+function ocrSetProgress(text, frac){
+var wrap = $("ocrProgressWrap"), bar = $("ocrProgressBar"), label = $("ocrProgressText");
+if (text == null) { wrap.hidden = true; label.textContent = ""; return;}
+wrap.hidden = false;
+bar.style.width = Math.round(Math.min(1, Math.max(0, frac || 0)) * 100) + "%";
+label.textContent = text;
+}
+function ocrTargetPages(){
+var scope = $("ocrScope").value;
+if (scope === "all") return pages.slice();
+if (scope === "checked") return pages.filter(function(p){ return p.checked;});
+return editorPage? [editorPage]: [];
+}
+function runOcr(scopeOverride){
+if (ocrRunning) return Promise.resolve();
+if (scopeOverride) $("ocrScope").value = scopeOverride;
+var targets = ocrTargetPages().filter(function(p){ return p.kind!== "blank";});
+if (!targets.length) {
+setStatus("editorStatus", $("ocrScope").value === "checked"
+? "還沒有勾選頁面。先在左側縮圖勾選要辨識的頁，或改選「目前這一頁／全部頁面」。"
+: "沒有可辨識的頁面（空白頁不用辨識）。", "warn");
+return Promise.resolve();
+}
+var lang = $("ocrLang").value;
+ocrRunning = true; ocrCancelFlag = false;
+$("ocrRunBtn").disabled = true;
+$("ocrCancelBtn").hidden = false;
+$("ocrBanner").hidden = true;
+var total = targets.length, done = 0, failed = [], empty = [];
+var startedAt = Date.now();
+ocrSetProgress("正在準備辨識工具…", 0.02);
+function onProgress(m){
+var t = ocrStatusText(m);
+if (t) {
+ocrSetProgress(t, 0.02 + 0.1 * (m.progress || 0));
+} else if (/recognizing/.test(m.status || "")) {
+var frac = total? (done + (m.progress || 0)) / total: (m.progress || 0);
+ocrSetProgress("正在辨識第 " + (done + 1) + "／" + total + " 頁… " +
+Math.round((m.progress || 0) * 100) + "%", 0.12 + 0.88 * frac);
+}
+}
+return getOcrWorker(lang, onProgress).then(function(worker){
+var chain = Promise.resolve();
+targets.forEach(function(p){
+chain = chain.then(function(){
+if (ocrCancelFlag) return;
+var pageNo = pages.indexOf(p) + 1;
+ocrSetProgress("正在辨識第 " + (done + 1) + "／" + total +
+" 頁（文件第 " + pageNo + " 頁）…", 0.12 + 0.88 * (done / total));
+return renderPageForOcr(p).then(function(canvas){
+if (ocrCancelFlag) return null;
+var recog = worker.recognize(canvas).then(function(res){
+return { res: res, w: canvas.width, h: canvas.height };
+});
+var cancelWatch = new Promise(function(resolve, reject){
+var iv = setInterval(function(){
+if (ocrCancelFlag) { clearInterval(iv); reject(new Error("ocr-cancelled")); }
+}, 300);
+recog.then(function(){ clearInterval(iv); }, function(){ clearInterval(iv); });
+});
+return Promise.race([recog, cancelWatch]);
+}).then(function(out){
+if (!out || ocrCancelFlag) return;
+var parsed = ocrSegmentsFromData(out.res.data, out.w, out.h);
+p.ocr = { segments: parsed.segments, dropped: parsed.dropped,
+lang: lang, doneAt: Date.now(),
+confidence: out.res.data && typeof out.res.data.confidence === "number"
+? Math.round(out.res.data.confidence): null};
+if (!parsed.segments.length) empty.push(pageNo);
+}).catch(function(){
+failed.push(pageNo);
+}).then(function(){
+done++;
+/* 逐頁讓出主執行緒，畫面不卡死 */
+return new Promise(function(r){ setTimeout(r, 30);});
+});
+});
+});
+return chain;
+}).then(function(){
+var secs = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+if (ocrCancelFlag) {
+setStatus("editorStatus", "已取消辨識。已完成的頁面結果有保留。", "warn");
+} else {
+var okCount = total - failed.length;
+var msg = "OCR 辨識完成：" + okCount + "／" + total + " 頁，用了約 " + secs + " 秒。";
+if (empty.length) msg += "第 " + empty.join("、") + " 頁沒有辨識到文字（可能字太小、太糊或沒有字）。";
+if (failed.length) msg += "第 " + failed.join("、") + " 頁辨識失敗，已跳過，可再試一次。";
+msg += "段落可在右欄改字，匯出 PDF 會帶可搜尋文字層。";
+setStatus("editorStatus", msg, failed.length || empty.length? "warn": "ok");
+}
+}).catch(function(e){
+setStatus("editorStatus", (e && e.message) || "OCR 辨識失敗，請檢查網路後再試。", "err");
+}).then(function(){
+ocrRunning = false;
+ocrProgressCb = null;
+$("ocrRunBtn").disabled = false;
+$("ocrCancelBtn").hidden = true;
+ocrSetProgress(null);
+renderOcrPanel();
+renderOcrLayer();
+});
+}
+function renderOcrPanel(){
+var state = $("ocrState"), box = $("ocrResultBox"), list = $("ocrSegList");
+if (!state) return;
+var donePages = pages.filter(function(p){ return p.ocr && p.ocr.segments && p.ocr.segments.length;});
+var p = editorPage;
+if (p && p.ocr && p.ocr.segments) {
+state.textContent = "這一頁已辨識：" + p.ocr.segments.length + " 段" +
+(p.ocr.confidence!= null? "，平均信心約 " + p.ocr.confidence + "%": "") +
+(p.ocr.dropped? "，另有 " + p.ocr.dropped + " 段太不清楚已略過": "") +
+"。目前共 " + donePages.length + " 頁有 OCR 結果。";
+} else {
+state.textContent = donePages.length
+? "這一頁還沒辨識。目前共 " + donePages.length + " 頁有 OCR 結果。"
+: "還沒有辨識結果。掃描檔、照片頁都可以用。";
+}
+var has =!!(p && p.ocr && p.ocr.segments && p.ocr.segments.length);
+box.style.display = has? "grid": "none";
+list.innerHTML = "";
+if (!has) return;
+p.ocr.segments.forEach(function(sg, i){
+var row = document.createElement("div");
+row.className = "ocr-seg";
+var ta = document.createElement("textarea");
+ta.value = sg.text;
+ta.rows = Math.min(4, Math.max(1, Math.ceil(sg.text.length / 18)));
+ta.setAttribute("aria-label", "第 " + (i + 1) + " 段辨識文字，可直接改");
+ta.addEventListener("change", function(){
+sg.text = ta.value.trim();
+renderOcrLayer();
+setStatus("editorStatus", "段落已更新，匯出文字層會用改過的文字。", "ok");
+});
+var conf = document.createElement("span");
+conf.className = "ocr-conf";
+conf.textContent = sg.conf!= null? sg.conf + "%": "";
+conf.title = "辨識信心，低的段落請檢查";
+row.appendChild(ta);
+row.appendChild(conf);
+list.appendChild(row);
+});
+}
+/* 透明文字層疊在頁面上：OCR 工具開啟時可拖曳選取複製 */
+function renderOcrLayer(){
+var layer = $("ocrLayer");
+if (!layer) return;
+var show = currentTool === "ocr" && editorPage && editorPage.ocr &&
+editorPage.ocr.segments && editorPage.ocr.segments.length;
+layer.style.display = show? "": "none";
+layer.innerHTML = "";
+if (!show) return;
+var stageW = $("stage").clientWidth || 600;
+var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+editorPage.ocr.segments.forEach(function(sg){
+if (!sg.text) return;
+var span = document.createElement("span");
+span.textContent = sg.text;
+span.style.left = (sg.x * stageW) + "px";
+span.style.top = (sg.y * stageH) + "px";
+span.style.width = Math.max(8, sg.w * stageW) + "px";
+span.style.height = Math.max(8, sg.h * stageH) + "px";
+span.style.fontSize = Math.max(6, sg.h * stageH * 0.92) + "px";
+layer.appendChild(span);
+});
+}
+/* 無文字層偵測：開啟頁面時安靜檢查，掃描頁跳提示條 */
+function ocrCheckScanPage(){
+var banner = $("ocrBanner");
+var p = editorPage;
+if (!banner ||!p || p.kind === "blank" || ocrRunning) { if (banner) banner.hidden = true; return;}
+if (p.ocr && p.ocr.segments && p.ocr.segments.length) { banner.hidden = true; return;}
+if (ocrBannerDismissed[p.id]) { banner.hidden = true; return;}
+if (p.kind === "image") { banner.hidden = false; return;}
+if (p.hasTextLayer!= null) { banner.hidden =!!p.hasTextLayer; return;}
+var src = sources[p.sourceId];
+if (!pdfDocCache[p.sourceId]) {
+pdfDocCache[p.sourceId] = pdfjsLib.getDocument({ data: src.bytes.slice()}).promise;
+}
+pdfDocCache[p.sourceId].then(function(doc){
+return doc.getPage(p.sourcePage);
+}).then(function(page){
+return page.getTextContent();
+}).then(function(tc){
+var chars = tc.items.reduce(function(n, it){ return n + (it.str || "").trim().length;}, 0);
+p.hasTextLayer = chars >= 10;
+if (editorPage === p &&!ocrBannerDismissed[p.id] &&
+!(p.ocr && p.ocr.segments && p.ocr.segments.length)) {
+banner.hidden =!!p.hasTextLayer;
+}
+}).catch(function(){ banner.hidden = true;});
+}
+function ocrConvertToEditable(){
+var p = editorPage;
+if (!p ||!p.ocr ||!p.ocr.segments ||!p.ocr.segments.length) return;
+var disp = pageDispSize(p);
+var cover = $("ocrCoverOn").checked;
+pushHistory();
+p.addedTexts = p.addedTexts || [];
+p.annotations = p.annotations || [];
+var n = 0;
+p.ocr.segments.forEach(function(sg){
+if (!sg.text ||!sg.text.trim()) return;
+var fontsize = Math.min(48, Math.max(8, Math.round(sg.h * disp.h * 0.88)));
+if (cover) {
+p.annotations.push({ id: "a" + (++seq), type: "cover", color: "#ffffff",
+x: Math.max(0, sg.x - 0.004), y: Math.max(0, sg.y - 0.002),
+w: Math.min(1, sg.w + 0.008), h: Math.min(1, sg.h + 0.004)});
+}
+p.addedTexts.push({ id: "at" + (++seq), x: sg.x, y: sg.y, w: sg.w,
+text: sg.text, fontsize: fontsize, color: "#111827",
+lineHeight: defaultLineHeight(fontsize), fontFamily: "noto",
+bold: false, italic: false, underline: false, align: "left",
+fromOcr: true});
+n++;
+});
+setTool("pointtext");
+redrawAnnoLayer();
+renderTextEditList();
+refreshEditUI();
+ocrKeepStatusUntil = Date.now() + 6000;
+setStatus("editorStatus", "已把 " + n + " 段 OCR 文字轉成可編輯文字框" +
+(cover? "，並用白底遮住原圖文字": "（原圖文字還在下面，不想重疊可回 OCR 勾選白底遮住再轉一次前先復原）") +
+"。點文字框可改字、拖曳移動，Ctrl+Z 復原。", "ok");
+}
+function ocrDownloadTxt(){
+var donePages = pages.map(function(p, i){ return { p: p, no: i + 1};})
+.filter(function(o){ return o.p.ocr && o.p.ocr.segments && o.p.ocr.segments.length;});
+if (!donePages.length) {
+setStatus("editorStatus", "還沒有 OCR 結果可下載，先辨識一頁。", "warn");
+return;
+}
+var text = donePages.map(function(o){
+return "===== 第 " + o.no + " 頁 =====\n" + ocrPageText(o.p);
+}).join("\n\n") + "\n";
+var name = outFileName().replace(/\.pdf$/i, "") + "-OCR文字.txt";
+downloadBlob(new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8"}), name);
+setStatus("editorStatus", "已下載「" + name + "」，共 " + donePages.length + " 頁文字。", "ok");
+}
+/* ===== 匯出：透明可搜尋文字層 ===== */
+var fontkitPromise = null;
+function loadFontkit(){
+if (window.fontkit) return Promise.resolve(window.fontkit);
+if (fontkitPromise) return fontkitPromise;
+fontkitPromise = new Promise(function(resolve, reject){
+var script = document.createElement("script");
+script.src = "https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js";
+script.onload = function(){
+if (window.fontkit) resolve(window.fontkit);
+else { fontkitPromise = null; reject(new Error("fontkit"));}
+};
+script.onerror = function(){ fontkitPromise = null; reject(new Error("fontkit"));};
+document.head.appendChild(script);
+});
+return fontkitPromise;
+}
+function ocrSubsetFontBytes(chars){
+var url = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400&text=" +
+encodeURIComponent(chars);
+return fetch(url).then(function(r){
+if (!r.ok) throw new Error("font-css-" + r.status);
+return r.text();
+}).then(function(css){
+var m = css.match(/url\((https:[^)]+)\)/);
+if (!m) throw new Error("font-url");
+return fetch(m[1]);
+}).then(function(r){
+if (!r.ok) throw new Error("font-file-" + r.status);
+return r.arrayBuffer();
+}).then(function(buf){ return new Uint8Array(buf);});
+}
+function drawOcrTextLayer(doc, outPages, list, pageInfos){
+var layerOn = $("ocrLayerOn") && $("ocrLayerOn").checked;
+var jobs = [];
+list.forEach(function(p, i){
+if (layerOn && p && p.ocr && p.ocr.segments && p.ocr.segments.length) {
+jobs.push({ page: outPages[i], info: pageInfos[i], p: p});
+}
+});
+if (!jobs.length) return Promise.resolve(null);
+var charSet = {};
+jobs.forEach(function(j){
+j.p.ocr.segments.forEach(function(sg){
+String(sg.text || "").split("").forEach(function(ch){ charSet[ch] = true;});
+});
+});
+var chars = Object.keys(charSet).filter(function(ch){ return ch.trim();});
+if (!chars.length) return Promise.resolve(null);
+/* 字太多分批子集（每批 350 字），逐字挑對應字型寫入 */
+var chunks = [];
+for (var i = 0; i < chars.length; i += 350) chunks.push(chars.slice(i, i + 350).join(""));
+return loadFontkit().then(function(fontkit){
+doc.registerFontkit(fontkit);
+return Promise.all(chunks.map(function(chunk){
+return ocrSubsetFontBytes(chunk).then(function(bytes){
+return doc.embedFont(bytes, { subset: true});
+});
+}));
+}).then(function(fonts){
+var charFont = {};
+chunks.forEach(function(chunk, ci){
+chunk.split("").forEach(function(ch){ charFont[ch] = fonts[ci];});
+});
+var PDFLib = window.PDFLib;
+jobs.forEach(function(j){
+var info = j.info || { W: 595, H: 842, mbx: 0, mby: 0, rot: 0};
+var rot = info.rot || 0;
+var dispH = (rot === 90 || rot === 270)? info.W: info.H;
+j.p.ocr.segments.forEach(function(sg){
+var text = String(sg.text || "").trim();
+if (!text) return;
+var fontsize = Math.min(72, Math.max(6, sg.h * dispH * 0.88));
+var baselineDy = sg.y + sg.h * 0.85;
+var pt = normToPdfPoint(sg.x, baselineDy, rot, info.W, info.H);
+var rad = rot * Math.PI / 180;
+var dirX = Math.cos(rad), dirY = Math.sin(rad);
+var cx = pt.x + (info.mbx || 0), cy = pt.y + (info.mby || 0);
+text.split("").forEach(function(ch){
+var font = charFont[ch];
+if (!font ||!ch.trim()) {
+cx += dirX * fontsize * 0.5; cy += dirY * fontsize * 0.5;
+return;
+}
+j.page.drawText(ch, { x: cx, y: cy, size: fontsize, font: font,
+color: PDFLib.rgb(0, 0, 0), opacity: 0,
+rotate: PDFLib.degrees(rot)});
+var w = font.widthOfTextAtSize(ch, fontsize);
+cx += dirX * w; cy += dirY * w;
+});
+});
+});
+return "ok";
+}).catch(function(){
+return "fail";
+});
+}
+$("ocrRunBtn").addEventListener("click", function(){ runOcr();});
+$("ocrCancelBtn").addEventListener("click", function(){
+ocrCancelFlag = true;
+ocrSetProgress("正在取消…（目前這一頁辨識完就停）", 0);
+if (ocrWorker) {
+var w = ocrWorker;
+ocrWorker = null; ocrWorkerLang = "";
+w.terminate().catch(function(){});
+}
+});
+$("ocrBannerBtn").addEventListener("click", function(){
+setTool("ocr");
+runOcr("current");
+});
+$("ocrBannerClose").addEventListener("click", function(){
+if (editorPage) ocrBannerDismissed[editorPage.id] = true;
+$("ocrBanner").hidden = true;
+});
+$("ocrConvertBtn").addEventListener("click", ocrConvertToEditable);
+$("ocrTxtBtn").addEventListener("click", ocrDownloadTxt);
+$("ocrCopyBtn").addEventListener("click", function(){
+var text = ocrPageText(editorPage);
+if (!text) return;
+function done(){ setStatus("editorStatus", "這一頁全文已複製，可以貼到文件或訊息裡。", "ok");}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done).catch(function(){
+setStatus("editorStatus", "複製失敗，請在文件上拖曳選取，或下載 txt。", "err");
+});
+} else {
+setStatus("editorStatus", "這個瀏覽器不支援一鍵複製，請在文件上拖曳選取，或下載 txt。", "warn");
+}
+});
+$("ocrClearBtn").addEventListener("click", function(){
+if (!editorPage ||!editorPage.ocr) return;
+delete editorPage.ocr;
+renderOcrPanel();
+renderOcrLayer();
+ocrCheckScanPage();
+setStatus("editorStatus", "已清除這一頁的 OCR 結果（轉過的文字框不受影響）。", "ok");
+});
+
+
 /* ===== v2 大圖編輯器 ===== */
 var editorIdx = -1, editorPage = null, editorDispW = 595, editorDispH = 842;
 var currentTool = "select", selectedAnnoId = null, dragState = null;
@@ -4875,7 +5550,8 @@ var toolHints = {
   sticky: "先打好便利貼內容，再點文件位置貼上。頁面上是小圖示，雙擊展開看內容，匯出會印出完整便利貼。",
   mark: "點一段原文加底線或刪除線，也可以拖曳框選範圍劃記。選取劃記後可改顏色、換方式或刪除。",
   crop: "在文件上拖曳框選要保留的範圍，或用右欄四邊百分比微調，再按「套用裁切」。灰色部分匯出時會被裁掉，可隨時還原。",
-  redact: "拖曳框選不要讓別人看到的範圍，可以框很多個。深度真編輯模式匯出會真移除框裡的文字；本機模式只是黑塊遮蓋，底下文字還在。"
+  redact: "拖曳框選不要讓別人看到的範圍，可以框很多個。深度真編輯模式匯出會真移除框裡的文字；本機模式只是黑塊遮蓋，底下文字還在。",
+  ocr: "掃描檔辨識文字：選範圍按開始，第一次要下載模型。辨識完可在文件上拖曳複製，或在右欄段落清單改字；匯出 PDF 會帶透明可搜尋文字層。"
 };
 function annoLabel(a){
   if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
@@ -4955,14 +5631,14 @@ function setTool(tool){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
-  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1, crop: 1, redact: 1 };
+  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1, crop: 1, redact: 1, ocr: 1 };
   var showSettings = !!settingsTools[tool];
   $("toolSettings").style.display = showSettings ? "" : "none";
   var settingsSec = $("toolSettingsSec");
   if (settingsSec) settingsSec.style.display = showSettings ? "" : "none";
   var toolNames = { text: "文字標註設定", cover: "遮蓋重打設定", pen: "畫筆設定",
     highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名",
-    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定", crop: "裁切頁面", redact: "真遮蔽" };
+    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定", crop: "裁切頁面", redact: "真遮蔽", ocr: "掃描檔辨識文字 OCR" };
   $("toolSettingsTitle").textContent = toolNames[tool] || "工具設定";
   var setHints = {
     text: "先在這裡打好文字，再<b>點文件位置</b>放上去。",
@@ -4976,7 +5652,8 @@ function setTool(tool){
     sticky: "先打好內容，再<b>點文件位置</b>貼上便利貼。",
     mark: "<b>點一段原文</b>劃記，或<b>拖曳框選</b>範圍。",
     crop: "<b>拖曳框選</b>要保留的範圍，再按套用裁切。",
-    redact: "<b>拖曳框選</b>要遮掉的範圍，框大一點把整段字包住。"
+    redact: "<b>拖曳框選</b>要遮掉的範圍，框大一點把整段字包住。",
+    ocr: "選範圍按「開始辨識」，辨識完段落可以改字、複製，匯出會帶可搜尋文字層。"
   };
   $("toolSettingsHint").innerHTML = setHints[tool] || "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
@@ -4995,6 +5672,9 @@ function setTool(tool){
   $("markField").style.display = tool === "mark" ? "grid" : "none";
   $("cropField").style.display = tool === "crop" ? "grid" : "none";
   $("redactField").style.display = tool === "redact" ? "grid" : "none";
+  $("ocrField").style.display = tool === "ocr" ? "grid" : "none";
+  if (tool === "ocr") renderOcrPanel();
+  renderOcrLayer();
   if (tool === "redact") updateRedactCount();
   if (tool === "crop") syncCropControls();
   updateCropOverlay();
@@ -5187,6 +5867,9 @@ function openEditor(idx){
     redrawAnnoLayer();
     renderAnnoList();
     renderTextEditList();
+    renderOcrLayer();
+    renderOcrPanel();
+    ocrCheckScanPage();
     if (currentTool === "pointtext") loadTextSegments();
     else renderTextEditLayer();
   }).catch(function(){
@@ -5206,6 +5889,7 @@ function closeEditor(){
   selectedAddedId = null;
   editorZoom = 1; selectedSegKey = null;
   $("textEditLayer").innerHTML = "";
+  $("ocrBanner").hidden = true;
   $("editor").hidden = true;
   document.body.style.overflow = "";
   editorPage = null; editorIdx = -1; selectedAnnoId = null;
@@ -6717,6 +7401,338 @@ imgReturnInsertBtn.addEventListener("click", function(){
       if(sec) obs.observe(sec);
     });
   }
+})();
+</script>
+<script>
+/* ===== 更多工具：Excel/Office/表單/待簽/比對/無障礙/書籤連結/壓平 ===== */
+(function(){
+function ms(t,k){ setStatus("moreStatus",t,k||""); }
+function needPages(){ if(!pages.length){ ms("先在上方加入 PDF，再用這個工具。","err"); return false;} return true; }
+function loadScript(src,check){ return new Promise(function(res,rej){
+  if(check()) return res();
+  var s=document.createElement("script"); s.src=src;
+  s.onload=function(){ check()?res():rej(new Error("載入失敗")); };
+  s.onerror=function(){ rej(new Error("工具載入失敗（網路問題），請重新整理再試。")); };
+  document.head.appendChild(s); }); }
+function currentBytes(){ return buildPdf(null,{skipEncrypt:true}); }
+function extractRows(bytes){
+  return pdfjsLib.getDocument({data:bytes.slice()}).promise.then(function(doc){
+    var sheets=[]; var chain=Promise.resolve();
+    for(var p=1;p<=doc.numPages;p++)(function(pn){
+      chain=chain.then(function(){ return doc.getPage(pn); }).then(function(page){
+        return page.getTextContent(); }).then(function(tc){
+        var items=tc.items.filter(function(i){return i.str&&i.str.trim();}).map(function(i){
+          return {x:i.transform[4],y:i.transform[5],s:i.str.trim()}; });
+        items.sort(function(a,b){ return b.y-a.y||a.x-b.x; });
+        var rows=[];
+        items.forEach(function(it){
+          var row=null;
+          for(var i=0;i<rows.length;i++){ if(Math.abs(rows[i].y-it.y)<4){row=rows[i];break;} }
+          if(!row){ row={y:it.y,cells:[]}; rows.push(row); }
+          row.cells.push(it);
+        });
+        var grid=rows.map(function(r){
+          r.cells.sort(function(a,b){return a.x-b.x;});
+          var out=[],lastX=-999;
+          r.cells.forEach(function(c){
+            if(c.x-lastX>28||!out.length) out.push(c.s);
+            else out[out.length-1]+=" "+c.s;
+            lastX=c.x; });
+          return out; });
+        sheets.push({name:"第"+pn+"頁",grid:grid});
+      });
+    })(p);
+    return chain.then(function(){ return sheets; });
+  });
+}
+function extractText(bytes){
+  return extractRows(bytes).then(function(sheets){
+    return sheets.map(function(sh){ return sh.grid.map(function(r){return r.join(" ");}).join("\n"); }).join("\n");
+  });
+}
+/* E1 PDF -> Excel */
+$("pdf2xlsxBtn").addEventListener("click",function(){
+  if(!needPages())return; ms("正在排表格…");
+  Promise.all([currentBytes(),loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",function(){return !!window.XLSX;})])
+  .then(function(r){ return extractRows(r[0]); }).then(function(sheets){
+    var wb=XLSX.utils.book_new();
+    sheets.forEach(function(sh){ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sh.grid.length?sh.grid:[["（這一頁沒有文字）"]]),sh.name); });
+    XLSX.writeFile(wb,outFileName().replace(/\.pdf$/i,"")+".xlsx");
+    ms("Excel 已下載，共 "+sheets.length+" 個工作表。表格是依文字位置排的，複雜版面請檢查欄位。","ok");
+  }).catch(function(e){ ms(e.message||"轉換失敗","err"); });
+});
+/* 中文文字 -> PDF（Office 轉 PDF 共用） */
+function textToPdf(title,lines){
+  var PDFLib=window.PDFLib;
+  return PDFLib.PDFDocument.create().then(function(doc){
+    var chars={}; (title+lines.join("")).split("").forEach(function(c){chars[c]=true;});
+    var charStr=Object.keys(chars).filter(function(c){return c.trim();}).join("");
+    var chunks=[]; for(var i=0;i<charStr.length;i+=350)chunks.push(charStr.slice(i,i+350));
+    return loadFontkit().then(function(fk){ doc.registerFontkit(fk);
+      return Promise.all(chunks.map(function(ch){ return ocrSubsetFontBytes(ch).then(function(b){return doc.embedFont(b,{subset:true});}); }));
+    }).then(function(fonts){
+      var cf={}; chunks.forEach(function(ch,ci){ ch.split("").forEach(function(c){cf[c]=fonts[ci];}); });
+      var page=doc.addPage([595,842]),y=790;
+      function drawLine(text,size){
+        if(y<50){ page=doc.addPage([595,842]); y=790; }
+        var x=50;
+        String(text).split("").forEach(function(c){
+          var f=cf[c]; if(!f){ x+=size*0.5; return; }
+          if(x>545){ y-=size*1.6; x=50; if(y<50){page=doc.addPage([595,842]);y=790;} }
+          page.drawText(c,{x:x,y:y,size:size,font:f});
+          x+=f.widthOfTextAtSize(c,size);
+        });
+        y-=size*1.7;
+      }
+      if(title)drawLine(title,16);
+      lines.forEach(function(l){ drawLine(l,11); });
+      doc.setTitle(title||"文件");
+      return doc.save();
+    });
+  });
+}
+/* E2 Office -> PDF */
+$("officeInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f)return;
+  var ext=(f.name.split(".").pop()||"").toLowerCase();
+  if(ext==="pptx"){ ms("PowerPoint 本機轉不了版面，請在 PowerPoint 用「另存新檔 → PDF」再上傳到這裡編輯。","err"); return; }
+  ms("正在轉換 "+f.name+" …");
+  f.arrayBuffer().then(function(buf){
+    if(ext==="docx"){
+      return loadScript("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",function(){return !!window.mammoth;})
+        .then(function(){ return mammoth.extractRawText({arrayBuffer:buf}); })
+        .then(function(r){ return r.value.split(/\n+/); });
+    }
+    if(ext==="xlsx"){
+      return loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",function(){return !!window.XLSX;})
+        .then(function(){ var wb=XLSX.read(buf); var lines=[];
+          wb.SheetNames.forEach(function(n){ lines.push("【"+n+"】");
+            XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1}).forEach(function(r){ lines.push(r.join("　")); }); });
+          return lines; });
+    }
+    return new TextDecoder().decode(buf).split(/\r?\n/);
+  }).then(function(lines){
+    return textToPdf(f.name.replace(/\.[^.]+$/,""),lines);
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),f.name.replace(/\.[^.]+$/,"")+".pdf");
+    ms("已轉成 PDF 並下載。版面是文字重排版，複雜排版請檢查。","ok");
+  }).catch(function(e){ ms(e.message||"轉換失敗","err"); });
+});
+/* F 表單欄位 */
+var ffFields=[];
+$("ffAddBtn").addEventListener("click",function(){
+  var name=$("ffName").value.trim(); if(!name){ms("先填欄位名稱。","err");return;}
+  ffFields.push({name:name,type:$("ffType").value,page:Math.max(1,parseInt($("ffPage").value)||1),
+    opts:$("ffOpts").value.split(/[,，]/).map(function(s){return s.trim();}).filter(Boolean),
+    y:700-ffFields.length*40});
+  $("ffList").innerHTML=ffFields.map(function(f,i){return "<div>"+(i+1)+". "+esc(f.name)+"（第"+f.page+"頁）</div>";}).join("");
+  ms("已加入欄位「"+name+"」，共 "+ffFields.length+" 個。","ok");
+});
+$("ffApplyBtn").addEventListener("click",function(){
+  if(!needPages())return; if(!ffFields.length){ms("先加入至少一個欄位。","err");return;}
+  ms("正在產生表單…");
+  currentBytes().then(function(bytes){ return PDFLib.PDFDocument.load(bytes); }).then(function(doc){
+    var form=doc.getForm(),pgs=doc.getPages();
+    ffFields.forEach(function(f,i){
+      var page=pgs[Math.min(f.page,pgs.length)-1],h=page.getHeight();
+      var y=Math.max(40,Math.min(h-60,f.y));
+      if(f.type==="check"){ form.createCheckBox(f.name).addToPage(page,{x:50,y:y,width:16,height:16}); }
+      else if(f.type==="drop"){ var d=form.createDropdown(f.name); d.setOptions(f.opts.length?f.opts:["選項一","選項二"]);
+        d.addToPage(page,{x:50,y:y,width:220,height:24}); }
+      else form.createTextField(f.name).addToPage(page,{x:50,y:y,width:260,height:24});
+    });
+    return doc.save();
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-表單.pdf");
+    ms("可填表單 PDF 已下載，用任何 PDF 閱讀器都能填。","ok");
+  }).catch(function(e){ ms(e.message||"產生失敗","err"); });
+});
+$("ffFillBtn").addEventListener("click",function(){
+  if(!needPages())return; ms("正在讀欄位…");
+  currentBytes().then(function(bytes){ return PDFLib.PDFDocument.load(bytes).then(function(doc){ return {doc:doc,bytes:bytes}; }); })
+  .then(function(r){
+    var fields=r.doc.getForm().getFields();
+    if(!fields.length){ ms("這份 PDF 沒有表單欄位，可用上面先加欄位。","err"); return; }
+    window.__fillDoc=r.doc;
+    $("ffFillArea").innerHTML=fields.map(function(f,i){
+      return "<label style='display:block;margin:6px 0'>"+esc(f.getName())+
+        " <input data-ff='"+i+"' style='width:60%'></label>"; }).join("")+
+      "<button class='btn primary' type='button' id='ffFillApply'>填好下載</button>";
+    ms("找到 "+fields.length+" 個欄位，填完按「填好下載」。核取方塊填 1 表示勾選。","ok");
+    $("ffFillApply").addEventListener("click",function(){
+      var form=window.__fillDoc.getForm();
+      fields.forEach(function(f,i){
+        var v=document.querySelector("[data-ff='"+i+"']").value;
+        try{
+          if(f.constructor.name==="PDFCheckBox"){ v==="1"?f.check():f.uncheck(); }
+          else if(f.setText) f.setText(v);
+          else if(f.select) f.select(v);
+        }catch(e){}
+      });
+      window.__fillDoc.save().then(function(bytes){
+        downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-已填.pdf");
+        ms("已填表單 PDF 已下載。","ok");
+      });
+    });
+  }).catch(function(e){ ms(e.message||"讀取失敗","err"); });
+});
+/* F 待簽 */
+$("signReqBtn").addEventListener("click",function(){
+  if(!needPages())return; ms("正在產生待簽 PDF…");
+  var who=$("signWho").value.trim();
+  currentBytes().then(function(bytes){ return PDFLib.PDFDocument.load(bytes); }).then(function(doc){
+    var pgs=doc.getPages(),page=pgs[pgs.length-1];
+    return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){
+      page.drawRectangle({x:50,y:60,width:240,height:70,borderWidth:1.5,
+        borderColor:PDFLib.rgb(0.2,0.2,0.2),color:PDFLib.rgb(1,1,1),opacity:0.9});
+      page.drawText("Signature / Date",{x:58,y:112,size:10,font:font});
+      try{ doc.getForm().createTextField("signature_"+(who||"signer")).addToPage(page,{x:58,y:70,width:220,height:32}); }catch(e){}
+      return doc.save();
+    });
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-待簽.pdf");
+    ms("待簽 PDF 已下載。用下方雲空間連結或臨時信箱寄給對方，簽完請他寄回（沒有雲端追蹤）。","ok");
+  }).catch(function(e){ ms(e.message||"產生失敗","err"); });
+});
+/* G 版本比對 */
+$("cmpInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f||!needPages())return;
+  ms("正在比對…");
+  Promise.all([currentBytes().then(extractText),f.arrayBuffer().then(function(b){return extractText(new Uint8Array(b));})])
+  .then(function(r){
+    var a=r[0].split("\n").filter(Boolean),b=r[1].split("\n").filter(Boolean);
+    var setA={},setB={}; a.forEach(function(l){setA[l]=1;}); b.forEach(function(l){setB[l]=1;});
+    var removed=a.filter(function(l){return !setB[l];}),added=b.filter(function(l){return !setA[l];});
+    $("cmpResult").innerHTML="<div>目前版本 "+a.length+" 行，對方版本 "+b.length+" 行；新增 "+added.length+" 行、消失 "+removed.length+" 行。</div>"+
+      added.slice(0,30).map(function(l){return "<div style='color:#15803d'>＋ "+esc(l)+"</div>";}).join("")+
+      removed.slice(0,30).map(function(l){return "<div style='color:#b91c1c'>－ "+esc(l)+"</div>";}).join("");
+    ms("比對完成。","ok");
+  }).catch(function(e){ ms(e.message||"比對失敗","err"); });
+});
+/* G 無障礙＋朗讀 */
+$("a11yBtn").addEventListener("click",function(){
+  if(!needPages())return; ms("正在檢查…");
+  currentBytes().then(function(bytes){
+    return Promise.all([PDFLib.PDFDocument.load(bytes),extractText(bytes)]);
+  }).then(function(r){
+    var doc=r[0],text=r[1];
+    var lang=""; try{ lang=doc.catalog.get(PDFLib.PDFName.of("Lang"))||""; }catch(e){}
+    var checks=[
+      ["文件標題",!!doc.getTitle(),doc.getTitle()||"未設定，建議補標題"],
+      ["文件語言",!!lang,String(lang)||"未設定，建議設 zh-Hant"],
+      ["可讀文字層",text.trim().length>20,text.trim().length+" 字"+(text.trim().length>20?"":"，掃描檔請先跑 OCR")],
+      ["頁數",doc.getPageCount()>0,doc.getPageCount()+" 頁"]
+    ];
+    $("a11yResult").innerHTML=checks.map(function(c){
+      return "<div>"+(c[1]?"✓":"✗")+" "+c[0]+"："+esc(c[2])+"</div>"; }).join("");
+    ms("檢查完成。","ok");
+  }).catch(function(e){ ms(e.message||"檢查失敗","err"); });
+});
+$("readBtn").addEventListener("click",function(){
+  if(!needPages())return;
+  currentBytes().then(extractText).then(function(text){
+    if(!text.trim()){ ms("沒有可朗讀的文字，掃描檔請先跑 OCR。","err"); return; }
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text.slice(0,8000)); u.lang="zh-TW";
+    speechSynthesis.speak(u); ms("朗讀中，按停止可停。","ok");
+  }).catch(function(e){ ms(e.message||"朗讀失敗","err"); });
+});
+$("readStopBtn").addEventListener("click",function(){ speechSynthesis.cancel(); ms("已停止朗讀。"); });
+/* G 書籤與連結 */
+var bmList=[];
+$("bmAddBtn").addEventListener("click",function(){
+  var t=$("bmTitle").value.trim(); if(!t){ms("先填書籤名稱。","err");return;}
+  bmList.push({title:t,page:Math.max(1,parseInt($("bmPage").value)||1)});
+  $("bmList").innerHTML=bmList.map(function(b,i){return "<div>"+(i+1)+". "+esc(b.title)+" → 第"+b.page+"頁</div>";}).join("");
+});
+$("bmApplyBtn").addEventListener("click",function(){
+  if(!needPages())return; if(!bmList.length){ms("先加入書籤。","err");return;}
+  currentBytes().then(function(bytes){ return PDFLib.PDFDocument.load(bytes); }).then(function(doc){
+    var ctx=doc.context,pgs=doc.getPages();
+    var outlineRef=ctx.nextRef();
+    var items=bmList.map(function(b){
+      var page=pgs[Math.min(b.page,pgs.length)-1];
+      var ref=ctx.nextRef();
+      var dict=ctx.flateStream("",{});
+      var obj=ctx.obj({Title:PDFLib.PDFString.of(b.title),Parent:outlineRef,
+        Dest:ctx.obj([page.ref,PDFLib.PDFName.of("XYZ"),null,null,null])});
+      ctx.assign(ref,obj); return ref;
+    });
+    items.forEach(function(ref,i){
+      var obj=ctx.lookup(ref);
+      if(i>0)obj.set(PDFLib.PDFName.of("Prev"),items[i-1]);
+      if(i<items.length-1)obj.set(PDFLib.PDFName.of("Next"),items[i+1]);
+    });
+    ctx.assign(outlineRef,ctx.obj({Type:PDFLib.PDFName.of("Outlines"),
+      First:items[0],Last:items[items.length-1],Count:items.length}));
+    doc.catalog.set(PDFLib.PDFName.of("Outlines"),outlineRef);
+    doc.catalog.set(PDFLib.PDFName.of("PageMode"),PDFLib.PDFName.of("UseOutlines"));
+    return doc.save();
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-書籤.pdf");
+    ms("含書籤 PDF 已下載。","ok");
+  }).catch(function(e){ ms(e.message||"產生失敗","err"); });
+});
+$("linkApplyBtn").addEventListener("click",function(){
+  if(!needPages())return;
+  var url=$("linkUrl").value.trim();
+  if(!/^https?:\/\//.test(url)){ ms("連結要以 https:// 開頭。","err"); return; }
+  var pn=Math.max(1,parseInt($("linkPage").value)||1);
+  currentBytes().then(function(bytes){ return PDFLib.PDFDocument.load(bytes); }).then(function(doc){
+    var pgs=doc.getPages(),page=pgs[Math.min(pn,pgs.length)-1],h=page.getHeight();
+    var annot=doc.context.obj({Type:PDFLib.PDFName.of("Annot"),Subtype:PDFLib.PDFName.of("Link"),
+      Rect:doc.context.obj([50,h-70,300,h-45]),Border:doc.context.obj([0,0,1]),
+      A:doc.context.obj({Type:PDFLib.PDFName.of("Action"),S:PDFLib.PDFName.of("URI"),URI:PDFLib.PDFString.of(url)})});
+    var ref=doc.context.register(annot);
+    var annots=page.node.Annots();
+    if(annots)annots.push(ref);
+    else page.node.set(PDFLib.PDFName.of("Annots"),doc.context.obj([ref]));
+    return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){
+      page.drawText(url,{x:52,y:h-62,size:11,font:font,color:PDFLib.rgb(0,0.3,0.8)});
+      return doc.save();
+    });
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-連結.pdf");
+    ms("含連結 PDF 已下載，連結在第 "+pn+" 頁左上。","ok");
+  }).catch(function(e){ ms(e.message||"產生失敗","err"); });
+});
+/* G 壓平 */
+$("flattenBtn").addEventListener("click",function(){
+  if(!needPages())return; ms("正在壓平…");
+  currentBytes().then(function(bytes){
+    return pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  }).then(function(doc){
+    var imgs=[],chain=Promise.resolve();
+    for(var p=1;p<=doc.numPages;p++)(function(pn){
+      chain=chain.then(function(){return doc.getPage(pn);}).then(function(page){
+        var vp=page.getViewport({scale:2});
+        var cv=document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height;
+        return page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){
+          imgs.push({w:vp.width/2,h:vp.height/2,data:cv.toDataURL("image/jpeg",0.9)});
+        });
+      });
+    })(p);
+    return chain.then(function(){ return imgs; });
+  }).then(function(imgs){
+    return PDFLib.PDFDocument.create().then(function(doc){
+      var chain=Promise.resolve();
+      imgs.forEach(function(im){
+        chain=chain.then(function(){
+          var b64=im.data.split(",")[1],bin=atob(b64),arr=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+          return doc.embedJpg(arr).then(function(img){
+            var page=doc.addPage([im.w,im.h]);
+            page.drawImage(img,{x:0,y:0,width:im.w,height:im.h});
+          });
+        });
+      });
+      return chain.then(function(){ return doc.save(); });
+    });
+  }).then(function(bytes){
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),outFileName().replace(/\.pdf$/i,"")+"-壓平.pdf");
+    ms("壓平 PDF 已下載，內容已固定成圖片不能再改字。","ok");
+  }).catch(function(e){ ms(e.message||"壓平失敗","err"); });
+});
 })();
 </script>
 </body>
