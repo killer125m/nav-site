@@ -323,6 +323,13 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .text-seg.edited::before,.text-seg.added::before{top:0;height:100%;transform:none}
 .text-seg.added{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .text-seg.added.dragging{cursor:grabbing}
+.text-seg:not(.deleted){cursor:grab;-webkit-user-select:none;user-select:none}
+.text-seg.dragging{cursor:grabbing;z-index:5;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+.seg-origin-cover{position:absolute;pointer-events:none;box-sizing:border-box;
+  border:1.8px dashed rgba(20,115,230,.85);border-radius:2px}
+.seg-origin-cover span{position:absolute;right:0;top:-19px;font-size:11px;font-weight:800;
+  color:#fff;background:#1473e6;border-radius:3px;padding:0 5px;line-height:17px;white-space:nowrap}
+.float-bar .fb-offset{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .text-seg.selected::before{border:2.5px solid var(--blue);background:rgba(39,76,119,.20)}
 .text-seg.edited.selected::before{background:var(--editbg,#fff);box-shadow:0 0 0 3px rgba(39,76,119,.45)}
 .text-seg.deleted{color:var(--err)}
@@ -1911,7 +1918,7 @@ var TS_SITEKEY = "0x4AAAAAAGwMpI-EAGDyN8YK";
 var textSegments = [];       // 目前大圖頁偵測到的文字段落（顯示座標，單位 pt）
 var textSegCache = {};
 var editorZoom = 1, editorBaseW = 0, selectedSegKey = null;
-var bottomEditSeg = null, panState = null, suppressClickUntil = 0;
+var bottomEditSeg = null, panState = null, suppressClickUntil = 0, segDragActive = false;
 var inlineState = null;      // 原地編輯中：{kind, seg, addedId, input, fontsize, origText, isNew, done}
 var selectedAddedId = null;  // 選取中的新增文字框
 var addTextMode = false;     // 按了「＋新增文字」，等使用者點頁面放字
@@ -2369,7 +2376,7 @@ function afterSegmentsLoaded(){
   } else {
     setStatus("editorStatus", isDensePage(textSegments)
       ? "這頁文字很密（共 " + textSegments.length + " 段），建議放大後再點，或用下方段落清單選。"
-      : "偵測到 " + textSegments.length + " 段文字，點文字直接打字改，點空白處完成。",
+      : "偵測到 " + textSegments.length + " 段文字，點文字直接打字改，按住拖曳移動位置，點空白處完成。",
       isDensePage(textSegments) ? "warn" : "ok");
   }
 }
@@ -2752,9 +2759,23 @@ function renderFormatPanel(){
   btn(r3, "刪除", "刪除這段文字（Delete）", deleteCurrent, "fmt-del");
   if (target.kind === "seg" && findTextEdit(target.seg))
     btn(r3, "還原", "還原原文", restoreCurrent);
+  if (target.kind === "seg") {
+    var posEd = findTextEdit(target.seg);
+    if (posEd && (posEd.dx || posEd.dy)) {
+      var rPos = row();
+      var posEl = document.createElement("span");
+      posEl.className = "fmt-size";
+      posEl.textContent = "位移 " + Math.round(posEd.dx || 0) + "pt, " +
+        Math.round(posEd.dy || 0) + "pt";
+      rPos.appendChild(posEl);
+      btn(rPos, "還原位置", "把這段文字移回原位置", function(){
+        restoreSegPosition(target.seg);
+      });
+    }
+  }
   var hint = document.createElement("p");
   hint.className = "fmt-hint";
-  hint.textContent = "Enter 換行、Tab 跳到下一格，一個框填整排；框右下角可拖曳調整寬度。Ctrl+B 粗體、Ctrl+I 斜體、Ctrl+U 底線。選取後按 Delete 刪除。";
+  hint.textContent = "點文字直接打字改，按住拖曳移動位置，方向鍵微調（Shift 加速）。Enter 換行、Tab 跳到下一格；Ctrl+B 粗體、Ctrl+I 斜體、Ctrl+U 底線。選取後按 Delete 刪除。";
   panel.appendChild(hint);
 }
 function changeLineHeight(delta){
@@ -2906,12 +2927,114 @@ function renderTextEditLayer(){
         box.style.width = d.width + "px";
         box.style.fontSize = (seg.fontsize * scale) + "px";
       }
-      box.title = "點一下直接打字改";
-      box.setAttribute("aria-label", "改文字：" + seg.text);
+      if (edit && !deleted && (edit.dx || edit.dy)) {
+        var cover = document.createElement("div");
+        cover.className = "seg-origin-cover";
+        cover.style.left = (seg.rect.x * scale - 1) + "px";
+        cover.style.top = (seg.rect.y * scale - 1) + "px";
+        cover.style.width = (seg.rect.w * scale + 2) + "px";
+        cover.style.height = (seg.rect.h * scale + 2) + "px";
+        cover.style.background = edit.bg || "#ffffff";
+        layer.appendChild(cover);
+      }
+      box.title = deleted ? "點一下還原或重新編輯"
+        : "點一下直接打字改，按住拖曳移動位置";
+      box.setAttribute("aria-label", "改文字：" + seg.text + "。點一下編輯，按住拖曳移動位置，方向鍵微調");
       box.addEventListener("click", function(ev){
         ev.stopPropagation();
         if (Date.now() < suppressClickUntil) return;
         startInlineEdit(seg, ev);
+      });
+      if (!deleted) box.addEventListener("pointerdown", function(ev){
+        if (ev.button !== 0 || inlineState) return;
+        var sx = ev.clientX, sy = ev.clientY, moved = false, ghost = null;
+        var startEdit = findTextEdit(seg);
+        var ox = startEdit ? (startEdit.dx || 0) : 0;
+        var oy = startEdit ? (startEdit.dy || 0) : 0;
+        var fontPx = parseFloat(box.style.fontSize) || seg.fontsize * scale;
+        var lhPx2 = parseFloat(box.style.lineHeight) || segLineHeight(seg) * scale;
+        function beginDrag(){
+          pushHistory();
+          var ed = findTextEdit(seg);
+          if (!ed) {
+            saveTextEdit(seg, seg.text, seg.fontsize, true, null,
+                         segLineHeight(seg), null, seg.fontFamily, seg.bold, true,
+                         seg.italic, false, "left");
+            ed = findTextEdit(seg);
+          }
+          selectedSegKey = segKey(seg);
+          selectedAddedId = null;
+          if (selectedAnnoId) { selectedAnnoId = null; redrawAnnoLayer(); renderAnnoList(); }
+          box.classList.add("edited", "selected", "dragging");
+          if (textLines(ed.new_text).length > 1) box.classList.add("multi");
+          box.innerHTML = "";
+          var sp = document.createElement("span");
+          sp.textContent = ed.new_text;
+          box.appendChild(sp);
+          fontPx = ed.fontsize * scale;
+          lhPx2 = (ed.lineHeight || defaultLineHeight(ed.fontsize)) * scale;
+          box.style.width = Math.max(d.width, (ed.boxW || 0) * scale,
+            measureLinesPx(ed.new_text, fontPx, ed.fontFamily, ed.bold, ed.italic) + 2) + "px";
+          box.style.height = (lhPx2 * textLines(ed.new_text).length) + "px";
+          box.style.fontSize = fontPx + "px";
+          box.style.lineHeight = lhPx2 + "px";
+          box.style.setProperty("--editbg", ed.bg || "#ffffff");
+          box.style.color = rgbToHex(ed.color);
+          applyTextStyle(box, segFont(seg));
+          ghost = document.createElement("div");
+          ghost.className = "seg-origin-cover";
+          ghost.style.left = (seg.rect.x * scale - 1) + "px";
+          ghost.style.top = (seg.rect.y * scale - 1) + "px";
+          ghost.style.width = (seg.rect.w * scale + 2) + "px";
+          ghost.style.height = (seg.rect.h * scale + 2) + "px";
+          ghost.style.background = ed.bg || "#ffffff";
+          ghost.style.opacity = "0.72";
+          var gl = document.createElement("span");
+          gl.textContent = "原位置";
+          ghost.appendChild(gl);
+          layer.insertBefore(ghost, box);
+          return ed;
+        }
+        function mv(e2){
+          if (!moved && Math.hypot(e2.clientX - sx, e2.clientY - sy) <= 5) return;
+          e2.preventDefault();
+          if (!moved) { moved = true; segDragActive = true; panState = null; beginDrag(); }
+          var ed = findTextEdit(seg);
+          if (!ed) return;
+          var boxWpt = (box.offsetWidth || d.width) / scale;
+          var boxHpt = (box.offsetHeight || seg.rect.h * scale) / scale;
+          ed.dx = Math.min(editorDispW - seg.rect.x - Math.min(boxWpt, editorDispW),
+                           Math.max(-seg.rect.x, ox + (e2.clientX - sx) / scale));
+          ed.dy = Math.min(editorDispH - seg.rect.y - Math.min(boxHpt, editorDispH),
+                           Math.max(-seg.rect.y, oy + (e2.clientY - sy) / scale));
+          placeTextBox(box, (seg.rect.x + ed.dx) * scale, (seg.rect.y + ed.dy) * scale,
+                       fontPx, lhPx2, ed.fontFamily || seg.fontFamily,
+                       ed.bold != null ? ed.bold : seg.bold);
+        }
+        function up(){
+          document.removeEventListener("pointermove", mv);
+          document.removeEventListener("pointerup", up);
+          document.removeEventListener("pointercancel", up);
+          box.classList.remove("dragging");
+          segDragActive = false;
+          if (ghost) ghost.remove();
+          if (moved) {
+            suppressClickUntil = Date.now() + 350;
+            var ed = findTextEdit(seg);
+            setStatus("editorStatus",
+              "這段文字已移動（位移 " + Math.round(ed.dx || 0) + "pt, " +
+              Math.round(ed.dy || 0) + "pt），匯出時原位置會移除、文字寫到新位置。方向鍵微調，Ctrl+Z 復原。",
+              "ok");
+            renderTextEditLayer();
+            renderSegList();
+            renderTextEditList();
+            renderFormatPanel();
+            updateExportModeNote();
+          }
+        }
+        document.addEventListener("pointermove", mv);
+        document.addEventListener("pointerup", up);
+        document.addEventListener("pointercancel", up);
       });
       layer.appendChild(box);
     });
@@ -3043,6 +3166,8 @@ function renderTextEditLayer(){
             if (moved) {
               suppressClickUntil = Date.now() + 300;
               setStatus("editorStatus", "文字框已移動，匯出位置會跟著走。雙擊可以編輯文字。", "ok");
+              renderTextEditLayer();
+              renderFormatPanel();
               renderTextEditList();
             }
           }
@@ -3199,6 +3324,16 @@ function renderFloatBar(layer, stageW, stageH, scale){
   });
   colorLab.appendChild(colorIn);
   bar.appendChild(colorLab);
+  if (target.kind === "seg") {
+    var segEd = findTextEdit(target.seg);
+    if (segEd && (segEd.dx || segEd.dy)) {
+      var offEl = document.createElement("span");
+      offEl.className = "fb-offset";
+      offEl.textContent = "位移 " + Math.round(segEd.dx || 0) + ", " + Math.round(segEd.dy || 0) + "pt";
+      bar.appendChild(offEl);
+      btn("還原位置", "把這段文字移回原位置", function(){ restoreSegPosition(target.seg); });
+    }
+  }
   btn("複製", "複製一段到下方", copyCurrent);
   btn("刪除", "刪除這段文字（Delete）", deleteCurrent, "fb-del");
   if (edited) btn("還原", "還原原文", restoreCurrent);
@@ -3295,6 +3430,24 @@ function restoreCurrent(){
   });
   inlineState = null;
   setStatus("editorStatus", "已還原原文。", "ok");
+  refreshEditUI();
+}
+function restoreSegPosition(seg){
+  var ed = seg ? findTextEdit(seg) : null;
+  if (!ed || (!ed.dx && !ed.dy)) return;
+  if (inlineState) inlineState.done = true;
+  inlineState = null;
+  pushHistory();
+  ed.dx = 0; ed.dy = 0;
+  if (ed.new_text === seg.text && Math.abs(ed.fontsize - seg.fontsize) < 0.01 &&
+      (ed.fontFamily || "noto") === (seg.fontFamily || "noto") &&
+      !!ed.bold === !!seg.bold && !!ed.italic === !!seg.italic &&
+      !ed.underline && normAlign(ed.align) === "left") {
+    editorPage.textEdits = (editorPage.textEdits || []).filter(function(e){
+      return e.segKey !== segKey(seg);
+    });
+  }
+  setStatus("editorStatus", "這段文字已還原到原位置。Ctrl+Z 可以復原。", "ok");
   refreshEditUI();
 }
 function copyCurrent(){
@@ -3752,6 +3905,8 @@ document.addEventListener("keydown", function(e){
       }
     }
     renderTextEditLayer();
+    renderFormatPanel();
+    renderTextEditList();
   } else if (e.key === "Escape" &&
              (selectedSegKey || selectedAddedId || selectedAnnoId || addTextMode)) {
     selectedSegKey = null;
@@ -3791,6 +3946,7 @@ stageScrollEl.addEventListener("pointerdown", function(e){
 stageScrollEl.addEventListener("pointermove", function(e){
   if (!panState || e.pointerId !== panState.id || editorZoom <= 1) return;
   if (typeof dragState !== "undefined" && dragState) return;
+  if (segDragActive) return;
   if (currentTool !== "pointtext" && currentTool !== "select") return;
   var dx = e.clientX - panState.startX, dy = e.clientY - panState.startY;
   if (!panState.panning && Math.hypot(dx, dy) < 7) return;
@@ -3919,7 +4075,7 @@ var currentTool = "select", selectedAnnoId = null, dragState = null;
 var pdfDocCache = {};
 var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight: "#facc15" };
 var toolHints = {
-  pointtext: "點文字直接改，點空白處完成。Enter 換行、Tab 跳到下一格，一個框填整排。選取文字框按 Delete 刪除。",
+  pointtext: "點文字直接改，按住拖曳移動位置，方向鍵微調。Enter 換行、Tab 跳到下一格，一個框填整排。選取文字框按 Delete 刪除。",
   select: "點選標註或文字框可以拖曳移動，文字框雙擊編輯、方向鍵微調；標註拖右下角小方塊可以縮放。選取後按 Delete 或 Backspace 刪除。",
   text: "先輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後點它選取，可拖曳微調或刪除。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
