@@ -529,7 +529,6 @@ h2{font-family:var(--sans);font-size:20px;font-weight:700}
 .card h2{font-family:var(--sans);font-size:20px}
 .step{color:var(--muted);letter-spacing:.14em}
 .step::before{background:var(--red);border-radius:50%;transform:none}
-/* STEP 01 不再放第二個大拖放框：小尺寸再加入檔案列，仍可拖放/點選 */
 .drop{border:1.5px dashed #b9b9b9;border-radius:10px;background:#fafafa;background-image:none;
   padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
 .drop.over{border-color:var(--red);background:#eef5fe}
@@ -685,7 +684,7 @@ footer{color:#8f8f8f}
 .toc a:is(:target-current,.target-current) .no{background:transparent;color:var(--red2)}
 .toc a small{display:none}
 .toc-note{margin:12px 10px 2px;font-weight:400;color:#9a9a9a}
-/* STEP 卡片去模板感：無陰影、小圓角、標籤不加藍點不拉字距 */
+/* 卡片去模板感：無陰影、小圓角、標籤不加藍點不拉字距 */
 .card{border-color:#e3e3e3;border-radius:8px;box-shadow:none;padding:20px 22px;margin:0 0 14px}
 .card h2{font-size:18px;font-weight:700;margin-top:2px}
 .step{letter-spacing:.03em;font-size:12px;font-weight:600;color:#8a8a8a}
@@ -740,12 +739,61 @@ footer{color:#8f8f8f}
   .tool-settings label{flex:1 1 100%}
   .range-row{flex:1 1 100%}
 }
+
+/* ===== 上傳直接進編輯：頁面管理搬進編輯器左側縮圖欄（2026-12-22）===== */
+.hero-status{min-height:22px;margin:8px auto 0;text-align:center}
+.resume-edit{margin-top:10px;min-height:44px;padding:9px 22px;border-radius:6px;
+  border:1.5px solid var(--red);background:#fff;color:var(--red2);font:inherit;
+  font-size:15px;font-weight:700;cursor:pointer}
+.resume-edit:hover{background:#eef5fe}
+.resume-edit[hidden]{display:none}
+.editor-shell{grid-template:"top top top" 56px "thumbs doc side" minmax(0,1fr) "zoom zoom zoom" 52px / 164px minmax(0,1fr) 248px}
+.thumb-rail{padding:12px 10px;gap:10px}
+.rail-head{display:grid;gap:6px}
+.rail-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rail-btn{min-height:40px;padding:7px 8px;border-radius:6px;border:1px solid #c9c9c9;
+  background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.rail-btn:hover{background:#f5f5f5;border-color:#8f8f8f}
+.rail-btn:disabled{opacity:.45;cursor:default}
+.rail-btn.danger{color:var(--err)}
+.rail-count{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.5}
+.rail-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.thumb-list{display:grid;gap:10px}
+.thumb-item{position:relative;padding:6px;text-align:center}
+.thumb-item.checked{border-color:var(--red);background:#e3eefc}
+.thumb-item.dragging{opacity:.45}
+.thumb-item.drag-over{outline:2px dashed var(--red);outline-offset:2px}
+.thumb-main{display:grid;gap:4px;justify-items:center;width:100%;padding:0;border:0;
+  background:transparent;color:inherit;font:inherit;cursor:pointer}
+.thumb-main img{width:100%;height:auto;display:block;border-radius:3px;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);border:1px solid #d6d6d6;pointer-events:none}
+.thumb-cap{font-size:12px;font-weight:700}
+.thumb-badge{font-size:11px;font-weight:700;color:var(--red2)}
+.thumb-check{position:absolute;top:2px;left:2px;z-index:2;display:grid;place-items:center;
+  width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,.92);
+  border:1px solid #c9c9c9;cursor:pointer}
+.thumb-check input{width:20px;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
+@media(max-width:760px){
+  .editor-shell{grid-template:"top" 52px "thumbs" auto "doc" minmax(0,1fr) "side" auto "zoom" 52px / minmax(0,1fr)}
+  .thumb-rail{display:flex;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;
+    padding:8px;gap:8px;border-right:0;border-bottom:1px solid #d6d6d6;
+    -webkit-overflow-scrolling:touch}
+  .rail-head,.rail-row{display:contents}
+  .rail-btn{order:2;flex:0 0 auto;min-height:44px;padding:8px 14px}
+  .rail-count,.rail-note{display:none}
+  .thumb-list{display:flex;gap:8px;order:1}
+  .thumb-item{flex:0 0 auto;width:68px;padding:4px}
+  .thumb-cap{font-size:11px}
+  .thumb-badge{display:none}
+  .editor-top b{font-size:13.5px}
+  #addMoreBtn{padding:8px 10px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back-link" href="https://iiuume.com/" aria-label="回導航站"><span aria-hidden="true">←</span>回導航站</a>
-  <header class="hero">
+  <header class="hero" id="chap-upload" tabindex="-1">
     <div class="hero-inner">
       <p class="hero-eyebrow">iiuume 工具</p>
       <h1><span class="pdf">PDF</span> 工作站</h1>
@@ -763,6 +811,9 @@ footer{color:#8f8f8f}
         <span>免安裝免登入</span>
         <span>手機可用</span>
       </div>
+      <button class="resume-edit" id="resumeEditBtn" type="button" hidden>繼續編輯</button>
+      <p class="status hero-status" id="addStatus" role="status" aria-live="polite"></p>
+      <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
     </div>
   </header>
 
@@ -770,15 +821,14 @@ footer{color:#8f8f8f}
     <nav class="toc" aria-label="快速選取">
       <p class="toc-title">快速選取</p>
       <ol>
-        <li><a href="#chap-add"><span class="no">1</span>加入檔案<small>STEP 01</small></a></li>
-        <li><a href="#chap-edit"><span class="no">2</span>整理與編輯<small>STEP 02</small></a></li>
-        <li><a href="#chap-export"><span class="no">3</span>匯出方式<small>STEP 03</small></a></li>
-        <li><a href="#chap-send"><span class="no">4</span>寄出<small>STEP 04</small></a></li>
+        <li><a href="#chap-upload"><span class="no">1</span>上傳檔案</a></li>
+        <li><a href="#chap-export"><span class="no">2</span>匯出方式</a></li>
+        <li><a href="#chap-send"><span class="no">3</span>寄出</a></li>
         <li><a href="/tools/bg/#studio"><span class="no">圖</span>AI 簡報改字</a></li>
         <li><a href="#chap-faq"><span class="no">?</span>常見問題<small>FAQ</small></a></li>
         <li><a href="https://iiuume.com/"><span class="no">←</span>回導航站</a></li>
       </ol>
-      <p class="toc-note">改好再寄出 ✓</p>
+      <p class="toc-note">上傳直接進編輯 ✓</p>
     </nav>
     <main class="sheets">
   <div class="ai-entry">
@@ -788,15 +838,6 @@ footer{color:#8f8f8f}
     </div>
     <a class="ai-entry-btn" id="img-heroLink" href="/tools/bg/#studio">去編修工作台 →</a>
   </div>
-  <section class="card" id="chap-add" tabindex="-1">
-    <span class="step">STEP 01 · 加入檔案</span>
-    <h2>已加入的檔案</h2>
-    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="再加入 PDF 或圖片">
-      <b>＋ 再加入檔案</b>
-      <span>拖放或點一下選檔案 · 可多選 · 圖片變一頁 · 加密 PDF 無法開啟</span>
-    </div>
-    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
-    <p class="status" id="addStatus" role="status" aria-live="polite"></p>
     <div class="img-return" id="img-returnBox" hidden>
       <span class="img-eyebrow">IMAGE EDIT · RETURN</span>
       <b>有一張編修好的圖等你</b>
@@ -807,25 +848,10 @@ footer{color:#8f8f8f}
       </div>
       <p class="status" id="img-returnStatus" role="status" aria-live="polite"></p>
     </div>
-  </section>
-
-  <section class="card" id="chap-edit" tabindex="-1">
-    <span class="step">STEP 02 · 整理與編輯</span>
-    <h2>點縮圖進大圖編輯</h2>
-    <p class="note">拖曳排序 · 勾選才匯出勾選頁</p>
-    <div class="toolbar">
-      <button class="btn btn-small" id="checkAllBtn" type="button">全部勾選</button>
-      <button class="btn btn-small" id="uncheckAllBtn" type="button">取消勾選</button>
-      <button class="btn btn-small" id="clearBtn" type="button">清空全部頁面</button>
-      <span class="note" id="pageCount" style="align-self:center">目前 0 頁</span>
-    </div>
-    <div class="empty" id="emptyState">還沒有頁面，先在上面加入 PDF 或圖片。</div>
-    <div class="grid" id="pageGrid"></div>
-  </section>
 
   <section class="card" id="chap-export" tabindex="-1">
-    <span class="step">STEP 03 · 匯出設定</span>
-    <h2>點字編輯的匯出模式</h2>
+    <h2>匯出設定</h2>
+    <p class="note">沒勾選就匯出全部；在編輯器左側縮圖勾選頁面，匯出只含勾選頁。</p>
     <div class="mode-grid" role="radiogroup" aria-label="點字編輯匯出模式">
       <label class="mode-box">
         <b><input type="radio" name="exportMode" value="local" checked> 本機快速模式（預設）</b>
@@ -856,7 +882,7 @@ footer{color:#8f8f8f}
     <div class="form-grid">
       <label class="field">分割頁範圍
         <input type="text" id="splitRange" placeholder="例如 1-3,5（留空就用勾選的頁）">
-        <small>依上方順序編號</small>
+        <small>依編輯器縮圖順序編號</small>
       </label>
       <label class="field">壓縮品質
         <select id="compressQuality" >
@@ -875,9 +901,9 @@ footer{color:#8f8f8f}
     <div class="img-studio" id="img-studioBox">
       <span class="img-eyebrow">IMAGE EDIT · AI SLIDES</span>
       <h2>AI 簡報整頁變圖片，再改字</h2>
-      <p>勾選一頁（沒勾選就用第一頁），整頁轉 PNG 送到編修工作台，拆圖層、改字、換圖</p>
+      <p>在編輯器左側縮圖勾選一頁（沒勾選就用第一頁），整頁轉 PNG 送到編修工作台，拆圖層、改字、換圖</p>
       <p>檔案只存在這台裝置的瀏覽器裡傳遞，不上傳</p>
-      <p class="note" id="img-pageHint">先在上面加入 PDF，這裡就能把整頁送去編修</p>
+      <p class="note" id="img-pageHint">先上傳 PDF，這裡就能把整頁送去編修</p>
       <div class="toolbar">
         <button class="btn btn-primary" id="img-sendBtn" type="button">整頁轉圖片，去編修工作台改字</button>
         <a class="btn" id="img-studioLink" href="/tools/bg/#studio">直接開編修工作台</a>
@@ -888,8 +914,7 @@ footer{color:#8f8f8f}
   </section>
 
   <section class="card" id="chap-send" tabindex="-1">
-    <span class="step">STEP 04 · 寄出</span>
-    <h2>三個出口自己選</h2>
+    <h2>寄出</h2>
     <div class="exports">
       <div class="export-box">
         <h3>① 下載到裝置</h3>
@@ -969,9 +994,29 @@ footer{color:#8f8f8f}
       <button class="ed-btn" id="undoBtn" type="button" title="復原一步（Ctrl+Z）">↩ 復原</button>
       <button class="ed-btn" id="redoBtn" type="button" title="重做">↪ 重做</button>
       <button class="ed-btn" id="pageToPngBtn" type="button">這頁轉 PNG</button>
-      <button class="ed-btn ed-done" id="closeEditorBtn" type="button">完成，回頁面牆</button>
+      <button class="ed-btn" id="addMoreBtn" type="button">＋ 再加入檔案</button>
+      <button class="ed-btn ed-done" id="closeEditorBtn" type="button">完成</button>
     </header>
-    <aside class="thumb-rail" id="thumbRail" aria-label="頁面縮圖"></aside>
+    <aside class="thumb-rail" aria-label="頁面管理">
+      <div class="rail-head">
+        <div class="rail-row">
+          <button class="rail-btn" id="checkAllBtn" type="button">全部勾選</button>
+          <button class="rail-btn" id="uncheckAllBtn" type="button">取消勾選</button>
+        </div>
+        <div class="rail-row">
+          <button class="rail-btn" id="movePageLeftBtn" type="button" title="把目前頁往前移">← 前移</button>
+          <button class="rail-btn" id="movePageRightBtn" type="button" title="把目前頁往後移">後移 →</button>
+        </div>
+        <div class="rail-row">
+          <button class="rail-btn" id="rotatePageBtn" type="button" title="旋轉目前頁 90 度">旋轉頁</button>
+          <button class="rail-btn danger" id="deletePageBtn" type="button" title="刪除目前頁">刪除頁</button>
+        </div>
+        <button class="rail-btn danger" id="clearBtn" type="button">清空全部頁面</button>
+        <p class="rail-count" id="pageCount">目前 0 頁</p>
+        <p class="rail-note">點縮圖切頁，拖曳縮圖排序。勾選後只匯出勾選頁，沒勾選匯出全部。</p>
+      </div>
+      <div class="thumb-list" id="thumbRail"></div>
+    </aside>
     <main class="doc-area" id="docArea">
       <p class="doc-hint" id="toolHint">點文字直接改，點右邊「＋新增文字」可在空白處打字。Enter 換行、Tab 跳到下一格，一個框填整排。</p>
       <div class="stage-scroll" id="stageScroll">
@@ -1162,28 +1207,24 @@ function outFileName(){
   return name;
 }
 
-var dropZone = $("dropZone"), fileInput = $("fileInput");
-dropZone.addEventListener("click", function(){ fileInput.click(); });
-dropZone.addEventListener("keydown", function(e){
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
-});
-["dragenter","dragover"].forEach(function(ev){
-  dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.add("over"); });
-});
-["dragleave","drop"].forEach(function(ev){
-  dropZone.addEventListener(ev, function(e){ e.preventDefault(); dropZone.classList.remove("over"); });
-});
-dropZone.addEventListener("drop", function(e){
-  addFiles(Array.prototype.slice.call(e.dataTransfer.files || []));
-});
+var fileInput = $("fileInput");
+var lastEditorIdx = 0;
+var editorFlash = "";
 fileInput.addEventListener("change", function(){
   addFiles(Array.prototype.slice.call(fileInput.files || []));
   fileInput.value = "";
 });
+$("addMoreBtn").addEventListener("click", function(){ fileInput.click(); });
+$("resumeEditBtn").addEventListener("click", function(){
+  if (pages.length) openEditor(Math.min(lastEditorIdx, pages.length - 1));
+});
 
 function addFiles(files){
   if (!files.length) return;
+  var editorOpen = typeof editorIdx === "number" && editorIdx >= 0;
+  var firstNew = pages.length;
   setStatus("addStatus", "正在讀取 " + files.length + " 個檔案…");
+  if (editorOpen) setStatus("editorStatus", "正在讀取新檔案，加入後會出現在左側縮圖…");
   var chain = Promise.resolve(), added = 0, failed = [];
   files.forEach(function(file){
     chain = chain.then(function(){
@@ -1196,10 +1237,25 @@ function addFiles(files){
   });
   chain.then(function(){
     renderPages();
-    if (failed.length) {
-      setStatus("addStatus", "已加入 " + added + " 頁。這些檔案讀不進來（可能有密碼或格式不支援）：" + failed.join("、"), "err");
+    var failText = failed.length
+      ? "這些檔案讀不進來（可能有密碼保護，或格式不支援）：" + failed.join("、") +
+        "。加密 PDF 請先用原密碼解鎖，再重新上傳。"
+      : "";
+    if (!added) {
+      setStatus("addStatus", failText || "沒有讀到可用的檔案，請換 PDF 或圖片再試。", "err");
+      if (editorOpen) setStatus("editorStatus", failText, "err");
+      return;
+    }
+    var okText = "已加入 " + added + " 頁，目前共 " + pages.length + " 頁。";
+    setStatus("addStatus", failText ? okText + failText : okText, failText ? "err" : "ok");
+    if (editorOpen) {
+      updateEditorTitle();
+      setStatus("editorStatus",
+        failText ? okText + failText : okText + "左側縮圖可以切到新頁。",
+        failText ? "err" : "ok");
     } else {
-      setStatus("addStatus", "已加入 " + added + " 頁，目前共 " + pages.length + " 頁。", "ok");
+      editorFlash = failText;
+      openEditor(firstNew);
     }
   });
 }
@@ -1250,67 +1306,27 @@ function addBytes(name, bytes, mime){
 }
 
 function renderPages(){
-  var grid = $("pageGrid");
-  $("emptyState").style.display = pages.length ? "none" : "block";
-  var checkedCount = pages.filter(function(p){ return p.checked; }).length;
-  $("pageCount").textContent = "目前 " + pages.length + " 頁" +
-    (checkedCount ? "，已勾選 " + checkedCount + " 頁（匯出只含勾選頁）" : "（未勾選時匯出全部）");
-  grid.innerHTML = "";
-  pages.forEach(function(p, idx){
-    var card = document.createElement("div");
-    card.className = "page" + (p.checked ? " checked" : "");
-    card.draggable = true;
-    var annoCount = (p.annotations || []).length;
-    var textEditCount = (p.textEdits || []).length;
-    card.innerHTML =
-      '<div class="thumb" data-act="edit" title="點一下進入大圖編輯">' +
-      (textEditCount ? '<span class="anno-badge">改字 ' + textEditCount + "</span>" :
-        annoCount ? '<span class="anno-badge">標註 ' + annoCount + "</span>" : "") +
-      '<img alt="第 ' + (idx + 1) + ' 頁縮圖" src="' + p.thumb +
-      '" style="transform:rotate(' + p.rotation + 'deg)"></div>' +
-      '<div class="meta"><b>順序 ' + (idx + 1) + "</b> · " + esc(p.sourceName) +
-      "<br>原第 " + p.sourcePage + " 頁" + (p.rotation ? " · 已旋轉 " + p.rotation + " 度" : "") +
-      (annoCount ? " · 已加 " + annoCount + " 個標註" : "") +
-      (textEditCount ? " · 已改 " + textEditCount + " 處原文" : "") + "</div>" +
-      '<div class="page-actions">' +
-      '<button type="button" data-act="editbtn" class="wide">編輯這一頁（點字改原文／簽名／蓋章）</button>' +
-      '<button type="button" data-act="left">左移</button>' +
-      '<button type="button" data-act="right">右移</button>' +
-      '<button type="button" data-act="rotate">旋轉</button>' +
-      '<button type="button" data-act="del">刪除</button>' +
-      "</div>" +
-      '<label class="checkrow"><input type="checkbox" data-act="check"' +
-      (p.checked ? " checked" : "") + "> 勾選這一頁</label>";
-    card.querySelector('[data-act="edit"]').addEventListener("click", function(){ openEditor(idx); });
-    card.querySelector('[data-act="editbtn"]').addEventListener("click", function(){ openEditor(idx); });
-    card.querySelector('[data-act="left"]').addEventListener("click", function(){ movePage(idx, -1); });
-    card.querySelector('[data-act="right"]').addEventListener("click", function(){ movePage(idx, 1); });
-    card.querySelector('[data-act="rotate"]').addEventListener("click", function(){
-      p.rotation = (p.rotation + 90) % 360; renderPages();
-    });
-    card.querySelector('[data-act="del"]').addEventListener("click", function(){
-      pages.splice(idx, 1); renderPages();
-    });
-    card.querySelector('[data-act="check"]').addEventListener("change", function(e){
-      p.checked = e.target.checked; renderPages();
-    });
-    card.addEventListener("dragstart", function(e){
-      card.classList.add("dragging");
-      e.dataTransfer.setData("text/plain", String(idx));
-      e.dataTransfer.effectAllowed = "move";
-    });
-    card.addEventListener("dragend", function(){ card.classList.remove("dragging"); });
-    card.addEventListener("dragover", function(e){ e.preventDefault(); });
-    card.addEventListener("drop", function(e){
-      e.preventDefault();
-      var from = Number(e.dataTransfer.getData("text/plain"));
-      if (isNaN(from) || from === idx) return;
-      var item = pages.splice(from, 1)[0];
-      pages.splice(idx, 0, item);
-      renderPages();
-    });
-    grid.appendChild(card);
+  var checkedCount = pages.filter(function(pg){ return pg.checked; }).length;
+  var countEl = $("pageCount");
+  if (countEl) {
+    countEl.textContent = "目前 " + pages.length + " 頁" +
+      (checkedCount ? "，已勾選 " + checkedCount + " 頁（匯出只含勾選頁）"
+                    : "（未勾選時匯出全部）");
+  }
+  var hasPages = pages.length > 0;
+  var hasCurrent = typeof editorIdx === "number" && editorIdx >= 0 && editorIdx < pages.length;
+  ["checkAllBtn", "uncheckAllBtn", "clearBtn"].forEach(function(id){
+    var b = $(id); if (b) b.disabled = !hasPages;
   });
+  ["movePageLeftBtn", "movePageRightBtn", "rotatePageBtn", "deletePageBtn"].forEach(function(id){
+    var b = $(id); if (b) b.disabled = !hasCurrent;
+  });
+  var resume = $("resumeEditBtn");
+  if (resume) {
+    resume.hidden = !hasPages || hasCurrent;
+    resume.textContent = "繼續編輯（共 " + pages.length + " 頁）";
+  }
+  renderThumbRail();
   updateExportModeNote();
 }
 function movePage(idx, delta){
@@ -1318,15 +1334,47 @@ function movePage(idx, delta){
   if (to < 0 || to >= pages.length) return;
   var item = pages.splice(idx, 1)[0];
   pages.splice(to, 0, item);
+  if (typeof editorPage !== "undefined" && editorPage) {
+    editorIdx = pages.indexOf(editorPage);
+    updateEditorTitle();
+  }
   renderPages();
 }
 $("checkAllBtn").addEventListener("click", function(){
-  pages.forEach(function(p){ p.checked = true; }); renderPages();
+  pages.forEach(function(pg){ pg.checked = true; }); renderPages();
 });
 $("uncheckAllBtn").addEventListener("click", function(){
-  pages.forEach(function(p){ p.checked = false; }); renderPages();
+  pages.forEach(function(pg){ pg.checked = false; }); renderPages();
 });
-$("clearBtn").addEventListener("click", function(){ pages = []; renderPages(); });
+$("clearBtn").addEventListener("click", function(){
+  if (!pages.length) return;
+  pages = []; sources = {}; lastEditorIdx = 0;
+  if (typeof editorIdx === "number" && editorIdx >= 0) closeEditor();
+  renderPages();
+  setStatus("addStatus", "已清空全部頁面，可以重新上傳。", "ok");
+});
+$("movePageLeftBtn").addEventListener("click", function(){ movePage(editorIdx, -1); });
+$("movePageRightBtn").addEventListener("click", function(){ movePage(editorIdx, 1); });
+$("rotatePageBtn").addEventListener("click", function(){
+  if (!editorPage) return;
+  editorPage.rotation = (editorPage.rotation + 90) % 360;
+  editorFlash = "這一頁已旋轉 " + editorPage.rotation + " 度，匯出會自動校正方向。";
+  openEditor(editorIdx);
+});
+$("deletePageBtn").addEventListener("click", function(){
+  if (typeof editorIdx !== "number" || editorIdx < 0 || editorIdx >= pages.length) return;
+  var idx = editorIdx;
+  pages.splice(idx, 1);
+  if (!pages.length) {
+    lastEditorIdx = 0;
+    closeEditor();
+    renderPages();
+    setStatus("addStatus", "已刪除最後一頁，目前沒有頁面，可以重新上傳。", "ok");
+    return;
+  }
+  editorFlash = "已刪除這一頁，目前共 " + pages.length + " 頁。";
+  openEditor(Math.min(idx, pages.length - 1));
+});
 
 function selectedPages(){
   var checked = pages.filter(function(p){ return p.checked; });
@@ -1349,7 +1397,7 @@ function watermarkPngBytes(text){
 }
 function buildPdfBase(listOverride, includeLocalTextEdits){
   var list = listOverride || selectedPages();
-  if (!list.length) return Promise.reject(new Error("還沒有頁面，請先加入 PDF 或圖片。"));
+  if (!list.length) return Promise.reject(new Error("還沒有頁面，請先上傳 PDF 或圖片。"));
   var PDFLib = window.PDFLib;
   var doc, font, wmImage = null;
   var loadedSources = {};
@@ -1639,11 +1687,12 @@ function importAttachment(att, isPdf){
       setStatus("mailboxStatus", "附件已下載。", "ok");
       return;
     }
+    var firstNew = pages.length;
     return addBytes(att.filename || "信件附件.pdf", new Uint8Array(buf), "application/pdf")
       .then(function(n){
         renderPages();
-        setStatus("mailboxStatus", "已把附件匯入編輯區，共 " + n + " 頁，往上捲就能整理。", "ok");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        setStatus("mailboxStatus", "已把附件匯入並開啟編輯，共 " + n + " 頁。", "ok");
+        openEditor(firstNew);
       });
   }).catch(function(e){
     setStatus("mailboxStatus", (e && e.message) || "附件取得失敗。", "err");
@@ -2224,8 +2273,8 @@ function updateExportModeNote(){
   var el = $("exportModeNote");
   if (!el) return;
   el.textContent = n
-    ? "目前有 " + n + " 筆文字編輯（含新增文字），匯出時會依上面選的模式處理。"
-    : "還沒有文字編輯。點任一頁進大圖，選「點字編輯」，點文字直接打字改。";
+    ? "目前有 " + n + " 筆文字編輯（含新增文字），匯出時會依選的模式處理。"
+    : "還沒有文字編輯。上傳後直接進編輯器，點文字就能改。";
 }
 function textEditAnnos(p){
   var size = pageUnrotatedSize(p), rot = totalRotation(p), disp = pageDispSize(p);
@@ -2555,19 +2604,80 @@ function renderThumbRail(){
   if (!rail) return;
   rail.innerHTML = "";
   pages.forEach(function(pg, i){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "thumb-item" + (i === editorIdx ? " on" : "");
-    b.setAttribute("aria-label", "跳到第 " + (i + 1) + " 頁");
+    var item = document.createElement("div");
+    item.className = "thumb-item" + (i === editorIdx ? " on" : "") +
+      (pg.checked ? " checked" : "");
+    item.draggable = true;
+    item.title = pg.sourceName + "（原第 " + pg.sourcePage + " 頁），拖曳可排序";
+    var main = document.createElement("button");
+    main.type = "button";
+    main.className = "thumb-main";
+    main.setAttribute("aria-label", "跳到第 " + (i + 1) + " 頁");
     var img = document.createElement("img");
     img.src = pg.thumb;
     img.alt = "";
+    img.draggable = false;
+    if (pg.rotation) img.style.transform = "rotate(" + pg.rotation + "deg)";
     var cap = document.createElement("span");
+    cap.className = "thumb-cap";
     cap.textContent = "第 " + (i + 1) + " 頁";
-    b.appendChild(img);
-    b.appendChild(cap);
-    b.addEventListener("click", function(){ if (i !== editorIdx) openEditor(i); });
-    rail.appendChild(b);
+    main.appendChild(img);
+    main.appendChild(cap);
+    var annoCount = (pg.annotations || []).length;
+    var textEditCount = (pg.textEdits || []).length;
+    if (textEditCount || annoCount || pg.rotation) {
+      var badge = document.createElement("span");
+      badge.className = "thumb-badge";
+      badge.textContent = textEditCount ? "改字 " + textEditCount
+        : annoCount ? "標註 " + annoCount : "旋轉 " + pg.rotation + "°";
+      main.appendChild(badge);
+    }
+    main.addEventListener("click", function(){ if (i !== editorIdx) openEditor(i); });
+    var checkLabel = document.createElement("label");
+    checkLabel.className = "thumb-check";
+    checkLabel.title = "勾選這一頁（匯出只含勾選頁）";
+    var check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = !!pg.checked;
+    check.setAttribute("aria-label", "勾選第 " + (i + 1) + " 頁匯出");
+    check.addEventListener("click", function(e){ e.stopPropagation(); });
+    check.addEventListener("change", function(e){
+      pg.checked = e.target.checked;
+      renderPages();
+    });
+    checkLabel.appendChild(check);
+    item.appendChild(main);
+    item.appendChild(checkLabel);
+    item.addEventListener("dragstart", function(e){
+      item.classList.add("dragging");
+      e.dataTransfer.setData("text/plain", String(i));
+      e.dataTransfer.effectAllowed = "move";
+    });
+    item.addEventListener("dragend", function(){
+      item.classList.remove("dragging");
+      Array.prototype.forEach.call(rail.querySelectorAll(".drag-over"), function(el){
+        el.classList.remove("drag-over");
+      });
+    });
+    item.addEventListener("dragover", function(e){
+      e.preventDefault();
+      item.classList.add("drag-over");
+    });
+    item.addEventListener("dragleave", function(){ item.classList.remove("drag-over"); });
+    item.addEventListener("drop", function(e){
+      e.preventDefault();
+      item.classList.remove("drag-over");
+      var from = Number(e.dataTransfer.getData("text/plain"));
+      if (isNaN(from) || from === i || from < 0 || from >= pages.length) return;
+      var moved = pages.splice(from, 1)[0];
+      pages.splice(i, 0, moved);
+      if (typeof editorPage !== "undefined" && editorPage) {
+        editorIdx = pages.indexOf(editorPage);
+        updateEditorTitle();
+      }
+      renderPages();
+    });
+    rail.appendChild(item);
   });
 }
 function renderFormatPanel(){
@@ -4345,9 +4455,8 @@ function openEditor(idx){
   $("segSearch").value = "";
   $("editor").hidden = false;
   document.body.style.overflow = "hidden";
-  $("editorTitle").textContent = editorPage.sourceName +
-    " · 第 " + (idx + 1) + "／" + pages.length + " 頁";
-  renderThumbRail();
+  updateEditorTitle();
+  renderPages();
   renderFormatPanel();
   setStatus("editorStatus", "正在載入大圖…");
   textSegments = [];
@@ -4355,20 +4464,31 @@ function openEditor(idx){
   renderSegList();
   renderTextEditList();
   renderEditorPage().then(function(){
-    setStatus("editorStatus", editorPage.rotation
-      ? "提醒：這一頁已旋轉 " + editorPage.rotation + " 度，標註位置以目前畫面為準，匯出會自動校正方向。"
-      : "", editorPage.rotation ? "warn" : "");
+    if (editorFlash) {
+      setStatus("editorStatus", editorFlash, "err");
+      editorFlash = "";
+    } else {
+      setStatus("editorStatus", editorPage.rotation
+        ? "提醒：這一頁已旋轉 " + editorPage.rotation + " 度，標註位置以目前畫面為準，匯出會自動校正方向。"
+        : "", editorPage.rotation ? "warn" : "");
+    }
     redrawAnnoLayer();
     renderAnnoList();
     renderTextEditList();
     if (currentTool === "pointtext") loadTextSegments();
     else renderTextEditLayer();
   }).catch(function(){
-    setStatus("editorStatus", "這一頁的大圖載入失敗，請回頁面牆再試一次。", "err");
+    setStatus("editorStatus", "這一頁的大圖載入失敗，請關閉編輯器再試一次，或換一頁。", "err");
   });
+}
+function updateEditorTitle(){
+  if (!editorPage) return;
+  $("editorTitle").textContent = editorPage.sourceName +
+    " · 第 " + (editorIdx + 1) + "／" + pages.length + " 頁";
 }
 function closeEditor(){
   if (inlineState) commitInline();
+  if (typeof editorIdx === "number" && editorIdx >= 0) lastEditorIdx = editorIdx;
   closeBottomEdit();
   addTextMode = false;
   selectedAddedId = null;
@@ -4869,7 +4989,7 @@ function renderSavedSigns(){
 
 /* ===== v2 分割、壓縮、轉圖片 ===== */
 $("splitBtn").addEventListener("click", function(){
-  if (!pages.length) { setStatus("toolStatus", "還沒有頁面，請先加入 PDF 或圖片。", "err"); return; }
+  if (!pages.length) { setStatus("toolStatus", "還沒有頁面，請先上傳 PDF 或圖片。", "err"); return; }
   var rangeText = $("splitRange").value.trim();
   var list;
   if (rangeText) {
@@ -4882,7 +5002,7 @@ $("splitBtn").addEventListener("click", function(){
   } else {
     list = pages.filter(function(p){ return p.checked; });
     if (!list.length) {
-      setStatus("toolStatus", "請先輸入頁範圍，或在上面勾選要另存的頁面。", "warn");
+      setStatus("toolStatus", "請先輸入頁範圍，或在編輯器左側縮圖勾選要另存的頁面。", "warn");
       return;
     }
   }
@@ -5080,12 +5200,12 @@ function imgRefreshHint(){
       " 原第 " + pick.page.sourcePage + " 頁）" +
       (pick.how === "checked" ? "，就是你勾選的那一頁" :
        pick.how === "editor" ? "，就是目前編輯的那一頁" : "，沒勾選時用第一頁")
-    : "先在上面加入 PDF，這裡就能把整頁送去編修";
+    : "先上傳 PDF，這裡就能把整頁送去編修";
   if (imgHintEl.textContent !== text) imgHintEl.textContent = text;
 }
 imgRefreshHint();
 setInterval(imgRefreshHint, 1000);
-var imgGrid = document.getElementById("pageGrid");
+var imgGrid = document.getElementById("thumbRail");
 if (imgGrid && window.MutationObserver) {
   new MutationObserver(imgRefreshHint).observe(imgGrid, { childList: true });
 }
@@ -5170,7 +5290,7 @@ imgSendBtn.addEventListener("click", function(){
   if (imgBusy) return;
   var pick = imgPickPage();
   if (!pick) {
-    imgStatus("還沒有頁面，請先在上面加入 PDF 或圖片，再把整頁送去編修。", "err");
+    imgStatus("還沒有頁面，請先上傳 PDF 或圖片，再把整頁送去編修。", "err");
     return;
   }
   imgBusy = true; imgRefreshHint();
@@ -5198,7 +5318,7 @@ imgSendBtn.addEventListener("click", function(){
       imgDownloadBtn.hidden = false;
       imgStatus("整頁轉圖不太順利，已先轉好一般解析度 PNG。備案：點「下載這一頁 PNG」，再到編修工作台把檔案拖進去改字。", "err");
     }).catch(function(){
-      imgStatus("這一頁轉成圖片失敗了。請回頁面牆確認這一頁能正常打開，或換一頁再試；也可以用上方「全部頁轉 PNG 打包下載」拿到圖片，再拖進編修工作台。", "err");
+      imgStatus("這一頁轉成圖片失敗了。請確認這一頁能正常打開，或換一頁再試；也可以用「全部頁轉 PNG 打包下載」拿到圖片，再拖進編修工作台。", "err");
     });
   });
 });
@@ -5253,6 +5373,7 @@ imgReturnInsertBtn.addEventListener("click", function(){
     name += (blob.type === "image/jpeg" ? ".jpg" : ".png");
   }
   var mime = blob.type || (/\.jpe?g$/i.test(name) ? "image/jpeg" : "image/png");
+  var firstNew = pages.length;
   blob.arrayBuffer().then(function(buf){
     return addBytes(name, new Uint8Array(buf), mime);
   }).then(function(){
@@ -5265,9 +5386,10 @@ imgReturnInsertBtn.addEventListener("click", function(){
     imgReturnBox.hidden = true;
     if (typeof setStatus === "function") {
       setStatus("addStatus",
-        "編修好的圖已插入為新頁面，目前共 " + pages.length +
-        " 頁。在下方頁面牆就能看到；匯出時勾選它，或不勾選任何頁匯出全部。", "ok");
+        "編修好的圖已插入為新頁面並開啟編輯，目前共 " + pages.length +
+        " 頁。匯出時勾選它，或不勾選任何頁匯出全部。", "ok");
     }
+    if (typeof openEditor === "function" && pages.length) openEditor(firstNew);
   }).catch(function(){
     imgBusy = false; imgRefreshHint();
     imgReturnInsertBtn.disabled = false;
@@ -5297,8 +5419,6 @@ imgReturnInsertBtn.addEventListener("click", function(){
     if(!files||!files.length) return;
     try{ fileInput.files=files; }catch(err){}
     fileInput.dispatchEvent(new Event("change",{bubbles:true}));
-    var target=document.getElementById("chap-edit");
-    if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   });
 })();
 /* 左側快速選取欄 scrollspy：原生 scroll-target-group + IntersectionObserver fallback */
