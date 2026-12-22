@@ -276,6 +276,8 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .fmt-btn:hover{border-color:#c9b995}
 .fmt-btn.fmt-del{color:#ffb4a2}
 .fmt-size{min-width:56px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums;color:#f7f1e3}
+.fmt-select{min-height:44px;font:inherit;font-size:15px;border:1px solid #dadce0;border-radius:8px;padding:6px 8px;background:#fff;color:#202124;flex:1;min-width:0}
+.fmt-btn.on{background:#e8f0fe;border-color:#1a73e8;color:#1a73e8}
 .fmt-hint{font-size:12.5px;color:#5f6368;line-height:1.5;margin:6px 0 0}
 .fmt-color{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#f1e9d8}
 .fmt-color input[type=color]{width:48px;height:44px;border:1px solid #6d6050;border-radius:6px;
@@ -307,7 +309,7 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .anno-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .text-edit-layer{position:absolute;inset:0;z-index:3}
 .text-seg{position:absolute;border:0;background:transparent;cursor:pointer;padding:0;margin:0;font:inherit;
-  font-weight:700;line-height:1.15;text-align:left;color:transparent;display:flex;align-items:center;touch-action:none}
+  font-weight:400;line-height:1.15;text-align:left;color:transparent;display:flex;align-items:center;touch-action:none}
 .text-seg::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--boxh,14px);transform:translateY(-50%);
   border:1.8px dashed rgba(168,50,38,.8);background:rgba(168,50,38,.08);border-radius:2px;box-sizing:border-box}
 .text-seg:hover::before{background:rgba(168,50,38,.18)}
@@ -325,7 +327,7 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .text-seg.added::before{border:1.8px solid var(--blue);background:rgba(255,255,255,.92)}
 .text-seg.editing{visibility:hidden}
 .inline-input{position:absolute;z-index:6;border:2.5px solid var(--blue);border-radius:3px;
-  background:#fff;color:#29241d;font:inherit;font-weight:700;line-height:1.35;padding:2px 6px;
+  background:#fff;color:#29241d;font:inherit;font-weight:400;line-height:1.35;padding:2px 6px;
   box-shadow:0 10px 28px rgba(0,0,0,.45);outline:none;box-sizing:border-box;min-width:90px;
   white-space:pre;overflow:auto;resize:both}
 .float-bar{position:absolute;z-index:7;display:flex;flex-wrap:wrap;gap:4px;align-items:center;
@@ -337,7 +339,7 @@ footer{color:#b3a68f;font-size:13px;letter-spacing:.04em;margin-top:34px;
 .float-bar .fb-size{min-width:52px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
 .float-bar .fb-del{color:#ffb4a2}
 @media(max-width:760px){.float-bar button{min-height:44px;padding:6px 8px;font-size:13.5px}}
-.text-edit-preview{position:absolute;font-weight:700;line-height:1.35;white-space:pre;pointer-events:none;display:flex;align-items:flex-start}
+.text-edit-preview{position:absolute;font-weight:400;line-height:1.35;white-space:pre;pointer-events:none;display:flex;align-items:flex-start}
 .stage-scroll{position:relative}
 .stage-scroll{overflow:visible}
 .stage-scroll.zoomed .stage{margin:0 auto}
@@ -1590,14 +1592,15 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
       }
       ctx.fillStyle = a.color;
       var fontPx = a.fontsizePt * sx;
-      ctx.font = "700 " + fontPx + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+      var weight = a.bold ? "700 " : "400 ";
+      ctx.font = weight + fontPx + "px " + fontStack(a.fontFamily);
       var avail = Wpx - a.x * Wpx - 2;
       var lines = textLines(a.text);
       var tw = 0;
       lines.forEach(function(line){ tw = Math.max(tw, ctx.measureText(line).width); });
       if (tw > avail && tw > 0) {
         fontPx = fontPx * avail / tw;
-        ctx.font = "700 " + fontPx + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+        ctx.font = weight + fontPx + "px " + fontStack(a.fontFamily);
       }
       ctx.textBaseline = "alphabetic";
       var lhPx = (a.lineHeightPt || a.fontsizePt * 1.35) * sy;
@@ -1934,13 +1937,15 @@ function groupTextItems(items){
     var gap = last ? it.x - (last.x + last.width) : 999;
     if (last && Math.abs(it.y - last.y) < Math.max(1, it.fontsize * 0.35) &&
         Math.abs(it.fontsize - last.fontsize) < 1.5 &&
+        !!last.bold === !!it.bold && (last.fontFamily || "noto") === (it.fontFamily || "noto") &&
         gap >= -2 && gap <= it.fontsize * 0.8) {
       if (gap > it.fontsize * 0.32 && !/\s$/.test(last.text)) last.text += " ";
       last.text += it.str;
       last.width = (it.x + it.width) - last.x;
     } else {
       segs.push({ text: it.str, x: it.x, y: it.y, width: it.width,
-                  fontsize: it.fontsize });
+                  fontsize: it.fontsize, fontFamily: it.fontFamily || "noto",
+                  bold: !!it.bold });
     }
   });
   segs.forEach(function(s, i){
@@ -1963,7 +1968,7 @@ function allTextEdits(list){
       var lh = e.lineHeight || defaultLineHeight(e.fontsize);
       out.push({ page: i, rect: e.rect, origin: e.origin,
                  old_text: e.old_text, new_text: lines[0] || "",
-                 fontsize: e.fontsize, color: e.color, bold: !!e.bold });
+                 fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
       if (lines.length > 1) {
         var r = engineRectToDispNorm(e.rect, rot, size.w, size.h);
         var baseNormY = r.y + e.fontsize * 0.85 / disp.h;
@@ -1973,7 +1978,7 @@ function allTextEdits(list){
           var org = dispPointToEnginePoint(r.x, oy, rot, size.w, size.h);
           out.push({ page: i, rect: [org[0], org[1], org[0], org[1]],
                      origin: org, old_text: "", new_text: line,
-                     fontsize: e.fontsize, color: e.color, bold: !!e.bold });
+                     fontsize: e.fontsize, color: e.color, bold: !!e.bold, fontFamily: e.fontFamily || "noto" });
         });
       }
     });
@@ -1987,7 +1992,7 @@ function allTextEdits(list){
         out.push({ page: i, rect: [origin[0], origin[1], origin[0], origin[1]],
                    origin: origin, old_text: "", new_text: line,
                    fontsize: a.fontsize, color: hexToRgb(a.color || "#111827"),
-                   bold: false });
+                   bold: !!a.bold, fontFamily: a.fontFamily || "noto" });
       });
     });
   });
@@ -2013,9 +2018,10 @@ function textEditAnnos(p){
     var nLines = textLines(e.new_text).length;
     var hPt = Math.max(e.fontsize * 1.1, lh * (nLines - 1) + e.fontsize * 1.1);
     return { id: e.id, type: "textedit", x: r.x, y: r.y,
-             w: Math.max(r.w, measureLinesPx(e.new_text, e.fontsize) / disp.w),
+             w: Math.max(r.w, measureLinesPx(e.new_text, e.fontsize, e.fontFamily, e.bold) / disp.w),
              h: hPt / disp.h, text: e.new_text, fontsizePt: e.fontsize,
              lineHeightPt: lh, topBaseline: true,
+             fontFamily: e.fontFamily || "noto", bold: !!e.bold,
              color: rgbToHex(e.color), bg: e.bg || "#ffffff" };
   });
   (p.addedTexts || []).forEach(function(a){
@@ -2023,9 +2029,10 @@ function textEditAnnos(p){
     var lh = addedLineHeight(a);
     var nLines = textLines(a.text).length;
     out.push({ id: a.id, type: "textedit", x: a.x, y: a.y,
-               w: Math.max(0.02, measureLinesPx(a.text, a.fontsize) / disp.w),
+               w: Math.max(0.02, measureLinesPx(a.text, a.fontsize, a.fontFamily, a.bold) / disp.w),
                h: (lh * (nLines - 1) + a.fontsize * 1.1) / disp.h, text: a.text,
                fontsizePt: a.fontsize, lineHeightPt: lh, topBaseline: true,
+               fontFamily: a.fontFamily || "noto", bold: !!a.bold,
                color: a.color || "#111827", noBg: true });
   });
   return out;
@@ -2106,7 +2113,9 @@ function loadTextSegments(){
     return doc.getPage(p.sourcePage);
   }).then(function(page){
     var viewport = page.getViewport({ scale: 1, rotation: rot });
-    return page.getTextContent().then(function(tc){
+    return page.getOperatorList().catch(function(){}).then(function(){
+      return page.getTextContent();
+    }).then(function(tc){
       var items = tc.items.map(function(it){
         var tx = pdfjsLib.Util.transform(viewport.transform, it.transform);
         var fontsize = Math.hypot(tx[2], tx[3]) || it.height || 12;
@@ -2116,7 +2125,14 @@ function loadTextSegments(){
         if (Math.abs(dir.y) > 0.2) return null;
         var width = Math.abs(it.width || 0);
         var x = dir.x >= 0 ? tx[4] : tx[4] - width;
-        return { str: it.str, x: x, y: tx[5], width: width, fontsize: fontsize };
+        var realName = "";
+        try {
+          var fo = page.commonObjs.get(it.fontName);
+          realName = (fo && fo.name) || "";
+        } catch (e) {}
+        var fs = detectFontStyle(realName);
+        return { str: it.str, x: x, y: tx[5], width: width, fontsize: fontsize,
+                 fontFamily: fs.fontFamily, bold: fs.bold };
       }).filter(Boolean);
       textSegments = groupTextItems(items);
       textSegCache[cacheKey] = textSegments;
@@ -2151,10 +2167,10 @@ function segKey(seg){
 /* 顯示縮放換算：所有框/輸入框/預覽尺寸都依 stage 實際寬度換算，
    不用固定下限撐高（窄畫面行高只有約 9px，下限會把框撐成數倍）。 */
 var measureCtx = null;
-function measureTextPx(text, fontPx){
+function measureTextPx(text, fontPx, fontFamily, bold){
   if (typeof document !== "undefined") {
     if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
-    measureCtx.font = "700 " + fontPx + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+    measureCtx.font = (bold ? "700 " : "400 ") + fontPx + "px " + fontStack(fontFamily);
     return measureCtx.measureText(text).width;
   }
   var w = 0;
@@ -2201,10 +2217,45 @@ function segLineHeight(seg){
   var e = findTextEdit(seg);
   return (e && e.lineHeight) || defaultLineHeight(segCurrentFont(seg));
 }
-function measureLinesPx(text, fontPx){
+var FONT_OPTIONS = [
+  { id: "noto", label: "思源黑體", stack: "'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" },
+  { id: "jhenghei", label: "微軟正黑體", stack: "'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" },
+  { id: "kai", label: "標楷體", stack: "'DFKai-SB','KaiTi','BiauKai','標楷體','Noto Serif TC',serif" },
+  { id: "ming", label: "新細明體", stack: "'PMingLiU','MingLiU','新細明體','Noto Serif TC',serif" },
+  { id: "arial", label: "Arial", stack: "Arial,'Microsoft JhengHei','Noto Sans TC',sans-serif" },
+  { id: "times", label: "Times New Roman", stack: "'Times New Roman','PMingLiU','Noto Serif TC',serif" },
+  { id: "helvetica", label: "Helvetica", stack: "Helvetica,Arial,'Microsoft JhengHei',sans-serif" },
+  { id: "courier", label: "Courier New", stack: "'Courier New','PMingLiU',monospace" }
+];
+function fontStack(id){
+  var f = FONT_OPTIONS.filter(function(o){ return o.id === id; })[0];
+  return (f || FONT_OPTIONS[0]).stack;
+}
+function detectFontStyle(realName){
+  var n = String(realName || "");
+  var bold = /bold|black|heavy|semibold|demi/i.test(n);
+  var id = "noto";
+  if (/kai/i.test(n)) id = "kai";
+  else if (/times/i.test(n)) id = "times";
+  else if (/courier/i.test(n)) id = "courier";
+  else if (/arial/i.test(n)) id = "arial";
+  else if (/helvetica/i.test(n)) id = "helvetica";
+  else if (/jheng|microsoft.*hei/i.test(n)) id = "jhenghei";
+  else if (/ming|song|serif/i.test(n)) id = "ming";
+  else if (/noto|source/i.test(n)) id = "noto";
+  return { fontFamily: id, bold: bold };
+}
+function addedFont(a){ return { fontFamily: a.fontFamily || "noto", bold: !!a.bold }; }
+function segFont(seg){
+  var e = findTextEdit(seg);
+  if (e) return { fontFamily: e.fontFamily || seg.fontFamily || "noto",
+                  bold: e.bold != null ? !!e.bold : !!seg.bold };
+  return { fontFamily: seg.fontFamily || "noto", bold: !!seg.bold };
+}
+function measureLinesPx(text, fontPx, fontFamily, bold){
   var w = 0;
   textLines(text).forEach(function(line){
-    w = Math.max(w, measureTextPx(line || " ", fontPx));
+    w = Math.max(w, measureTextPx(line || " ", fontPx, fontFamily, bold));
   });
   return w;
 }
@@ -2280,6 +2331,33 @@ function renderFormatPanel(){
   lhEl.textContent = Math.round(lhVal) + "pt";
   rLh.appendChild(lhEl);
   btn(rLh, "行距＋", "行與行拉開一點，對齊表格列高", function(){ changeLineHeight(1); renderFormatPanel(); });
+  var curFont = inlineState ? { fontFamily: inlineState.fontFamily, bold: inlineState.bold }
+    : target.kind === "added" ? addedFont(findAdded(target.addedId))
+    : segFont(target.seg);
+  var rFont = row();
+  var fontSel = document.createElement("select");
+  fontSel.className = "fmt-select";
+  fontSel.setAttribute("aria-label", "字型");
+  FONT_OPTIONS.forEach(function(o){
+    var opt = document.createElement("option");
+    opt.value = o.id; opt.textContent = o.label;
+    opt.style.fontFamily = o.stack;
+    if (o.id === curFont.fontFamily) opt.selected = true;
+    fontSel.appendChild(opt);
+  });
+  fontSel.addEventListener("change", function(){
+    changeFontFamily(fontSel.value); renderFormatPanel();
+  });
+  rFont.appendChild(fontSel);
+  var boldBtn = btn(rFont, "粗體", "切換粗體", function(){ changeBold(); renderFormatPanel(); },
+                    curFont.bold ? "on" : "");
+  boldBtn.style.fontWeight = "900";
+  if (curFont.fontFamily !== "noto") {
+    var deepNote = document.createElement("p");
+    deepNote.className = "fmt-hint";
+    deepNote.textContent = "深度真編輯模式以思源黑體輸出；本機快速模式會用所選字型。";
+    panel.appendChild(deepNote);
+  }
   var r2 = row();
   var lab = document.createElement("label");
   lab.className = "fmt-color";
@@ -2317,6 +2395,47 @@ function changeLineHeight(delta){
   } else {
     saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
                  true, null, Math.min(120, Math.max(6, segLineHeight(target.seg) + delta)));
+  }
+  refreshEditUI();
+}
+function changeFontFamily(id){
+  var target = barTarget();
+  if (!target) return;
+  if (inlineState) {
+    inlineState.fontFamily = id;
+    inlineState.input.style.fontFamily = fontStack(id);
+    sizeInlineInput();
+    inlineState.input.focus();
+    return;
+  }
+  pushHistory();
+  if (target.kind === "added") {
+    findAdded(target.addedId).fontFamily = id;
+  } else {
+    var f = segFont(target.seg);
+    saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
+                 true, null, segLineHeight(target.seg), null, id, f.bold);
+  }
+  refreshEditUI();
+}
+function changeBold(){
+  var target = barTarget();
+  if (!target) return;
+  if (inlineState) {
+    inlineState.bold = !inlineState.bold;
+    inlineState.input.style.fontWeight = inlineState.bold ? "700" : "400";
+    sizeInlineInput();
+    inlineState.input.focus();
+    return;
+  }
+  pushHistory();
+  if (target.kind === "added") {
+    var a = findAdded(target.addedId);
+    a.bold = !a.bold;
+  } else {
+    var f = segFont(target.seg);
+    saveTextEdit(target.seg, segCurrentText(target.seg), segCurrentFont(target.seg),
+                 true, null, segLineHeight(target.seg), null, f.fontFamily, !f.bold);
   }
   refreshEditUI();
 }
@@ -2382,6 +2501,8 @@ function renderTextEditLayer(){
         }
         box.style.setProperty("--editbg", edit.bg || "#ffffff");
         box.style.color = rgbToHex(edit.color);
+        box.style.fontFamily = fontStack(edit.fontFamily || seg.fontFamily);
+        box.style.fontWeight = (edit.bold != null ? edit.bold : seg.bold) ? "700" : "400";
         var span = document.createElement("span");
         span.textContent = edit.new_text;
         box.appendChild(span);
@@ -2403,7 +2524,7 @@ function renderTextEditLayer(){
       var fontPx = a.fontsize * scale;
       var lhPx = addedLineHeight(a) * scale;
       var nLines = textLines(a.text).length;
-      var w = Math.max(40, measureLinesPx(a.text || "新文字", fontPx) + 10,
+      var w = Math.max(40, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 10,
                        (a.w || 0) * stageW);
       var box = document.createElement("button");
       box.type = "button";
@@ -2416,6 +2537,8 @@ function renderTextEditLayer(){
       box.style.setProperty("--boxh", Math.max(lhPx, 24) + "px");
       box.style.fontSize = fontPx + "px";
       box.style.lineHeight = lhPx + "px";
+      box.style.fontFamily = fontStack(a.fontFamily);
+      box.style.fontWeight = a.bold ? "700" : "400";
       box.style.color = a.color || "#111827";
       var span = document.createElement("span");
       span.textContent = a.text;
@@ -2465,6 +2588,8 @@ function renderTextEditLayer(){
       div.style.lineHeight = lhPx + "px";
       if (!a.noBg) div.style.background = a.bg;
       div.style.color = a.color;
+      div.style.fontFamily = fontStack(a.fontFamily);
+      div.style.fontWeight = a.bold ? "700" : "400";
       div.style.fontSize = fit.fontPx + "px";
       div.textContent = a.text;
       layer.appendChild(div);
@@ -2621,7 +2746,13 @@ function copyCurrent(){
                lineHeight: inlineState ? inlineState.lineHeight
                  : target.kind === "added" ? addedLineHeight(findAdded(target.addedId))
                  : segLineHeight(target.seg),
-               w: target.kind === "added" ? (findAdded(target.addedId).w || null) : null };
+               w: target.kind === "added" ? (findAdded(target.addedId).w || null) : null,
+               fontFamily: inlineState ? inlineState.fontFamily
+                 : target.kind === "added" ? (findAdded(target.addedId).fontFamily || "noto")
+                 : segFont(target.seg).fontFamily,
+               bold: inlineState ? !!inlineState.bold
+                 : target.kind === "added" ? !!findAdded(target.addedId).bold
+                 : segFont(target.seg).bold };
   editorPage.addedTexts.push(copy);
   selectedAddedId = copy.id;
   selectedSegKey = null;
@@ -2645,7 +2776,8 @@ function createAddedAt(normX, normY){
   editorPage.addedTexts = editorPage.addedTexts || [];
   var a = { id: "at" + (++seq), x: Math.min(0.95, Math.max(0, normX)),
             y: Math.min(0.97, Math.max(0, normY)), text: "",
-            fontsize: 16, color: "#111827", lineHeight: defaultLineHeight(16), w: null };
+            fontsize: 16, color: "#111827", lineHeight: defaultLineHeight(16), w: null,
+            fontFamily: "noto", bold: false };
   editorPage.addedTexts.push(a);
   addTextMode = false;
   $("addTextBtn").classList.remove("on");
@@ -2660,6 +2792,7 @@ function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew)
   var text = kind === "added" ? added.text : segCurrentText(seg);
   var fontsize = kind === "added" ? added.fontsize : segCurrentFont(seg);
   var lineHeight = kind === "added" ? addedLineHeight(added) : segLineHeight(seg);
+  var fontInfo = kind === "added" ? addedFont(added) : segFont(seg);
   selectedSegKey = kind === "seg" ? segKey(seg) : null;
   selectedAddedId = kind === "added" ? added.id : null;
   renderTextEditLayer();
@@ -2671,10 +2804,14 @@ function openInline(kind, seg, added, anchor, fontPx, color, bg, clickEv, isNew)
   input.autocomplete = "off";
   if (color) input.style.color = color;
   if (bg) input.style.background = bg;
+  input.style.fontFamily = fontStack(fontInfo.fontFamily);
+  input.style.fontWeight = fontInfo.bold ? "700" : "400";
   inlineState = { kind: kind, seg: seg, addedId: added ? added.id : null,
                   input: input, fontsize: fontsize, origText: text,
                   origFontsize: fontsize, lineHeight: lineHeight,
                   origLineHeight: lineHeight, manualW: null,
+                  fontFamily: fontInfo.fontFamily, bold: fontInfo.bold,
+                  origFontFamily: fontInfo.fontFamily, origBold: fontInfo.bold,
                   anchor: anchor, isNew: !!isNew, done: false };
   layer.appendChild(input);
   var dupBar = layer.querySelector(".float-bar");
@@ -2731,7 +2868,7 @@ function sizeInlineInput(){
   var nLines = textLines(input.value).length;
   var h = Math.max(lhPx * nLines + 8, 38);
   var left = Math.max(0, inlineState.anchor.left - 4);
-  var contentW = measureLinesPx(input.value || "字", fontPx) + 34;
+  var contentW = measureLinesPx(input.value || "字", fontPx, inlineState.fontFamily, inlineState.bold) + 34;
   var w = inlineState.manualW
     ? Math.min(stageW - left, Math.max(90, inlineState.manualW))
     : Math.min(stageW - left, Math.max(160, inlineState.anchor.w + 30, contentW));
@@ -2760,20 +2897,25 @@ function commitInline(){
         selectedAddedId = null;
         setStatus("editorStatus", "空白文字框已取消。", "ok");
       } else if (value !== st.origText || st.fontsize !== st.origFontsize ||
-                 st.lineHeight !== st.origLineHeight || st.manualW || st.isNew) {
+                 st.lineHeight !== st.origLineHeight || st.manualW || st.isNew ||
+                 st.fontFamily !== st.origFontFamily || st.bold !== st.origBold) {
         if (!st.isNew) pushHistory();
         a.text = value;
         a.fontsize = st.fontsize;
         a.lineHeight = st.lineHeight;
+        a.fontFamily = st.fontFamily;
+        a.bold = st.bold;
         a.w = boxWpt ? boxWpt / editorDispW : a.w;
         setStatus("editorStatus", "文字已放好，匯出時會寫入 PDF。點它可以再改或拖曳移動。", "ok");
       }
     }
   } else {
     if (value !== st.origText || st.fontsize !== st.origFontsize ||
-        st.lineHeight !== st.origLineHeight || st.manualW) {
+        st.lineHeight !== st.origLineHeight || st.manualW ||
+        st.fontFamily !== st.origFontFamily || st.bold !== st.origBold) {
       pushHistory();
-      saveTextEdit(st.seg, value, st.fontsize, true, null, st.lineHeight, boxWpt);
+      saveTextEdit(st.seg, value, st.fontsize, true, null, st.lineHeight, boxWpt,
+                   st.fontFamily, st.bold);
     }
   }
   refreshEditUI();
@@ -2815,12 +2957,12 @@ function startInlineEditAdded(a, clickEv, isNew){
   var fontPx = a.fontsize * scale;
   var anchor = { left: a.x * stageW, top: a.y * stageH,
                  h: Math.max(fontPx * 1.35, 30),
-                 w: Math.max(60, measureLinesPx(a.text || "新文字", fontPx) + 10,
+                 w: Math.max(60, measureLinesPx(a.text || "新文字", fontPx, a.fontFamily, a.bold) + 10,
                              (a.w || 0) * stageW),
                  centerY: a.y * stageH + Math.max(fontPx * 1.35, 30) / 2 };
   openInline("added", null, a, anchor, fontPx, a.color || "#111827", "#ffffff", clickEv, isNew);
 }
-function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW){
+function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHeight, boxW, fontFamily, bold){
   var p = editorPage;
   p.textEdits = p.textEdits || [];
   var key = segKey(seg);
@@ -2828,7 +2970,9 @@ function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHe
   p.textEdits.forEach(function(e, i){ if (e.segKey === key) idx = i; });
   fontsize = fontsize || seg.fontsize;
   if (newText === seg.text && Math.abs(fontsize - seg.fontsize) < 0.01 && !colorOverride &&
-      (!lineHeight || Math.abs(lineHeight - defaultLineHeight(fontsize)) < 0.6)) {
+      (!lineHeight || Math.abs(lineHeight - defaultLineHeight(fontsize)) < 0.6) &&
+      (!fontFamily || fontFamily === (seg.fontFamily || "noto")) &&
+      (bold == null || !!bold === !!seg.bold)) {
     if (idx >= 0) p.textEdits.splice(idx, 1);
     setStatus("editorStatus", "已還原原文。", "ok");
     return;
@@ -2847,7 +2991,9 @@ function saveTextEdit(seg, newText, fontsize, skipHistory, colorOverride, lineHe
     fontsize: fontsize,
     lineHeight: lineHeight || (prev ? prev.lineHeight : null) || defaultLineHeight(fontsize),
     boxW: boxW || (prev ? prev.boxW : null),
-    color: colorOverride || (prev ? prev.color : sampled.color), bold: false,
+    color: colorOverride || (prev ? prev.color : sampled.color),
+    fontFamily: fontFamily || (prev ? prev.fontFamily : null) || seg.fontFamily || "noto",
+    bold: bold != null ? !!bold : (prev && prev.bold != null ? !!prev.bold : !!seg.bold),
     bg: prev ? prev.bg : sampled.bg
   };
   if (idx >= 0) p.textEdits[idx] = edit; else p.textEdits.push(edit);
