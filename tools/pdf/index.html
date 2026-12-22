@@ -708,6 +708,31 @@ footer{color:#8f8f8f}
   .card{padding:16px}
   .ai-entry{padding:12px 2px}
 }
+/* ===== 蓋章/工具設定即時面板（2026-12-22）===== */
+.tool-settings-sec{scroll-margin-top:8px}
+.tool-settings-sec.flash{outline:2px solid var(--red);outline-offset:4px;border-radius:6px}
+.tool-settings .set-hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.tool-settings .set-hint b{color:var(--ink)}
+.stamp-colors{display:flex;gap:8px;align-items:center}
+.stamp-color{width:44px;height:44px;border-radius:50%;border:2px solid #c9c9c9;padding:0;cursor:pointer;
+  color:#fff;font:inherit;font-size:13px;font-weight:800}
+.stamp-color.on{box-shadow:0 0 0 3px var(--red)}
+.range-row{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;
+  font-size:14px;font-weight:800}
+.range-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:700}
+.range-row input[type=range]{width:100%;min-height:44px;accent-color:var(--red);margin:0}
+.fmt-text-input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 10px;
+  border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:var(--ink);box-sizing:border-box}
+.stamp-inline-input{position:absolute;z-index:8;pointer-events:auto;min-height:44px;font:inherit;
+  font-size:16px;font-weight:800;text-align:center;padding:6px 10px;border:2px solid var(--red);
+  border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25);
+  box-sizing:border-box}
+.float-bar .fb-del{background:#c81e1e;border-color:#c81e1e;color:#fff}
+@media(max-width:760px){
+  .side-pane{max-height:44dvh}
+  .tool-settings label{flex:1 1 100%}
+  .range-row{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -966,17 +991,14 @@ footer{color:#8f8f8f}
           <button class="tool" type="button" data-tool="stamp"><span class="tool-ico">⬔</span>蓋章</button>
         </div>
       </div>
-      <div class="side-sec" id="formatSec">
-        <h3 class="side-title">格式</h3>
-        <div id="formatPanel"></div>
-      </div>
-      <div class="side-sec">
-        <h3 class="side-title">工具設定</h3>
+      <div class="side-sec tool-settings-sec" id="toolSettingsSec">
+        <h3 class="side-title" id="toolSettingsTitle">工具設定</h3>
         <div class="tool-settings" id="toolSettings">
+          <p class="set-hint" id="toolSettingsHint"></p>
           <label id="textField">文字內容
             <input type="text" id="annoText" value="新文字" maxlength="120">
           </label>
-          <label>字級
+          <label id="annoSizeField">字級
             <select id="annoSize">
               <option value="12">小 12</option>
               <option value="16" selected>中 16</option>
@@ -984,10 +1006,10 @@ footer{color:#8f8f8f}
               <option value="32">特大 32</option>
             </select>
           </label>
-          <label>顏色
+          <label id="annoColorField">顏色
             <input type="color" id="annoColor" value="#111827">
           </label>
-          <div class="swatches">
+          <div class="swatches" id="annoSwatches">
             <button class="swatch on" type="button" data-color="#111827" style="background:#111827" aria-label="黑色"></button>
             <button class="swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="紅色"></button>
             <button class="swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="藍色"></button>
@@ -999,20 +1021,46 @@ footer{color:#8f8f8f}
             </select>
           </label>
           <label id="stampField">章的文字
-            <select id="stampPreset">
+            <select id="stampPreset" aria-label="章的文字">
               <option value="已審核">已審核</option>
+              <option value="副本">副本</option>
+              <option value="正本">正本</option>
               <option value="已付款">已付款</option>
               <option value="作廢">作廢</option>
-              <option value="副本">副本</option>
+              <option value="急件">急件</option>
               <option value="custom">自訂文字</option>
             </select>
-            <input type="text" id="stampCustom" placeholder="自訂章文字" maxlength="12">
-            <select id="stampShape">
+            <input type="text" id="stampCustom" placeholder="自訂章文字，例如：已核銷" maxlength="12" aria-label="自訂章文字">
+            <select id="stampShape" aria-label="章的形狀">
               <option value="rect">方章</option>
               <option value="circle">圓章</option>
             </select>
           </label>
+          <div id="stampStyleFields" style="display:grid;gap:12px">
+            <div>
+              <div style="font-weight:800;font-size:14px;margin-bottom:6px">章的顏色</div>
+              <div class="stamp-colors" role="group" aria-label="章的顏色">
+                <button class="stamp-color on" type="button" data-stamp-color="#c81e1e" style="background:#c81e1e" aria-label="紅章">紅</button>
+                <button class="stamp-color" type="button" data-stamp-color="#1d4ed8" style="background:#1d4ed8" aria-label="藍章">藍</button>
+                <button class="stamp-color" type="button" data-stamp-color="#111827" style="background:#111827" aria-label="黑章">黑</button>
+              </div>
+            </div>
+            <div class="range-row"><span>大小</span>
+              <input type="range" id="stampSize" min="60" max="170" step="5" value="100" aria-label="章的大小">
+              <output id="stampSizeOut">100%</output></div>
+            <div class="range-row"><span>角度</span>
+              <input type="range" id="stampAngle" min="-30" max="30" step="1" value="-5" aria-label="章的角度">
+              <output id="stampAngleOut">-5°</output></div>
+            <div class="range-row"><span>濃淡</span>
+              <input type="range" id="stampOpacity" min="35" max="100" step="5" value="90" aria-label="章的濃淡">
+              <output id="stampOpacityOut">90%</output></div>
+          </div>
+          <p class="set-hint" id="signField" style="display:none">按「簽名」會打開簽名板，簽好或點常用簽名就放到頁面上，之後拖曳移動、選取後可刪除。</p>
         </div>
+      </div>
+      <div class="side-sec" id="formatSec">
+        <h3 class="side-title">格式</h3>
+        <div id="formatPanel"></div>
       </div>
       <div class="seg-list-wrap side-sec" id="segListWrap" style="display:none">
         <h3 class="side-title">本頁段落</h3>
@@ -1776,8 +1824,9 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
     } else if (a.type === "stamp") {
       var cx = (a.x + a.w / 2) * Wpx, cy = (a.y + a.h / 2) * Hpx;
       ctx.translate(cx, cy);
-      ctx.rotate(-0.09);
-      ctx.strokeStyle = "#c81e1e"; ctx.fillStyle = "#c81e1e";
+      ctx.rotate((a.angle != null ? a.angle : -5) * Math.PI / 180);
+      ctx.globalAlpha = a.opacity != null ? a.opacity : 0.92;
+      ctx.strokeStyle = a.color || "#c81e1e"; ctx.fillStyle = a.color || "#c81e1e";
       ctx.lineWidth = Math.max(2, 2.6 * sx);
       var w = a.w * Wpx, h = a.h * Hpx;
       if (a.shape === "circle") {
@@ -1797,7 +1846,6 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
         ctx.font = "900 " + fontSize + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
       }
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.globalAlpha = 0.92;
       ctx.fillText(a.text, 0, 1);
     }
     ctx.restore();
@@ -2524,15 +2572,75 @@ function renderFormatPanel(){
   if (annoSel) {
     var ap = document.createElement("p");
     ap.className = "fmt-hint";
-    ap.textContent = "已選取「" + annoLabel(annoSel) + "」，按 Delete 或 Backspace 刪除，Ctrl+Z 可以復原。";
+    ap.textContent = "已選取「" + annoLabel(annoSel) + "」，拖曳移動，按 Delete 或 Backspace 刪除，Ctrl+Z 可以復原。";
     panel.appendChild(ap);
-    var aRow = document.createElement("div"); aRow.className = "fmt-row";
-    var aDel = document.createElement("button");
-    aDel.type = "button"; aDel.className = "fmt-btn fmt-del";
-    aDel.textContent = "刪除這個物件"; aDel.title = "刪除選取的物件（Delete）";
-    aDel.addEventListener("click", function(e){ e.stopPropagation(); deleteSelectedAnno(); });
-    aRow.appendChild(aDel);
-    panel.appendChild(aRow);
+    function aBtn(parent, label, title, fn, cls){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fmt-btn" + (cls ? " " + cls : "");
+      b.textContent = label; b.title = title;
+      b.addEventListener("pointerdown", function(e){ e.preventDefault(); });
+      b.addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+      parent.appendChild(b);
+      return b;
+    }
+    function aRow(){ var d = document.createElement("div"); d.className = "fmt-row"; panel.appendChild(d); return d; }
+    if (annoSel.type === "stamp") {
+      var tRow = aRow();
+      var tInput = document.createElement("input");
+      tInput.type = "text"; tInput.className = "fmt-text-input";
+      tInput.value = annoSel.text; tInput.maxLength = 12;
+      tInput.setAttribute("aria-label", "章的文字");
+      tInput.addEventListener("change", function(){
+        var v = tInput.value.trim();
+        if (!v || v === annoSel.text) { tInput.value = annoSel.text; return; }
+        pushHistory(); annoSel.text = v;
+        syncStampControls(annoSel);
+        redrawAnnoLayer(); renderAnnoList(); renderFormatPanel();
+      });
+      tRow.appendChild(tInput);
+      var cRow = aRow();
+      [["#c81e1e", "紅"], ["#1d4ed8", "藍"], ["#111827", "黑"]].forEach(function(pair){
+        var sw = document.createElement("button");
+        sw.type = "button";
+        sw.className = "stamp-color" + ((annoSel.color || "#c81e1e") === pair[0] ? " on" : "");
+        sw.style.background = pair[0];
+        sw.textContent = pair[1];
+        sw.setAttribute("aria-label", "章改" + pair[1] + "色");
+        sw.addEventListener("click", function(e){
+          e.stopPropagation();
+          pushHistory(); annoSel.color = pair[0];
+          syncStampControls(annoSel);
+          redrawAnnoLayer(); renderFormatPanel();
+        });
+        cRow.appendChild(sw);
+      });
+      var sRow = aRow();
+      aBtn(sRow, "大小－", "章變小", function(){ resizeStamp(annoSel, 0.9, true); redrawAnnoLayer(); renderFormatPanel(); });
+      aBtn(sRow, "大小＋", "章變大", function(){ resizeStamp(annoSel, 1.1, true); redrawAnnoLayer(); renderFormatPanel(); });
+      aBtn(sRow, "↺ 角度", "逆時針轉 3 度", function(){ rotateStamp(annoSel, -3); });
+      aBtn(sRow, "角度 ↻", "順時針轉 3 度", function(){ rotateStamp(annoSel, 3); });
+      var angEl = document.createElement("span");
+      angEl.className = "fmt-size";
+      angEl.textContent = (annoSel.angle != null ? annoSel.angle : -5) + "°";
+      sRow.appendChild(angEl);
+      var oRow = document.createElement("div"); oRow.className = "range-row"; panel.appendChild(oRow);
+      var oLab = document.createElement("span"); oLab.textContent = "濃淡"; oRow.appendChild(oLab);
+      var oIn = document.createElement("input");
+      oIn.type = "range"; oIn.min = "35"; oIn.max = "100"; oIn.step = "5";
+      oIn.value = Math.round((annoSel.opacity != null ? annoSel.opacity : 0.92) * 100);
+      oIn.setAttribute("aria-label", "章的濃淡");
+      var oOut = document.createElement("output"); oOut.textContent = oIn.value + "%";
+      oIn.addEventListener("input", function(){
+        annoSel.opacity = Number(oIn.value) / 100;
+        oOut.textContent = oIn.value + "%";
+        syncStampControls(annoSel);
+        redrawAnnoLayer();
+      });
+      oRow.appendChild(oIn); oRow.appendChild(oOut);
+    }
+    var aRow2 = aRow();
+    aBtn(aRow2, "複製", "複製一個到旁邊", duplicateSelectedAnno);
+    aBtn(aRow2, "刪除這個物件", "刪除選取的物件（Delete）", deleteSelectedAnno, "fmt-del");
     return;
   }
   var target = (currentTool === "pointtext" || currentTool === "select") ? barTarget() : null;
@@ -2978,14 +3086,24 @@ function renderAnnoFloatBar(layer, stageW, stageH){
   lab.className = "fb-size";
   lab.textContent = annoLabel(a);
   bar.appendChild(lab);
-  var del = document.createElement("button");
-  del.type = "button"; del.className = "fb-del";
-  del.textContent = "刪除";
-  del.title = "刪除這個物件（Delete）";
-  del.setAttribute("aria-label", "刪除" + annoLabel(a));
-  del.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
-  del.addEventListener("click", function(e){ e.stopPropagation(); deleteSelectedAnno(); });
-  bar.appendChild(del);
+  function fbBtn(label, title, fn, cls){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.title = title;
+    if (cls) b.className = cls;
+    b.setAttribute("aria-label", title);
+    b.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+    b.addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+    bar.appendChild(b);
+    return b;
+  }
+  if (a.type === "stamp") {
+    fbBtn("大小－", "章變小", function(){ resizeStamp(a, 0.9, true); redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel(); });
+    fbBtn("大小＋", "章變大", function(){ resizeStamp(a, 1.1, true); redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel(); });
+    fbBtn("↺", "逆時針轉 3 度", function(){ rotateStamp(a, -3); renderTextEditLayer(); });
+    fbBtn("↻", "順時針轉 3 度", function(){ rotateStamp(a, 3); renderTextEditLayer(); });
+  }
+  fbBtn("複製", "複製一個到旁邊", duplicateSelectedAnno);
+  fbBtn("刪除", "刪除這個物件（Delete）", deleteSelectedAnno, "fb-del");
   layer.appendChild(bar);
   var bw = bar.offsetWidth || 180, bh = bar.offsetHeight || 52;
   var left = Math.min(Math.max(0, b.x * stageW), Math.max(0, stageW - bw));
@@ -3803,12 +3921,12 @@ var toolColors = { text: "#111827", cover: "#ffffff", pen: "#dc2626", highlight:
 var toolHints = {
   pointtext: "點文字直接改，點空白處完成。Enter 換行、Tab 跳到下一格，一個框填整排。選取文字框按 Delete 刪除。",
   select: "點選標註或文字框可以拖曳移動，文字框雙擊編輯、方向鍵微調；標註拖右下角小方塊可以縮放。選取後按 Delete 或 Backspace 刪除。",
-  text: "先在上方輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後切到「選取／移動」拖曳微調。",
+  text: "先輸入文字、選字級與顏色，再點頁面任意位置放上去。放好後點它選取，可拖曳微調或刪除。",
   cover: "在要改掉的舊字上拖出一個白色區塊遮住，放開後會自動在上面放新文字，直接打字就是遮蓋重打。",
-  pen: "按住在頁面上畫線標註，粗細與顏色在上方選。",
+  pen: "選好粗細與顏色，按住在頁面上畫線標註。畫好的線點一下選取可刪除。",
   highlight: "按住拖曳畫半透明螢光筆，像在紙上劃重點一樣。",
   sign: "點「簽名」會打開簽名板；也可以用存好的常用簽名，一點就放到頁面上再拖曳縮放。",
-  stamp: "選好章的文字與形狀，再點頁面任意位置蓋上去，可以拖曳移動、拖右下角縮放。"
+  stamp: "先選章的文字、顏色、大小，再點文件位置蓋章。蓋好的章點一下選取，可拖曳、改字、刪除。"
 };
 function annoLabel(a){
   if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
@@ -3884,13 +4002,42 @@ function setTool(tool){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
-  $("toolSettings").style.display = tool === "pointtext" ? "none" : "";
-  var settingsSec = $("toolSettings").closest(".side-sec");
-  if (settingsSec) settingsSec.style.display = tool === "pointtext" ? "none" : "";
+  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1 };
+  var showSettings = !!settingsTools[tool];
+  $("toolSettings").style.display = showSettings ? "" : "none";
+  var settingsSec = $("toolSettingsSec");
+  if (settingsSec) settingsSec.style.display = showSettings ? "" : "none";
+  var toolNames = { text: "文字標註設定", cover: "遮蓋重打設定", pen: "畫筆設定",
+    highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名" };
+  $("toolSettingsTitle").textContent = toolNames[tool] || "工具設定";
+  var setHints = {
+    text: "先在這裡打好文字，再<b>點文件位置</b>放上去。",
+    cover: "在舊字上<b>拖出白色區塊</b>遮住，放開後直接打新字。",
+    pen: "選好顏色粗細，<b>按住在文件上畫線</b>。",
+    highlight: "選好顏色，<b>按住拖曳劃重點</b>。",
+    stamp: "選好章的文字、顏色、大小、角度，再<b>點文件位置蓋章</b>。點已蓋好的章可以選取、拖曳、改字或刪除。",
+    sign: "簽名板已打開；簽好或點常用簽名就放到頁面上。"
+  };
+  $("toolSettingsHint").innerHTML = setHints[tool] || "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
-  $("textField").style.display = (tool === "text" || tool === "cover" || tool === "select") ? "" : "none";
+  $("textField").style.display = (tool === "text" || tool === "cover") ? "" : "none";
+  $("annoSizeField").style.display = (tool === "text" || tool === "cover") ? "" : "none";
+  var showColor = (tool === "text" || tool === "cover" || tool === "pen" || tool === "highlight");
+  $("annoColorField").style.display = showColor ? "" : "none";
+  $("annoSwatches").style.display = showColor ? "" : "none";
   $("penWidthField").style.display = (tool === "pen" || tool === "highlight") ? "" : "none";
   $("stampField").style.display = tool === "stamp" ? "" : "none";
+  $("stampStyleFields").style.display = tool === "stamp" ? "grid" : "none";
+  $("signField").style.display = tool === "sign" ? "" : "none";
+  if (showSettings && settingsSec) {
+    /* 設定就在工具正下方，點工具立刻捲到看得見並閃一下，不用往下拉找 */
+    var pane = settingsSec.closest(".side-pane");
+    if (pane) pane.scrollTop = Math.max(0, settingsSec.offsetTop - pane.offsetTop - 8);
+    settingsSec.classList.remove("flash");
+    void settingsSec.offsetWidth;
+    settingsSec.classList.add("flash");
+    setTimeout(function(){ settingsSec.classList.remove("flash"); }, 900);
+  }
   if (tool === "sign") openSignModal();
   if (tool !== "pointtext") {
     if (inlineState) commitInline();
@@ -3940,6 +4087,95 @@ $("penWidth").addEventListener("change", function(){
   }
 });
 
+/* 蓋章設定：顏色/大小/角度/濃淡，蓋章時套用；選取已蓋的章時同步顯示 */
+var stampColor = "#c81e1e";
+function stampSettings(){
+  return {
+    color: stampColor,
+    sizePct: Number($("stampSize").value) || 100,
+    angle: Number($("stampAngle").value),
+    opacity: (Number($("stampOpacity").value) || 90) / 100
+  };
+}
+function syncStampControls(a){
+  if (!a || a.type !== "stamp") return;
+  stampColor = a.color || "#c81e1e";
+  Array.prototype.forEach.call(document.querySelectorAll(".stamp-color"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-stamp-color") === stampColor);
+  });
+  $("stampAngle").value = a.angle != null ? a.angle : -5;
+  $("stampAngleOut").textContent = $("stampAngle").value + "°";
+  $("stampOpacity").value = Math.round((a.opacity != null ? a.opacity : 0.92) * 100);
+  $("stampOpacityOut").textContent = $("stampOpacity").value + "%";
+  var preset = $("stampPreset");
+  var known = Array.prototype.some.call(preset.options, function(o){ return o.value === a.text; });
+  preset.value = known ? a.text : "custom";
+  if (!known) $("stampCustom").value = a.text;
+  $("stampShape").value = a.shape || "rect";
+}
+Array.prototype.forEach.call(document.querySelectorAll(".stamp-color"), function(btn){
+  btn.addEventListener("click", function(){
+    stampColor = btn.getAttribute("data-stamp-color");
+    Array.prototype.forEach.call(document.querySelectorAll(".stamp-color"), function(b){
+      b.classList.toggle("on", b === btn);
+    });
+    var a = selectedAnno();
+    if (a && a.type === "stamp") { pushHistory(); a.color = stampColor; redrawAnnoLayer(); renderFormatPanel(); }
+  });
+});
+[["stampSize", "stampSizeOut", "%"], ["stampAngle", "stampAngleOut", "°"],
+ ["stampOpacity", "stampOpacityOut", "%"]].forEach(function(cfg){
+  $(cfg[0]).addEventListener("input", function(){
+    $(cfg[1]).textContent = $(cfg[0]).value + cfg[2];
+    var a = selectedAnno();
+    if (!a || a.type !== "stamp") return;
+    if (cfg[0] === "stampAngle") a.angle = Number($(cfg[0]).value);
+    if (cfg[0] === "stampOpacity") a.opacity = Number($(cfg[0]).value) / 100;
+    if (cfg[0] === "stampSize") resizeStamp(a, Number($(cfg[0]).value) / (a.sizePct || 100), false);
+    redrawAnnoLayer();
+  });
+  $(cfg[0]).addEventListener("change", function(){
+    var a = selectedAnno();
+    if (a && a.type === "stamp") renderFormatPanel();
+  });
+});
+function resizeStamp(a, factor, record){
+  if (!a || a.type !== "stamp" || !factor || factor <= 0) return;
+  if (record) pushHistory();
+  var cx = a.x + a.w / 2, cy = a.y + a.h / 2;
+  a.w = Math.min(0.95, Math.max(0.05, a.w * factor));
+  a.h = Math.min(0.95, Math.max(0.02, a.h * factor));
+  a.x = Math.min(0.98 - a.w, Math.max(0, cx - a.w / 2));
+  a.y = Math.min(0.98 - a.h, Math.max(0, cy - a.h / 2));
+  a.sizePct = Math.round((a.sizePct || 100) * factor);
+  $("stampSize").value = Math.min(170, Math.max(60, a.sizePct));
+  $("stampSizeOut").textContent = $("stampSize").value + "%";
+}
+function rotateStamp(a, delta){
+  if (!a || a.type !== "stamp") return;
+  pushHistory();
+  a.angle = Math.min(45, Math.max(-45, (a.angle != null ? a.angle : -5) + delta));
+  syncStampControls(a);
+  redrawAnnoLayer(); renderFormatPanel();
+}
+function duplicateSelectedAnno(){
+  var a = selectedAnno();
+  if (!a) return;
+  pushHistory();
+  var copy = JSON.parse(JSON.stringify(a));
+  copy.id = "a" + (++seq);
+  if (copy.type === "draw") {
+    copy.points = copy.points.map(function(pt){
+      return { x: Math.min(1, pt.x + 0.03), y: Math.min(1, pt.y + 0.03) };
+    });
+  } else {
+    copy.x = Math.min(0.95 - (copy.w || 0.1), (copy.x || 0) + 0.03);
+    copy.y = Math.min(0.95 - (copy.h || 0.05), (copy.y || 0) + 0.03);
+  }
+  editorPage.annotations.push(copy);
+  selectAnno(copy.id);
+  setStatus("editorStatus", "已複製「" + annoLabel(copy) + "」，拖曳到想要的位置。", "ok");
+}
 function openEditor(idx){
   if (idx < 0 || idx >= pages.length) return;
   editorIdx = idx;
@@ -4097,6 +4333,7 @@ function selectAnno(id){
     $("annoSize").value = String(a.size);
     $("annoColor").value = a.color;
   }
+  if (a && a.type === "stamp") syncStampControls(a);
   redrawAnnoLayer(); renderAnnoList();
   renderTextEditLayer(); renderFormatPanel();
 }
@@ -4135,6 +4372,7 @@ stageEl.addEventListener("pointerdown", function(e){
     }
     var hit = hitAnno(pt);
     if (hit) {
+      if (hit.type === "stamp" && isDoubleStampTap(hit)) { openStampInlineEdit(hit); return; }
       selectAnno(hit.id);
       pushHistory();
       dragState = { mode: "move", anno: hit, start: pt,
@@ -4179,19 +4417,37 @@ stageEl.addEventListener("pointerdown", function(e){
     return;
   }
   if (currentTool === "stamp") {
+    var hitStamp = hitAnno(pt);
+    if (hitStamp && hitStamp.type === "stamp") {
+      /* 點已蓋好的章＝選取它（可拖曳/改字/刪除），不會又蓋一個新的 */
+      if (isDoubleStampTap(hitStamp)) { openStampInlineEdit(hitStamp); return; }
+      selectAnno(hitStamp.id);
+      if (nearResizeHandle(pt, hitStamp)) {
+        pushHistory();
+        dragState = { mode: "resize", anno: hitStamp, start: pt, origW: hitStamp.w, origH: hitStamp.h };
+      } else {
+        pushHistory();
+        dragState = { mode: "move", anno: hitStamp, start: pt,
+          origX: hitStamp.x, origY: hitStamp.y, origPoints: null };
+      }
+      setStatus("editorStatus", "已選取章「" + hitStamp.text + "」：拖曳移動、雙擊改字，按 Delete 或浮動列的刪除鈕移除。", "ok");
+      return;
+    }
     pushHistory();
     var preset = $("stampPreset").value;
     var text = preset === "custom" ? ($("stampCustom").value.trim() || "已審核") : preset;
     var shape = $("stampShape").value;
-    var wNorm = shape === "circle" ? 0.2 : 0.26;
+    var cfg = stampSettings();
+    var wNorm = (shape === "circle" ? 0.2 : 0.26) * cfg.sizePct / 100;
     var hNorm = wNorm * (editorDispW / editorDispH) * (shape === "circle" ? 1 : 0.42);
     var stamp = { id: "a" + (++seq), type: "stamp", text: text, shape: shape,
-      x: Math.min(0.95 - wNorm, Math.max(0, pt.x - wNorm / 2)),
-      y: Math.min(0.95 - hNorm, Math.max(0, pt.y - hNorm / 2)),
+      color: cfg.color, angle: cfg.angle, opacity: cfg.opacity, sizePct: cfg.sizePct,
+      x: Math.min(0.98 - wNorm, Math.max(0, pt.x - wNorm / 2)),
+      y: Math.min(0.98 - hNorm, Math.max(0, pt.y - hNorm / 2)),
       w: wNorm, h: hNorm };
     editorPage.annotations.push(stamp);
     selectAnno(stamp.id);
-    setStatus("editorStatus", "章已蓋上。切到「選取／移動」可以拖曳位置、拖右下角縮放。", "ok");
+    setStatus("editorStatus", "章已蓋上並選取：拖曳移動、雙擊改字，不想要按 Delete 或浮動列紅色刪除鈕。點空白處再蓋下一個。", "ok");
     return;
   }
   if (currentTool === "sign") openSignModal();
@@ -4251,6 +4507,62 @@ stageEl.addEventListener("pointerup", function(){
     }
   }
   redrawAnnoLayer(); renderAnnoList(); renderTextEditLayer(); renderFormatPanel();
+});
+/* 雙擊已蓋的章：就地改章文字（pointerdown 有 preventDefault，dblclick 可能被吃，
+   所以 pointerdown 自己偵測連點兩下，dblclick 當備援） */
+var lastStampTap = { id: null, time: 0 };
+function isDoubleStampTap(hit){
+  var now = Date.now();
+  var dbl = lastStampTap.id === hit.id && now - lastStampTap.time < 450;
+  lastStampTap = { id: hit.id, time: dbl ? 0 : now };
+  return dbl;
+}
+function openStampInlineEdit(hit){
+  selectAnno(hit.id);
+  var layer = $("textEditLayer");
+  var stageW = $("stage").clientWidth || 600;
+  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+  var input = document.createElement("input");
+  input.type = "text";
+  input.className = "stamp-inline-input";
+  input.value = hit.text;
+  input.maxLength = 12;
+  input.setAttribute("aria-label", "章的文字");
+  var w = Math.max(150, hit.w * stageW);
+  input.style.width = w + "px";
+  input.style.left = Math.min(Math.max(0, (hit.x + hit.w / 2) * stageW - w / 2),
+                               Math.max(0, stageW - w)) + "px";
+  input.style.top = Math.max(0, (hit.y + hit.h) * stageH + 8) + "px";
+  layer.appendChild(input);
+  input.focus(); input.select();
+  var done = false;
+  function finish(save){
+    if (done) return;
+    done = true;
+    if (save && input.value.trim() && input.value.trim() !== hit.text) {
+      pushHistory();
+      hit.text = input.value.trim();
+      syncStampControls(hit);
+      redrawAnnoLayer(); renderAnnoList();
+      setStatus("editorStatus", "章文字已改成「" + hit.text + "」。", "ok");
+    }
+    input.remove();
+    renderFormatPanel();
+  }
+  input.addEventListener("pointerdown", function(ev){ ev.stopPropagation(); });
+  input.addEventListener("keydown", function(ev){
+    ev.stopPropagation();
+    if (ev.key === "Enter") { ev.preventDefault(); finish(true); }
+    if (ev.key === "Escape") { ev.preventDefault(); finish(false); }
+  });
+  input.addEventListener("blur", function(){ finish(true); });
+}
+stageEl.addEventListener("dblclick", function(e){
+  if (!editorPage || currentTool === "pointtext") return;
+  var hit = hitAnno(stagePoint(e));
+  if (!hit || hit.type !== "stamp") return;
+  e.preventDefault();
+  openStampInlineEdit(hit);
 });
 $("pageToPngBtn").addEventListener("click", function(){
   if (!editorPage) return;
