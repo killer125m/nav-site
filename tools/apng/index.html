@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://iiuume.com/tools/apng/">
+<title>動圖貼圖工坊｜影片轉 APNG，LINE 動態貼圖直接做</title>
+<meta name="description" content="免費影片轉 APNG：拖入影片自動抽幀、單色或 AI 去背、加貼圖白邊，輸出符合 LINE 動態貼圖規格的 APNG、主圖與標籤圖。全部在瀏覽器本機處理，影片不上傳、免登入、無浮水印。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="動圖貼圖工坊｜影片轉 APNG">
+<meta property="og:description" content="影片拖進來，抽幀去背，LINE 動態貼圖 APNG 直接下載。本機處理不上傳。">
+<meta property="og:url" content="https://iiuume.com/tools/apng/">
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{
+  --bg:#10161a; --panel:#182126; --panel2:#1e2a30; --line:rgba(140,220,205,.18);
+  --text:#f2f7f4; --muted:#b9c9c2; --faint:#8ba298;
+  --teal:#2dd4bf; --teal2:#5eead4; --coral:#ff7a59; --amber:#ffc46b;
+  --ok:#8fd694; --err:#ffb3a0; --warn:#ffd166;
+  --checker-a:#e8f0ec; --checker-b:#c9d8d0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{overflow-x:clip;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);line-height:1.65;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:linear-gradient(180deg,#14201f,var(--bg) 480px)}
+.wrap{max-width:1020px;margin:0 auto;padding:34px 18px 46px}
+:focus-visible{outline:3px solid var(--teal2);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:.04em}
+.brand span{color:var(--teal2)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:8px;
+  padding:8px 14px;font-weight:700;font-size:14px;background:rgba(24,33,38,.85);min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:10px 0 4px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.15;margin:0 0 8px;font-weight:900}
+.hero h1 .hl{color:var(--teal2)}
+.lede{color:var(--muted);margin:0 0 14px;font-size:16px;max-width:38em}
+.specrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.specrow li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--muted);background:rgba(24,33,38,.7)}
+.specrow b{color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.card-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.step{color:#0b1512;background:var(--teal);font-weight:900;font-size:12.5px;border-radius:6px;padding:2px 9px}
+.card-head h2{font-size:21px;margin:0}
+.card-head p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);
+  border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.tab[aria-pressed="true"]{background:var(--teal);color:#0b1512;border-color:var(--teal)}
+.drop{border:2px dashed rgba(94,234,212,.45);border-radius:12px;padding:30px 18px;text-align:center;
+  cursor:pointer;background:rgba(45,212,191,.05)}
+.drop.over{border-color:var(--teal2);background:rgba(45,212,191,.13)}
+.drop b{font-size:18px;display:block}
+.drop span{color:var(--muted);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:14px}
+.ctl{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:700}
+.ctl input[type="number"]{width:76px}
+input[type="number"],select{background:#0e1518;color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:9px 10px;font:inherit;min-height:44px}
+input[type="range"]{accent-color:var(--teal);min-height:32px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  border-radius:8px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:46px}
+.btn:hover{border-color:var(--teal2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--teal);color:#0b1512;border-color:var(--teal)}
+.btn-coral{background:var(--coral);color:#2a1208;border-color:var(--coral)}
+.status{min-height:1.6em;margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.status.ok{color:var(--ok)} .status.warn{color:var(--warn)} .status.err{color:var(--err)}
+.progress{display:none;height:8px;border-radius:99px;background:#0e1518;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.frame{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;
+  background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
+  background-size:18px 18px;padding:0;font:inherit}
+.frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.frame .no{position:absolute;left:6px;top:6px;background:rgba(10,18,16,.78);color:#fff;
+  font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px}
+.frame.excluded{opacity:.32;filter:grayscale(.7)}
+.frame.excluded::after{content:"已排除";position:absolute;inset:auto 0 0 0;background:rgba(10,18,16,.8);
+  color:var(--warn);font-size:12.5px;font-weight:800;text-align:center;padding:2px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--faint);margin-top:14px}
+.stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.previewbox{flex:0 1 360px}
+.previewbox .screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
+  background-size:22px 22px;display:flex;align-items:center;justify-content:center;min-height:220px}
+.previewbox img{max-width:100%;display:block}
+.previewbox .cap{color:var(--faint);font-size:13px;margin-top:6px;text-align:center}
+.side{flex:1 1 300px;min-width:min(300px,100%)}
+.check{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;font-size:14.5px}
+.check li{display:flex;gap:9px;align-items:baseline;color:var(--muted)}
+.check .mark{font-weight:900;width:1.2em;text-align:center;flex:none}
+.check .pass .mark{color:var(--ok)} .check .fail .mark{color:var(--err)} .check .wait .mark{color:var(--faint)}
+.check b{color:var(--text)}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radio{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);
+  border-radius:8px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:46px;text-align:left}
+.radio small{display:block;font-weight:600;font-size:12px;color:var(--faint)}
+.radio[aria-pressed="true"]{border-color:var(--teal);color:var(--text);background:rgba(45,212,191,.13)}
+.radio[aria-pressed="true"] small{color:var(--teal2)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tip{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(24,33,38,.6)}
+.tip h3{margin:0 0 6px;font-size:16px}
+.tip p{margin:0;color:var(--muted);font-size:14px}
+details{border-top:1px solid var(--line);padding:12px 2px}
+details summary{cursor:pointer;font-weight:800;min-height:32px}
+details p{color:var(--muted);margin:8px 0 4px;font-size:14.5px}
+footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px}
+@media (max-width:640px){
+  .wrap{padding:22px 14px 40px}
+  .card{padding:18px 14px}
+  .frames{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .previewbox{flex-basis:100%}
+  .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">iiuume <span>動圖貼圖工坊</span></div>
+    <nav class="navlinks">
+      <a href="/tools/bg/">AI 去背</a>
+      <a href="/">回導航站</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <h1>影片拖進來，<span class="hl">LINE 動態貼圖</span>直接做</h1>
+    <p class="lede">自動抽幀、去背、加白邊，輸出符合 LINE 規格的 APNG。全部在你的瀏覽器裡完成，影片不上傳、免登入、無浮水印。</p>
+    <ul class="specrow">
+      <li><b>320 × 270</b> 貼圖最大尺寸</li>
+      <li><b>5–20 幀</b></li>
+      <li><b>總播放 ≤ 4 秒</b></li>
+      <li><b>1 MB 以內</b> 自動壓縮</li>
+    </ul>
+  </header>
+
+  <section class="card" id="sourceCard">
+    <div class="card-head"><span class="step">步驟 1</span><h2>加入素材</h2><p>影片、圖片幀、動作分解圖都可以</p></div>
+    <div class="tabs" id="srcTabs" role="group" aria-label="素材來源">
+      <button class="tab" type="button" data-src="video" aria-pressed="true">影片抽幀</button>
+      <button class="tab" type="button" data-src="images" aria-pressed="false">多張圖片幀</button>
+      <button class="tab" type="button" data-src="sprite" aria-pressed="false">動作分解圖切幀</button>
+      <button class="tab" type="button" data-src="split" aria-pressed="false">APNG 拆幀</button>
+    </div>
+
+    <div id="pane-video">
+      <div class="drop" id="videoDrop" role="button" tabindex="0" aria-label="選擇影片">
+        <b>點這裡或把影片拖進來</b>
+        <span>MP4 / WebM / MOV（瀏覽器能播的格式）・建議 1–4 秒、綠幕或單色背景效果最好</span>
+      </div>
+      <input type="file" id="videoFile" accept="video/*,.mov,.mp4,.webm" hidden>
+      <div class="controls">
+        <label class="ctl">抽幾幀
+          <input type="number" id="frameCount" min="5" max="20" value="20"> 幀
+        </label>
+        <label class="ctl">從 <input type="range" id="trimStart" min="0" max="90" value="0"> <span id="trimStartVal">0%</span></label>
+        <label class="ctl">到 <input type="range" id="trimEnd" min="10" max="100" value="100"> <span id="trimEndVal">100%</span></label>
+        <button class="btn" id="reextractBtn" type="button" disabled>重新抽幀</button>
+      </div>
+    </div>
+
+    <div id="pane-images" hidden>
+      <div class="drop" id="imagesDrop" role="button" tabindex="0" aria-label="選擇圖片幀">
+        <b>點這裡或把圖片拖進來</b>
+        <span>依檔名順序排成動畫，PNG / JPG / WebP，可多選（超過 20 張取前 20 張）</span>
+      </div>
+      <input type="file" id="imagesFile" accept="image/*" multiple hidden>
+    </div>
+
+    <div id="pane-sprite" hidden>
+      <div class="drop" id="spriteDrop" role="button" tabindex="0" aria-label="選擇動作分解圖">
+        <b>點這裡或把動作分解圖拖進來</b>
+        <span>一張大圖排滿連續動作（例如 AI 生成的 4 欄 × 5 列共 20 格），自動切成幀</span>
+      </div>
+      <input type="file" id="spriteFile" accept="image/*" hidden>
+      <div class="controls">
+        <label class="ctl">欄 <input type="number" id="spriteCols" min="1" max="10" value="4"></label>
+        <label class="ctl">列 <input type="number" id="spriteRows" min="1" max="10" value="5"></label>
+      </div>
+    </div>
+
+    <div id="pane-split" hidden>
+      <div class="drop" id="splitDrop" role="button" tabindex="0" aria-label="選擇 APNG">
+        <b>點這裡或把 APNG 拖進來</b>
+        <span>把現有動圖拆回一張張 PNG 幀，可打包下載，也可載入繼續編輯</span>
+      </div>
+      <input type="file" id="splitFile" accept="image/png,.png,image/gif,.gif" hidden>
+    </div>
+
+    <div class="progress" id="srcProgress"><i></i></div>
+    <p class="status" id="srcStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="framesCard">
+    <div class="card-head"><span class="step">步驟 2</span><h2>挑幀、去背</h2><p>點縮圖排除不要的幀</p></div>
+    <div class="controls" style="margin-top:0">
+      <label class="ctl">去背方式
+        <select id="bgMode">
+          <option value="auto" selected>自動（單色背景色鍵）</option>
+          <option value="ai">AI 去背（每幀辨識，較慢）</option>
+          <option value="none">不去背</option>
+        </select>
+      </label>
+      <label class="ctl">容差 <input type="range" id="tolRange" min="10" max="140" value="60"> <span id="tolVal">60</span></label>
+      <label class="ctl">羽化 <input type="range" id="featherRange" min="0" max="80" value="28"> <span id="featherVal">28</span></label>
+      <label class="ctl">貼圖白邊 <input type="range" id="outlineRange" min="0" max="12" value="0"> <span id="outlineVal">關閉</span></label>
+      <button class="btn btn-primary" id="applyBgBtn" type="button" disabled>套用去背</button>
+      <button class="btn" id="resetBgBtn" type="button" disabled>還原原幀</button>
+    </div>
+    <div class="progress" id="bgProgress"><i></i></div>
+    <p class="status" id="bgStatus" role="status" aria-live="polite"></p>
+    <div class="empty" id="framesEmpty">還沒有幀，先在上面加入素材。</div>
+    <div class="frames" id="framesGrid"></div>
+  </section>
+
+  <section class="card" id="outCard">
+    <div class="card-head"><span class="step">步驟 3</span><h2>輸出</h2><p>選用途，檢查規格，下載</p></div>
+    <div class="stage">
+      <div class="previewbox">
+        <div class="screen"><img id="previewImg" alt="動圖預覽" hidden><span id="previewHint" style="color:var(--faint)">成品預覽會出現在這裡</span></div>
+        <div class="cap" id="previewCap"></div>
+      </div>
+      <div class="side">
+        <div class="radios" id="purposeRadios" role="group" aria-label="輸出用途">
+          <button class="radio" type="button" data-purpose="sticker" aria-pressed="true">動態貼圖<small>320 × 270 APNG</small></button>
+          <button class="radio" type="button" data-purpose="main" aria-pressed="false">主圖 main.png<small>240 × 240 APNG</small></button>
+          <button class="radio" type="button" data-purpose="tab" aria-pressed="false">標籤 tab.png<small>96 × 74 靜態 PNG</small></button>
+          <button class="radio" type="button" data-purpose="custom" aria-pressed="false">自訂尺寸<small>一般動圖用</small></button>
+        </div>
+        <div class="controls" id="customSize" hidden>
+          <label class="ctl">寬 <input type="number" id="customW" min="16" max="1024" value="320"></label>
+          <label class="ctl">高 <input type="number" id="customH" min="16" max="1024" value="270"></label>
+        </div>
+        <div class="controls">
+          <label class="ctl">一輪秒數
+            <select id="durationSel">
+              <option value="1">1 秒</option>
+              <option value="2" selected>2 秒</option>
+              <option value="3">3 秒</option>
+              <option value="4">4 秒</option>
+            </select>
+          </label>
+          <label class="ctl">播放次數
+            <select id="loopsSel">
+              <option value="1">1 次</option>
+              <option value="2" selected>2 次</option>
+              <option value="3">3 次</option>
+              <option value="4">4 次</option>
+              <option value="0">無限循環</option>
+            </select>
+          </label>
+          <label class="ctl"><input type="checkbox" id="compressChk" checked> 超過 1 MB 自動減色壓縮</label>
+        </div>
+        <ul class="check" id="checkList"></ul>
+        <div class="controls" style="margin-top:0">
+          <button class="btn btn-coral" id="makeBtn" type="button" disabled>產生並下載 APNG</button>
+          <button class="btn" id="zipBtn" type="button" disabled>幀打包 ZIP</button>
+        </div>
+        <p class="status" id="outStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>做貼圖的小提醒</h2></div>
+    <div class="tips">
+      <div class="tip"><h3>背景越單純越乾淨</h3><p>綠幕、白底或單色背景拍攝，角色和背景顏色差越多，去背越俐落。AI 生成影片時指定純色背景、角色置中、四周留白。</p></div>
+      <div class="tip"><h3>一組要 8、16 或 24 張</h3><p>上架 LINE Creators Market 時檔名依序 01.png、02.png…，再加 main.png 主圖和 tab.png 標籤圖，上面切換用途就能各產生一張。</p></div>
+      <div class="tip"><h3>檔案太大怎麼辦</h3><p>先開自動減色壓縮；還太大就排除幾幀、縮短動作幅度，或把白邊關小。規格檢查全是綠勾再上架。</p></div>
+      <div class="tip"><h3>先去背再做動圖</h3><p>靜態照片想換底色、做證件照，先去 <a href="/tools/bg/" style="color:var(--teal2)">AI 去背</a>；這裡專心處理會動的。</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>常見問題</h2></div>
+    <details><summary>影片會上傳到伺服器嗎？</summary><p>不會。抽幀、去背、組 APNG 全在你的瀏覽器裡完成，關掉頁面就沒了。AI 去背模式會下載一次模型檔到瀏覽器快取，影片本身不上傳。</p></details>
+    <details><summary>為什麼 LINE 不收 GIF？</summary><p>LINE 動態貼圖指定 APNG（會動的 PNG），GIF 送審會被退。這裡輸出的就是 APNG，第一幀也是商店裡顯示的靜態圖，挑一幀好看的放前面。</p></details>
+    <details><summary>MOV 影片打不開？</summary><p>能不能播看瀏覽器解碼支援，Safari 對 MOV 較友善；打不開就先轉 MP4 再拖進來。</p></details>
+    <details><summary>Formats and licenses</summary><p>APNG encoding is written in-house in your browser. AI matting uses the Apache-2.0 U²-NetP model with MIT-licensed onnxruntime-web; ZIP packing uses MIT-licensed JSZip.</p></details>
+  </section>
+
+  <footer>© 2026 iiuume. All rights reserved. · Animated Sticker Studio — Drop a clip in. Sticker out.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var frames=[]; /* {src:canvas, cut:canvas|null, include:bool} */
+var purpose="sticker", lastVideoFile=null, busy=false;
+var PURPOSES={sticker:{w:320,h:270,apng:true,name:"sticker"},main:{w:240,h:240,apng:true,name:"main"},
+  tab:{w:96,h:74,apng:false,name:"tab"},custom:{w:320,h:270,apng:true,name:"animated"}};
+function setStatus(id,msg,kind){var el=$(id);el.textContent=msg||"";el.className="status"+(kind?" "+kind:"");}
+function fmtSize(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB";}
+function setProgress(id,frac){var p=$(id);p.style.display=frac==null?"none":"block";
+  if(frac!=null)p.firstElementChild.style.width=Math.round(frac*100)+"%";}
+function mkCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+function includedFrames(){return frames.filter(function(f){return f.include;});}
+function outSize(){
+  if(purpose==="custom")return {w:Math.max(16,Math.min(1024,Number($("customW").value)||320)),
+    h:Math.max(16,Math.min(1024,Number($("customH").value)||270))};
+  var p=PURPOSES[purpose];return {w:p.w,h:p.h};
+}
+
+/* ---------- 來源切換 ---------- */
+$("srcTabs").addEventListener("click",function(e){
+  var b=e.target.closest(".tab");if(!b)return;
+  Array.prototype.forEach.call(this.children,function(el){
+    el.setAttribute("aria-pressed",el===b?"true":"false");});
+  ["video","images","sprite","split"].forEach(function(k){
+    $("pane-"+k).hidden=k!==b.dataset.src;});
+});
+function wireDrop(dropId,inputId,handler){
+  var d=$(dropId),inp=$(inputId);
+  d.addEventListener("click",function(){inp.click();});
+  d.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click();}});
+  inp.addEventListener("change",function(){if(this.files.length)handler(this.files);this.value="";});
+  ["dragenter","dragover"].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add("over");});});
+  ["dragleave","drop"].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove("over");});});
+  d.addEventListener("drop",function(e){if(e.dataTransfer.files.length)handler(e.dataTransfer.files);});
+}
+function setFrames(canvases,label){
+  frames=canvases.slice(0,20).map(function(c){return {src:c,cut:null,include:true};});
+  renderFrames();updateCheck();refreshPreview();
+  setStatus("srcStatus",label+"，共 "+frames.length+" 幀。點縮圖可排除不要的幀。","ok");
+  $("applyBgBtn").disabled=!frames.length;
+  $("resetBgBtn").disabled=!frames.length;
+  $("makeBtn").disabled=!frames.length;
+  $("zipBtn").disabled=!frames.length;
+}
+function renderFrames(){
+  $("framesEmpty").hidden=frames.length>0;
+  var g=$("framesGrid");g.innerHTML="";
+  frames.forEach(function(f,i){
+    var b=document.createElement("button");b.type="button";
+    b.className="frame"+(f.include?"":" excluded");
+    b.setAttribute("aria-label","第 "+(i+1)+" 幀"+(f.include?"，點一下排除":"，已排除，點一下加回"));
+    var im=document.createElement("img");im.alt="";
+    im.src=(f.cut||f.src).toDataURL("image/png");
+    var no=document.createElement("span");no.className="no";no.textContent=i+1;
+    b.appendChild(im);b.appendChild(no);
+    b.addEventListener("click",function(){
+      f.include=!f.include;renderFrames();updateCheck();refreshPreview();});
+    g.appendChild(b);
+  });
+}
+/* ---------- 影片抽幀 ---------- */
+function extractVideo(file){
+  if(busy)return;busy=true;lastVideoFile=file;
+  var url=URL.createObjectURL(file),v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.preload="auto";v.src=url;
+  setStatus("srcStatus","正在讀影片…");setProgress("srcProgress",0.05);
+  v.addEventListener("error",function(){
+    busy=false;setProgress("srcProgress",null);
+    setStatus("srcStatus","這支影片瀏覽器播不了，請轉成 MP4 再試。","err");});
+  v.addEventListener("loadedmetadata",function(){
+    var dur=v.duration;
+    if(!isFinite(dur)||dur<=0){busy=false;setProgress("srcProgress",null);
+      setStatus("srcStatus","讀不到影片長度，請換一支試試。","err");return;}
+    var n=Math.max(5,Math.min(20,Number($("frameCount").value)||20));
+    var t0=dur*Number($("trimStart").value)/100, t1=dur*Number($("trimEnd").value)/100;
+    if(t1-t0<0.2){t0=0;t1=dur;}
+    var scale=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+    var w=Math.max(2,Math.round(v.videoWidth*scale)),h=Math.max(2,Math.round(v.videoHeight*scale));
+    var out=[],i=0;
+    function grab(){
+      var c=mkCanvas(w,h);c.getContext("2d").drawImage(v,0,0,w,h);out.push(c);
+      i++;setProgress("srcProgress",i/n);
+      setStatus("srcStatus","抽幀中… "+i+" / "+n);
+      if(i>=n){busy=false;setProgress("srcProgress",null);URL.revokeObjectURL(url);
+        $("reextractBtn").disabled=false;
+        setFrames(out,"影片抽幀完成（"+v.videoWidth+"×"+v.videoHeight+"，"+dur.toFixed(1)+" 秒）");return;}
+      seek();
+    }
+    function seek(){
+      var t=t0+(t1-t0)*(n===1?0:i/(n-1));
+      v.currentTime=Math.min(t,Math.max(0,dur-0.03));
+    }
+    v.addEventListener("seeked",grab);
+    seek();
+  });
+}
+wireDrop("videoDrop","videoFile",function(files){extractVideo(files[0]);});
+$("reextractBtn").addEventListener("click",function(){if(lastVideoFile)extractVideo(lastVideoFile);});
+[["trimStart","trimStartVal"],["trimEnd","trimEndVal"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){$(p[1]).textContent=this.value+"%";});});
+/* ---------- 圖片幀 / 分解圖 ---------- */
+function loadImage(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){res(im);};
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error("img"));};
+    im.src=url;
+  });
+}
+wireDrop("imagesDrop","imagesFile",function(files){
+  var list=Array.prototype.slice.call(files)
+    .filter(function(f){return /^image\//.test(f.type);})
+    .sort(function(a,b){return a.name.localeCompare(b.name,"zh-Hant",{numeric:true});});
+  if(!list.length){setStatus("srcStatus","沒有可用的圖片。","warn");return;}
+  Promise.all(list.slice(0,20).map(loadImage)).then(function(imgs){
+    setFrames(imgs.map(function(im){
+      var s=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight));
+      var c=mkCanvas(Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c;
+    }),"圖片幀載入完成");
+  }).catch(function(){setStatus("srcStatus","有圖片打不開，請用 PNG / JPG / WebP。","err");});
+});
+wireDrop("spriteDrop","spriteFile",function(files){
+  loadImage(files[0]).then(function(im){
+    var cols=Math.max(1,Number($("spriteCols").value)||4),
+        rows=Math.max(1,Number($("spriteRows").value)||5);
+    var cw=Math.floor(im.naturalWidth/cols),ch=Math.floor(im.naturalHeight/rows),out=[];
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      var cv=mkCanvas(cw,ch);
+      cv.getContext("2d").drawImage(im,c*cw,r*ch,cw,ch,0,0,cw,ch);
+      out.push(cv);
+    }
+    setFrames(out,"動作分解圖切幀完成（"+cols+" 欄 × "+rows+" 列）");
+  }).catch(function(){setStatus("srcStatus","這張圖打不開。","err");});
+});
+/* ---------- APNG 拆幀 ---------- */
+function parsePngChunks(buf){
+  var dv=new DataView(buf),chunks=[],off=8;
+  while(off+8<=buf.byteLength){
+    var len=dv.getUint32(off),type="";
+    for(var i=0;i<4;i++)type+=String.fromCharCode(dv.getUint8(off+4+i));
+    chunks.push({type:type,data:new Uint8Array(buf,off+8,len)});
+    off+=12+len;
+    if(type==="IEND")break;
+  }
+  return chunks;
+}
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){CRC_TABLE=[];for(var n=0;n<256;n++){var c=n;
+    for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABLE[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function pngChunk(type,data){
+  var out=new Uint8Array(12+data.length),dv=new DataView(out.buffer);
+  dv.setUint32(0,data.length);
+  for(var i=0;i<4;i++)out[4+i]=type.charCodeAt(i);
+  out.set(data,8);
+  dv.setUint32(8+data.length,crc32(out.subarray(4,8+data.length)));
+  return out;
+}
+var PNG_SIG=new Uint8Array([137,80,78,71,13,10,26,10]);
+function concatBytes(parts){
+  var total=parts.reduce(function(s,p){return s+p.length;},0),out=new Uint8Array(total),o=0;
+  parts.forEach(function(p){out.set(p,o);o+=p.length;});
+  return out;
+}
+function splitApng(buf){
+  var chunks=parsePngChunks(buf),ihdr=null,framesData=[],cur=null;
+  chunks.forEach(function(ch){
+    if(ch.type==="IHDR")ihdr=ch.data;
+    else if(ch.type==="fcTL"){cur=[];framesData.push(cur);}
+    else if(ch.type==="IDAT"){if(!cur){cur=[];framesData.push(cur);}cur.push(ch.data);}
+    else if(ch.type==="fdAT"&&cur)cur.push(ch.data.subarray(4));
+  });
+  if(!ihdr||framesData.length<2)return null;
+  return framesData.map(function(parts){
+    var bytes=concatBytes([PNG_SIG,pngChunk("IHDR",ihdr)]
+      .concat(parts.map(function(d){return pngChunk("IDAT",d);}))
+      .concat([pngChunk("IEND",new Uint8Array(0))]));
+    return new Blob([bytes],{type:"image/png"});
+  });
+}
+wireDrop("splitDrop","splitFile",function(files){
+  var f=files[0];
+  f.arrayBuffer().then(function(buf){
+    var blobs=splitApng(buf);
+    if(!blobs){setStatus("srcStatus","這不是 APNG 動圖（或只有一幀），拆不出幀。","warn");return;}
+    return Promise.all(blobs.map(function(b){
+      return loadImage(new File([b],"frame.png",{type:"image/png"}));}))
+      .then(function(imgs){
+        setFrames(imgs.map(function(im){
+          var c=mkCanvas(im.naturalWidth,im.naturalHeight);
+          c.getContext("2d").drawImage(im,0,0);return c;
+        }),"APNG 拆幀完成");
+      });
+  }).catch(function(){setStatus("srcStatus","拆幀失敗，檔案可能損壞。","err");});
+});
+
+/* ---------- 去背 ---------- */
+[["tolRange","tolVal"],["featherRange","featherVal"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){$(p[1]).textContent=this.value;});});
+$("outlineRange").addEventListener("input",function(){
+  $("outlineVal").textContent=Number(this.value)?this.value+" px":"關閉";
+  refreshPreview();});
+function cornerColor(data,w,h){
+  var pts=[[2,2],[w-3,2],[2,h-3],[w-3,h-3],[Math.floor(w/2),2],[Math.floor(w/2),h-3]];
+  var sum=[0,0,0];
+  pts.forEach(function(p){var i=(p[1]*w+p[0])*4;
+    sum[0]+=data[i];sum[1]+=data[i+1];sum[2]+=data[i+2];});
+  return [sum[0]/pts.length,sum[1]/pts.length,sum[2]/pts.length];
+}
+function chromaCut(src,tol,feather){
+  var w=src.width,h=src.height,c=mkCanvas(w,h),ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(src,0,0);
+  var id=ctx.getImageData(0,0,w,h),d=id.data,key=cornerColor(d,w,h);
+  var chi=key[1]>=key[0]&&key[1]>=key[2]?1:(key[2]>=key[0]?2:-1);
+  for(var p=0;p<w*h;p++){
+    var i=p*4,dr=d[i]-key[0],dg=d[i+1]-key[1],db=d[i+2]-key[2];
+    var dist=Math.sqrt(dr*dr+dg*dg+db*db),a;
+    if(dist<=tol)a=0;
+    else if(dist>=tol+feather)a=255;
+    else a=Math.round(255*(dist-tol)/Math.max(1,feather));
+    if(chi>=0&&a>0&&a<255){ /* 去色邊 */
+      var target=Math.max(d[i+(chi+1)%3],d[i+(chi+2)%3]);
+      if(d[i+chi]>target)d[i+chi]=target;
+    }
+    d[i+3]=Math.min(d[i+3],a);
+  }
+  ctx.putImageData(id,0,0);
+  return c;
+}
+var aiSession=null,aiLoading=null;
+function loadOrt(){
+  if(window.ort)return Promise.resolve();
+  return new Promise(function(res,rej){
+    var s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
+    s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+}
+function getAiSession(){
+  if(aiSession)return Promise.resolve(aiSession);
+  if(aiLoading)return aiLoading;
+  var url="https://huggingface.co/BritishWerewolf/U-2-Netp/resolve/main/onnx/model.onnx";
+  aiLoading=loadOrt().then(function(){
+    ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+    ort.env.wasm.numThreads=1;
+    setStatus("bgStatus","正在下載 AI 去背模型（約 4.4 MB，只下載一次）…");
+    function fromNet(){return fetch(url).then(function(r){
+      if(!r.ok)throw new Error("model");return r.arrayBuffer();});}
+    var bufP=window.caches?caches.open("iiuume-bg-models-v1").then(function(c){
+      return c.match(url).then(function(hit){
+        if(hit)return hit.arrayBuffer();
+        return fromNet().then(function(buf){
+          c.put(url,new Response(buf.slice(0))).catch(function(){});return buf;});
+      });}).catch(fromNet):fromNet();
+    return bufP.then(function(buf){
+      return ort.InferenceSession.create(buf,{executionProviders:["wasm"]})
+        .then(function(s){aiSession=s;return s;});
+    });
+  });
+  return aiLoading;
+}
+function aiCut(src,session){
+  var S=320,c=mkCanvas(S,S),ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(src,0,0,S,S);
+  var data=ctx.getImageData(0,0,S,S).data,arr=new Float32Array(3*S*S);
+  var mean=[0.485,0.456,0.406],std=[0.229,0.224,0.225];
+  for(var i=0;i<S*S;i++)for(var ch=0;ch<3;ch++)
+    arr[ch*S*S+i]=(data[i*4+ch]/255-mean[ch])/std[ch];
+  var feeds={};feeds[session.inputNames[0]]=new ort.Tensor("float32",arr,[1,3,S,S]);
+  return session.run(feeds).then(function(res){
+    var out=res[session.outputNames[0]],vals=out.data,mn=Infinity,mx=-Infinity,j;
+    for(j=0;j<S*S;j++){if(vals[j]<mn)mn=vals[j];if(vals[j]>mx)mx=vals[j];}
+    var small=mkCanvas(S,S),sctx=small.getContext("2d"),id=sctx.createImageData(S,S);
+    for(j=0;j<S*S;j++)id.data[j*4+3]=Math.round(255*(vals[j]-mn)/Math.max(1e-6,mx-mn));
+    sctx.putImageData(id,0,0);
+    var cut=mkCanvas(src.width,src.height),cctx=cut.getContext("2d");
+    cctx.drawImage(src,0,0);
+    cctx.globalCompositeOperation="destination-in";
+    cctx.drawImage(small,0,0,src.width,src.height);
+    return cut;
+  });
+}
+$("applyBgBtn").addEventListener("click",function(){
+  if(busy||!frames.length)return;
+  var mode=$("bgMode").value;
+  if(mode==="none"){frames.forEach(function(f){f.cut=null;});
+    renderFrames();refreshPreview();setStatus("bgStatus","已設為不去背。","ok");return;}
+  busy=true;this.disabled=true;
+  var tol=Number($("tolRange").value),feather=Number($("featherRange").value);
+  var chain=Promise.resolve();
+  if(mode==="ai")chain=getAiSession();
+  chain.then(function(session){
+    var i=0;
+    function step(){
+      if(i>=frames.length){
+        busy=false;$("applyBgBtn").disabled=false;setProgress("bgProgress",null);
+        renderFrames();refreshPreview();
+        setStatus("bgStatus","去背完成，共 "+frames.length+" 幀。邊緣不乾淨就調容差再套用一次。","ok");
+        return;
+      }
+      setProgress("bgProgress",(i+1)/frames.length);
+      setStatus("bgStatus","去背中… "+(i+1)+" / "+frames.length);
+      var f=frames[i++];
+      var p=mode==="ai"?aiCut(f.src,session)
+        :Promise.resolve(chromaCut(f.src,tol,feather));
+      p.then(function(cut){f.cut=cut;step();})
+       .catch(function(){busy=false;$("applyBgBtn").disabled=false;
+         setProgress("bgProgress",null);
+         setStatus("bgStatus","AI 去背失敗，請改用自動（單色背景）或檢查網路。","err");});
+    }
+    step();
+  }).catch(function(){
+    busy=false;$("applyBgBtn").disabled=false;
+    setStatus("bgStatus","AI 模型載入失敗，請改用自動（單色背景）。","err");});
+});
+$("resetBgBtn").addEventListener("click",function(){
+  frames.forEach(function(f){f.cut=null;});
+  renderFrames();refreshPreview();setStatus("bgStatus","已還原原幀。","ok");
+});
+/* ---------- 輸出幀渲染 ---------- */
+function renderOutFrame(f,w,h,posterize){
+  var c=mkCanvas(w,h),ctx=c.getContext("2d",{willReadFrequently:true});
+  var img=f.cut||f.src;
+  var s=Math.min(w/img.width,h/img.height);
+  var dw=Math.round(img.width*s),dh=Math.round(img.height*s);
+  var dx=Math.round((w-dw)/2),dy=Math.round((h-dh)/2);
+  var outline=Number($("outlineRange").value);
+  if(outline>0){
+    var sil=mkCanvas(dw,dh),sctx=sil.getContext("2d");
+    sctx.drawImage(img,0,0,dw,dh);
+    sctx.globalCompositeOperation="source-in";
+    sctx.fillStyle="#ffffff";sctx.fillRect(0,0,dw,dh);
+    for(var a=0;a<Math.PI*2;a+=Math.PI/10)
+      ctx.drawImage(sil,dx+Math.round(Math.cos(a)*outline),dy+Math.round(Math.sin(a)*outline));
+  }
+  ctx.drawImage(img,dx,dy,dw,dh);
+  if(posterize&&posterize<8){
+    var id=ctx.getImageData(0,0,w,h),d=id.data,shift=8-posterize;
+    for(var i=0;i<d.length;i+=4){
+      d[i]=(d[i]>>shift)<<shift;d[i+1]=(d[i+1]>>shift)<<shift;d[i+2]=(d[i+2]>>shift)<<shift;
+      if(d[i+3]<24)d[i+3]=0;else if(d[i+3]>231)d[i+3]=255;
+    }
+    ctx.putImageData(id,0,0);
+  }
+  return c;
+}
+function canvasPngBytes(canvas){
+  return new Promise(function(res,rej){
+    canvas.toBlob(function(b){
+      if(!b){rej(new Error("png"));return;}
+      b.arrayBuffer().then(function(buf){res(new Uint8Array(buf));});
+    },"image/png");
+  });
+}
+/* ---------- APNG 組裝（自寫） ---------- */
+function buildApng(pngFrames,w,h,delayMs,loops){
+  var parts=[PNG_SIG],seq=0;
+  var first=parsePngChunks(pngFrames[0].buffer.slice(
+    pngFrames[0].byteOffset,pngFrames[0].byteOffset+pngFrames[0].byteLength));
+  var ihdr=first.filter(function(c){return c.type==="IHDR";})[0].data;
+  parts.push(pngChunk("IHDR",ihdr));
+  var actl=new Uint8Array(8),adv=new DataView(actl.buffer);
+  adv.setUint32(0,pngFrames.length);adv.setUint32(4,loops);
+  parts.push(pngChunk("acTL",actl));
+  function fctl(){
+    var d=new Uint8Array(26),dv=new DataView(d.buffer);
+    dv.setUint32(0,seq++);dv.setUint32(4,w);dv.setUint32(8,h);
+    dv.setUint32(12,0);dv.setUint32(16,0);
+    dv.setUint16(20,delayMs);dv.setUint16(22,1000);
+    d[24]=0;d[25]=0;
+    return pngChunk("fcTL",d);
+  }
+  pngFrames.forEach(function(png,idx){
+    var chunks=parsePngChunks(png.buffer.slice(png.byteOffset,png.byteOffset+png.byteLength));
+    var idats=chunks.filter(function(c){return c.type==="IDAT";});
+    parts.push(fctl());
+    idats.forEach(function(idat){
+      if(idx===0)parts.push(pngChunk("IDAT",idat.data));
+      else{
+        var d=new Uint8Array(4+idat.data.length);
+        new DataView(d.buffer).setUint32(0,seq++);
+        d.set(idat.data,4);
+        parts.push(pngChunk("fdAT",d));
+      }
+    });
+  });
+  parts.push(pngChunk("IEND",new Uint8Array(0)));
+  return new Blob([concatBytes(parts)],{type:"image/png"});
+}
+function makeApngBlob(posterize){
+  var inc=includedFrames(),size=outSize();
+  var dur=Number($("durationSel").value),loops=Number($("loopsSel").value);
+  var delayMs=Math.max(10,Math.round(dur*1000/inc.length));
+  return Promise.all(inc.map(function(f){
+    return canvasPngBytes(renderOutFrame(f,size.w,size.h,posterize));}))
+    .then(function(pngs){return buildApng(pngs,size.w,size.h,delayMs,loops);});
+}
+function downloadBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+
+/* ---------- 規格檢查與預覽 ---------- */
+function updateCheck(){
+  var inc=includedFrames(),size=outSize(),isLine=purpose!=="custom";
+  var dur=Number($("durationSel").value),loops=Number($("loopsSel").value);
+  var rows=[];
+  function row(state,text){rows.push({state:state,text:text});}
+  if(!frames.length){row("wait","先加入素材，這裡會逐項檢查 LINE 規格。");}
+  else{
+    row(inc.length>=5&&inc.length<=20?"pass":"fail",
+      "幀數 <b>"+inc.length+"</b>（LINE 要 5–20 幀）");
+    row("pass","尺寸 <b>"+size.w+" × "+size.h+"</b>"+(isLine?"":"（自訂，不套 LINE 規格）"));
+    if(purpose==="tab")row("pass","標籤圖為靜態 PNG，取第一幀");
+    else{
+      var total=loops===0?0:dur*loops;
+      row(loops===0?(isLine?"fail":"pass"):(total<=4?"pass":"fail"),
+        "總播放 <b>"+(loops===0?"無限循環":total+" 秒")+"</b>（LINE 上限 4 秒）");
+    }
+    row(lastBlob?(lastBlob.size<=1048576?"pass":"fail"):"wait",
+      lastBlob?"檔案大小 <b>"+fmtSize(lastBlob.size)+"</b>（上限 1 MB）":"檔案大小：產生後檢查（上限 1 MB）");
+  }
+  $("checkList").innerHTML=rows.map(function(r){
+    var mark=r.state==="pass"?"✓":(r.state==="fail"?"✗":"·");
+    return '<li class="'+r.state+'"><span class="mark">'+mark+"</span><span>"+r.text+"</span></li>";
+  }).join("");
+}
+var lastBlob=null,previewUrl=null,previewTimer=null;
+function refreshPreview(){
+  clearTimeout(previewTimer);
+  previewTimer=setTimeout(function(){
+    var inc=includedFrames();
+    if(!inc.length){$("previewImg").hidden=true;$("previewHint").hidden=false;
+      $("previewCap").textContent="";lastBlob=null;updateCheck();return;}
+    var size=outSize();
+    var job=purpose==="tab"
+      ?canvasPngBytes(renderOutFrame(inc[0],size.w,size.h,0))
+          .then(function(b){return new Blob([b],{type:"image/png"});})
+      :makeApngBlob(0);
+    job.then(function(blob){
+      lastBlob=blob;
+      if(previewUrl)URL.revokeObjectURL(previewUrl);
+      previewUrl=URL.createObjectURL(blob);
+      var im=$("previewImg");im.src=previewUrl;im.hidden=false;
+      $("previewHint").hidden=true;
+      $("previewCap").textContent=size.w+" × "+size.h+"・"+inc.length+" 幀・"+fmtSize(blob.size);
+      updateCheck();
+    }).catch(function(){});
+  },250);
+}
+$("purposeRadios").addEventListener("click",function(e){
+  var b=e.target.closest(".radio");if(!b)return;
+  purpose=b.dataset.purpose;
+  Array.prototype.forEach.call(this.children,function(el){
+    el.setAttribute("aria-pressed",el===b?"true":"false");});
+  $("customSize").hidden=purpose!=="custom";
+  $("makeBtn").textContent=purpose==="tab"?"產生並下載 tab.png":"產生並下載 APNG";
+  refreshPreview();
+});
+["durationSel","loopsSel","customW","customH"].forEach(function(id){
+  $(id).addEventListener("change",refreshPreview);});
+/* ---------- 產生與下載 ---------- */
+$("makeBtn").addEventListener("click",function(){
+  if(busy||!includedFrames().length)return;
+  busy=true;this.disabled=true;
+  var size=outSize(),inc=includedFrames();
+  setStatus("outStatus","產生中…");
+  function finish(blob,note){
+    busy=false;$("makeBtn").disabled=false;lastBlob=blob;updateCheck();
+    var name=PURPOSES[purpose].name+".png";
+    downloadBlob(blob,name);
+    setStatus("outStatus","已下載 "+name+"（"+size.w+" × "+size.h+"，"+inc.length+" 幀，"+fmtSize(blob.size)+"）"+(note||""),
+      blob.size<=1048576?"ok":"warn");
+    refreshPreview();
+  }
+  if(purpose==="tab"){
+    canvasPngBytes(renderOutFrame(inc[0],size.w,size.h,0))
+      .then(function(b){finish(new Blob([b],{type:"image/png"}));});
+    return;
+  }
+  var levels=$("compressChk").checked?[0,7,6,5,4]:[0];
+  (function tryLevel(i){
+    makeApngBlob(levels[i]).then(function(blob){
+      if(blob.size<=1048576||i>=levels.length-1){
+        finish(blob,blob.size>1048576?"，仍超過 1 MB，建議排除幾幀再試。":
+          (levels[i]?"，已自動減色壓到 1 MB 以內。":""));
+      }else{
+        setStatus("outStatus","檔案 "+fmtSize(blob.size)+" 超過 1 MB，減色壓縮中…");
+        tryLevel(i+1);
+      }
+    }).catch(function(){
+      busy=false;$("makeBtn").disabled=false;
+      setStatus("outStatus","產生失敗，請減少幀數再試。","err");});
+  })(0);
+});
+$("zipBtn").addEventListener("click",function(){
+  if(!frames.length||!window.JSZip)return;
+  var size=outSize(),zip=new JSZip(),inc=includedFrames();
+  setStatus("outStatus","打包幀中…");
+  Promise.all(inc.map(function(f,i){
+    return canvasPngBytes(renderOutFrame(f,size.w,size.h,0)).then(function(b){
+      zip.file(String(i+1).padStart(2,"0")+".png",b);});
+  })).then(function(){return zip.generateAsync({type:"blob"});})
+    .then(function(blob){
+      downloadBlob(blob,"frames.zip");
+      setStatus("outStatus","已下載 frames.zip（"+inc.length+" 張 PNG 幀，"+fmtSize(blob.size)+"）。","ok");
+    });
+});
+updateCheck();
+/* 測試掛鉤（本機驗證用，不影響使用） */
+window.__apng={setFrames:setFrames,makeApngBlob:makeApngBlob,splitApng:splitApng,
+  chromaCut:chromaCut,frames:function(){return frames;},
+  setPurpose:function(p){purpose=p;}};
+</script>
+</body>
+</html>
