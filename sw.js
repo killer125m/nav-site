@@ -1,6 +1,6 @@
 /* iiuume.com service worker
    靜態殼 cache-first；data/*.json 與外部 API network-first；POST 不攔截不快取。 */
-const CACHE = 'iiuume-pwa-v24-20261222';
+const CACHE = 'iiuume-pwa-v25-20261222';
 const SHELL = [
   '/', '/manifest.webmanifest', '/pwa.js', '/icon-maskable.svg',
   '/favicon.svg', '/favicon.ico', '/favicon-180.png', '/favicon-192.png', '/favicon-512.png',

@@ -729,6 +729,22 @@ footer{color:#8f8f8f}
 .range-row input[type=range]{width:100%;min-height:44px;accent-color:var(--red);margin:0}
 .fmt-text-input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 10px;
   border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:var(--ink);box-sizing:border-box}
+.sticky-inline{position:absolute;z-index:9;pointer-events:auto;display:grid;gap:6px;
+  background:#fff8c5;border:1px solid #d9b93a;border-radius:6px;padding:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.sticky-inline textarea{font:inherit;font-size:15px;min-height:72px;border:1px solid #d9b93a;
+  border-radius:4px;padding:6px;background:#fffdf0;color:#2c2c2c;resize:vertical}
+.sticky-inline button{min-height:40px;font:inherit;font-weight:700;border:1px solid #b9b9b9;
+  border-radius:6px;background:#fff;cursor:pointer}
+.tool-settings textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;
+  border:1px solid #c9c9c9;background:#fff;color:var(--ink);border-radius:8px;padding:8px;min-height:64px}
+.tool-settings .set-check{display:flex;align-items:center;gap:8px;font-weight:700}
+.tool-settings .set-check input{width:22px;height:22px}
+.tool-settings .set-btn{min-height:46px;font:inherit;font-weight:700;border:1px solid #b9b9b9;
+  border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+.fmt-textarea{flex:1;min-width:0;min-height:64px;font:inherit;font-size:15px;padding:6px 10px;
+  border:1px solid #c9c9c9;border-radius:8px;background:#fff;color:var(--ink)}
+.stage.drop-over{outline:3px dashed #1473e6;outline-offset:-6px}
 .stamp-inline-input{position:absolute;z-index:8;pointer-events:auto;min-height:44px;font:inherit;
   font-size:16px;font-weight:800;text-align:center;padding:6px 10px;border:2px solid var(--red);
   border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25);
@@ -1041,6 +1057,10 @@ footer{color:#8f8f8f}
           <button class="tool" type="button" data-tool="highlight"><span class="tool-ico">▬</span>螢光筆</button>
           <button class="tool" type="button" data-tool="sign"><span class="tool-ico">✍</span>簽名</button>
           <button class="tool" type="button" data-tool="stamp"><span class="tool-ico">⬔</span>蓋章</button>
+          <button class="tool" type="button" data-tool="image"><span class="tool-ico">▧</span>插入圖片</button>
+          <button class="tool" type="button" data-tool="shape"><span class="tool-ico">◇</span>形狀</button>
+          <button class="tool" type="button" data-tool="sticky"><span class="tool-ico">▤</span>便利貼</button>
+          <button class="tool" type="button" data-tool="mark"><span class="tool-ico">U</span>劃記</button>
         </div>
       </div>
       <div class="side-sec tool-settings-sec" id="toolSettingsSec">
@@ -1106,6 +1126,54 @@ footer{color:#8f8f8f}
             <div class="range-row"><span>濃淡</span>
               <input type="range" id="stampOpacity" min="35" max="100" step="5" value="90" aria-label="章的濃淡">
               <output id="stampOpacityOut">90%</output></div>
+          </div>
+          <div id="imageField" style="display:none;gap:12px">
+            <p class="set-hint">點下面按鈕選圖片（JPG、PNG、WebP、GIF），或直接把圖片<b>拖到文件頁面</b>上。放好後拖曳移動、拖右下角縮放，選取後可旋轉、換圖或刪除。</p>
+            <button class="set-btn" type="button" id="pickImageBtn">選圖片檔</button>
+            <input type="file" id="insertImageInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          </div>
+          <div id="shapeField" style="display:none;gap:12px">
+            <label>形狀種類
+              <select id="shapeKind">
+                <option value="rect">矩形</option>
+                <option value="ellipse">圓形／橢圓</option>
+                <option value="line">直線</option>
+                <option value="arrow">箭頭</option>
+              </select>
+            </label>
+            <label>邊框顏色<input type="color" id="shapeColor" value="#dc2626"></label>
+            <label>邊框粗細
+              <select id="shapeWidth">
+                <option value="1.5">細</option>
+                <option value="2.5" selected>中</option>
+                <option value="4.5">粗</option>
+              </select>
+            </label>
+            <label class="set-check"><input type="checkbox" id="shapeFillOn">填滿顏色</label>
+            <label>填滿顏色<input type="color" id="shapeFillColor" value="#fde68a"></label>
+          </div>
+          <div id="stickyField" style="display:none;gap:12px">
+            <label>便利貼內容
+              <textarea id="stickyText" maxlength="300" placeholder="先打好內容，再點文件位置貼上"></textarea>
+            </label>
+            <label>便利貼顏色
+              <select id="stickyColor">
+                <option value="#fff3a3">黃色</option>
+                <option value="#ffd6e0">粉紅色</option>
+                <option value="#c9f2c0">綠色</option>
+                <option value="#bfdbfe">藍色</option>
+              </select>
+            </label>
+          </div>
+          <div id="markField" style="display:none;gap:12px">
+            <label>劃記方式
+              <select id="markMode">
+                <option value="underline">底線</option>
+                <option value="strike">刪除線</option>
+              </select>
+            </label>
+            <label>劃記顏色<input type="color" id="markColor" value="#dc2626"></label>
+            <p class="set-hint"><b>點一段原文</b>直接劃記，或<b>拖曳框選</b>要劃的範圍。選取劃記後可改顏色、換方式或刪除。</p>
           </div>
           <p class="set-hint" id="signField" style="display:none">按「簽名」會打開簽名板，簽好或點常用簽名就放到頁面上，之後拖曳移動、選取後可刪除。</p>
         </div>
@@ -1809,9 +1877,21 @@ function annoBBox(a, dispW, dispH){
     var s = textAnnoSize(a, dispW, dispH);
     return { x: a.x, y: a.y, w: s.w, h: s.h };
   }
+  if (a.type === "sticky" && !a.open) {
+    var iw = 34 / dispW;
+    return { x: a.x, y: a.y, w: iw, h: iw * dispW / dispH };
+  }
+  if (a.type === "image" && a.angle) {
+    var rad = a.angle * Math.PI / 180;
+    var cw = Math.abs(a.w * dispW * Math.cos(rad)) + Math.abs(a.h * dispH * Math.sin(rad));
+    var ch = Math.abs(a.w * dispW * Math.sin(rad)) + Math.abs(a.h * dispH * Math.cos(rad));
+    var ccx = a.x + a.w / 2, ccy = a.y + a.h / 2;
+    return { x: ccx - cw / 2 / dispW, y: ccy - ch / 2 / dispH,
+             w: cw / dispW, h: ch / dispH };
+  }
   return { x: a.x, y: a.y, w: a.w, h: a.h };
 }
-function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
+function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId, forExport){
   var sx = Wpx / dispW, sy = Hpx / dispH;
   annos.forEach(function(a){
     ctx.save();
@@ -1875,7 +1955,99 @@ function drawAnnotations(ctx, annos, Wpx, Hpx, dispW, dispH, selectedId){
     } else if (a.type === "image") {
       var img = annoImage(a.dataUrl);
       if (img.complete && img.naturalWidth) {
-        ctx.drawImage(img, a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+        if (a.angle) {
+          ctx.translate((a.x + a.w / 2) * Wpx, (a.y + a.h / 2) * Hpx);
+          ctx.rotate(a.angle * Math.PI / 180);
+          ctx.drawImage(img, -a.w * Wpx / 2, -a.h * Hpx / 2, a.w * Wpx, a.h * Hpx);
+        } else {
+          ctx.drawImage(img, a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+        }
+      }
+    } else if (a.type === "shape") {
+      ctx.strokeStyle = a.color || "#dc2626";
+      ctx.lineWidth = Math.max(1, (a.widthPt || 2.5) * sx);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      if (a.shape === "rect" || a.shape === "ellipse") {
+        ctx.beginPath();
+        if (a.shape === "rect") ctx.rect(a.x * Wpx, a.y * Hpx, a.w * Wpx, a.h * Hpx);
+        else ctx.ellipse((a.x + a.w / 2) * Wpx, (a.y + a.h / 2) * Hpx,
+                         Math.abs(a.w) * Wpx / 2, Math.abs(a.h) * Hpx / 2, 0, 0, Math.PI * 2);
+        if (a.fill) { ctx.fillStyle = a.fillColor || "#fde68a"; ctx.fill(); }
+        ctx.stroke();
+      } else {
+        var x1 = a.x1 * Wpx, y1 = a.y1 * Hpx, x2 = a.x2 * Wpx, y2 = a.y2 * Hpx;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        if (a.shape === "arrow") {
+          var ang = Math.atan2(y2 - y1, x2 - x1);
+          var head = Math.max(10, 13 * sx);
+          ctx.fillStyle = a.color || "#dc2626";
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+          ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+          ctx.closePath(); ctx.fill();
+        }
+      }
+    } else if (a.type === "sticky") {
+      var noteColor = a.color || "#fff3a3";
+      if (!a.open && !forExport) {
+        var isz = 34 * sx;
+        ctx.fillStyle = noteColor;
+        ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = Math.max(1, sx);
+        ctx.beginPath(); ctx.rect(a.x * Wpx, a.y * Hpx, isz, isz); ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(a.x * Wpx + isz * 0.68, a.y * Hpx + isz);
+        ctx.lineTo(a.x * Wpx + isz, a.y * Hpx + isz * 0.68);
+        ctx.lineTo(a.x * Wpx + isz, a.y * Hpx + isz);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fill();
+        ctx.fillStyle = "#44403c";
+        ctx.font = "700 " + (isz * 0.5) + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("貼", a.x * Wpx + isz / 2, a.y * Hpx + isz / 2 + 1);
+      } else {
+        var bw2 = a.w * Wpx, bh2 = a.h * Hpx;
+        ctx.fillStyle = noteColor;
+        ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = Math.max(1, sx);
+        ctx.beginPath(); ctx.rect(a.x * Wpx, a.y * Hpx, bw2, bh2); ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(a.x * Wpx + bw2 - 16 * sx, a.y * Hpx + bh2);
+        ctx.lineTo(a.x * Wpx + bw2, a.y * Hpx + bh2 - 16 * sy);
+        ctx.lineTo(a.x * Wpx + bw2, a.y * Hpx + bh2);
+        ctx.closePath(); ctx.fillStyle = "rgba(0,0,0,.15)"; ctx.fill();
+        var fs = 13 * sx, padX = 10 * sx;
+        ctx.fillStyle = "#292524";
+        ctx.font = "400 " + fs + "px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
+        ctx.textAlign = "left"; ctx.textBaseline = "top";
+        var maxW = bw2 - padX * 2, lines = [];
+        String(a.text || "").split("\n").forEach(function(para){
+          var cur = "";
+          para.split("").forEach(function(ch){
+            if (ctx.measureText(cur + ch).width > maxW && cur) { lines.push(cur); cur = ch; }
+            else cur += ch;
+          });
+          lines.push(cur);
+        });
+        var maxLines = Math.max(1, Math.floor((bh2 - 12 * sy) / (fs * 1.45)));
+        lines.slice(0, maxLines).forEach(function(line, li){
+          ctx.fillText(line, a.x * Wpx + padX, a.y * Hpx + 7 * sy + li * fs * 1.45);
+        });
+      }
+    } else if (a.type === "mark") {
+      ctx.strokeStyle = a.color || "#dc2626";
+      ctx.lineWidth = Math.max(1.2, (a.widthPt || 1.8) * sx);
+      ctx.lineCap = "round";
+      var lineHn = 19 / dispH;
+      var nLines = a.h > lineHn * 1.8 ? Math.max(1, Math.round(a.h / lineHn)) : 1;
+      for (var mi = 0; mi < nLines; mi++) {
+        var frac = nLines === 1
+          ? (a.mode === "strike" ? 0.52 : 0.94)
+          : (mi + (a.mode === "strike" ? 0.52 : 0.94)) / nLines;
+        var ly2 = (a.y + a.h * frac) * Hpx;
+        ctx.beginPath();
+        ctx.moveTo(a.x * Wpx, ly2);
+        ctx.lineTo((a.x + a.w) * Wpx, ly2);
+        ctx.stroke();
       }
     } else if (a.type === "stamp") {
       var cx = (a.x + a.w / 2) * Wpx, cy = (a.y + a.h / 2) * Hpx;
@@ -1933,7 +2105,7 @@ function renderAnnotationOverlay(p, dispW, dispH, extraAnnos){
     });
   });
   return Promise.all(waits).then(function(){
-    drawAnnotations(canvas.getContext("2d"), annos, canvas.width, canvas.height, dispW, dispH, null);
+    drawAnnotations(canvas.getContext("2d"), annos, canvas.width, canvas.height, dispW, dispH, null, true);
     return new Promise(function(resolve){
       canvas.toBlob(function(blob){
         blob.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); });
@@ -2755,6 +2927,123 @@ function renderFormatPanel(){
       });
       oRow.appendChild(oIn); oRow.appendChild(oOut);
     }
+    if (annoSel.type === "image" && annoSel.kind === "photo") {
+      var pRow = aRow();
+      aBtn(pRow, "換圖", "換一張圖片，位置保留", function(){
+        replacePhotoTargetId = annoSel.id; $("insertImageInput").click();
+      });
+      aBtn(pRow, "↺ 旋轉", "逆時針旋轉 15 度", function(){ rotatePhoto(annoSel, -15); });
+      aBtn(pRow, "旋轉 ↻", "順時針旋轉 15 度", function(){ rotatePhoto(annoSel, 15); });
+      var angRow = document.createElement("div"); angRow.className = "range-row"; panel.appendChild(angRow);
+      var angLab = document.createElement("span"); angLab.textContent = "角度"; angRow.appendChild(angLab);
+      var angIn = document.createElement("input");
+      angIn.type = "range"; angIn.min = "-180"; angIn.max = "180"; angIn.step = "1";
+      angIn.value = annoSel.angle || 0;
+      angIn.setAttribute("aria-label", "圖片旋轉角度");
+      var angOut = document.createElement("output"); angOut.textContent = (annoSel.angle || 0) + "°";
+      angIn.addEventListener("input", function(){
+        annoSel.angle = Number(angIn.value);
+        angOut.textContent = angIn.value + "°";
+        redrawAnnoLayer();
+      });
+      angIn.addEventListener("change", function(){ renderTextEditLayer(); renderFormatPanel(); });
+      angRow.appendChild(angIn); angRow.appendChild(angOut);
+    }
+    if (annoSel.type === "shape") {
+      var shRow = aRow();
+      var shLab = document.createElement("label"); shLab.className = "fmt-color";
+      shLab.textContent = "邊框";
+      var shColor = document.createElement("input");
+      shColor.type = "color"; shColor.value = annoSel.color || "#dc2626";
+      shColor.setAttribute("aria-label", "形狀邊框顏色");
+      shColor.addEventListener("input", function(){
+        annoSel.color = shColor.value; $("shapeColor").value = shColor.value; redrawAnnoLayer();
+      });
+      shLab.appendChild(shColor); shRow.appendChild(shLab);
+      var shW = document.createElement("select");
+      shW.className = "fmt-select"; shW.setAttribute("aria-label", "形狀邊框粗細");
+      [["1.5", "細"], ["2.5", "中"], ["4.5", "粗"]].forEach(function(pair){
+        var o = document.createElement("option");
+        o.value = pair[0]; o.textContent = "粗細：" + pair[1];
+        if (Number(pair[0]) === (annoSel.widthPt || 2.5)) o.selected = true;
+        shW.appendChild(o);
+      });
+      shW.addEventListener("change", function(){
+        annoSel.widthPt = Number(shW.value); $("shapeWidth").value = shW.value; redrawAnnoLayer();
+      });
+      shRow.appendChild(shW);
+      if (annoSel.shape === "rect" || annoSel.shape === "ellipse") {
+        var fRow = aRow();
+        aBtn(fRow, annoSel.fill ? "取消填滿" : "填滿顏色", "切換形狀填滿", function(){
+          pushHistory(); annoSel.fill = !annoSel.fill;
+          $("shapeFillOn").checked = annoSel.fill;
+          redrawAnnoLayer(); renderFormatPanel();
+        }, annoSel.fill ? "on" : "");
+        var fLab = document.createElement("label"); fLab.className = "fmt-color";
+        fLab.textContent = "填滿色";
+        var fColor = document.createElement("input");
+        fColor.type = "color"; fColor.value = annoSel.fillColor || "#fde68a";
+        fColor.setAttribute("aria-label", "形狀填滿顏色");
+        fColor.addEventListener("input", function(){
+          annoSel.fillColor = fColor.value; annoSel.fill = true;
+          $("shapeFillColor").value = fColor.value; $("shapeFillOn").checked = true;
+          redrawAnnoLayer();
+        });
+        fLab.appendChild(fColor); fRow.appendChild(fLab);
+      }
+    }
+    if (annoSel.type === "sticky") {
+      var stRow = aRow();
+      var stTa = document.createElement("textarea");
+      stTa.className = "fmt-textarea"; stTa.value = annoSel.text || "";
+      stTa.maxLength = 300; stTa.setAttribute("aria-label", "便利貼內容");
+      stTa.addEventListener("change", function(){
+        var v = stTa.value.trim();
+        if (v === (annoSel.text || "")) return;
+        pushHistory(); annoSel.text = v; $("stickyText").value = v;
+        redrawAnnoLayer(); renderAnnoList();
+      });
+      stRow.appendChild(stTa);
+      var stRow2 = aRow();
+      aBtn(stRow2, annoSel.open ? "收合成圖示" : "展開便利貼", "切換便利貼展開或收合", function(){
+        annoSel.open = !annoSel.open;
+        redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel();
+      });
+      [["#fff3a3", "黃"], ["#ffd6e0", "粉紅"], ["#c9f2c0", "綠"], ["#bfdbfe", "藍"]].forEach(function(pair){
+        var sw2 = document.createElement("button");
+        sw2.type = "button";
+        sw2.className = "stamp-color" + ((annoSel.color || "#fff3a3") === pair[0] ? " on" : "");
+        sw2.style.background = pair[0]; sw2.style.color = "#44403c";
+        sw2.textContent = pair[1];
+        sw2.setAttribute("aria-label", "便利貼改" + pair[1] + "色");
+        sw2.addEventListener("click", function(e){
+          e.stopPropagation();
+          pushHistory(); annoSel.color = pair[0]; $("stickyColor").value = pair[0];
+          redrawAnnoLayer(); renderFormatPanel();
+        });
+        stRow2.appendChild(sw2);
+      });
+    }
+    if (annoSel.type === "mark") {
+      var mkRow = aRow();
+      aBtn(mkRow, "底線", "改成底線", function(){
+        pushHistory(); annoSel.mode = "underline"; $("markMode").value = "underline";
+        redrawAnnoLayer(); renderAnnoList(); renderFormatPanel();
+      }, annoSel.mode !== "strike" ? "on" : "");
+      aBtn(mkRow, "刪除線", "改成刪除線", function(){
+        pushHistory(); annoSel.mode = "strike"; $("markMode").value = "strike";
+        redrawAnnoLayer(); renderAnnoList(); renderFormatPanel();
+      }, annoSel.mode === "strike" ? "on" : "");
+      var mkLab = document.createElement("label"); mkLab.className = "fmt-color";
+      mkLab.textContent = "顏色";
+      var mkColor = document.createElement("input");
+      mkColor.type = "color"; mkColor.value = annoSel.color || "#dc2626";
+      mkColor.setAttribute("aria-label", "劃記顏色");
+      mkColor.addEventListener("input", function(){
+        annoSel.color = mkColor.value; $("markColor").value = mkColor.value; redrawAnnoLayer();
+      });
+      mkLab.appendChild(mkColor); mkRow.appendChild(mkLab);
+    }
     var aRow2 = aRow();
     aBtn(aRow2, "複製", "複製一個到旁邊", duplicateSelectedAnno);
     aBtn(aRow2, "刪除這個物件", "刪除選取的物件（Delete）", deleteSelectedAnno, "fmt-del");
@@ -3336,6 +3625,19 @@ function renderAnnoFloatBar(layer, stageW, stageH){
     fbBtn("大小＋", "章變大", function(){ resizeStamp(a, 1.1, true); redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel(); });
     fbBtn("↺", "逆時針轉 3 度", function(){ rotateStamp(a, -3); renderTextEditLayer(); });
     fbBtn("↻", "順時針轉 3 度", function(){ rotateStamp(a, 3); renderTextEditLayer(); });
+  }
+  if (a.type === "image" && a.kind === "photo") {
+    fbBtn("換圖", "換一張圖片，位置保留", function(){
+      replacePhotoTargetId = a.id; $("insertImageInput").click();
+    });
+    fbBtn("↺", "逆時針旋轉 15 度", function(){ rotatePhoto(a, -15); });
+    fbBtn("↻", "順時針旋轉 15 度", function(){ rotatePhoto(a, 15); });
+  }
+  if (a.type === "sticky") {
+    fbBtn(a.open ? "收合" : "展開", a.open ? "收合成小圖示" : "展開看便利貼內容", function(){
+      a.open = !a.open; redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel();
+    });
+    fbBtn("改字", "修改便利貼內容", function(){ openStickyEditor(a); });
   }
   fbBtn("複製", "複製一個到旁邊", duplicateSelectedAnno);
   fbBtn("刪除", "刪除這個物件（Delete）", deleteSelectedAnno, "fb-del");
@@ -4192,13 +4494,20 @@ var toolHints = {
   pen: "選好粗細與顏色，按住在頁面上畫線標註。畫好的線點一下選取可刪除。",
   highlight: "按住拖曳畫半透明螢光筆，像在紙上劃重點一樣。",
   sign: "點「簽名」會打開簽名板；也可以用存好的常用簽名，一點就放到頁面上再拖曳縮放。",
-  stamp: "先選章的文字、顏色、大小，再點文件位置蓋章。蓋好的章點一下選取，可拖曳、改字、刪除。"
+  stamp: "先選章的文字、顏色、大小，再點文件位置蓋章。蓋好的章點一下選取，可拖曳、改字、刪除。",
+  image: "選圖片檔或把圖片拖到文件頁面上。放好後拖曳移動、拖右下角縮放，選取後可旋轉、換圖或刪除。",
+  shape: "選好形狀、邊框顏色與粗細，在文件上拖曳畫出矩形、圓形、直線或箭頭。畫好後點它選取，可移動、縮放、複製或刪除。",
+  sticky: "先打好便利貼內容，再點文件位置貼上。頁面上是小圖示，雙擊展開看內容，匯出會印出完整便利貼。",
+  mark: "點一段原文加底線或刪除線，也可以拖曳框選範圍劃記。選取劃記後可改顏色、換方式或刪除。"
 };
 function annoLabel(a){
   if (a.type === "text") return "文字「" + (a.text || "").slice(0, 10) + "」";
   if (a.type === "cover") return "遮蓋區塊";
   if (a.type === "draw") return a.highlight ? "螢光筆" : "畫筆線條";
-  if (a.type === "image") return "簽名";
+  if (a.type === "image") return a.kind === "photo" ? "圖片" : "簽名";
+  if (a.type === "shape") return { rect: "矩形", ellipse: "圓形", line: "直線", arrow: "箭頭" }[a.shape] || "形狀";
+  if (a.type === "sticky") return "便利貼「" + (a.text || "").slice(0, 10) + "」";
+  if (a.type === "mark") return a.mode === "strike" ? "刪除線劃記" : "底線劃記";
   if (a.type === "stamp") return "章「" + a.text + "」";
   return "標註";
 }
@@ -4268,13 +4577,14 @@ function setTool(tool){
     btn.classList.toggle("on", btn.getAttribute("data-tool") === tool);
   });
   $("toolHint").textContent = toolHints[tool] || "";
-  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1 };
+  var settingsTools = { text: 1, cover: 1, pen: 1, highlight: 1, stamp: 1, sign: 1, image: 1, shape: 1, sticky: 1, mark: 1 };
   var showSettings = !!settingsTools[tool];
   $("toolSettings").style.display = showSettings ? "" : "none";
   var settingsSec = $("toolSettingsSec");
   if (settingsSec) settingsSec.style.display = showSettings ? "" : "none";
   var toolNames = { text: "文字標註設定", cover: "遮蓋重打設定", pen: "畫筆設定",
-    highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名" };
+    highlight: "螢光筆設定", stamp: "蓋章設定", sign: "簽名",
+    image: "插入圖片", shape: "形狀設定", sticky: "便利貼設定", mark: "劃記設定" };
   $("toolSettingsTitle").textContent = toolNames[tool] || "工具設定";
   var setHints = {
     text: "先在這裡打好文字，再<b>點文件位置</b>放上去。",
@@ -4282,7 +4592,11 @@ function setTool(tool){
     pen: "選好顏色粗細，<b>按住在文件上畫線</b>。",
     highlight: "選好顏色，<b>按住拖曳劃重點</b>。",
     stamp: "選好章的文字、顏色、大小、角度，再<b>點文件位置蓋章</b>。點已蓋好的章可以選取、拖曳、改字或刪除。",
-    sign: "簽名板已打開；簽好或點常用簽名就放到頁面上。"
+    sign: "簽名板已打開；簽好或點常用簽名就放到頁面上。",
+    image: "<b>選圖片檔</b>，或把圖片直接<b>拖到文件頁面</b>上。",
+    shape: "選好形狀與邊框，在文件上<b>拖曳畫出形狀</b>。",
+    sticky: "先打好內容，再<b>點文件位置</b>貼上便利貼。",
+    mark: "<b>點一段原文</b>劃記，或<b>拖曳框選</b>範圍。"
   };
   $("toolSettingsHint").innerHTML = setHints[tool] || "";
   if (toolColors[tool]) $("annoColor").value = toolColors[tool];
@@ -4295,6 +4609,10 @@ function setTool(tool){
   $("stampField").style.display = tool === "stamp" ? "" : "none";
   $("stampStyleFields").style.display = tool === "stamp" ? "grid" : "none";
   $("signField").style.display = tool === "sign" ? "" : "none";
+  $("imageField").style.display = tool === "image" ? "grid" : "none";
+  $("shapeField").style.display = tool === "shape" ? "grid" : "none";
+  $("stickyField").style.display = tool === "sticky" ? "grid" : "none";
+  $("markField").style.display = tool === "mark" ? "grid" : "none";
   if (showSettings && settingsSec) {
     /* 設定就在工具正下方，點工具立刻捲到看得見並閃一下，不用往下拉找 */
     var pane = settingsSec.closest(".side-pane");
@@ -4311,13 +4629,17 @@ function setTool(tool){
     closeBottomEdit();
   }
   if (editorPage) {
-    if (tool === "pointtext") loadTextSegments();
+    if (tool === "pointtext" || tool === "mark") loadTextSegments();
     else { renderTextEditLayer(); renderSegList(); }
   }
   renderFormatPanel();
 }
 Array.prototype.forEach.call(document.querySelectorAll("#toolBar .tool[data-tool]"), function(btn){
-  btn.addEventListener("click", function(){ setTool(btn.getAttribute("data-tool")); });
+  btn.addEventListener("click", function(){
+    var t = btn.getAttribute("data-tool");
+    setTool(t);
+    if (t === "image" && editorPage) $("insertImageInput").click();
+  });
 });
 Array.prototype.forEach.call(document.querySelectorAll(".swatch"), function(btn){
   btn.addEventListener("click", function(){
@@ -4435,6 +4757,10 @@ function duplicateSelectedAnno(){
       return { x: Math.min(1, pt.x + 0.03), y: Math.min(1, pt.y + 0.03) };
     });
   } else {
+    if (copy.type === "shape" && copy.x1 != null) {
+      copy.x1 = Math.min(1, copy.x1 + 0.03); copy.x2 = Math.min(1, copy.x2 + 0.03);
+      copy.y1 = Math.min(1, copy.y1 + 0.03); copy.y2 = Math.min(1, copy.y2 + 0.03);
+    }
     copy.x = Math.min(0.95 - (copy.w || 0.1), (copy.x || 0) + 0.03);
     copy.y = Math.min(0.95 - (copy.h || 0.05), (copy.y || 0) + 0.03);
   }
@@ -4576,7 +4902,7 @@ function renderAnnoList(){
   var box = $("annoList");
   var annos = editorPage ? (editorPage.annotations || []) : [];
   if (!annos.length) {
-    box.innerHTML = '<span class="note">還沒有標註。用上方工具加文字、畫線、簽名或蓋章。</span>';
+    box.innerHTML = '<span class="note">還沒有標註。用上方工具加文字、畫線、簽名、蓋章、圖片、形狀、便利貼或劃記。</span>';
     return;
   }
   box.innerHTML = "";
@@ -4610,6 +4936,7 @@ function selectAnno(id){
     $("annoColor").value = a.color;
   }
   if (a && a.type === "stamp") syncStampControls(a);
+  if (a && typeof syncSettingsFromSelected === "function") syncSettingsFromSelected(a);
   redrawAnnoLayer(); renderAnnoList();
   renderTextEditLayer(); renderFormatPanel();
 }
@@ -4629,7 +4956,7 @@ function hitAnno(pt){
   return null;
 }
 function nearResizeHandle(pt, a){
-  if (!a || a.type === "draw" || a.type === "text") return false;
+  if (!a || a.type === "draw" || a.type === "text" || a.type === "sticky" || a.type === "mark") return false;
   var b = annoBBox(a, editorDispW, editorDispH);
   return Math.abs(pt.x - (b.x + b.w)) < 0.045 && Math.abs(pt.y - (b.y + b.h)) < 0.045;
 }
@@ -4643,17 +4970,25 @@ stageEl.addEventListener("pointerdown", function(e){
     var sel = selectedAnno();
     if (sel && nearResizeHandle(pt, sel)) {
       pushHistory();
-      dragState = { mode: "resize", anno: sel, start: pt, origW: sel.w, origH: sel.h };
+      dragState = { mode: "resize", anno: sel, start: pt, origW: sel.w, origH: sel.h,
+        origX: sel.x, origY: sel.y, origEnds: shapeEnds(sel) };
       return;
     }
     var hit = hitAnno(pt);
     if (hit) {
       if (hit.type === "stamp" && isDoubleStampTap(hit)) { openStampInlineEdit(hit); return; }
+      if (hit.type === "sticky" && isDoubleStampTap(hit)) {
+        hit.open = !hit.open;
+        selectAnno(hit.id);
+        setStatus("editorStatus", hit.open ? "便利貼已展開，雙擊收合。" : "便利貼已收合成圖示，匯出仍會印出完整內容。", "ok");
+        return;
+      }
       selectAnno(hit.id);
       pushHistory();
       dragState = { mode: "move", anno: hit, start: pt,
         origX: hit.x, origY: hit.y,
-        origPoints: hit.type === "draw" ? hit.points.map(function(p){ return { x: p.x, y: p.y }; }) : null };
+        origPoints: hit.type === "draw" ? hit.points.map(function(p){ return { x: p.x, y: p.y }; }) : null,
+        origEnds: shapeEnds(hit) };
     } else {
       selectedAnnoId = null;
       redrawAnnoLayer(); renderAnnoList();
@@ -4726,6 +5061,70 @@ stageEl.addEventListener("pointerdown", function(e){
     setStatus("editorStatus", "章已蓋上並選取：拖曳移動、雙擊改字，不想要按 Delete 或浮動列紅色刪除鈕。點空白處再蓋下一個。", "ok");
     return;
   }
+  if (currentTool === "image") { $("insertImageInput").click(); return; }
+  if (currentTool === "shape") {
+    var hitShape = hitAnno(pt);
+    if (hitShape && hitShape.type === "shape") {
+      selectAnno(hitShape.id);
+      pushHistory();
+      dragState = nearResizeHandle(pt, hitShape)
+        ? { mode: "resize", anno: hitShape, start: pt, origW: hitShape.w, origH: hitShape.h,
+            origX: hitShape.x, origY: hitShape.y, origEnds: shapeEnds(hitShape) }
+        : { mode: "move", anno: hitShape, start: pt, origX: hitShape.x, origY: hitShape.y,
+            origPoints: null, origEnds: shapeEnds(hitShape) };
+      return;
+    }
+    pushHistory();
+    var kind = $("shapeKind").value;
+    var shape = { id: "a" + (++seq), type: "shape", shape: kind,
+      x: pt.x, y: pt.y, w: 0.001, h: 0.001,
+      x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y,
+      color: $("shapeColor").value, widthPt: Number($("shapeWidth").value),
+      fill: $("shapeFillOn").checked && (kind === "rect" || kind === "ellipse"),
+      fillColor: $("shapeFillColor").value };
+    editorPage.annotations.push(shape);
+    dragState = { mode: "shape", anno: shape, start: pt };
+    selectAnno(shape.id);
+    return;
+  }
+  if (currentTool === "sticky") {
+    var hitSticky = hitAnno(pt);
+    if (hitSticky && hitSticky.type === "sticky") {
+      if (isDoubleStampTap(hitSticky)) { openStickyEditor(hitSticky); return; }
+      selectAnno(hitSticky.id);
+      pushHistory();
+      dragState = { mode: "move", anno: hitSticky, start: pt,
+        origX: hitSticky.x, origY: hitSticky.y, origPoints: null };
+      return;
+    }
+    pushHistory();
+    var sticky = { id: "a" + (++seq), type: "sticky",
+      x: Math.min(0.62, pt.x), y: Math.min(0.82, pt.y), w: 0.34, h: 0.17,
+      text: $("stickyText").value.trim(), color: $("stickyColor").value, open: false };
+    editorPage.annotations.push(sticky);
+    selectAnno(sticky.id);
+    if (!sticky.text) openStickyEditor(sticky);
+    else setStatus("editorStatus", "便利貼已貼上。雙擊展開看內容，選取後可拖曳、改字或刪除。", "ok");
+    return;
+  }
+  if (currentTool === "mark") {
+    var hitMark = hitAnno(pt);
+    if (hitMark && hitMark.type === "mark" && pt.x >= hitMark.x && pt.x <= hitMark.x + hitMark.w &&
+        Math.abs(pt.y - (hitMark.y + hitMark.h * (hitMark.mode === "strike" ? 0.52 : 0.94))) < 0.02) {
+      selectAnno(hitMark.id);
+      pushHistory();
+      dragState = { mode: "move", anno: hitMark, start: pt,
+        origX: hitMark.x, origY: hitMark.y, origPoints: null };
+      return;
+    }
+    pushHistory();
+    var mark = { id: "a" + (++seq), type: "mark", mode: $("markMode").value,
+      x: pt.x, y: pt.y, w: 0.001, h: 0.001, color: $("markColor").value, widthPt: 1.8 };
+    editorPage.annotations.push(mark);
+    dragState = { mode: "mark", anno: mark, start: pt };
+    selectAnno(mark.id);
+    return;
+  }
   if (currentTool === "sign") openSignModal();
 });
 stageEl.addEventListener("pointermove", function(e){
@@ -4741,19 +5140,43 @@ stageEl.addEventListener("pointermove", function(e){
     } else {
       a.x = Math.min(0.98, Math.max(-0.05, dragState.origX + dx));
       a.y = Math.min(0.98, Math.max(-0.05, dragState.origY + dy));
+      if (a.type === "shape" && a.x1 != null && dragState.origEnds) {
+        var mdx = a.x - dragState.origX, mdy = a.y - dragState.origY;
+        a.x1 = dragState.origEnds.x1 + mdx; a.x2 = dragState.origEnds.x2 + mdx;
+        a.y1 = dragState.origEnds.y1 + mdy; a.y2 = dragState.origEnds.y2 + mdy;
+      }
     }
   } else if (dragState.mode === "resize") {
     var nw = Math.max(0.03, dragState.origW + (pt.x - dragState.start.x));
     var nh = Math.max(0.02, dragState.origH + (pt.y - dragState.start.y));
-    if (a.kind === "sign" || a.shape === "circle") {
+    if (a.kind === "sign" || a.kind === "photo" || a.shape === "circle") {
       nh = nw * (dragState.origH / dragState.origW);
     }
     a.w = Math.min(1, nw); a.h = Math.min(1, nh);
+    if (a.type === "shape" && a.x1 != null && dragState.origEnds && dragState.origW > 0.001) {
+      var fx = a.w / dragState.origW, fy = a.h / Math.max(0.001, dragState.origH);
+      a.x1 = a.x + (dragState.origEnds.x1 - dragState.origX) * fx;
+      a.x2 = a.x + (dragState.origEnds.x2 - dragState.origX) * fx;
+      a.y1 = a.y + (dragState.origEnds.y1 - dragState.origY) * fy;
+      a.y2 = a.y + (dragState.origEnds.y2 - dragState.origY) * fy;
+    }
   } else if (dragState.mode === "cover") {
     a.x = Math.min(dragState.start.x, pt.x);
     a.y = Math.min(dragState.start.y, pt.y);
     a.w = Math.max(0.005, Math.abs(pt.x - dragState.start.x));
     a.h = Math.max(0.005, Math.abs(pt.y - dragState.start.y));
+  } else if (dragState.mode === "shape" || dragState.mode === "mark") {
+    if (a.type === "shape" && (a.shape === "line" || a.shape === "arrow")) {
+      a.x2 = pt.x; a.y2 = pt.y;
+      a.x = Math.min(a.x1, a.x2); a.y = Math.min(a.y1, a.y2);
+      a.w = Math.max(0.004, Math.abs(a.x2 - a.x1));
+      a.h = Math.max(0.004, Math.abs(a.y2 - a.y1));
+    } else {
+      a.x = Math.min(dragState.start.x, pt.x);
+      a.y = Math.min(dragState.start.y, pt.y);
+      a.w = Math.max(0.004, Math.abs(pt.x - dragState.start.x));
+      a.h = Math.max(0.004, Math.abs(pt.y - dragState.start.y));
+    }
   } else if (dragState.mode === "draw") {
     var last = a.points[a.points.length - 1];
     if (Math.abs(pt.x - last.x) + Math.abs(pt.y - last.y) > 0.002) a.points.push(pt);
@@ -4763,6 +5186,7 @@ stageEl.addEventListener("pointermove", function(e){
 stageEl.addEventListener("pointerup", function(){
   if (!dragState || !editorPage) return;
   var mode = dragState.mode, a = dragState.anno;
+  var dragStateStartPt = dragState.start;
   dragState = null;
   if (mode === "cover") {
     if (a.w < 0.02 || a.h < 0.012) {
@@ -4780,6 +5204,36 @@ stageEl.addEventListener("pointerup", function(){
       $("annoText").focus();
       $("annoText").select();
       setStatus("editorStatus", "舊字已遮住，新文字已放上。直接打字改內容，拖曳可以微調位置。", "ok");
+    }
+  }
+  if (mode === "shape") {
+    var dist = Math.hypot(a.w * editorDispW, a.h * editorDispH);
+    if (dist < 8) {
+      editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+      if (selectedAnnoId === a.id) selectedAnnoId = null;
+      setStatus("editorStatus", "形狀太小了，請按住拖曳畫出範圍。", "warn");
+    } else {
+      setStatus("editorStatus", annoLabel(a) + "已畫好並選取：拖曳移動、拖右下角縮放，右欄可改顏色與粗細。", "ok");
+    }
+  }
+  if (mode === "mark") {
+    if (a.w < 0.02 && a.h < 0.02) {
+      var seg = segAtPoint(dragStateStartPt);
+      if (seg) {
+        var ed = findTextEdit(seg);
+        a.x = (seg.rect.x + ((ed && ed.dx) || 0)) / editorDispW;
+        a.y = (seg.rect.y + ((ed && ed.dy) || 0)) / editorDispH;
+        a.w = seg.rect.w / editorDispW;
+        a.h = seg.rect.h / editorDispH;
+        setStatus("editorStatus", "已幫這段原文加上" + (a.mode === "strike" ? "刪除線" : "底線") + "。選取後可改顏色或刪除。", "ok");
+      } else {
+        editorPage.annotations = editorPage.annotations.filter(function(x){ return x.id !== a.id; });
+        if (selectedAnnoId === a.id) selectedAnnoId = null;
+        setStatus("editorStatus", "這裡沒有偵測到原文段落。請點在文字上，或拖曳框選要劃記的範圍。", "warn");
+      }
+    } else {
+      if (a.h < 0.012) { a.y -= 0.008; a.h = 0.02; }
+      setStatus("editorStatus", "劃記已加上。選取後可改顏色、換底線／刪除線或刪除。", "ok");
     }
   }
   redrawAnnoLayer(); renderAnnoList(); renderTextEditLayer(); renderFormatPanel();
@@ -4848,12 +5302,205 @@ $("pageToPngBtn").addEventListener("click", function(){
   var ctx = out.getContext("2d");
   ctx.drawImage(pageCanvas, 0, 0);
   drawAnnotations(ctx, editorPage.annotations || [], out.width, out.height,
-    editorDispW, editorDispH, null);
+    editorDispW, editorDispH, null, true);
   out.toBlob(function(blob){
     downloadBlob(blob, "第" + (editorIdx + 1) + "頁.png");
     setStatus("editorStatus", "這一頁已轉成 PNG 下載（包含標註）。", "ok");
   }, "image/png");
 });
+
+
+/* ===== 批次A：插入圖片／形狀／便利貼／劃記 ===== */
+function shapeEnds(a){
+  if (!a || a.type !== "shape" || a.x1 == null) return null;
+  return { x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2 };
+}
+function segAtPoint(pt){
+  if (!pt || !textSegments.length) return null;
+  var px = pt.x * editorDispW, py = pt.y * editorDispH, best = null, bestD = 1e9;
+  textSegments.forEach(function(seg){
+    var ed = findTextEdit(seg);
+    if (ed && !ed.new_text) return;
+    var x = seg.rect.x + ((ed && ed.dx) || 0), y = seg.rect.y + ((ed && ed.dy) || 0);
+    var padX = 6, padY = Math.max(6, seg.rect.h * 0.6);
+    if (px >= x - padX && px <= x + seg.rect.w + padX &&
+        py >= y - padY && py <= y + seg.rect.h + padY) {
+      var d = Math.abs(py - (y + seg.rect.h / 2));
+      if (d < bestD) { bestD = d; best = seg; }
+    }
+  });
+  return best;
+}
+var replacePhotoTargetId = null;
+function fileToPhotoDataUrl(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(url);
+      var maxSide = 1600;
+      var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve({ dataUrl: c.toDataURL("image/png"),
+                aspect: img.naturalHeight / img.naturalWidth });
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("bad-image")); };
+    img.src = url;
+  });
+}
+function placePhoto(dataUrl, aspect, atPt, name){
+  if (!editorPage) return;
+  pushHistory();
+  var wNorm = 0.45;
+  var hNorm = wNorm * (editorDispW / editorDispH) * aspect;
+  if (hNorm > 0.6) { hNorm = 0.6; wNorm = hNorm / ((editorDispW / editorDispH) * aspect); }
+  var x = atPt ? Math.min(0.98 - wNorm, Math.max(0, atPt.x - wNorm / 2)) : (1 - wNorm) / 2;
+  var y = atPt ? Math.min(0.98 - hNorm, Math.max(0, atPt.y - hNorm / 2)) : Math.max(0.04, (1 - hNorm) / 2);
+  var a = { id: "a" + (++seq), type: "image", kind: "photo", dataUrl: dataUrl,
+    name: name || "", angle: 0, x: x, y: y, w: wNorm, h: hNorm };
+  editorPage.annotations.push(a);
+  annoImage(dataUrl);
+  setTool("select");
+  selectAnno(a.id);
+  setStatus("editorStatus", "圖片已插入並選取：拖曳移動、拖右下角縮放，浮動列或右欄可旋轉、換圖或刪除。", "ok");
+}
+function insertImageFile(file, atPt){
+  if (!file || !editorPage) return;
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type || "")) {
+    setStatus("editorStatus", "這個檔案不是支援的圖片格式，請選 JPG、PNG、WebP 或 GIF。", "warn");
+    return;
+  }
+  fileToPhotoDataUrl(file).then(function(r){
+    if (replacePhotoTargetId) {
+      var target = (editorPage.annotations || []).filter(function(x){
+        return x.id === replacePhotoTargetId; })[0];
+      replacePhotoTargetId = null;
+      if (target) {
+        pushHistory();
+        target.dataUrl = r.dataUrl;
+        target.name = file.name || "";
+        target.h = Math.min(0.95, target.w * (editorDispW / editorDispH) * r.aspect);
+        annoImage(r.dataUrl);
+        selectAnno(target.id);
+        setStatus("editorStatus", "圖片已更換，位置與寬度保留。", "ok");
+        return;
+      }
+    }
+    placePhoto(r.dataUrl, r.aspect, atPt, file.name);
+  }).catch(function(){
+    replacePhotoTargetId = null;
+    setStatus("editorStatus", "圖片讀取失敗，請換一張圖片再試。", "err");
+  });
+}
+function rotatePhoto(a, delta){
+  if (!a || a.type !== "image") return;
+  pushHistory();
+  a.angle = ((Math.round((a.angle || 0) + delta) % 360) + 360) % 360;
+  if (a.angle > 180) a.angle -= 360;
+  redrawAnnoLayer(); renderTextEditLayer(); renderFormatPanel();
+}
+function openStickyEditor(a){
+  if (!a || a.type !== "sticky") return;
+  selectAnno(a.id);
+  var layer = $("textEditLayer");
+  var old = layer.querySelector(".sticky-inline");
+  if (old) old.remove();
+  var stageW = $("stage").clientWidth || 600;
+  var stageH = $("stage").clientHeight || stageW * editorDispH / editorDispW;
+  var box = document.createElement("div");
+  box.className = "sticky-inline";
+  box.style.background = a.color || "#fff3a3";
+  var w = Math.min(300, Math.max(220, a.w * stageW));
+  box.style.width = w + "px";
+  box.style.left = Math.min(Math.max(0, a.x * stageW), Math.max(0, stageW - w)) + "px";
+  box.style.top = Math.min(Math.max(0, a.y * stageH), Math.max(0, stageH - 150)) + "px";
+  var ta = document.createElement("textarea");
+  ta.value = a.text || "";
+  ta.maxLength = 300;
+  ta.placeholder = "便利貼內容";
+  ta.setAttribute("aria-label", "便利貼內容");
+  var ok = document.createElement("button");
+  ok.type = "button"; ok.textContent = "貼好";
+  box.appendChild(ta); box.appendChild(ok);
+  layer.appendChild(box);
+  ta.focus();
+  var done = false;
+  function finish(){
+    if (done) return;
+    done = true;
+    var v = ta.value.trim();
+    if (v !== (a.text || "")) {
+      pushHistory();
+      a.text = v;
+      $("stickyText").value = v;
+    }
+    box.remove();
+    redrawAnnoLayer(); renderAnnoList(); renderTextEditLayer(); renderFormatPanel();
+    setStatus("editorStatus", a.text
+      ? "便利貼已貼好。雙擊圖示展開看內容，匯出會印出完整便利貼。"
+      : "便利貼是空的，選取後按 Delete 可以刪掉。", a.text ? "ok" : "warn");
+  }
+  ok.addEventListener("click", function(e){ e.stopPropagation(); finish(); });
+  box.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  ta.addEventListener("keydown", function(e){
+    e.stopPropagation();
+    if (e.key === "Escape") { e.preventDefault(); finish(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finish(); }
+  });
+  var taFocused = false;
+  ta.addEventListener("focus", function(){ taFocused = true; });
+  ta.addEventListener("blur", function(){
+    if (!taFocused) return;
+    setTimeout(function(){ if (!done && document.activeElement !== ok) finish(); }, 150);
+  });
+}
+$("pickImageBtn").addEventListener("click", function(){ $("insertImageInput").click(); });
+$("insertImageInput").addEventListener("change", function(){
+  var f = ($("insertImageInput").files || [])[0];
+  $("insertImageInput").value = "";
+  if (f) insertImageFile(f, null);
+  else replacePhotoTargetId = null;
+});
+["dragenter", "dragover"].forEach(function(ev){
+  stageEl.addEventListener(ev, function(e){
+    if (!editorPage) return;
+    e.preventDefault();
+    stageEl.classList.add("drop-over");
+  });
+});
+["dragleave", "drop"].forEach(function(ev){
+  stageEl.addEventListener(ev, function(e){
+    stageEl.classList.remove("drop-over");
+    if (ev !== "drop" || !editorPage) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var files = Array.prototype.slice.call((e.dataTransfer && e.dataTransfer.files) || []);
+    var imgFile = files.filter(function(f){ return /^image\//.test(f.type || ""); })[0];
+    if (imgFile) insertImageFile(imgFile, stagePoint(e));
+    else setStatus("editorStatus", "拖進來的不是圖片。要插入圖片請拖 JPG、PNG、WebP 或 GIF 檔。", "warn");
+  });
+});
+/* 右欄工具設定是「下一個物件」的預設值，不回頭改已選取物件；
+   已選取物件的顏色／粗細／方式在右欄格式區改，避免改設定時誤傷前一個。 */
+function syncSettingsFromSelected(a){
+  if (!a) return;
+  if (a.type === "shape") {
+    $("shapeKind").value = a.shape;
+    $("shapeColor").value = a.color || "#dc2626";
+    $("shapeWidth").value = String(a.widthPt || 2.5);
+    $("shapeFillOn").checked = !!a.fill;
+    $("shapeFillColor").value = a.fillColor || "#fde68a";
+  } else if (a.type === "mark") {
+    $("markMode").value = a.mode || "underline";
+    $("markColor").value = a.color || "#dc2626";
+  } else if (a.type === "sticky") {
+    $("stickyText").value = a.text || "";
+    $("stickyColor").value = a.color || "#fff3a3";
+  }
+}
 
 /* ===== v2 手寫簽名 ===== */
 var SIGN_KEY = "iiuumePdfSignatures";
