@@ -27,32 +27,38 @@ html,body{overflow-x:clip;max-width:100%}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--text);line-height:1.65;
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  background:linear-gradient(180deg,#14201f,var(--bg) 480px)}
-.wrap{max-width:1020px;margin:0 auto;padding:34px 18px 46px}
+  background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+.layout{display:flex;gap:22px;align-items:flex-start}
+.quicknav{position:sticky;top:18px;flex:0 0 148px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel)}
+.quicknav span{color:var(--faint);font-size:12px;font-weight:700;padding:2px 8px 6px}
+.quicknav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:8px;border-radius:6px}
+.quicknav a:hover{background:var(--panel2);color:var(--text)}
+main{flex:1 1 auto;min-width:0}
 :focus-visible{outline:3px solid var(--teal2);outline-offset:2px;border-radius:6px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .brand{font-weight:900;letter-spacing:.04em}
-.brand span{color:var(--teal2)}
+.brand span{color:inherit}
 .navlinks{display:flex;gap:8px;flex-wrap:wrap}
 .navlinks a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:8px;
   padding:8px 14px;font-weight:700;font-size:14px;background:rgba(24,33,38,.85);min-height:44px;display:inline-flex;align-items:center}
 .hero{padding:10px 0 4px}
-.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.15;margin:0 0 8px;font-weight:900}
-.hero h1 .hl{color:var(--teal2)}
-.lede{color:var(--muted);margin:0 0 14px;font-size:16px;max-width:38em}
-.specrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
-.specrow li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--muted);background:rgba(24,33,38,.7)}
-.specrow b{color:var(--text)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.hero h1{font-size:clamp(24px,3.4vw,32px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.hero h1 .hl{color:inherit}
+.lede{color:var(--muted);margin:0 0 8px;font-size:15px;max-width:42em}
+.specrow{display:block;margin:0 0 4px;padding:0;list-style:none;color:var(--faint);font-size:13.5px}
+.specrow li{display:inline}.specrow li+li::before{content:" · "}
+.specrow b{color:var(--muted);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:14px 0}
 .card-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.step{color:#0b1512;background:var(--teal);font-weight:900;font-size:12.5px;border-radius:6px;padding:2px 9px}
-.card-head h2{font-size:21px;margin:0}
+.step{color:var(--faint);font-weight:800;font-size:13px}
+.card-head h2{font-size:18px;margin:0}
 .card-head p{margin:0;color:var(--muted);font-size:14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tab{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);
-  border-radius:8px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+  border-radius:6px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .tab[aria-pressed="true"]{background:var(--teal);color:#0b1512;border-color:var(--teal)}
-.drop{border:2px dashed rgba(94,234,212,.45);border-radius:12px;padding:30px 18px;text-align:center;
+.drop{border:1.5px dashed rgba(140,220,205,.35);border-radius:8px;padding:26px 18px;text-align:center;
   cursor:pointer;background:rgba(45,212,191,.05)}
 .drop.over{border-color:var(--teal2);background:rgba(45,212,191,.13)}
 .drop b{font-size:18px;display:block}
@@ -64,7 +70,7 @@ input[type="number"],select{background:#0e1518;color:var(--text);border:1px soli
   border-radius:8px;padding:9px 10px;font:inherit;min-height:44px}
 input[type="range"]{accent-color:var(--teal);min-height:32px}
 .btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
-  border-radius:8px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:46px}
+  border-radius:6px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
 .btn:hover{border-color:var(--teal2)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-primary{background:var(--teal);color:#0b1512;border-color:var(--teal)}
@@ -74,7 +80,7 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .progress{display:none;height:8px;border-radius:99px;background:#0e1518;overflow:hidden;margin-top:10px}
 .progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
 .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
-.frame{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;
+.frame{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;
   background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
   background-size:18px 18px;padding:0;font:inherit}
 .frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
@@ -83,7 +89,7 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .frame.excluded{opacity:.32;filter:grayscale(.7)}
 .frame.excluded::after{content:"已排除";position:absolute;inset:auto 0 0 0;background:rgba(10,18,16,.8);
   color:var(--warn);font-size:12.5px;font-weight:800;text-align:center;padding:2px}
-.empty{border:1px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--faint);margin-top:14px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:26px;text-align:center;color:var(--faint);margin-top:14px}
 .liveprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .liveprev .screen{width:176px;aspect-ratio:320/270;border:1px solid var(--line);border-radius:10px;overflow:hidden;
   background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
@@ -93,7 +99,7 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .ctl input[type="range"]{width:132px}
 .stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
 .previewbox{flex:0 1 360px}
-.previewbox .screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;
+.previewbox .screen{border:1px solid var(--line);border-radius:8px;overflow:hidden;
   background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
   background-size:22px 22px;display:flex;align-items:center;justify-content:center;min-height:220px}
 .previewbox img{max-width:100%;display:block}
@@ -106,20 +112,27 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .check b{color:var(--text)}
 .radios{display:flex;gap:8px;flex-wrap:wrap}
 .radio{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);
-  border-radius:8px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:46px;text-align:left}
+  border-radius:6px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer;min-height:46px;text-align:left}
 .radio small{display:block;font-weight:600;font-size:12px;color:var(--faint)}
 .radio[aria-pressed="true"]{border-color:var(--teal);color:var(--text);background:rgba(45,212,191,.13)}
 .radio[aria-pressed="true"] small{color:var(--teal2)}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tip{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(24,33,38,.6)}
+.tip{border:1px solid var(--line);border-radius:8px;padding:14px;background:rgba(24,33,38,.6)}
 .tip h3{margin:0 0 6px;font-size:16px}
 .tip p{margin:0;color:var(--muted);font-size:14px}
 details{border-top:1px solid var(--line);padding:12px 2px}
 details summary{cursor:pointer;font-weight:800;min-height:32px}
 details p{color:var(--muted);margin:8px 0 4px;font-size:14.5px}
 footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px}
+@media (max-width:760px){
+  .layout{flex-direction:column;gap:12px}
+  .quicknav{position:static;flex:none;width:100%;flex-direction:row;overflow-x:auto;padding:6px}
+  .quicknav span{display:none}
+  .quicknav a{white-space:nowrap;padding:8px 10px}
+  main{width:100%}
+}
 @media (max-width:640px){
-  .wrap{padding:22px 14px 40px}
+  .wrap{padding:18px 14px 36px}
   .card{padding:18px 14px}
   .frames{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .previewbox{flex-basis:100%}
@@ -137,9 +150,21 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
     </nav>
   </div>
 
+  <div class="layout">
+  <aside class="quicknav" aria-label="快速選取">
+    <span>快速選取</span>
+    <a href="#sourceCard">加入素材</a>
+    <a href="#framesCard">挑幀、去背</a>
+    <a href="#outCard">輸出</a>
+    <a href="#tipsCard">小提醒</a>
+    <a href="#faqCard">常見問題</a>
+    <a href="/tools/bg/">AI 去背</a>
+    <a href="/">回導航站</a>
+  </aside>
+  <main>
   <header class="hero">
-    <h1>影片拖進來，<span class="hl">LINE 動態貼圖</span>直接做</h1>
-    <p class="lede">自動抽幀、去背、加白邊，輸出符合 LINE 規格的 APNG。全部在你的瀏覽器裡完成，影片不上傳、免登入、無浮水印。</p>
+    <h1>動圖貼圖工坊</h1>
+    <p class="lede">影片拖進來，自動抽幀、去背、加白邊，輸出 LINE 動態貼圖 APNG。本機處理不上傳、免登入、無浮水印。</p>
     <ul class="specrow">
       <li><b>320 × 270</b> 貼圖最大尺寸</li>
       <li><b>5–20 幀</b></li>
@@ -149,7 +174,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
   </header>
 
   <section class="card" id="sourceCard">
-    <div class="card-head"><span class="step">步驟 1</span><h2>加入素材</h2><p>影片、圖片幀、動作分解圖都可以</p></div>
+    <div class="card-head"><span class="step">1.</span><h2>加入素材</h2><p>影片、圖片幀、動作分解圖都可以</p></div>
     <div class="tabs" id="srcTabs" role="group" aria-label="素材來源">
       <button class="tab" type="button" data-src="video" aria-pressed="true">影片抽幀</button>
       <button class="tab" type="button" data-src="images" aria-pressed="false">多張圖片幀</button>
@@ -206,7 +231,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
   </section>
 
   <section class="card" id="framesCard">
-    <div class="card-head"><span class="step">步驟 2</span><h2>挑幀、去背</h2><p>點縮圖排除不要的幀</p></div>
+    <div class="card-head"><span class="step">2.</span><h2>挑幀、去背</h2><p>點縮圖排除不要的幀</p></div>
     <div class="controls" style="margin-top:0">
       <label class="ctl">去背方式
         <select id="bgMode">
@@ -234,7 +259,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
   </section>
 
   <section class="card" id="outCard">
-    <div class="card-head"><span class="step">步驟 3</span><h2>輸出</h2><p>選用途，檢查規格，下載</p></div>
+    <div class="card-head"><span class="step">3.</span><h2>輸出</h2><p>選用途，檢查規格，下載</p></div>
     <div class="stage">
       <div class="previewbox">
         <div class="screen"><img id="previewImg" alt="動圖預覽" hidden><span id="previewHint" style="color:var(--faint)">成品預覽會出現在這裡</span></div>
@@ -276,7 +301,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="tipsCard">
     <div class="card-head"><h2>做貼圖的小提醒</h2></div>
     <div class="tips">
       <div class="tip"><h3>背景越單純越乾淨</h3><p>綠幕、白底或單色背景拍攝，角色和背景顏色差越多，去背越俐落。AI 生成影片時指定純色背景、角色置中、四周留白。</p></div>
@@ -286,7 +311,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="faqCard">
     <div class="card-head"><h2>常見問題</h2></div>
     <details><summary>影片會上傳到伺服器嗎？</summary><p>不會。抽幀、去背、組 APNG 全在你的瀏覽器裡完成，關掉頁面就沒了。AI 去背模式會下載一次模型檔到瀏覽器快取，影片本身不上傳。</p></details>
     <details><summary>為什麼 LINE 不收 GIF？</summary><p>LINE 動態貼圖指定 APNG（會動的 PNG），GIF 送審會被退。這裡輸出的就是 APNG，第一幀也是商店裡顯示的靜態圖，挑一幀好看的放前面。</p></details>
@@ -295,6 +320,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
   </section>
 
   <footer>© 2026 iiuume. All rights reserved. · Animated Sticker Studio — Drop a clip in. Sticker out.</footer>
+  </main>
+  </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
