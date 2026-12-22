@@ -147,6 +147,7 @@ h2{font-size:23px;margin:0;letter-spacing:.01em}
 
 /* 模型預設：修圖工具列 */
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 16px}
+.modes.screen-modes{grid-template-columns:repeat(4,1fr)}
 .mode{position:relative;border:1px solid var(--line-soft);background:rgba(23,16,10,.45);
   border-radius:18px;padding:16px 16px 14px 42px;text-align:left;color:var(--text);font:inherit;cursor:pointer;
   transition:border-color .2s,background .2s}
@@ -234,6 +235,7 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
   .card{padding:20px 16px;border-radius:22px;margin:16px 0}
   .card-head .en{display:none}
   .modes{grid-template-columns:1fr}
+  .modes.screen-modes{grid-template-columns:1fr 1fr}
   .grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
   .toolbar .btn{flex:1 1 auto}
   .flow{padding:0 2%;margin-top:28px}
@@ -379,6 +381,13 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
     <button class="mode" type="button" data-mode="portrait" aria-pressed="false"><b>人像專用</b><span>髮絲邊緣細 · 模型 13 MB</span></button>
     <button class="mode" type="button" data-mode="hq" aria-pressed="false"><b>高品質通用</b><span>邊緣最好 · 模型 43 MB · 較久</span></button>
   </div>
+  <p class="note">背景是綠幕或藍幕？自動偵測會改用色鍵去背，邊緣更乾淨。切換後按「開始去背」重新處理。</p>
+  <div class="modes screen-modes" id="screenModes">
+    <button class="mode" type="button" data-screen="auto" aria-pressed="true"><b>自動偵測</b><span>綠幕藍幕自動切換</span></button>
+    <button class="mode" type="button" data-screen="green" aria-pressed="false"><b>綠幕</b><span>綠色背景專用</span></button>
+    <button class="mode" type="button" data-screen="blue" aria-pressed="false"><b>藍幕</b><span>藍色背景專用</span></button>
+    <button class="mode" type="button" data-screen="off" aria-pressed="false"><b>一般照片</b><span>只用 AI 模型</span></button>
+  </div>
   <div class="toolbar">
     <button class="btn btn-primary" id="runBtn" type="button">開始去背</button>
     <button class="btn" id="zipBtn" type="button" disabled>全部打包下載 ZIP</button>
@@ -406,6 +415,9 @@ footer{color:var(--faint);font-size:13px;margin-top:38px;padding-top:20px;
   <label class="ctl">自訂底色 <input type="color" id="bgColor" value="#ff7a59"></label>
   <label class="ctl">貼圖白邊 <input type="range" id="outlineRange" min="0" max="30" value="0"> <span id="outlineVal">關閉</span></label>
   <label class="ctl">陰影 <input type="range" id="shadowRange" min="0" max="40" value="0"> <span id="shadowVal">關閉</span></label>
+  <label class="ctl">去綠邊 <input type="range" id="despillRange" min="0" max="100" value="85"> <span id="despillVal">85%</span></label>
+  <label class="ctl">邊緣收縮 <input type="range" id="erodeRange" min="0" max="3" step="1" value="1"> <span id="erodeVal">1 px</span></label>
+  <p class="note">綠幕或藍幕照片邊緣有色邊時，把「去綠邊」拉高、「邊緣收縮」加 1 到 2。只修邊緣，主體顏色不動。</p>
   <div class="toolbar"><button class="btn btn-small" id="wb-send-cut" type="button">把成品送進編修工作台</button></div>
 </section>
 
@@ -553,6 +565,7 @@ var MODELS = {
   hq: { label:"高品質通用", url:"https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_quantized.onnx", sizeMB:43, kind:"square", size:1024, mean:[0,0,0], std:[1,1,1], norm:"clip", providers:["webgpu","wasm"] }
 };
 var items = [], seq = 0, currentId = null, mode = "fast", running = false;
+var screenMode = "auto", ppVersion = 1; /* despill-fix 20261222 */
 var bgChoice = "transparent", bgCustomImg = null;
 var sessions = {};
 function setStatus(id, msg, kind){ var el=$(id); el.textContent=msg||""; el.className="status"+(kind?" "+kind:""); }
@@ -669,6 +682,141 @@ function getSession(key){
   });
 }
 
+/* despill-core:start 綠幕/藍幕色鍵與去色溢後處理（純像素運算，可獨立測試） */
+function domOf(data,i,ch){
+  var v=data[i+ch], o1=data[i+((ch+1)%3)], o2=data[i+((ch+2)%3)];
+  return v-Math.max(o1,o2);
+}
+function detectScreen(data,w,h){
+  var step=Math.max(1,Math.floor(Math.sqrt(w*h/120000)));
+  var band=Math.max(2,Math.round(Math.min(w,h)*0.04));
+  var res={g:{border:0,borderN:0,all:0,allN:0,sum:[0,0,0],n:0},b:{border:0,borderN:0,all:0,allN:0,sum:[0,0,0],n:0}};
+  for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){
+    var i=(y*w+x)*4, border=(x<band||y<band||x>=w-band||y>=h-band);
+    [["g",1],["b",2]].forEach(function(pair){
+      var r=res[pair[0]], ch=pair[1], d=domOf(data,i,ch);
+      var strong=d>45&&data[i+ch]>80;
+      r.allN++; if(border)r.borderN++;
+      if(strong){ r.all++; if(border){ r.border++; r.sum[0]+=data[i]; r.sum[1]+=data[i+1]; r.sum[2]+=data[i+2]; r.n++; } }
+    });
+  }
+  var best=null;
+  ["g","b"].forEach(function(k){
+    var r=res[k], bf=r.borderN?r.border/r.borderN:0, af=r.allN?r.all/r.allN:0;
+    if(bf>=0.45&&af>=0.2&&(!best||bf>best.borderFrac)){
+      best={channel:k,borderFrac:bf,allFrac:af,
+        key:r.n?[r.sum[0]/r.n,r.sum[1]/r.n,r.sum[2]/r.n]:null};
+    }
+  });
+  return best;
+}
+function estimateKey(data,w,h,ch){
+  var band=Math.max(2,Math.round(Math.min(w,h)*0.04));
+  var sum=[0,0,0],n=0,step=Math.max(1,Math.floor(Math.sqrt(w*h/120000)));
+  for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){
+    if(!(x<band||y<band||x>=w-band||y>=h-band))continue;
+    var i=(y*w+x)*4;
+    if(domOf(data,i,ch)>30){ sum[0]+=data[i]; sum[1]+=data[i+1]; sum[2]+=data[i+2]; n++; }
+  }
+  if(!n)return ch===1?[40,180,60]:[40,80,200];
+  return [sum[0]/n,sum[1]/n,sum[2]/n];
+}
+function blurAlpha(alpha,w,h,r){
+  if(r<=0)return alpha;
+  var tmp=new Float32Array(w*h), out=new Uint8ClampedArray(w*h), x,y,k;
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    var s=0,c=0;
+    for(k=-r;k<=r;k++){ var xx=x+k; if(xx<0||xx>=w)continue; s+=alpha[y*w+xx]; c++; }
+    tmp[y*w+x]=s/c;
+  }
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    var s2=0,c2=0;
+    for(k=-r;k<=r;k++){ var yy=y+k; if(yy<0||yy>=h)continue; s2+=tmp[yy*w+x]; c2++; }
+    out[y*w+x]=s2/c2;
+  }
+  return out;
+}
+function minFilterAlpha(alpha,w,h,r){
+  if(r<=0)return alpha;
+  var tmp=new Uint8ClampedArray(w*h), out=new Uint8ClampedArray(w*h), x,y,k;
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    var m=255;
+    for(k=-r;k<=r;k++){ var xx=x+k; if(xx<0||xx>=w)continue; var v=alpha[y*w+xx]; if(v<m)m=v; }
+    tmp[y*w+x]=m;
+  }
+  for(y=0;y<h;y++)for(x=0;x<w;x++){
+    var m2=255;
+    for(k=-r;k<=r;k++){ var yy=y+k; if(yy<0||yy>=h)continue; var v2=tmp[yy*w+x]; if(v2<m2)m2=v2; }
+    out[y*w+x]=m2;
+  }
+  return out;
+}
+function chromaAlpha(data,w,h,ch,key){
+  var kd=key[ch]-Math.max(key[(ch+1)%3],key[(ch+2)%3]);
+  if(kd<30)kd=30;
+  var lo=kd*0.06, hi=kd*0.9, alpha=new Uint8ClampedArray(w*h);
+  for(var p=0;p<w*h;p++){
+    var i=p*4, d=domOf(data,i,ch), a;
+    if(d<=lo)a=255; else if(d>=hi)a=0; else a=Math.round(255*(hi-d)/(hi-lo));
+    /* 與幕布顏色幾乎相同者直接透明 */
+    var dr=data[i]-key[0],dg=data[i+1]-key[1],db=data[i+2]-key[2];
+    if(dr*dr+dg*dg+db*db<900)a=0;
+    alpha[p]=a;
+  }
+  return blurAlpha(alpha,w,h,1);
+}
+function spillChannelFromAlpha(data,alpha,w,h){
+  var step=Math.max(1,Math.floor(Math.sqrt(w*h/120000)));
+  var sg=0,sb=0,n=0;
+  for(var p=0;p<w*h;p+=step){
+    if(alpha[p]>40)continue;
+    var i=p*4; sg+=domOf(data,i,1); sb+=domOf(data,i,2); n++;
+  }
+  if(!n)return null;
+  if(sg/n>28&&sg>=sb)return "g";
+  if(sb/n>28)return "b";
+  return null;
+}
+function postProcessCut(data,w,h,alphaIn,opts){
+  var despill=opts.despill, erode=opts.erode, ch=opts.channel, key=opts.key;
+  var alpha=erode>0?minFilterAlpha(alphaIn,w,h,erode):new Uint8ClampedArray(alphaIn);
+  alpha=blurAlpha(alpha,w,h,1);
+  var edgeMin=minFilterAlpha(alpha,w,h,6);
+  var out=new Uint8ClampedArray(w*h*4);
+  var chi=ch==="g"?1:(ch==="b"?2:-1);
+  for(var p=0;p<w*h;p++){
+    var i=p*4, a=alpha[p];
+    if(a===0)continue;
+    var r=data[i],g=data[i+1],b=data[i+2];
+    if(chi>=0&&despill>0){
+      var wgt;
+      if(a<245)wgt=1;
+      else if(edgeMin[p]<60)wgt=1;
+      else if(edgeMin[p]<170)wgt=0.85;
+      else if(edgeMin[p]<235)wgt=0.5;
+      else wgt=0;
+      if(wgt>0){
+        var s=despill*wgt, rgb=[r,g,b];
+        if(key&&a<250){
+          var af=Math.max(0.08,a/255);
+          for(var c=0;c<3;c++){
+            var fg=(rgb[c]-(1-af)*key[c])/af;
+            fg=Math.max(0,Math.min(255,fg));
+            rgb[c]=rgb[c]+(fg-rgb[c])*s;
+          }
+        }
+        var target=Math.max(rgb[(chi+1)%3],rgb[(chi+2)%3]);
+        var excess=rgb[chi]-target;
+        if(excess>0)rgb[chi]-=excess*s;
+        r=rgb[0]; g=rgb[1]; b=rgb[2];
+      }
+    }
+    out[i]=r; out[i+1]=g; out[i+2]=b; out[i+3]=a;
+  }
+  return out;
+}
+/* despill-core:end */
+
 /* ---------- 去背 ---------- */
 function tensorFor(img, def){
   var w,h;
@@ -710,23 +858,82 @@ function maskCanvas(out, def, item){
   mctx.drawImage(small,0,0,item.w,item.h);
   return mask;
 }
-function removeBg(item, session, def){
+function originalData(item){
+  var c=document.createElement("canvas"); c.width=item.w; c.height=item.h;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(item.img,0,0);
+  return ctx.getImageData(0,0,item.w,item.h);
+}
+function ensureCut(item){
+  if(!item.alphaRaw) return;
+  if(item.cut && item.cutVersion===ppVersion) return;
+  var id=originalData(item);
+  var out=postProcessCut(id.data,item.w,item.h,item.alphaRaw,{
+    despill:Number($("despillRange").value)/100,
+    erode:Number($("erodeRange").value),
+    channel:item.spillCh, key:item.keyColor
+  });
+  var cut=document.createElement("canvas"); cut.width=item.w; cut.height=item.h;
+  cut.getContext("2d").putImageData(new ImageData(out,item.w,item.h),0,0);
+  item.cut=cut; item.cutVersion=ppVersion;
+}
+function finishCut(item,alpha,spillCh,key,label){
+  item.alphaRaw=alpha; item.spillCh=spillCh; item.keyColor=key; item.cutVersion=0;
+  ensureCut(item);
+  item.status="去背完成（"+label+"）";
+}
+function bgKeyEstimate(data,alpha,w,h,ch){
+  var sum=[0,0,0],n=0,step=Math.max(1,Math.floor(Math.sqrt(w*h/120000)));
+  for(var p=0;p<w*h;p+=step){
+    if(alpha[p]>40)continue;
+    var i=p*4;
+    if(domOf(data,i,ch)>30){ sum[0]+=data[i]; sum[1]+=data[i+1]; sum[2]+=data[i+2]; n++; }
+  }
+  return n>20?[sum[0]/n,sum[1]/n,sum[2]/n]:null;
+}
+function removeBgAI(item, session, def){
   var t=tensorFor(item.img, def);
   var feeds={}; feeds[session.inputNames[0]]=t.tensor;
   return session.run(feeds).then(function(res){
     var out=res[session.outputNames[0]];
-    var cut=document.createElement("canvas"); cut.width=item.w; cut.height=item.h;
-    var ctx=cut.getContext("2d");
-    ctx.drawImage(item.img,0,0);
-    ctx.globalCompositeOperation="destination-in";
-    ctx.drawImage(maskCanvas(out,def,item),0,0);
-    item.cut=cut; item.status="去背完成（"+def.label+"）";
+    var mask=maskCanvas(out,def,item);
+    var mctx=mask.getContext("2d",{willReadFrequently:true});
+    var md=mctx.getImageData(0,0,item.w,item.h).data;
+    var alpha=new Uint8ClampedArray(item.w*item.h);
+    for(var p=0;p<alpha.length;p++)alpha[p]=md[p*4+3];
+    var id=originalData(item);
+    var spill=spillChannelFromAlpha(id.data,alpha,item.w,item.h);
+    var key=spill?bgKeyEstimate(id.data,alpha,item.w,item.h,spill==="g"?1:2):null;
+    finishCut(item,alpha,spill,key,def.label+(spill?"＋去色邊":""));
   });
+}
+function removeBgChroma(item, ch, key){
+  var id=originalData(item);
+  var chi=ch==="g"?1:2;
+  if(!key)key=estimateKey(id.data,item.w,item.h,chi);
+  var alpha=chromaAlpha(id.data,item.w,item.h,chi,key);
+  finishCut(item,alpha,ch,key,ch==="g"?"綠幕色鍵":"藍幕色鍵");
+  return Promise.resolve();
+}
+function planFor(item){
+  if(screenMode==="green")return {chroma:"g"};
+  if(screenMode==="blue")return {chroma:"b"};
+  if(screenMode==="off")return {ai:true};
+  var id=originalData(item);
+  var det=detectScreen(id.data,item.w,item.h);
+  if(det)return {chroma:det.channel,key:det.key,auto:true};
+  return {ai:true};
 }
 $("modes").addEventListener("click", function(e){
   var b=e.target.closest(".mode"); if(!b) return;
   mode=b.dataset.mode;
   Array.prototype.forEach.call(this.children,function(el){ el.setAttribute("aria-pressed", el===b?"true":"false"); });
+});
+$("screenModes").addEventListener("click", function(e){
+  var b=e.target.closest(".mode"); if(!b) return;
+  screenMode=b.dataset.screen;
+  Array.prototype.forEach.call(this.children,function(el){ el.setAttribute("aria-pressed", el===b?"true":"false"); });
+  setStatus("runStatus","已切換背景模式，按「開始去背」重新處理。","ok");
 });
 $("runBtn").addEventListener("click", function(){
   if(running) return;
@@ -734,19 +941,23 @@ $("runBtn").addEventListener("click", function(){
   if(!todo.length){ setStatus("runStatus","先加入照片再開始去背。","warn"); return; }
   running=true; this.disabled=true;
   var def=MODELS[mode];
-  getSession(mode).then(function(session){
+  var plans=todo.map(planFor);
+  var needAI=plans.some(function(pl){ return pl.ai; });
+  var sessionP=needAI?getSession(mode):Promise.resolve(null);
+  sessionP.then(function(session){
     var i=0;
     function next(){
       if(i>=todo.length){
         running=false; $("runBtn").disabled=false; setProgress(null);
-        setStatus("runStatus","全部完成，共 "+todo.length+" 張。點照片可以換背景加工，再到步驟 4 拿走成品。","ok");
+        setStatus("runStatus","全部完成，共 "+todo.length+" 張。邊緣還有色邊的話，調整步驟 3 的「去綠邊」和「邊緣收縮」。","ok");
         if(!currentId && todo[0]) currentId=todo[0].id;
         renderGrid(); drawPreview(); return;
       }
-      var item=todo[i];
+      var item=todo[i], plan=plans[i];
       item.status="去背中…"; renderGrid();
-      setProgress(i/todo.length, "正在去背第 "+(i+1)+" / "+todo.length+" 張（"+def.label+"，本機處理不上傳）…");
-      removeBg(item,session,def).then(function(){ i++; renderGrid(); next(); })
+      setProgress(i/todo.length, "正在去背第 "+(i+1)+" / "+todo.length+" 張（"+(plan.chroma?(plan.chroma==="g"?"綠幕色鍵":"藍幕色鍵"):def.label)+"，本機處理不上傳）…");
+      var job=plan.chroma?removeBgChroma(item,plan.chroma,plan.key):removeBgAI(item,session,def);
+      job.then(function(){ i++; renderGrid(); next(); })
       .catch(function(err){
         item.status="這張失敗了，換個模式再試";
         setStatus("runStatus","有一張處理失敗（"+item.name+"），其餘繼續。手機記憶體不足時，改用快速通用模式。","warn");
@@ -762,6 +973,7 @@ $("runBtn").addEventListener("click", function(){
 
 /* ---------- 加工與預覽 ---------- */
 function compose(item){
+  ensureCut(item);
   var w=item.w, h=item.h;
   var outline=Number($("outlineRange").value), shadow=Number($("shadowRange").value);
   var pad=Math.ceil(Math.max(outline,shadow)*2)+4;
@@ -833,6 +1045,14 @@ $("bgColor").addEventListener("input", function(){
 });
 $("outlineRange").addEventListener("input", function(){ $("outlineVal").textContent = this.value==="0"?"關閉":this.value+" px"; drawPreview(); });
 $("shadowRange").addEventListener("input", function(){ $("shadowVal").textContent = this.value==="0"?"關閉":this.value+" px"; drawPreview(); });
+var ppTimer=null;
+function ppChanged(){
+  ppVersion++;
+  clearTimeout(ppTimer);
+  ppTimer=setTimeout(function(){ drawPreview(); renderGrid(); },90);
+}
+$("despillRange").addEventListener("input", function(){ $("despillVal").textContent=this.value+"%"; ppChanged(); });
+$("erodeRange").addEventListener("input", function(){ $("erodeVal").textContent=this.value+" px"; ppChanged(); });
 
 /* ---------- 出口 ---------- */
 function composeBlob(item){
