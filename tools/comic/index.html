@@ -6,10 +6,11 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#070b14" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>格漫成影｜漫畫倒Z預覽 - iiuume</title>
+<title>格漫成影｜免費漫畫逐格播放工具，PDF／圖片轉影片 - iiuume</title>
+<link rel="canonical" href="https://iiuume.com/tools/comic/" />
 <meta name="description" content="把漫畫 PDF 或圖片變成逐格放大預覽：倒Z順序（每列右到左、斜切回右）、滿版播放、速度可調、可匯出 1:1 方形影片。檔案只在本機處理，不上傳。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="格漫成影｜漫畫倒Z預覽 - iiuume">
+<meta property="og:title" content="格漫成影｜免費漫畫逐格播放工具，PDF／圖片轉影片 - iiuume">
 <meta property="og:description" content="漫畫 PDF／圖片逐格放大預覽，倒Z順序、滿版播放、匯出 1:1 影片，檔案只在本機處理不上傳。">
 <meta property="og:url" content="https://iiuume.com/tools/comic/">
 <meta property="og:image" content="https://iiuume.com/og-image.png">
@@ -35,6 +36,7 @@ body.ui-hidden #topbar{transform:translateY(-8px)}
 body.ui-hidden #bottombar{transform:translateY(8px)}
 a.back{color:#67e8f9;text-decoration:none;font-weight:700;white-space:nowrap;padding:8px 10px;border:1px solid rgba(103,232,249,.35);border-radius:999px;font-size:14px}
 .title{font-weight:900;letter-spacing:.02em;white-space:nowrap}
+h1.title{margin:0;font-size:16px;line-height:1.25}
 .title small{display:block;font-weight:500;color:#94a3b8;font-size:12px}
 .spacer{flex:1}
 button,.filelabel{font:inherit;color:#e2e8f0;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
@@ -103,7 +105,7 @@ body.candidates-open #candidateSheet{display:flex}
 
 <header class="bar" id="topbar">
   <a class="back" href="https://iiuume.com/">← 回導航站</a>
-  <div class="title">格漫成影<small>漫畫倒Z預覽 · 本機處理不上傳</small></div>
+  <h1 class="title">格漫成影<small>漫畫倒Z預覽 · 本機處理不上傳</small></h1>
   <div class="spacer"></div>
   <label class="filelabel primary" for="fileInput">匯入 PDF／圖片／ZIP</label>
   <button id="urlBtn" type="button">貼網址</button>
@@ -136,6 +138,7 @@ body.candidates-open #candidateSheet{display:flex}
     <button id="drawerClose" type="button">✕ 關閉設定</button>
     <h2>格漫成影設定</h2>
     <p>匯入漫畫 PDF 或多張圖片，鏡頭會先顯示整頁，再依倒Z順序逐格放大：每一列由右到左，一列播完斜切回右邊進下一列。檔案只在你的裝置上處理，不會上傳。</p>
+    <p>其他免費工具：<a href="/tools/pdf/">PDF 編輯器</a> · <a href="/tools/bg/">AI 去背</a></p>
   </div>
   <div class="row">
     <label class="filelabel primary" for="fileInput">匯入 PDF／圖片／ZIP</label>
