@@ -709,6 +709,85 @@ img,video{height:auto}
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="iiuume" />
+<style>
+  /* 版面優化 2026-12-23：8px 間距節奏、手機觸控目標至少 44px、情境列單列橫滑＋邊緣漸層提示、
+     sticky 搜尋列精簡、卡片對齊與文字截斷。不動地球/日月動畫、不加 backdrop blur、不加新動畫。 */
+  .wrap{padding-top:24px}
+  .topbar{margin-bottom:24px;padding:10px 16px}
+  .hero{margin:0 0 24px}
+  /* 搜尋列精簡：控制項 52→44px、內距 8→6px，sticky 時少佔畫面 */
+  .search-row{margin:0 0 12px;padding:6px;gap:8px}
+  .engine-switch{gap:6px}
+  .engine-switch button,.compact-btn{height:44px;padding:0 14px}
+  .search-box{height:44px;padding:0 12px;gap:8px}
+  .search-box input{text-overflow:ellipsis}
+  /* 情境列與搜尋列分層：下方留 24px 再進區塊標題 */
+  .filters{gap:8px;margin-bottom:24px}
+  .chip{height:40px;padding:0 14px;white-space:nowrap}
+  .chip-list a{min-height:40px}
+  .recent{gap:8px;margin:0 0 24px}
+  .recent-chip{height:40px;border-radius:6px;padding:0 12px;white-space:nowrap}
+  /* 區塊節奏：標題→卡片 16px、區塊之間 40px、卡片間距 12→16px */
+  .zone{margin-bottom:40px}
+  .zone-title{margin-bottom:16px}
+  .grid{gap:16px}
+  .card{padding:16px}
+  .card-main{gap:12px}
+  .card-info h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+  .card-info p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word}
+  .card-foot{padding-top:12px;gap:8px}
+  .actions{gap:8px}
+  .btn-copy,.btn-open{height:40px;min-width:76px}
+  @media(max-width:760px){
+    .wrap{padding-top:16px}
+    .topbar{margin-bottom:20px;padding:10px 12px}
+    .wallpaper-btn{height:44px;padding:0 10px}
+    .hero{margin:0 0 20px;padding-left:14px}
+    /* 手機搜尋列：兩列但每列 44px 觸控高、間距收緊，整列 112→106px */
+    .search-row{margin:0 0 10px;padding:6px;gap:6px}
+    .engine-switch button,.compact-btn{height:44px}
+    .compact-btn{min-width:56px;padding:0 10px}
+    .search-box{height:44px;padding:0 10px}
+    /* 情境列改單列橫滑：左右邊緣漸層提示還有更多，尾端留白讓最後一顆滑得出來 */
+    .filters{
+      flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;
+      margin:0 0 20px;padding:2px 32px 6px 2px;
+      scrollbar-width:none;overscroll-behavior-x:contain;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%);
+      mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%);
+    }
+    .filters::-webkit-scrollbar{display:none}
+    .chip-wrap{flex:0 0 auto}
+    .chip{height:44px;padding:0 14px}
+    .chip-list{display:none} /* 手機點按直接篩選，不出 hover 清單（橫滑容器會裁切） */
+    /* 最近使用同款橫滑，不再折行成膠囊牆 */
+    .recent.show{
+      flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+      margin:0 0 20px;padding:2px 32px 6px 2px;
+      scrollbar-width:none;overscroll-behavior-x:contain;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%);
+      mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 32px),transparent 100%);
+    }
+    .recent::-webkit-scrollbar{display:none}
+    .recent-label{flex:0 0 auto}
+    .recent-chip{flex:0 0 auto;height:44px}
+    /* 手機卡片：一列兩卡不變，間距 8→10px、內距加大、說明固定三行高讓同排按鈕對齊 */
+    .zone{margin-bottom:32px}
+    .zone-title{margin-bottom:12px}
+    .grid{gap:10px}
+    .card{padding:12px}
+    .card-main{gap:8px}
+    .card-info p{min-height:calc(1.55em * 3)}
+    .card-foot{padding-top:10px}
+    .btn-copy,.btn-open{height:44px;min-width:0}
+    body.compact .grid{gap:8px}
+    body.compact .card{padding:10px 6px}
+  }
+  @media(max-width:360px){
+    .card{padding:11px 10px}
+    .chip{padding:0 12px}
+  }
+</style>
 </head>
 <body>
 <div id="daily-wallpaper" aria-hidden="true"><div id="wallpaper-img"></div></div><div id="wallpaper-shade" aria-hidden="true"></div>
