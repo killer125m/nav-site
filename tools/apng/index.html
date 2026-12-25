@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{overflow-x:clip;max-width:100%}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;color:var(--text);line-height:1.65;
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   background:var(--bg)}
@@ -65,6 +65,15 @@ main{flex:1 1 auto;min-width:0}
 .drop span{color:var(--muted);font-size:14px}
 .controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:14px}
 .ctl{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);font-weight:700}
+/* 數值固定寬度＋等寬數字：0→100、關閉→12 px 都不推擠旁邊的滑桿 */
+.ctl>span[id$="Val"]{flex:0 0 3.2em;width:3.2em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#outlineVal{flex-basis:3.6em;width:3.6em}
+/* 去背控制列固定格線：欄寬不隨數值或換行改變，調整滑桿版面不跳 */
+#framesCard .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;align-items:center}
+#framesCard .ctl{display:flex;min-width:0;width:100%;white-space:nowrap}
+#framesCard .ctl select{flex:1 1 auto;min-width:0;width:100%}
+#framesCard .ctl input[type="range"]{flex:1 1 auto;min-width:64px;width:auto}
+#framesCard .btn{width:100%}
 .ctl input[type="number"]{width:76px}
 input[type="number"],select{background:#0e1518;color:var(--text);border:1px solid var(--line);
   border-radius:8px;padding:9px 10px;font:inherit;min-height:44px}
@@ -90,13 +99,14 @@ input[type="range"]{accent-color:var(--teal);min-height:32px}
 .frame.excluded::after{content:"已排除";position:absolute;inset:auto 0 0 0;background:rgba(10,18,16,.8);
   color:var(--warn);font-size:12.5px;font-weight:800;text-align:center;padding:2px}
 .empty{border:1px dashed var(--line);border-radius:8px;padding:26px;text-align:center;color:var(--faint);margin-top:14px}
-.liveprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.liveprev .screen{width:176px;aspect-ratio:320/270;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+.liveprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;min-height:152px}
+.liveprev .screen{flex:0 0 176px;width:176px;height:149px;aspect-ratio:320/270;border:1px solid var(--line);border-radius:10px;overflow:hidden;
   background:conic-gradient(var(--checker-a) 25%,var(--checker-b) 0 50%,var(--checker-a) 0 75%,var(--checker-b) 0);
   background-size:18px 18px;display:flex;align-items:center;justify-content:center}
 .liveprev img{width:100%;height:100%;object-fit:contain;display:block}
-.liveprev p{margin:0;color:var(--muted);font-size:14px;max-width:34em}
-.ctl input[type="range"]{width:132px}
+.liveprev p{margin:0;color:var(--muted);font-size:14px;flex:1 1 260px;min-width:0;max-width:34em}
+#bgStatus{min-height:calc(1.65em * 2)}
+.ctl input[type="range"]{width:132px;flex:none}
 .stage{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
 .previewbox{flex:0 1 360px}
 .previewbox .screen{border:1px solid var(--line);border-radius:8px;overflow:hidden;
@@ -134,6 +144,9 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:26px 10px 6px
 @media (max-width:640px){
   .wrap{padding:18px 14px 36px}
   .card{padding:18px 14px}
+  #framesCard .controls{grid-template-columns:minmax(0,1fr);gap:10px}
+  .liveprev{min-height:0}
+  .liveprev .screen{margin:0 auto}
   .frames{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .previewbox{flex-basis:100%}
   .btn{flex:1 1 auto}
