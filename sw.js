@@ -1,13 +1,13 @@
 /* iiuume.com service worker
    靜態殼 cache-first；data/*.json 與外部 API network-first；POST 不攔截不快取。 */
-const CACHE = 'iiuume-pwa-v40-20261225';
+const CACHE = 'iiuume-pwa-v41-20261227';
 const SHELL = [
   '/', '/manifest.webmanifest', '/pwa.js', '/icon-maskable.svg',
   '/favicon.svg', '/favicon.ico', '/favicon-180.png', '/favicon-192.png', '/favicon-512.png',
   '/filter-sheet.css', '/filter-sheet.js',
   '/tools/assets/style.css', '/tools/assets/style-v2.css', '/tools/assets/tools.js',
   '/kou-dai-ming-dan/', '/jin-tian-chi-shen-me/', '/tools/',
-  '/tools/comic/', '/tools/comic/manifest.webmanifest', '/tools/bg/', '/tools/pdf/', '/tools/apng/'
+  '/tools/comic/', '/tools/comic/manifest.webmanifest', '/tools/bg/', '/tools/pdf/', '/tools/apng/', '/tools/appstore/'
 ];
 
 self.addEventListener('install', (e) => {

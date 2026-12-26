@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>App Store 地區切換｜iiuume 好康報到</title>
+<meta name="description" content="一鍵開啟各國 App Store，查詢指定地區的 App 是否上架與價格。下載仍取決於 Apple 帳號所屬地區。">
+<link rel="canonical" href="https://iiuume.com/tools/appstore/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="App Store 地區切換">
+<meta property="og:description" content="開啟各國 App Store，查指定地區 App 上架與價格。">
+<meta property="og:url" content="https://iiuume.com/tools/appstore/">
+<style>
+*{box-sizing:border-box}html{background:#f4f1e8}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#1c2430;background:#f4f1e8}
+a{color:inherit}.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid #1c2430;padding:8px 12px;background:#fffdf6}
+.stamp{color:#b3352b;border:2px solid #b3352b;padding:4px 10px;font-weight:900;letter-spacing:.18em;transform:rotate(2deg);font-size:13px;background:transparent}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:26px 0 8px;letter-spacing:-.02em}
+.lead{margin:0 0 18px;color:#4b5563;font-size:16px;line-height:1.7;max-width:720px}
+.note{border-left:5px solid #b3352b;background:#fffdf6;padding:12px 14px;line-height:1.7;font-size:15px;margin:0 0 24px}
+h2{font-size:20px;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px}h2 small{color:#7a7263;font-size:12px;letter-spacing:.14em}
+.pop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.region{min-width:0;overflow:hidden;position:relative;text-align:left;background:#fffdf6;border:1.5px solid #1c2430;padding:14px 12px 12px;cursor:pointer;font:inherit;min-height:76px}
+.region:hover{background:#1c2430;color:#fffdf6}.region b{display:block;overflow-wrap:anywhere;font-size:19px;margin-bottom:3px}.region span{font-size:12px;opacity:.72;letter-spacing:.06em}
+.fav{position:absolute;top:6px;right:6px;border:0;background:transparent;font-size:19px;cursor:pointer;color:#b9b09a;padding:6px;line-height:1}
+.fav.on{color:#d99a16}.region:hover .fav{color:#d9d2bd}.region:hover .fav.on{color:#f2c14e}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.tools{grid-template-columns:1fr}}
+.panel{background:#fffdf6;border:1.5px solid #1c2430;padding:16px}
+label{display:block;font-weight:800;font-size:14px;margin:0 0 8px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #1c2430;background:#fff;border-radius:0;min-height:48px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px}@media(max-width:480px){.row{grid-template-columns:1fr}}
+.btn{margin-top:12px;width:100%;background:#b3352b;color:#fff;border:0;padding:13px;font:inherit;font-weight:900;cursor:pointer;min-height:50px}
+.btn:active{transform:translateY(1px)}
+.count{color:#6b7280;font-size:14px;margin:10px 0}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.all .region{min-height:64px;padding:11px 10px}.all .region b{font-size:16px}
+.results{display:grid;gap:10px;margin-top:14px}
+.app{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #ddd6c4;padding:10px;text-decoration:none}
+.app img{width:56px;height:56px;border-radius:12px;flex:none}.app b{display:block;line-height:1.35}.app small{color:#6b7280;line-height:1.5}
+.price{margin-left:auto;font-weight:900;white-space:nowrap;color:#b3352b}
+.empty{color:#6b7280;line-height:1.7}
+footer{margin-top:40px;border-top:1.5px solid #1c2430;padding-top:16px;color:#6b7280;font-size:13px;line-height:1.8}
+.favbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1.5px solid #1c2430;background:#fffdf6;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.chip.on{background:#1c2430;color:#fffdf6}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="back" href="https://iiuume.com/">← 回導航站</a><span class="stamp">175 區</span></div>
+<h1>App Store 地區切換</h1>
+<p class="lead">點一個地區，直接開啟那一國的 App Store；也可以先查某個 App 在指定地區有沒有上架、賣多少錢。</p>
+<p class="note"><b>先講清楚：</b>切換的是商店畫面，不是你的帳號。能不能下載，看你的 Apple 帳號註冊在哪一區；台灣帳號切到日本商店看得到，但日本限定 App 還是下不了，要登入日本帳號才行。</p>
+
+<h2>常用地區 <small>QUICK ACCESS</small></h2>
+<div class="pop" id="pop"></div>
+
+<div class="tools">
+<section>
+<h2>找地區 <small>ALL REGIONS</small></h2>
+<div class="panel">
+<label for="q">搜尋中文名、英文名或代碼</label>
+<input id="q" type="search" placeholder="例如：日本、Japan、jp" autocomplete="off">
+<div class="favbar" style="margin-top:12px"><button class="chip" id="onlyFav" type="button">只看收藏 ★</button></div>
+<p class="count" id="count"></p>
+<div class="all" id="all"></div>
+</div>
+</section>
+<section>
+<h2>查指定地區的 App <small>APP LOOKUP</small></h2>
+<div class="panel">
+<form id="searchForm">
+<div class="row">
+<div><label for="country">地區</label><select id="country"></select></div>
+<div><label for="term">App 名稱</label><input id="term" required placeholder="例如：LINE、ChatGPT" autocomplete="off"></div>
+</div>
+<button class="btn" type="submit">查詢這個地區</button>
+</form>
+<p class="count" id="status">選地區、打名稱，看它在那一區有沒有上架。</p>
+<div class="results" id="results"></div>
+</div>
+</section>
+</div>
+
+<footer>商店資料來自 Apple 公開查詢介面；跳轉使用 Apple 官方商店連結。本站與 Apple 無關，不會要求你輸入 Apple 帳號或密碼。<br>© 2026 iiuume. All rights reserved.</footer>
+</div>
+<script>
+const REGIONS=[["ae","阿拉伯聯合大公國","UAE",143481],["af","阿富汗","Afghanistan",143610],["ag","安地卡及巴布達","Antigua & Barbuda",143540],["ai","安奎拉","Anguilla",143538],["al","阿爾巴尼亞","Albania",143575],["am","亞美尼亞","Armenia",143524],["ao","安哥拉","Angola",143564],["ar","阿根廷","Argentina",143505],["at","奧地利","Austria",143445],["au","澳洲","Australia",143460],["az","亞塞拜然","Azerbaijan",143568],["ba","波士尼亞與赫塞哥維納","Bosnia & Herzegovina",143612],["bb","巴貝多","Barbados",143541],["be","比利時","Belgium",143446],["bf","布吉納法索","Burkina Faso",143578],["bg","保加利亞","Bulgaria",143526],["bh","巴林","Bahrain",143559],["bj","貝南","Benin",143576],["bm","百慕達","Bermuda",143542],["bn","汶萊","Brunei",143560],["bo","玻利維亞","Bolivia",143556],["br","巴西","Brazil",143503],["bs","巴哈馬","Bahamas",143539],["bt","不丹","Bhutan",143577],["bw","波札那","Botswana",143525],["by","白俄羅斯","Belarus",143565],["bz","貝里斯","Belize",143555],["ca","加拿大","Canada",143455],["cd","剛果（金夏沙）","Congo - Kinshasa",143613],["cg","剛果（布拉薩）","Congo - Brazzaville",143582],["ch","瑞士","Switzerland",143459],["ci","象牙海岸","Côte d’Ivoire",143527],["cl","智利","Chile",143483],["cm","喀麥隆","Cameroon",143574],["cn","中國","China",143465],["co","哥倫比亞","Colombia",143501],["cr","哥斯大黎加","Costa Rica",143495],["cv","維德角","Cape Verde",143580],["cy","賽普勒斯","Cyprus",143557],["cz","捷克","Czechia",143489],["de","德國","Germany",143443],["dk","丹麥","Denmark",143458],["dm","多米尼克","Dominica",143545],["do","多明尼加共和國","Dominican Republic",143508],["dz","阿爾及利亞","Algeria",143563],["ec","厄瓜多","Ecuador",143509],["ee","愛沙尼亞","Estonia",143518],["eg","埃及","Egypt",143516],["es","西班牙","Spain",143454],["fi","芬蘭","Finland",143447],["fj","斐濟","Fiji",143583],["fm","密克羅尼西亞","Micronesia",143591],["fr","法國","France",143442],["ga","加彭","Gabon",143614],["gb","英國","United Kingdom",143444],["gd","格瑞那達","Grenada",143546],["ge","喬治亞","Georgia",143615],["gh","迦納","Ghana",143573],["gm","甘比亞","Gambia",143584],["gr","希臘","Greece",143448],["gt","瓜地馬拉","Guatemala",143504],["gw","幾內亞比索","Guinea-Bissau",143585],["gy","蓋亞那","Guyana",143553],["hk","香港","Hong Kong SAR China",143463],["hn","宏都拉斯","Honduras",143510],["hr","克羅埃西亞","Croatia",143494],["hu","匈牙利","Hungary",143482],["id","印尼","Indonesia",143476],["ie","愛爾蘭","Ireland",143449],["il","以色列","Israel",143491],["in","印度","India",143467],["iq","伊拉克","Iraq",143617],["is","冰島","Iceland",143558],["it","義大利","Italy",143450],["jm","牙買加","Jamaica",143511],["jo","約旦","Jordan",143528],["jp","日本","Japan",143462],["ke","肯亞","Kenya",143529],["kg","吉爾吉斯","Kyrgyzstan",143586],["kh","柬埔寨","Cambodia",143579],["kn","聖克里斯多福及尼維斯","St. Kitts & Nevis",143548],["kr","南韓","South Korea",143466],["kw","科威特","Kuwait",143493],["ky","開曼群島","Cayman Islands",143544],["kz","哈薩克","Kazakhstan",143517],["la","寮國","Laos",143587],["lb","黎巴嫩","Lebanon",143497],["lc","聖露西亞","St. Lucia",143549],["lk","斯里蘭卡","Sri Lanka",143486],["lr","賴比瑞亞","Liberia",143588],["lt","立陶宛","Lithuania",143520],["lu","盧森堡","Luxembourg",143451],["lv","拉脫維亞","Latvia",143519],["ly","利比亞","Libya",143567],["ma","摩洛哥","Morocco",143620],["md","摩爾多瓦","Moldova",143523],["me","蒙特內哥羅","Montenegro",143619],["mg","馬達加斯加","Madagascar",143531],["mk","北馬其頓","North Macedonia",143530],["ml","馬利","Mali",143532],["mm","緬甸","Myanmar (Burma)",143570],["mn","蒙古","Mongolia",143592],["mo","澳門","Macao SAR China",143515],["mr","茅利塔尼亞","Mauritania",143590],["ms","蒙哲臘","Montserrat",143547],["mt","馬爾他","Malta",143521],["mu","模里西斯","Mauritius",143533],["mv","馬爾地夫","Maldives",143488],["mw","馬拉威","Malawi",143589],["mx","墨西哥","Mexico",143468],["my","馬來西亞","Malaysia",143473],["mz","莫三比克","Mozambique",143593],["na","納米比亞","Namibia",143594],["ne","尼日","Niger",143534],["ng","奈及利亞","Nigeria",143561],["ni","尼加拉瓜","Nicaragua",143512],["nl","荷蘭","Netherlands",143452],["no","挪威","Norway",143457],["np","尼泊爾","Nepal",143484],["nr","諾魯","Nauru",143606],["nz","紐西蘭","New Zealand",143461],["om","阿曼","Oman",143562],["pa","巴拿馬","Panama",143485],["pe","秘魯","Peru",143507],["pg","巴布亞紐幾內亞","Papua New Guinea",143597],["ph","菲律賓","Philippines",143474],["pk","巴基斯坦","Pakistan",143477],["pl","波蘭","Poland",143478],["pt","葡萄牙","Portugal",143453],["pw","帛琉","Palau",143595],["py","巴拉圭","Paraguay",143513],["qa","卡達","Qatar",143498],["ro","羅馬尼亞","Romania",143487],["rs","塞爾維亞","Serbia",143500],["ru","俄羅斯","Russia",143469],["rw","盧安達","Rwanda",143621],["sa","沙烏地阿拉伯","Saudi Arabia",143479],["sb","索羅門群島","Solomon Islands",143601],["sc","塞席爾","Seychelles",143599],["se","瑞典","Sweden",143456],["sg","新加坡","Singapore",143464],["si","斯洛維尼亞","Slovenia",143499],["sk","斯洛伐克","Slovakia",143496],["sl","獅子山","Sierra Leone",143600],["sn","塞內加爾","Senegal",143535],["sr","蘇利南","Suriname",143554],["st","聖多美普林西比","São Tomé & Príncipe",143598],["sv","薩爾瓦多","El Salvador",143506],["sz","史瓦帝尼","Eswatini",143602],["tc","土克斯及開科斯群島","Turks & Caicos Islands",143552],["td","查德","Chad",143581],["th","泰國","Thailand",143475],["tj","塔吉克","Tajikistan",143603],["tm","土庫曼","Turkmenistan",143604],["tn","突尼西亞","Tunisia",143536],["to","東加","Tonga",143608],["tr","土耳其","Türkiye",143480],["tt","千里達及托巴哥","Trinidad & Tobago",143551],["tw","台灣","Taiwan",143470],["tz","坦尚尼亞","Tanzania",143572],["ua","烏克蘭","Ukraine",143492],["ug","烏干達","Uganda",143537],["us","美國","United States",143441],["uy","烏拉圭","Uruguay",143514],["uz","烏茲別克","Uzbekistan",143566],["vc","聖文森及格瑞那丁","St. Vincent & Grenadines",143550],["ve","委內瑞拉","Venezuela",143502],["vg","英屬維京群島","British Virgin Islands",143543],["vn","越南","Vietnam",143471],["vu","萬那杜","Vanuatu",143609],["xk","科索沃","Kosovo",143624],["ye","葉門","Yemen",143571],["za","南非","South Africa",143472],["zm","尚比亞","Zambia",143622],["zw","辛巴威","Zimbabwe",143605]];
+const POP=["tw","jp","us","hk","cn","kr","gb","de","sg","au","mo","my"];
+const byCode=Object.fromEntries(REGIONS.map(r=>[r[0],r]));
+let favs=new Set(JSON.parse(localStorage.getItem("iiuume-appstore-favs")||"[]"));
+let onlyFav=false;
+const $=id=>document.getElementById(id);
+function jump(r){location.href="https://itunes.apple.com/WebObjects/MZStore.woa/wa/resetAndRedirect?dsf="+r[3]+"&mt=8";}
+function card(r){
+ const d=document.createElement("div");d.className="region";d.setAttribute("role","button");d.tabIndex=0;
+ d.innerHTML="<b></b><span></span><button class='fav' type='button' aria-label='收藏'>★</button>";
+ d.querySelector("b").textContent=r[1];
+ d.querySelector("span").textContent=r[2]+" · "+r[0].toUpperCase();
+ const f=d.querySelector(".fav");f.classList.toggle("on",favs.has(r[0]));
+ f.onclick=e=>{e.stopPropagation();favs.has(r[0])?favs.delete(r[0]):favs.add(r[0]);localStorage.setItem("iiuume-appstore-favs",JSON.stringify([...favs]));render();};
+ d.onclick=()=>jump(r);d.onkeydown=e=>{if(e.key==="Enter")jump(r);};
+ return d;
+}
+function render(){
+ $("pop").replaceChildren(...POP.map(c=>card(byCode[c])));
+ const q=$("q").value.trim().toLowerCase();
+ let list=REGIONS.filter(r=>(!onlyFav||favs.has(r[0]))&&(!q||r[1].includes(q)||r[2].toLowerCase().includes(q)||r[0]===q));
+ $("count").textContent=list.length+" 個地區，點了就開啟該區 App Store，星號是收藏。";
+ $("all").replaceChildren(...list.map(card));
+ if(!list.length)$("all").innerHTML="<p class='empty'>找不到，換個名稱或代碼試試。</p>";
+}
+$("q").addEventListener("input",render);
+$("onlyFav").onclick=()=>{onlyFav=!onlyFav;$("onlyFav").classList.toggle("on",onlyFav);render();};
+const sel=$("country");
+for(const c of POP){const o=document.createElement("option");o.value=c;o.textContent=byCode[c][1];sel.append(o);}
+for(const r of REGIONS){if(POP.includes(r[0]))continue;const o=document.createElement("option");o.value=r[0];o.textContent=r[1]+"（"+r[0].toUpperCase()+"）";sel.append(o);}
+sel.value="jp";
+$("searchForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const term=$("term").value.trim(),cc=sel.value;
+ $("status").textContent="查詢中…";$("results").replaceChildren();
+ try{
+  const u="https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&country="+cc+"&entity=software&limit=20";
+  const data=await (await fetch(u)).json();
+  if(!data.results.length){$("status").textContent=byCode[cc][1]+"商店查不到「"+term+"」，可能沒在這一區上架，或名稱要換英文試試。";return;}
+  $("status").textContent=byCode[cc][1]+"商店找到 "+data.resultCount+" 個，點了開該區商店頁。";
+  for(const a of data.results){
+   const el=document.createElement("a");el.className="app";el.href=a.trackViewUrl;el.target="_blank";el.rel="noopener";
+   const rating=a.averageUserRating?("★ "+a.averageUserRating.toFixed(1)+"（"+(a.userRatingCount||0).toLocaleString()+"）"):"尚無評分";
+   el.innerHTML="<img alt=''><div><b></b><small></small></div><span class='price'></span>";
+   el.querySelector("img").src=a.artworkUrl100||"";
+   el.querySelector("b").textContent=a.trackName;
+   el.querySelector("small").textContent=(a.artistName||"")+" · "+rating;
+   el.querySelector(".price").textContent=a.formattedPrice||(a.price===0?"免費":"");
+   $("results").append(el);
+  }
+ }catch(err){$("status").textContent="查詢失敗，網路或 Apple 介面暫時沒回應，稍後再試。";}
+});
+render();
+</script>
+</body></html>
