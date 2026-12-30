@@ -1,0 +1,7770 @@
+[
+ {
+  "en": "pizza",
+  "zh": "披薩",
+  "cat": "食物",
+  "ipa": "ˈpitsə",
+  "ex": "She ordered a pizza at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "hamburger",
+  "zh": "漢堡",
+  "cat": "食物",
+  "ipa": "ˈhæmbɚɡɚ",
+  "ex": "She ordered a hamburger at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "sandwich",
+  "zh": "三明治",
+  "cat": "食物",
+  "ipa": "ˈsændwɪtʃ",
+  "ex": "I had a sandwich for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "hot dog",
+  "zh": "熱狗",
+  "cat": "食物",
+  "ipa": "ˈhɑt ˈdɔɡ",
+  "ex": "She ordered a hot dog at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "sushi",
+  "zh": "壽司",
+  "cat": "食物",
+  "ipa": "ˈsuʃi",
+  "ex": "This sushi tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "ramen",
+  "zh": "拉麵",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "I would like some ramen for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "noodles",
+  "zh": "麵條",
+  "cat": "食物",
+  "ipa": "ˈnudəlz",
+  "ex": "These noodles look delicious.",
+  "rec": 1
+ },
+ {
+  "en": "spaghetti",
+  "zh": "義大利麵",
+  "cat": "食物",
+  "ipa": "spəˈɡɛti",
+  "ex": "This spaghetti tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "dumplings",
+  "zh": "水餃",
+  "cat": "食物",
+  "ipa": "ˈdʌmplɪŋz",
+  "ex": "These dumplings look delicious.",
+  "rec": 1
+ },
+ {
+  "en": "fried rice",
+  "zh": "炒飯",
+  "cat": "食物",
+  "ipa": "ˈfraɪd ˈraɪs",
+  "ex": "I had a fried rice for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "rice",
+  "zh": "白飯",
+  "cat": "食物",
+  "ipa": "ˈraɪs",
+  "ex": "I would like some rice for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "bread",
+  "zh": "麵包",
+  "cat": "食物",
+  "ipa": "ˈbrɛd",
+  "ex": "I would like some bread for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "toast",
+  "zh": "吐司",
+  "cat": "食物",
+  "ipa": "ˈtoʊst",
+  "ex": "This toast tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "croissant",
+  "zh": "可頌",
+  "cat": "食物",
+  "ipa": "ˌkwɑˈsɑnt",
+  "ex": "She ordered a croissant at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "cake",
+  "zh": "蛋糕",
+  "cat": "食物",
+  "ipa": "ˈkeɪk",
+  "ex": "I had a cake for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "cheesecake",
+  "zh": "起司蛋糕",
+  "cat": "食物",
+  "ipa": "ˈtʃizˌkeɪk",
+  "ex": "I had a cheesecake for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "chocolate cake",
+  "zh": "巧克力蛋糕",
+  "cat": "食物",
+  "ipa": "ˈtʃɔklət ˈkeɪk",
+  "ex": "She ordered a chocolate cake at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "cookie",
+  "zh": "餅乾",
+  "cat": "食物",
+  "ipa": "ˈkʊki",
+  "ex": "This cookie looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "donut",
+  "zh": "甜甜圈",
+  "cat": "食物",
+  "ipa": "ˈdoʊˌnʌt",
+  "ex": "I had a donut for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "pancakes",
+  "zh": "鬆餅",
+  "cat": "食物",
+  "ipa": "ˈpænˌkeɪks",
+  "ex": "I had some pancakes for dinner.",
+  "rec": 1
+ },
+ {
+  "en": "waffles",
+  "zh": "格子鬆餅",
+  "cat": "食物",
+  "ipa": "ˈwɑfəlz",
+  "ex": "These waffles look delicious.",
+  "rec": 1
+ },
+ {
+  "en": "ice cream",
+  "zh": "冰淇淋",
+  "cat": "食物",
+  "ipa": "ˈaɪs ˈkrim",
+  "ex": "This ice cream tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "popcorn",
+  "zh": "爆米花",
+  "cat": "食物",
+  "ipa": "ˈpɑpˌkɔrn",
+  "ex": "I would like some popcorn for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "french fries",
+  "zh": "薯條",
+  "cat": "食物",
+  "ipa": "ˈfrɛntʃ ˈfraɪz",
+  "ex": "These french fries look delicious.",
+  "rec": 1
+ },
+ {
+  "en": "fried chicken",
+  "zh": "炸雞",
+  "cat": "食物",
+  "ipa": "ˈfraɪd ˈtʃɪkən",
+  "ex": "I had a fried chicken for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "steak",
+  "zh": "牛排",
+  "cat": "食物",
+  "ipa": "ˈsteɪk",
+  "ex": "This steak looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "salad",
+  "zh": "沙拉",
+  "cat": "食物",
+  "ipa": "ˈsæləd",
+  "ex": "I would like some salad for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "soup",
+  "zh": "湯",
+  "cat": "食物",
+  "ipa": "ˈsup",
+  "ex": "I would like some soup for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "omelette",
+  "zh": "歐姆蛋",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This omelette looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "fried egg",
+  "zh": "荷包蛋",
+  "cat": "食物",
+  "ipa": "ˈfraɪd ˈɛɡ",
+  "ex": "She ordered a fried egg at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "boiled egg",
+  "zh": "水煮蛋",
+  "cat": "食物",
+  "ipa": "ˈbɔɪld ˈɛɡ",
+  "ex": "This boiled egg looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "cheese",
+  "zh": "起司",
+  "cat": "食物",
+  "ipa": "ˈtʃiz",
+  "ex": "This cheese tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "butter",
+  "zh": "奶油",
+  "cat": "食物",
+  "ipa": "ˈbʌtɚ",
+  "ex": "This dish needs a little more butter.",
+  "rec": 1
+ },
+ {
+  "en": "yogurt",
+  "zh": "優格",
+  "cat": "食物",
+  "ipa": "ˈjoʊɡɚt",
+  "ex": "This yogurt tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "cereal",
+  "zh": "麥片",
+  "cat": "食物",
+  "ipa": "ˈsɪriəl",
+  "ex": "This cereal tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "oatmeal",
+  "zh": "燕麥粥",
+  "cat": "食物",
+  "ipa": "ˈoʊtˌmil",
+  "ex": "I would like some oatmeal for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "taco",
+  "zh": "墨西哥塔可",
+  "cat": "食物",
+  "ipa": "ˈtɑkoʊ",
+  "ex": "I had a taco for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "burrito",
+  "zh": "墨西哥捲餅",
+  "cat": "食物",
+  "ipa": "bɚˈitoʊ",
+  "ex": "This burrito looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "curry",
+  "zh": "咖哩",
+  "cat": "食物",
+  "ipa": "ˈkʌri",
+  "ex": "I would like some curry for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "barbecue",
+  "zh": "烤肉",
+  "cat": "食物",
+  "ipa": "ˈbɑrbɪˌkju",
+  "ex": "This barbecue tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "sausage",
+  "zh": "香腸",
+  "cat": "食物",
+  "ipa": "ˈsɔsədʒ",
+  "ex": "This sausage looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "bacon",
+  "zh": "培根",
+  "cat": "食物",
+  "ipa": "ˈbeɪkən",
+  "ex": "This bacon tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "ham",
+  "zh": "火腿",
+  "cat": "食物",
+  "ipa": "ˈhæm",
+  "ex": "I would like some ham for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "shrimp",
+  "zh": "蝦子",
+  "cat": "食物",
+  "ipa": "ˈʃrɪmp",
+  "ex": "I would like some shrimp for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "crab",
+  "zh": "螃蟹",
+  "cat": "食物",
+  "ipa": "ˈkræb",
+  "ex": "I had a crab for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "lobster",
+  "zh": "龍蝦",
+  "cat": "食物",
+  "ipa": "ˈlɑbstɚ",
+  "ex": "She ordered a lobster at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "oyster",
+  "zh": "牡蠣",
+  "cat": "食物",
+  "ipa": "ˈɔɪstɚ",
+  "ex": "She ordered an oyster at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "salmon",
+  "zh": "鮭魚",
+  "cat": "食物",
+  "ipa": "ˈsæmən",
+  "ex": "She ordered a salmon at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "tuna",
+  "zh": "鮪魚",
+  "cat": "食物",
+  "ipa": "ˈtunə",
+  "ex": "She ordered a tuna at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "tofu",
+  "zh": "豆腐",
+  "cat": "食物",
+  "ipa": "ˈtoʊfu",
+  "ex": "I would like some tofu for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "hot pot",
+  "zh": "火鍋",
+  "cat": "食物",
+  "ipa": "ˈhɑt ˈpɑt",
+  "ex": "She ordered a hot pot at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "dim sum",
+  "zh": "港式點心",
+  "cat": "食物",
+  "ipa": "ˈdɪm ˈsʌm",
+  "ex": "I had a dim sum for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "steamed bun",
+  "zh": "包子",
+  "cat": "食物",
+  "ipa": "ˈstimd ˈbʌn",
+  "ex": "She ordered a steamed bun at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "spring roll",
+  "zh": "春捲",
+  "cat": "食物",
+  "ipa": "ˈsprɪŋ ˈroʊl",
+  "ex": "This spring roll looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "pudding",
+  "zh": "布丁",
+  "cat": "食物",
+  "ipa": "ˈpʊdɪŋ",
+  "ex": "She ordered a pudding at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "jelly",
+  "zh": "果凍",
+  "cat": "食物",
+  "ipa": "ˈdʒɛli",
+  "ex": "I had a jelly for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "candy",
+  "zh": "糖果",
+  "cat": "食物",
+  "ipa": "ˈkændi",
+  "ex": "I would like some candy for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "chocolate",
+  "zh": "巧克力",
+  "cat": "食物",
+  "ipa": "ˈtʃɔklət",
+  "ex": "This chocolate tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "lollipop",
+  "zh": "棒棒糖",
+  "cat": "食物",
+  "ipa": "ˈlɑliˌpɑp",
+  "ex": "I had a lollipop for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "macaron",
+  "zh": "馬卡龍",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This macaron looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "cupcake",
+  "zh": "杯子蛋糕",
+  "cat": "食物",
+  "ipa": "ˈkʌpˌkeɪk",
+  "ex": "This cupcake looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "pie",
+  "zh": "派",
+  "cat": "食物",
+  "ipa": "ˈpaɪ",
+  "ex": "She ordered a pie at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "apple pie",
+  "zh": "蘋果派",
+  "cat": "食物",
+  "ipa": "ˈæpəl ˈpaɪ",
+  "ex": "She ordered an apple pie at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "chips",
+  "zh": "洋芋片",
+  "cat": "食物",
+  "ipa": "ˈtʃɪps",
+  "ex": "I had some chips for dinner.",
+  "rec": 1
+ },
+ {
+  "en": "nuts",
+  "zh": "堅果",
+  "cat": "食物",
+  "ipa": "ˈnʌts",
+  "ex": "These nuts look delicious.",
+  "rec": 1
+ },
+ {
+  "en": "peanut",
+  "zh": "花生",
+  "cat": "食物",
+  "ipa": "ˈpinət",
+  "ex": "This peanut looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "honey",
+  "zh": "蜂蜜",
+  "cat": "食物",
+  "ipa": "ˈhʌni",
+  "ex": "This dish needs a little more honey.",
+  "rec": 1
+ },
+ {
+  "en": "jam",
+  "zh": "果醬",
+  "cat": "食物",
+  "ipa": "ˈdʒæm",
+  "ex": "Add a little jam to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "ketchup",
+  "zh": "番茄醬",
+  "cat": "食物",
+  "ipa": "ˈkɛtʃəp",
+  "ex": "This dish needs a little more ketchup.",
+  "rec": 1
+ },
+ {
+  "en": "mayonnaise",
+  "zh": "美乃滋",
+  "cat": "食物",
+  "ipa": "ˈmeɪəˌneɪz",
+  "ex": "Add a little mayonnaise to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "soy sauce",
+  "zh": "醬油",
+  "cat": "食物",
+  "ipa": "ˈsɔɪ ˈsɔs",
+  "ex": "Add a little soy sauce to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "salt",
+  "zh": "鹽",
+  "cat": "食物",
+  "ipa": "ˈsɔlt",
+  "ex": "Add a little salt to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "sugar",
+  "zh": "糖",
+  "cat": "食物",
+  "ipa": "ˈʃʊɡɚ",
+  "ex": "Add a little sugar to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "flour",
+  "zh": "麵粉",
+  "cat": "食物",
+  "ipa": "ˈflaʊɚ",
+  "ex": "Add a little flour to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "egg",
+  "zh": "雞蛋",
+  "cat": "食物",
+  "ipa": "ˈɛɡ",
+  "ex": "She ordered an egg at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "milk",
+  "zh": "牛奶",
+  "cat": "食物",
+  "ipa": "ˈmɪlk",
+  "ex": "I would like some milk for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "tofu pudding",
+  "zh": "豆花",
+  "cat": "食物",
+  "ipa": "ˈtoʊfu ˈpʊdɪŋ",
+  "ex": "I had a tofu pudding for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "bubble tea",
+  "zh": "珍珠奶茶",
+  "cat": "飲料",
+  "ipa": "ˈbʌbəl ˈti",
+  "ex": "Would you like some bubble tea?",
+  "rec": 1
+ },
+ {
+  "en": "shaved ice",
+  "zh": "剉冰",
+  "cat": "食物",
+  "ipa": "ˈʃeɪvd ˈaɪs",
+  "ex": "I would like some shaved ice for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "mochi",
+  "zh": "麻糬",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This mochi tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "pineapple cake",
+  "zh": "鳳梨酥",
+  "cat": "食物",
+  "ipa": "ˈpaɪˌnæpəl ˈkeɪk",
+  "ex": "I had a pineapple cake for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "beef noodle soup",
+  "zh": "牛肉麵",
+  "cat": "食物",
+  "ipa": "ˈbif ˈnudəl ˈsup",
+  "ex": "This beef noodle soup looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "stinky tofu",
+  "zh": "臭豆腐",
+  "cat": "食物",
+  "ipa": "ˈstɪŋki ˈtoʊfu",
+  "ex": "This stinky tofu looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "fried dumplings",
+  "zh": "鍋貼",
+  "cat": "食物",
+  "ipa": "ˈfraɪd ˈdʌmplɪŋz",
+  "ex": "She ordered a fried dumplings at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "scallion pancake",
+  "zh": "蔥油餅",
+  "cat": "食物",
+  "ipa": "ˈskæljən ˈpænˌkeɪk",
+  "ex": "She ordered a scallion pancake at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "turnip cake",
+  "zh": "蘿蔔糕",
+  "cat": "食物",
+  "ipa": "ˈtɝnəp ˈkeɪk",
+  "ex": "This turnip cake looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "rice ball",
+  "zh": "飯糰",
+  "cat": "食物",
+  "ipa": "ˈraɪs ˈbɔl",
+  "ex": "This rice ball looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "bento box",
+  "zh": "便當",
+  "cat": "食物",
+  "ipa": "ˈbɛntoʊ ˈbɑks",
+  "ex": "She ordered a bento box at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "instant noodles",
+  "zh": "泡麵",
+  "cat": "食物",
+  "ipa": "ˈɪnstənt ˈnudəlz",
+  "ex": "This instant noodles looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "snack",
+  "zh": "零食",
+  "cat": "食物",
+  "ipa": "ˈsnæk",
+  "ex": "This snack looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "biscuit",
+  "zh": "餅乾",
+  "cat": "食物",
+  "ipa": "ˈbɪskət",
+  "ex": "She ordered a biscuit at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "muffin",
+  "zh": "瑪芬",
+  "cat": "食物",
+  "ipa": "ˈmʌfən",
+  "ex": "This muffin looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "bagel",
+  "zh": "貝果",
+  "cat": "食物",
+  "ipa": "ˈbeɪɡəl",
+  "ex": "She ordered a bagel at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "pretzel",
+  "zh": "蝴蝶餅",
+  "cat": "食物",
+  "ipa": "ˈprɛtzəl",
+  "ex": "I had a pretzel for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "dumpling soup",
+  "zh": "餛飩湯",
+  "cat": "食物",
+  "ipa": "ˈdʌmplɪŋ ˈsup",
+  "ex": "I had a dumpling soup for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "congee",
+  "zh": "稀飯",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "I would like some congee for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "porridge",
+  "zh": "粥",
+  "cat": "食物",
+  "ipa": "ˈpɔrədʒ",
+  "ex": "I would like some porridge for lunch.",
+  "rec": 1
+ },
+ {
+  "en": "meatball",
+  "zh": "肉丸",
+  "cat": "食物",
+  "ipa": "ˈmitˌbɔl",
+  "ex": "She ordered a meatball at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "fried pork chop",
+  "zh": "炸排骨",
+  "cat": "食物",
+  "ipa": "ˈfraɪd ˈpɔrk ˈtʃɑp",
+  "ex": "I had a fried pork chop for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "grilled fish",
+  "zh": "烤魚",
+  "cat": "食物",
+  "ipa": "ˈɡrɪld ˈfɪʃ",
+  "ex": "I had a grilled fish for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "sashimi",
+  "zh": "生魚片",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This sashimi tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "tempura",
+  "zh": "天婦羅",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This tempura tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "kimchi",
+  "zh": "泡菜",
+  "cat": "食物",
+  "ipa": "ˈkɪmtʃi",
+  "ex": "This kimchi tastes really good.",
+  "rec": 1
+ },
+ {
+  "en": "pickles",
+  "zh": "醃黃瓜",
+  "cat": "食物",
+  "ipa": "ˈpɪkəlz",
+  "ex": "I had some pickles for dinner.",
+  "rec": 1
+ },
+ {
+  "en": "olive oil",
+  "zh": "橄欖油",
+  "cat": "食物",
+  "ipa": "ˈɑləv ˈɔɪl",
+  "ex": "This dish needs a little more olive oil.",
+  "rec": 1
+ },
+ {
+  "en": "vinegar",
+  "zh": "醋",
+  "cat": "食物",
+  "ipa": "ˈvɪnəɡɚ",
+  "ex": "Add a little vinegar to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "pepper",
+  "zh": "胡椒",
+  "cat": "食物",
+  "ipa": "ˈpɛpɚ",
+  "ex": "Add a little pepper to the dish.",
+  "rec": 1
+ },
+ {
+  "en": "chili sauce",
+  "zh": "辣椒醬",
+  "cat": "食物",
+  "ipa": "ˈtʃɪli ˈsɔs",
+  "ex": "This dish needs a little more chili sauce.",
+  "rec": 1
+ },
+ {
+  "en": "garlic bread",
+  "zh": "大蒜麵包",
+  "cat": "食物",
+  "ipa": "ˈɡɑrlɪk ˈbrɛd",
+  "ex": "I had a garlic bread for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "birthday cake",
+  "zh": "生日蛋糕",
+  "cat": "食物",
+  "ipa": "ˈbɝθˌdeɪ ˈkeɪk",
+  "ex": "I had a birthday cake for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "wedding cake",
+  "zh": "結婚蛋糕",
+  "cat": "食物",
+  "ipa": "ˈwɛdɪŋ ˈkeɪk",
+  "ex": "She ordered a wedding cake at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "moon cake",
+  "zh": "月餅",
+  "cat": "食物",
+  "ipa": "ˈmun ˈkeɪk",
+  "ex": "She ordered a moon cake at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "rice dumpling",
+  "zh": "粽子",
+  "cat": "食物",
+  "ipa": "ˈraɪs ˈdʌmplɪŋ",
+  "ex": "I had a rice dumpling for lunch today.",
+  "rec": 1
+ },
+ {
+  "en": "tangyuan",
+  "zh": "湯圓",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "This tangyuan looks delicious.",
+  "rec": 1
+ },
+ {
+  "en": "apple",
+  "zh": "蘋果",
+  "cat": "水果",
+  "ipa": "ˈæpəl",
+  "ex": "She ate an apple after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "banana",
+  "zh": "香蕉",
+  "cat": "水果",
+  "ipa": "bəˈnænə",
+  "ex": "This banana looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "orange",
+  "zh": "柳橙",
+  "cat": "水果",
+  "ipa": "ˈɔrəndʒ",
+  "ex": "This orange looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "lemon",
+  "zh": "檸檬",
+  "cat": "水果",
+  "ipa": "ˈlɛmən",
+  "ex": "This lemon looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "lime",
+  "zh": "萊姆",
+  "cat": "水果",
+  "ipa": "ˈlaɪm",
+  "ex": "She ate a lime after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "grape",
+  "zh": "葡萄",
+  "cat": "水果",
+  "ipa": "ˈɡreɪp",
+  "ex": "I bought a grape at the market.",
+  "rec": 1
+ },
+ {
+  "en": "strawberry",
+  "zh": "草莓",
+  "cat": "水果",
+  "ipa": "ˈstrɔˌbɛri",
+  "ex": "This strawberry looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "watermelon",
+  "zh": "西瓜",
+  "cat": "水果",
+  "ipa": "ˈwɔtɚˌmɛlən",
+  "ex": "I bought a watermelon at the market.",
+  "rec": 1
+ },
+ {
+  "en": "pineapple",
+  "zh": "鳳梨",
+  "cat": "水果",
+  "ipa": "ˈpaɪˌnæpəl",
+  "ex": "She ate a pineapple after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "mango",
+  "zh": "芒果",
+  "cat": "水果",
+  "ipa": "ˈmæŋɡoʊ",
+  "ex": "I bought a mango at the market.",
+  "rec": 1
+ },
+ {
+  "en": "peach",
+  "zh": "桃子",
+  "cat": "水果",
+  "ipa": "ˈpitʃ",
+  "ex": "I bought a peach at the market.",
+  "rec": 1
+ },
+ {
+  "en": "pear",
+  "zh": "梨子",
+  "cat": "水果",
+  "ipa": "ˈpɛr",
+  "ex": "She ate a pear after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "cherry",
+  "zh": "櫻桃",
+  "cat": "水果",
+  "ipa": "ˈtʃɛri",
+  "ex": "This cherry looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "blueberry",
+  "zh": "藍莓",
+  "cat": "水果",
+  "ipa": "ˈbluˌbɛri",
+  "ex": "This blueberry looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "raspberry",
+  "zh": "覆盆子",
+  "cat": "水果",
+  "ipa": "ˈræzˌbɛri",
+  "ex": "I bought a raspberry at the market.",
+  "rec": 1
+ },
+ {
+  "en": "kiwi",
+  "zh": "奇異果",
+  "cat": "水果",
+  "ipa": "ˈkiwi",
+  "ex": "This kiwi looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "avocado",
+  "zh": "酪梨",
+  "cat": "水果",
+  "ipa": "ˌævəˈkɑdoʊ",
+  "ex": "She ate an avocado after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "coconut",
+  "zh": "椰子",
+  "cat": "水果",
+  "ipa": "ˈkoʊkəˌnʌt",
+  "ex": "I bought a coconut at the market.",
+  "rec": 1
+ },
+ {
+  "en": "papaya",
+  "zh": "木瓜",
+  "cat": "水果",
+  "ipa": "pəˈpaɪə",
+  "ex": "This papaya looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "guava",
+  "zh": "芭樂",
+  "cat": "水果",
+  "ipa": "ˈɡwɑvə",
+  "ex": "This guava looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "dragon fruit",
+  "zh": "火龍果",
+  "cat": "水果",
+  "ipa": "ˈdræɡən ˈfrut",
+  "ex": "She ate a dragon fruit after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "passion fruit",
+  "zh": "百香果",
+  "cat": "水果",
+  "ipa": "ˈpæʃən ˈfrut",
+  "ex": "She ate a passion fruit after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "lychee",
+  "zh": "荔枝",
+  "cat": "水果",
+  "ipa": "",
+  "ex": "She ate a lychee after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "longan",
+  "zh": "龍眼",
+  "cat": "水果",
+  "ipa": "ˈlɑŋɡən",
+  "ex": "I bought a longan at the market.",
+  "rec": 1
+ },
+ {
+  "en": "persimmon",
+  "zh": "柿子",
+  "cat": "水果",
+  "ipa": "",
+  "ex": "She ate a persimmon after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "plum",
+  "zh": "李子",
+  "cat": "水果",
+  "ipa": "ˈplʌm",
+  "ex": "She ate a plum after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "melon",
+  "zh": "哈密瓜",
+  "cat": "水果",
+  "ipa": "ˈmɛlən",
+  "ex": "This melon looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "fig",
+  "zh": "無花果",
+  "cat": "水果",
+  "ipa": "ˈfɪɡ",
+  "ex": "This fig looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "pomegranate",
+  "zh": "石榴",
+  "cat": "水果",
+  "ipa": "ˌpɑməˈɡrænət",
+  "ex": "I bought a pomegranate at the market.",
+  "rec": 1
+ },
+ {
+  "en": "grapefruit",
+  "zh": "葡萄柚",
+  "cat": "水果",
+  "ipa": "ˈɡreɪpˌfrut",
+  "ex": "This grapefruit looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "tangerine",
+  "zh": "橘子",
+  "cat": "水果",
+  "ipa": "ˌtændʒɚˈin",
+  "ex": "She ate a tangerine after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "tomato",
+  "zh": "番茄",
+  "cat": "蔬菜",
+  "ipa": "təˈmeɪˌtoʊ",
+  "ex": "This tomato is fresh.",
+  "rec": 1
+ },
+ {
+  "en": "potato",
+  "zh": "馬鈴薯",
+  "cat": "蔬菜",
+  "ipa": "pəˈteɪˌtoʊ",
+  "ex": "This potato is fresh.",
+  "rec": 1
+ },
+ {
+  "en": "sweet potato",
+  "zh": "地瓜",
+  "cat": "蔬菜",
+  "ipa": "ˈswit pəˈteɪˌtoʊ",
+  "ex": "We bought some sweet potato at the market.",
+  "rec": 1
+ },
+ {
+  "en": "carrot",
+  "zh": "紅蘿蔔",
+  "cat": "蔬菜",
+  "ipa": "ˈkærət",
+  "ex": "We bought some carrot at the market.",
+  "rec": 1
+ },
+ {
+  "en": "onion",
+  "zh": "洋蔥",
+  "cat": "蔬菜",
+  "ipa": "ˈʌnjən",
+  "ex": "We bought some onion at the market.",
+  "rec": 1
+ },
+ {
+  "en": "garlic",
+  "zh": "大蒜",
+  "cat": "蔬菜",
+  "ipa": "ˈɡɑrlɪk",
+  "ex": "We bought some garlic at the market.",
+  "rec": 1
+ },
+ {
+  "en": "ginger",
+  "zh": "薑",
+  "cat": "蔬菜",
+  "ipa": "ˈdʒɪndʒɚ",
+  "ex": "We bought some ginger at the market.",
+  "rec": 1
+ },
+ {
+  "en": "cucumber",
+  "zh": "小黃瓜",
+  "cat": "蔬菜",
+  "ipa": "ˈkjukəmbɚ",
+  "ex": "We bought some cucumber at the market.",
+  "rec": 1
+ },
+ {
+  "en": "lettuce",
+  "zh": "萵苣",
+  "cat": "蔬菜",
+  "ipa": "ˈlɛtəs",
+  "ex": "We bought some lettuce at the market.",
+  "rec": 1
+ },
+ {
+  "en": "cabbage",
+  "zh": "高麗菜",
+  "cat": "蔬菜",
+  "ipa": "ˈkæbədʒ",
+  "ex": "We bought some cabbage at the market.",
+  "rec": 1
+ },
+ {
+  "en": "broccoli",
+  "zh": "花椰菜",
+  "cat": "蔬菜",
+  "ipa": "ˈbrɑkəli",
+  "ex": "We bought some broccoli at the market.",
+  "rec": 1
+ },
+ {
+  "en": "cauliflower",
+  "zh": "白花椰菜",
+  "cat": "蔬菜",
+  "ipa": "ˈkɑləˌflaʊɚ",
+  "ex": "Add some cauliflower to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "spinach",
+  "zh": "菠菜",
+  "cat": "蔬菜",
+  "ipa": "ˈspɪnətʃ",
+  "ex": "We bought some spinach at the market.",
+  "rec": 1
+ },
+ {
+  "en": "mushroom",
+  "zh": "蘑菇",
+  "cat": "蔬菜",
+  "ipa": "ˈmʌʃrum",
+  "ex": "She cut a mushroom for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "corn",
+  "zh": "玉米",
+  "cat": "蔬菜",
+  "ipa": "ˈkɔrn",
+  "ex": "Add some corn to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "pumpkin",
+  "zh": "南瓜",
+  "cat": "蔬菜",
+  "ipa": "ˈpʌmpkɪn",
+  "ex": "We bought some pumpkin at the market.",
+  "rec": 1
+ },
+ {
+  "en": "eggplant",
+  "zh": "茄子",
+  "cat": "蔬菜",
+  "ipa": "ˈɛɡˌplænt",
+  "ex": "She cut an eggplant for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "bell pepper",
+  "zh": "甜椒",
+  "cat": "蔬菜",
+  "ipa": "ˈbɛl ˈpɛpɚ",
+  "ex": "We bought some bell pepper at the market.",
+  "rec": 1
+ },
+ {
+  "en": "chili pepper",
+  "zh": "辣椒",
+  "cat": "蔬菜",
+  "ipa": "ˈtʃɪli ˈpɛpɚ",
+  "ex": "We bought some chili pepper at the market.",
+  "rec": 1
+ },
+ {
+  "en": "green beans",
+  "zh": "四季豆",
+  "cat": "蔬菜",
+  "ipa": "ˈɡrin ˈbinz",
+  "ex": "We bought some green beans at the market.",
+  "rec": 1
+ },
+ {
+  "en": "peas",
+  "zh": "豌豆",
+  "cat": "蔬菜",
+  "ipa": "ˈpiz",
+  "ex": "We bought some peas at the market.",
+  "rec": 1
+ },
+ {
+  "en": "celery",
+  "zh": "芹菜",
+  "cat": "蔬菜",
+  "ipa": "ˈsɛlɚi",
+  "ex": "We bought some celery at the market.",
+  "rec": 1
+ },
+ {
+  "en": "asparagus",
+  "zh": "蘆筍",
+  "cat": "蔬菜",
+  "ipa": "əˈspɛrəɡəs",
+  "ex": "We bought some asparagus at the market.",
+  "rec": 1
+ },
+ {
+  "en": "radish",
+  "zh": "白蘿蔔",
+  "cat": "蔬菜",
+  "ipa": "ˈrædɪʃ",
+  "ex": "This radish is fresh.",
+  "rec": 1
+ },
+ {
+  "en": "beet",
+  "zh": "甜菜根",
+  "cat": "蔬菜",
+  "ipa": "ˈbit",
+  "ex": "We bought some beet at the market.",
+  "rec": 1
+ },
+ {
+  "en": "zucchini",
+  "zh": "櫛瓜",
+  "cat": "蔬菜",
+  "ipa": "zuˈkini",
+  "ex": "This zucchini is fresh.",
+  "rec": 1
+ },
+ {
+  "en": "bok choy",
+  "zh": "青江菜",
+  "cat": "蔬菜",
+  "ipa": "ˈbɑk ˈtʃɔɪ",
+  "ex": "She cut a bok choy for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "water spinach",
+  "zh": "空心菜",
+  "cat": "蔬菜",
+  "ipa": "ˈwɔtɚ ˈspɪnətʃ",
+  "ex": "She cut a water spinach for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "bitter melon",
+  "zh": "苦瓜",
+  "cat": "蔬菜",
+  "ipa": "ˈbɪtɚ ˈmɛlən",
+  "ex": "We bought some bitter melon at the market.",
+  "rec": 1
+ },
+ {
+  "en": "winter melon",
+  "zh": "冬瓜",
+  "cat": "蔬菜",
+  "ipa": "ˈwɪntɚ ˈmɛlən",
+  "ex": "We bought some winter melon at the market.",
+  "rec": 1
+ },
+ {
+  "en": "taro",
+  "zh": "芋頭",
+  "cat": "蔬菜",
+  "ipa": "ˈtɛroʊ",
+  "ex": "She cut a taro for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "yam",
+  "zh": "山藥",
+  "cat": "蔬菜",
+  "ipa": "ˈjæm",
+  "ex": "She cut a yam for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "lotus root",
+  "zh": "蓮藕",
+  "cat": "蔬菜",
+  "ipa": "ˈloʊtəs ˈrut",
+  "ex": "She cut a lotus root for the salad.",
+  "rec": 1
+ },
+ {
+  "en": "bamboo shoot",
+  "zh": "竹筍",
+  "cat": "蔬菜",
+  "ipa": "bæmˈbu ˈʃut",
+  "ex": "We bought some bamboo shoot at the market.",
+  "rec": 1
+ },
+ {
+  "en": "seaweed",
+  "zh": "海苔",
+  "cat": "蔬菜",
+  "ipa": "ˈsiˌwid",
+  "ex": "Add some seaweed to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "bean sprouts",
+  "zh": "豆芽菜",
+  "cat": "蔬菜",
+  "ipa": "ˈbin ˈspraʊts",
+  "ex": "These bean sprouts are fresh.",
+  "rec": 1
+ },
+ {
+  "en": "scallion",
+  "zh": "青蔥",
+  "cat": "蔬菜",
+  "ipa": "ˈskæljən",
+  "ex": "Add some scallion to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "cilantro",
+  "zh": "香菜",
+  "cat": "蔬菜",
+  "ipa": "sɪˈlænˌtroʊ",
+  "ex": "Add some cilantro to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "basil",
+  "zh": "九層塔",
+  "cat": "蔬菜",
+  "ipa": "ˈbæzəl",
+  "ex": "We bought some basil at the market.",
+  "rec": 1
+ },
+ {
+  "en": "mint",
+  "zh": "薄荷",
+  "cat": "蔬菜",
+  "ipa": "ˈmɪnt",
+  "ex": "We bought some mint at the market.",
+  "rec": 1
+ },
+ {
+  "en": "rosemary",
+  "zh": "迷迭香",
+  "cat": "蔬菜",
+  "ipa": "ˈroʊzˌmɛri",
+  "ex": "Add some rosemary to the soup.",
+  "rec": 1
+ },
+ {
+  "en": "olive",
+  "zh": "橄欖",
+  "cat": "水果",
+  "ipa": "ˈɑləv",
+  "ex": "This olive looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "chestnut",
+  "zh": "栗子",
+  "cat": "水果",
+  "ipa": "ˈtʃɛˌsnʌt",
+  "ex": "This chestnut looks fresh.",
+  "rec": 1
+ },
+ {
+  "en": "walnut",
+  "zh": "核桃",
+  "cat": "水果",
+  "ipa": "ˈwɔlˌnʌt",
+  "ex": "She ate a walnut after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "almond",
+  "zh": "杏仁",
+  "cat": "水果",
+  "ipa": "ˈɑmənd",
+  "ex": "She ate an almond after lunch.",
+  "rec": 1
+ },
+ {
+  "en": "cashew",
+  "zh": "腰果",
+  "cat": "水果",
+  "ipa": "ˈkæˌʃu",
+  "ex": "I bought a cashew at the market.",
+  "rec": 1
+ },
+ {
+  "en": "sunflower seeds",
+  "zh": "葵花子",
+  "cat": "水果",
+  "ipa": "ˈsʌnˌflaʊɚ ˈsidz",
+  "ex": "These sunflower seeds are sweet and fresh.",
+  "rec": 1
+ },
+ {
+  "en": "pumpkin seeds",
+  "zh": "南瓜子",
+  "cat": "水果",
+  "ipa": "ˈpʌmpkɪn ˈsidz",
+  "ex": "These pumpkin seeds are sweet and fresh.",
+  "rec": 1
+ },
+ {
+  "en": "raisins",
+  "zh": "葡萄乾",
+  "cat": "水果",
+  "ipa": "ˈreɪzənz",
+  "ex": "She bought some raisins at the market.",
+  "rec": 1
+ },
+ {
+  "en": "dried fruit",
+  "zh": "果乾",
+  "cat": "水果",
+  "ipa": "ˈdraɪd ˈfrut",
+  "ex": "She bought some dried fruit at the market.",
+  "rec": 1
+ },
+ {
+  "en": "coffee",
+  "zh": "咖啡",
+  "cat": "飲料",
+  "ipa": "ˈkɑfi",
+  "ex": "He ordered a cup of coffee.",
+  "rec": 1
+ },
+ {
+  "en": "latte",
+  "zh": "拿鐵",
+  "cat": "飲料",
+  "ipa": "ˈlɑˌteɪ",
+  "ex": "Would you like some latte?",
+  "rec": 1
+ },
+ {
+  "en": "espresso",
+  "zh": "濃縮咖啡",
+  "cat": "飲料",
+  "ipa": "ˌɛsˈprɛsoʊ",
+  "ex": "Would you like some espresso?",
+  "rec": 1
+ },
+ {
+  "en": "cappuccino",
+  "zh": "卡布奇諾",
+  "cat": "飲料",
+  "ipa": "ˌkæˌpuˈtʃinoʊ",
+  "ex": "He poured some cappuccino into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "tea",
+  "zh": "茶",
+  "cat": "飲料",
+  "ipa": "ˈti",
+  "ex": "Iced tea is a cooling drink.",
+  "rec": 1
+ },
+ {
+  "en": "green tea",
+  "zh": "綠茶",
+  "cat": "飲料",
+  "ipa": "ˈɡrin ˈti",
+  "ex": "He poured some green tea into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "black tea",
+  "zh": "紅茶",
+  "cat": "飲料",
+  "ipa": "ˈblæk ˈti",
+  "ex": "He poured some black tea into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "milk tea",
+  "zh": "奶茶",
+  "cat": "飲料",
+  "ipa": "ˈmɪlk ˈti",
+  "ex": "Would you like some milk tea?",
+  "rec": 1
+ },
+ {
+  "en": "matcha",
+  "zh": "抹茶",
+  "cat": "飲料",
+  "ipa": "",
+  "ex": "She ordered some matcha at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "hot chocolate",
+  "zh": "熱可可",
+  "cat": "飲料",
+  "ipa": "ˈhɑt ˈtʃɔklət",
+  "ex": "He poured some hot chocolate into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "orange juice",
+  "zh": "柳橙汁",
+  "cat": "飲料",
+  "ipa": "ˈɔrəndʒ ˈdʒus",
+  "ex": "She ordered some orange juice at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "apple juice",
+  "zh": "蘋果汁",
+  "cat": "飲料",
+  "ipa": "ˈæpəl ˈdʒus",
+  "ex": "Would you like some apple juice?",
+  "rec": 1
+ },
+ {
+  "en": "lemonade",
+  "zh": "檸檬水",
+  "cat": "飲料",
+  "ipa": "ˈlɛməˈneɪd",
+  "ex": "She ordered some lemonade at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "soda",
+  "zh": "汽水",
+  "cat": "飲料",
+  "ipa": "ˈsoʊdə",
+  "ex": "Would you like some soda?",
+  "rec": 1
+ },
+ {
+  "en": "cola",
+  "zh": "可樂",
+  "cat": "飲料",
+  "ipa": "ˈkoʊlə",
+  "ex": "He poured some cola into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "beer",
+  "zh": "啤酒",
+  "cat": "飲料",
+  "ipa": "ˈbɪr",
+  "ex": "Would you like some beer?",
+  "rec": 1
+ },
+ {
+  "en": "wine",
+  "zh": "葡萄酒",
+  "cat": "飲料",
+  "ipa": "ˈwaɪn",
+  "ex": "He poured some wine into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "red wine",
+  "zh": "紅酒",
+  "cat": "飲料",
+  "ipa": "ˈrɛd ˈwaɪn",
+  "ex": "He poured some red wine into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "white wine",
+  "zh": "白酒",
+  "cat": "飲料",
+  "ipa": "ˈwaɪt ˈwaɪn",
+  "ex": "He poured some white wine into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "champagne",
+  "zh": "香檳",
+  "cat": "飲料",
+  "ipa": "ʃæmˈpeɪn",
+  "ex": "He poured some champagne into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "whiskey",
+  "zh": "威士忌",
+  "cat": "飲料",
+  "ipa": "ˈwɪski",
+  "ex": "She ordered some whiskey at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "cocktail",
+  "zh": "調酒",
+  "cat": "飲料",
+  "ipa": "ˈkɑkˌteɪl",
+  "ex": "She ordered some cocktail at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "smoothie",
+  "zh": "果昔",
+  "cat": "飲料",
+  "ipa": "",
+  "ex": "He poured some smoothie into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "milkshake",
+  "zh": "奶昔",
+  "cat": "飲料",
+  "ipa": "ˈmɪlkˌʃeɪk",
+  "ex": "She ordered some milkshake at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "soy milk",
+  "zh": "豆漿",
+  "cat": "飲料",
+  "ipa": "ˈsɔɪ ˈmɪlk",
+  "ex": "He poured some soy milk into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "coconut water",
+  "zh": "椰子水",
+  "cat": "飲料",
+  "ipa": "ˈkoʊkəˌnʌt ˈwɔtɚ",
+  "ex": "She ordered some coconut water at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "sparkling water",
+  "zh": "氣泡水",
+  "cat": "飲料",
+  "ipa": "ˈspɑrklɪŋ ˈwɔtɚ",
+  "ex": "She ordered some sparkling water at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "mineral water",
+  "zh": "礦泉水",
+  "cat": "飲料",
+  "ipa": "ˈmɪnɚəl ˈwɔtɚ",
+  "ex": "She ordered some mineral water at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "energy drink",
+  "zh": "能量飲料",
+  "cat": "飲料",
+  "ipa": "ˈɛnɚdʒi ˈdrɪŋk",
+  "ex": "She ordered some energy drink at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "yogurt drink",
+  "zh": "優酪乳",
+  "cat": "飲料",
+  "ipa": "ˈjoʊɡɚt ˈdrɪŋk",
+  "ex": "Would you like some yogurt drink?",
+  "rec": 1
+ },
+ {
+  "en": "sake",
+  "zh": "清酒",
+  "cat": "飲料",
+  "ipa": "ˈseɪk",
+  "ex": "He poured some sake into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "rice wine",
+  "zh": "米酒",
+  "cat": "飲料",
+  "ipa": "ˈraɪs ˈwaɪn",
+  "ex": "He poured some rice wine into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "herbal tea",
+  "zh": "青草茶",
+  "cat": "飲料",
+  "ipa": "ˈɝbəl ˈti",
+  "ex": "She ordered some herbal tea at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "winter melon tea",
+  "zh": "冬瓜茶",
+  "cat": "飲料",
+  "ipa": "ˈwɪntɚ ˈmɛlən ˈti",
+  "ex": "She ordered some winter melon tea at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "sugarcane juice",
+  "zh": "甘蔗汁",
+  "cat": "飲料",
+  "ipa": "ˈʃʊɡɚˌkeɪn ˈdʒus",
+  "ex": "He poured some sugarcane juice into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "papaya milk",
+  "zh": "木瓜牛奶",
+  "cat": "飲料",
+  "ipa": "pəˈpaɪə ˈmɪlk",
+  "ex": "He poured some papaya milk into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "watermelon juice",
+  "zh": "西瓜汁",
+  "cat": "飲料",
+  "ipa": "ˈwɔtɚˌmɛlən ˈdʒus",
+  "ex": "Would you like some watermelon juice?",
+  "rec": 1
+ },
+ {
+  "en": "iced tea",
+  "zh": "冰茶",
+  "cat": "飲料",
+  "ipa": "ˈaɪst ˈti",
+  "ex": "She ordered some iced tea at the cafe.",
+  "rec": 1
+ },
+ {
+  "en": "iced coffee",
+  "zh": "冰咖啡",
+  "cat": "飲料",
+  "ipa": "ˈaɪst ˈkɑfi",
+  "ex": "He poured some iced coffee into a glass.",
+  "rec": 1
+ },
+ {
+  "en": "cup",
+  "zh": "杯子",
+  "cat": "廚房餐具",
+  "ipa": "ˈkʌp",
+  "ex": "He put the cup back in the saucer.",
+  "rec": 1
+ },
+ {
+  "en": "mug",
+  "zh": "馬克杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈmʌɡ",
+  "ex": "I need a mug for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "glass",
+  "zh": "玻璃杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈɡlæs",
+  "ex": "I need a glass for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "wine glass",
+  "zh": "酒杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈwaɪn ˈɡlæs",
+  "ex": "Please put the wine glass on the table.",
+  "rec": 1
+ },
+ {
+  "en": "bottle",
+  "zh": "瓶子",
+  "cat": "廚房餐具",
+  "ipa": "ˈbɑtəl",
+  "ex": "Please put the bottle on the table.",
+  "rec": 1
+ },
+ {
+  "en": "water bottle",
+  "zh": "水壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈwɔtɚ ˈbɑtəl",
+  "ex": "Please put the water bottle on the table.",
+  "rec": 1
+ },
+ {
+  "en": "thermos",
+  "zh": "保溫瓶",
+  "cat": "廚房餐具",
+  "ipa": "ˈθɝməs",
+  "ex": "The thermos is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "kettle",
+  "zh": "水壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɛtəl",
+  "ex": "Please put the kettle on the table.",
+  "rec": 1
+ },
+ {
+  "en": "teapot",
+  "zh": "茶壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈtiˌpɑt",
+  "ex": "I need a teapot for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "coffee pot",
+  "zh": "咖啡壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɑfi ˈpɑt",
+  "ex": "Please put the coffee pot on the table.",
+  "rec": 1
+ },
+ {
+  "en": "plate",
+  "zh": "盤子",
+  "cat": "廚房餐具",
+  "ipa": "ˈpleɪt",
+  "ex": "I need a plate for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "bowl",
+  "zh": "碗",
+  "cat": "廚房餐具",
+  "ipa": "ˈboʊl",
+  "ex": "I need a bowl for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "chopsticks",
+  "zh": "筷子",
+  "cat": "廚房餐具",
+  "ipa": "ˈtʃɑpˌstɪks",
+  "ex": "The chopsticks are on the table.",
+  "rec": 1
+ },
+ {
+  "en": "spoon",
+  "zh": "湯匙",
+  "cat": "廚房餐具",
+  "ipa": "ˈspun",
+  "ex": "The spoon is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "fork",
+  "zh": "叉子",
+  "cat": "廚房餐具",
+  "ipa": "ˈfɔrk",
+  "ex": "I need a fork for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "knife",
+  "zh": "刀子",
+  "cat": "廚房餐具",
+  "ipa": "ˈnaɪf",
+  "ex": "The knife is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "kitchen knife",
+  "zh": "菜刀",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɪtʃən ˈnaɪf",
+  "ex": "The kitchen knife is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "cutting board",
+  "zh": "砧板",
+  "cat": "廚房餐具",
+  "ipa": "ˈkʌtɪŋ ˈbɔrd",
+  "ex": "I need a cutting board for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "frying pan",
+  "zh": "平底鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈfraɪɪŋ ˈpæn",
+  "ex": "I need a frying pan for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "pot",
+  "zh": "鍋子",
+  "cat": "廚房餐具",
+  "ipa": "ˈpɑt",
+  "ex": "Please put the pot on the table.",
+  "rec": 1
+ },
+ {
+  "en": "wok",
+  "zh": "炒鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈwɑk",
+  "ex": "Please put the wok on the table.",
+  "rec": 1
+ },
+ {
+  "en": "rice cooker",
+  "zh": "電鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈraɪs ˈkʊkɚ",
+  "ex": "Please put the rice cooker on the table.",
+  "rec": 1
+ },
+ {
+  "en": "microwave",
+  "zh": "微波爐",
+  "cat": "廚房餐具",
+  "ipa": "ˈmaɪkrəˌweɪv",
+  "ex": "The microwave is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "oven",
+  "zh": "烤箱",
+  "cat": "廚房餐具",
+  "ipa": "ˈʌvən",
+  "ex": "The oven is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "toaster",
+  "zh": "烤麵包機",
+  "cat": "廚房餐具",
+  "ipa": "ˈtoʊstɚ",
+  "ex": "Please put the toaster on the table.",
+  "rec": 1
+ },
+ {
+  "en": "blender",
+  "zh": "果汁機",
+  "cat": "廚房餐具",
+  "ipa": "ˈblɛndɚ",
+  "ex": "The blender is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "coffee machine",
+  "zh": "咖啡機",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɑfi məˈʃin",
+  "ex": "Please put the coffee machine on the table.",
+  "rec": 1
+ },
+ {
+  "en": "refrigerator",
+  "zh": "冰箱",
+  "cat": "廚房餐具",
+  "ipa": "rəˈfrɪdʒɚˌeɪtɚ",
+  "ex": "We use the refrigerator every day.",
+  "rec": 1
+ },
+ {
+  "en": "freezer",
+  "zh": "冷凍庫",
+  "cat": "廚房餐具",
+  "ipa": "ˈfrizɚ",
+  "ex": "We use the freezer every day.",
+  "rec": 1
+ },
+ {
+  "en": "dishwasher",
+  "zh": "洗碗機",
+  "cat": "廚房餐具",
+  "ipa": "ˈdɪˌʃwɑʃɚ",
+  "ex": "We use the dishwasher every day.",
+  "rec": 1
+ },
+ {
+  "en": "stove",
+  "zh": "瓦斯爐",
+  "cat": "廚房餐具",
+  "ipa": "ˈstoʊv",
+  "ex": "Dinner was already on the stove.",
+  "rec": 1
+ },
+ {
+  "en": "spatula",
+  "zh": "鍋鏟",
+  "cat": "廚房餐具",
+  "ipa": "ˈspæˌtʃʊlə",
+  "ex": "I need a spatula for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "ladle",
+  "zh": "湯勺",
+  "cat": "廚房餐具",
+  "ipa": "ˈleɪdəl",
+  "ex": "Please put the ladle on the table.",
+  "rec": 1
+ },
+ {
+  "en": "tongs",
+  "zh": "夾子",
+  "cat": "廚房餐具",
+  "ipa": "ˈtɑŋz",
+  "ex": "The tongs is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "peeler",
+  "zh": "削皮器",
+  "cat": "廚房餐具",
+  "ipa": "ˈpilɚ",
+  "ex": "I need a peeler for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "grater",
+  "zh": "刨絲器",
+  "cat": "廚房餐具",
+  "ipa": "ˈɡreɪtɚ",
+  "ex": "I need a grater for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "can opener",
+  "zh": "開罐器",
+  "cat": "廚房餐具",
+  "ipa": "ˈkæn ˈoʊpənɚ",
+  "ex": "I need a can opener for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "bottle opener",
+  "zh": "開瓶器",
+  "cat": "廚房餐具",
+  "ipa": "ˈbɑtəl ˈoʊpənɚ",
+  "ex": "I need a bottle opener for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "corkscrew",
+  "zh": "開酒器",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɔrksˌkru",
+  "ex": "I need a corkscrew for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "colander",
+  "zh": "瀝水籃",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɑləndɚ",
+  "ex": "Please put the colander on the table.",
+  "rec": 1
+ },
+ {
+  "en": "mixing bowl",
+  "zh": "攪拌盆",
+  "cat": "廚房餐具",
+  "ipa": "ˈmɪksɪŋ ˈboʊl",
+  "ex": "I need a mixing bowl for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "measuring cup",
+  "zh": "量杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈmɛʒɚɪŋ ˈkʌp",
+  "ex": "The measuring cup is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "kitchen scale",
+  "zh": "廚房秤",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɪtʃən ˈskeɪl",
+  "ex": "The kitchen scale is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "apron",
+  "zh": "圍裙",
+  "cat": "廚房餐具",
+  "ipa": "ˈeɪprən",
+  "ex": "Please put the apron on the table.",
+  "rec": 1
+ },
+ {
+  "en": "oven mitt",
+  "zh": "隔熱手套",
+  "cat": "廚房餐具",
+  "ipa": "ˈʌvən ˈmɪt",
+  "ex": "The oven mitt is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "dish towel",
+  "zh": "擦碗巾",
+  "cat": "廚房餐具",
+  "ipa": "ˈdɪʃ ˈtaʊəl",
+  "ex": "I need a dish towel for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "sponge",
+  "zh": "海綿",
+  "cat": "廚房餐具",
+  "ipa": "ˈspʌndʒ",
+  "ex": "I need a sponge for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "dish soap",
+  "zh": "洗碗精",
+  "cat": "廚房餐具",
+  "ipa": "ˈdɪʃ ˈsoʊp",
+  "ex": "Please put the dish soap back in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "trash can",
+  "zh": "垃圾桶",
+  "cat": "廚房餐具",
+  "ipa": "ˈtræʃ ˈkæn",
+  "ex": "The trash can is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "recycling bin",
+  "zh": "回收桶",
+  "cat": "廚房餐具",
+  "ipa": "riˈsaɪkəlɪŋ ˈbɪn",
+  "ex": "The recycling bin is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "lunch box",
+  "zh": "便當盒",
+  "cat": "廚房餐具",
+  "ipa": "ˈlʌntʃ ˈbɑks",
+  "ex": "Please put the lunch box on the table.",
+  "rec": 1
+ },
+ {
+  "en": "food container",
+  "zh": "保鮮盒",
+  "cat": "廚房餐具",
+  "ipa": "ˈfud kənˈteɪnɚ",
+  "ex": "I need a food container for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "plastic wrap",
+  "zh": "保鮮膜",
+  "cat": "廚房餐具",
+  "ipa": "ˈplæstɪk ˈræp",
+  "ex": "Please put the plastic wrap back in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "aluminum foil",
+  "zh": "鋁箔紙",
+  "cat": "廚房餐具",
+  "ipa": "əˈlumənəm ˈfɔɪl",
+  "ex": "We need some aluminum foil in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "paper towel",
+  "zh": "廚房紙巾",
+  "cat": "廚房餐具",
+  "ipa": "ˈpeɪpɚ ˈtaʊəl",
+  "ex": "Please put the paper towel back in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "napkin",
+  "zh": "餐巾紙",
+  "cat": "廚房餐具",
+  "ipa": "ˈnæpkɪn",
+  "ex": "Please put the napkin on the table.",
+  "rec": 1
+ },
+ {
+  "en": "straw",
+  "zh": "吸管",
+  "cat": "廚房餐具",
+  "ipa": "ˈstrɔ",
+  "ex": "The straw is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "coaster",
+  "zh": "杯墊",
+  "cat": "廚房餐具",
+  "ipa": "ˈkoʊstɚ",
+  "ex": "I need a coaster for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "tray",
+  "zh": "托盤",
+  "cat": "廚房餐具",
+  "ipa": "ˈtreɪ",
+  "ex": "The tray is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "basket",
+  "zh": "籃子",
+  "cat": "廚房餐具",
+  "ipa": "ˈbæskət",
+  "ex": "Please put the basket on the table.",
+  "rec": 1
+ },
+ {
+  "en": "shopping bag",
+  "zh": "購物袋",
+  "cat": "廚房餐具",
+  "ipa": "ˈʃɑpɪŋ ˈbæɡ",
+  "ex": "Please put the shopping bag on the table.",
+  "rec": 1
+ },
+ {
+  "en": "paper bag",
+  "zh": "紙袋",
+  "cat": "廚房餐具",
+  "ipa": "ˈpeɪpɚ ˈbæɡ",
+  "ex": "The paper bag is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "plastic bag",
+  "zh": "塑膠袋",
+  "cat": "廚房餐具",
+  "ipa": "ˈplæstɪk ˈbæɡ",
+  "ex": "The plastic bag is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "jar",
+  "zh": "玻璃罐",
+  "cat": "廚房餐具",
+  "ipa": "ˈdʒɑr",
+  "ex": "I need a jar for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "can",
+  "zh": "罐頭",
+  "cat": "廚房餐具",
+  "ipa": "ˈkæn",
+  "ex": "Please put the can on the table.",
+  "rec": 1
+ },
+ {
+  "en": "carton",
+  "zh": "紙盒",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɑrtən",
+  "ex": "The carton is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "egg carton",
+  "zh": "蛋盒",
+  "cat": "廚房餐具",
+  "ipa": "ˈɛɡ ˈkɑrtən",
+  "ex": "Please put the egg carton on the table.",
+  "rec": 1
+ },
+ {
+  "en": "ice cube tray",
+  "zh": "製冰盒",
+  "cat": "廚房餐具",
+  "ipa": "ˈaɪs ˈkjub ˈtreɪ",
+  "ex": "Please put the ice cube tray on the table.",
+  "rec": 1
+ },
+ {
+  "en": "coffee filter",
+  "zh": "咖啡濾紙",
+  "cat": "廚房餐具",
+  "ipa": "ˈkɑfi ˈfɪltɚ",
+  "ex": "The coffee filter is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "tea bag",
+  "zh": "茶包",
+  "cat": "廚房餐具",
+  "ipa": "ˈti ˈbæɡ",
+  "ex": "I need a tea bag for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "sugar bowl",
+  "zh": "糖罐",
+  "cat": "廚房餐具",
+  "ipa": "ˈʃʊɡɚ ˈboʊl",
+  "ex": "I need a sugar bowl for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "salt shaker",
+  "zh": "鹽罐",
+  "cat": "廚房餐具",
+  "ipa": "ˈsɔlt ˈʃeɪkɚ",
+  "ex": "Please put the salt shaker on the table.",
+  "rec": 1
+ },
+ {
+  "en": "pepper mill",
+  "zh": "胡椒研磨器",
+  "cat": "廚房餐具",
+  "ipa": "ˈpɛpɚ ˈmɪl",
+  "ex": "I need a pepper mill for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "wine rack",
+  "zh": "酒架",
+  "cat": "廚房餐具",
+  "ipa": "ˈwaɪn ˈræk",
+  "ex": "The wine rack is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "fruit bowl",
+  "zh": "水果盤",
+  "cat": "廚房餐具",
+  "ipa": "ˈfrut ˈboʊl",
+  "ex": "I need a fruit bowl for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "casserole dish",
+  "zh": "砂鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈkæsɚˌoʊl ˈdɪʃ",
+  "ex": "Please put the casserole dish on the table.",
+  "rec": 1
+ },
+ {
+  "en": "steamer",
+  "zh": "蒸籠",
+  "cat": "廚房餐具",
+  "ipa": "ˈstimɚ",
+  "ex": "Please put the steamer on the table.",
+  "rec": 1
+ },
+ {
+  "en": "pressure cooker",
+  "zh": "壓力鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈprɛʃɚ ˈkʊkɚ",
+  "ex": "Please put the pressure cooker on the table.",
+  "rec": 1
+ },
+ {
+  "en": "air fryer",
+  "zh": "氣炸鍋",
+  "cat": "廚房餐具",
+  "ipa": "ˈɛr ˈfraɪɚ",
+  "ex": "I need an air fryer for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "electric kettle",
+  "zh": "電熱水壺",
+  "cat": "廚房餐具",
+  "ipa": "ɪˈlɛktrɪk ˈkɛtəl",
+  "ex": "Please put the electric kettle on the table.",
+  "rec": 1
+ },
+ {
+  "en": "water dispenser",
+  "zh": "飲水機",
+  "cat": "廚房餐具",
+  "ipa": "ˈwɔtɚ dɪˈspɛnsɚ",
+  "ex": "The water dispenser is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "juicer",
+  "zh": "榨汁機",
+  "cat": "廚房餐具",
+  "ipa": "",
+  "ex": "The juicer is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "food processor",
+  "zh": "食物調理機",
+  "cat": "廚房餐具",
+  "ipa": "ˈfud ˈprɑˌsɛsɚ",
+  "ex": "I need a food processor for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "stand mixer",
+  "zh": "攪拌機",
+  "cat": "廚房餐具",
+  "ipa": "ˈstænd ˈmɪksɚ",
+  "ex": "The stand mixer is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "hand mixer",
+  "zh": "手持攪拌器",
+  "cat": "廚房餐具",
+  "ipa": "ˈhænd ˈmɪksɚ",
+  "ex": "The hand mixer is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "rolling pin",
+  "zh": "擀麵棍",
+  "cat": "廚房餐具",
+  "ipa": "ˈroʊlɪŋ ˈpɪn",
+  "ex": "The rolling pin is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "baking pan",
+  "zh": "烤盤",
+  "cat": "廚房餐具",
+  "ipa": "ˈbeɪkɪŋ ˈpæn",
+  "ex": "I need a baking pan for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "muffin tin",
+  "zh": "瑪芬烤模",
+  "cat": "廚房餐具",
+  "ipa": "ˈmʌfən ˈtɪn",
+  "ex": "Please put the muffin tin on the table.",
+  "rec": 1
+ },
+ {
+  "en": "cookie cutter",
+  "zh": "餅乾模",
+  "cat": "廚房餐具",
+  "ipa": "ˈkʊki ˈkʌtɚ",
+  "ex": "Please put the cookie cutter on the table.",
+  "rec": 1
+ },
+ {
+  "en": "whisk",
+  "zh": "打蛋器",
+  "cat": "廚房餐具",
+  "ipa": "ˈwɪsk",
+  "ex": "Please put the whisk on the table.",
+  "rec": 1
+ },
+ {
+  "en": "sieve",
+  "zh": "篩子",
+  "cat": "廚房餐具",
+  "ipa": "ˈsɪv",
+  "ex": "Please put the sieve on the table.",
+  "rec": 1
+ },
+ {
+  "en": "funnel",
+  "zh": "漏斗",
+  "cat": "廚房餐具",
+  "ipa": "ˈfʌnəl",
+  "ex": "Please put the funnel on the table.",
+  "rec": 1
+ },
+ {
+  "en": "thermometer",
+  "zh": "溫度計",
+  "cat": "廚房餐具",
+  "ipa": "θɚˈmɑmətɚ",
+  "ex": "Please put the thermometer on the table.",
+  "rec": 1
+ },
+ {
+  "en": "timer",
+  "zh": "計時器",
+  "cat": "廚房餐具",
+  "ipa": "ˈtaɪmɚ",
+  "ex": "I need a timer for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "mug tree",
+  "zh": "杯架",
+  "cat": "廚房餐具",
+  "ipa": "ˈmʌɡ ˈtri",
+  "ex": "I need a mug tree for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "dish rack",
+  "zh": "碗盤架",
+  "cat": "廚房餐具",
+  "ipa": "ˈdɪʃ ˈræk",
+  "ex": "I need a dish rack for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "cutlery set",
+  "zh": "餐具組",
+  "cat": "廚房餐具",
+  "ipa": "ˈkʌtlɚi ˈsɛt",
+  "ex": "Please put the cutlery set on the table.",
+  "rec": 1
+ },
+ {
+  "en": "serving spoon",
+  "zh": "分菜匙",
+  "cat": "廚房餐具",
+  "ipa": "ˈsɝvɪŋ ˈspun",
+  "ex": "Please put the serving spoon on the table.",
+  "rec": 1
+ },
+ {
+  "en": "soup spoon",
+  "zh": "湯匙",
+  "cat": "廚房餐具",
+  "ipa": "ˈsup ˈspun",
+  "ex": "The soup spoon is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "teaspoon",
+  "zh": "茶匙",
+  "cat": "廚房餐具",
+  "ipa": "ˈtiˌspun",
+  "ex": "Please put the teaspoon on the table.",
+  "rec": 1
+ },
+ {
+  "en": "dinner plate",
+  "zh": "餐盤",
+  "cat": "廚房餐具",
+  "ipa": "ˈdɪnɚ ˈpleɪt",
+  "ex": "I need a dinner plate for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "saucer",
+  "zh": "茶杯碟",
+  "cat": "廚房餐具",
+  "ipa": "ˈsɔsɚ",
+  "ex": "I need a saucer for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "goblet",
+  "zh": "高腳杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈɡɑblət",
+  "ex": "The goblet is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "tumbler",
+  "zh": "平底杯",
+  "cat": "廚房餐具",
+  "ipa": "ˈtʌmblɚ",
+  "ex": "Please put the tumbler on the table.",
+  "rec": 1
+ },
+ {
+  "en": "flask",
+  "zh": "隨身酒壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈflæsk",
+  "ex": "I need a flask for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "pitcher",
+  "zh": "水壺",
+  "cat": "廚房餐具",
+  "ipa": "ˈpɪtʃɚ",
+  "ex": "The pitcher is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "carafe",
+  "zh": "醒酒器",
+  "cat": "廚房餐具",
+  "ipa": "kəˈræf",
+  "ex": "Please put the carafe on the table.",
+  "rec": 1
+ },
+ {
+  "en": "decanter",
+  "zh": "醒酒瓶",
+  "cat": "廚房餐具",
+  "ipa": "",
+  "ex": "Please put the decanter on the table.",
+  "rec": 1
+ },
+ {
+  "en": "ice bucket",
+  "zh": "冰桶",
+  "cat": "廚房餐具",
+  "ipa": "ˈaɪs ˈbʌkət",
+  "ex": "Please put the ice bucket on the table.",
+  "rec": 1
+ },
+ {
+  "en": "cooler box",
+  "zh": "保冷箱",
+  "cat": "廚房餐具",
+  "ipa": "ˈkulɚ ˈbɑks",
+  "ex": "I need a cooler box for cooking.",
+  "rec": 1
+ },
+ {
+  "en": "picnic basket",
+  "zh": "野餐籃",
+  "cat": "廚房餐具",
+  "ipa": "ˈpɪkˌnɪk ˈbæskət",
+  "ex": "The picnic basket is in the kitchen.",
+  "rec": 1
+ },
+ {
+  "en": "chair",
+  "zh": "椅子",
+  "cat": "家具家飾",
+  "ipa": "ˈtʃɛr",
+  "ex": "He put his coat over the back of the chair and sat down.",
+  "rec": 1
+ },
+ {
+  "en": "armchair",
+  "zh": "扶手椅",
+  "cat": "家具家飾",
+  "ipa": "ˈɑrmˌtʃɛr",
+  "ex": "There is an armchair in the room.",
+  "rec": 1
+ },
+ {
+  "en": "sofa",
+  "zh": "沙發",
+  "cat": "家具家飾",
+  "ipa": "ˈsoʊfə",
+  "ex": "The sofa is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "couch",
+  "zh": "長沙發",
+  "cat": "家具家飾",
+  "ipa": "ˈkaʊtʃ",
+  "ex": "There is a couch in the room.",
+  "rec": 1
+ },
+ {
+  "en": "table",
+  "zh": "桌子",
+  "cat": "家具家飾",
+  "ipa": "ˈteɪbəl",
+  "ex": "There is a table in the room.",
+  "rec": 1
+ },
+ {
+  "en": "dining table",
+  "zh": "餐桌",
+  "cat": "家具家飾",
+  "ipa": "ˈdaɪnɪŋ ˈteɪbəl",
+  "ex": "He helped her clear the dining table.",
+  "rec": 1
+ },
+ {
+  "en": "desk",
+  "zh": "書桌",
+  "cat": "家具家飾",
+  "ipa": "ˈdɛsk",
+  "ex": "The desk is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "coffee table",
+  "zh": "茶几",
+  "cat": "家具家飾",
+  "ipa": "ˈkɑfi ˈteɪbəl",
+  "ex": "This coffee table makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "bed",
+  "zh": "床",
+  "cat": "家具家飾",
+  "ipa": "ˈbɛd",
+  "ex": "He sat on the edge of the bed.",
+  "rec": 1
+ },
+ {
+  "en": "bunk bed",
+  "zh": "上下舖",
+  "cat": "家具家飾",
+  "ipa": "ˈbʌŋk ˈbɛd",
+  "ex": "This bunk bed makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "pillow",
+  "zh": "枕頭",
+  "cat": "家具家飾",
+  "ipa": "ˈpɪloʊ",
+  "ex": "The pillow is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "blanket",
+  "zh": "毯子",
+  "cat": "家具家飾",
+  "ipa": "ˈblæŋkət",
+  "ex": "There is a blanket in the room.",
+  "rec": 1
+ },
+ {
+  "en": "quilt",
+  "zh": "棉被",
+  "cat": "家具家飾",
+  "ipa": "ˈkwɪlt",
+  "ex": "There is a quilt in the room.",
+  "rec": 1
+ },
+ {
+  "en": "mattress",
+  "zh": "床墊",
+  "cat": "家具家飾",
+  "ipa": "ˈmætrəs",
+  "ex": "This mattress makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "bed sheet",
+  "zh": "床單",
+  "cat": "家具家飾",
+  "ipa": "ˈbɛd ˈʃit",
+  "ex": "The bed sheet is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "wardrobe",
+  "zh": "衣櫃",
+  "cat": "家具家飾",
+  "ipa": "ˈwɔrˌdroʊb",
+  "ex": "There is a wardrobe in the room.",
+  "rec": 1
+ },
+ {
+  "en": "dresser",
+  "zh": "梳妝台",
+  "cat": "家具家飾",
+  "ipa": "ˈdrɛsɚ",
+  "ex": "There is a dresser in the room.",
+  "rec": 1
+ },
+ {
+  "en": "drawer",
+  "zh": "抽屜",
+  "cat": "家具家飾",
+  "ipa": "ˈdrɔr",
+  "ex": "The drawer is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "bookshelf",
+  "zh": "書架",
+  "cat": "家具家飾",
+  "ipa": "ˈbʊkˌʃɛlf",
+  "ex": "This bookshelf makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "shelf",
+  "zh": "架子",
+  "cat": "家具家飾",
+  "ipa": "ˈʃɛlf",
+  "ex": "The shelf is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "cabinet",
+  "zh": "櫥櫃",
+  "cat": "家具家飾",
+  "ipa": "ˈkæbənət",
+  "ex": "This cabinet makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "nightstand",
+  "zh": "床頭櫃",
+  "cat": "家具家飾",
+  "ipa": "ˈnaɪtˌstænd",
+  "ex": "This nightstand makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "lamp",
+  "zh": "檯燈",
+  "cat": "家具家飾",
+  "ipa": "ˈlæmp",
+  "ex": "The lamp is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "floor lamp",
+  "zh": "立燈",
+  "cat": "家具家飾",
+  "ipa": "ˈflɔr ˈlæmp",
+  "ex": "The floor lamp is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "ceiling light",
+  "zh": "吸頂燈",
+  "cat": "家具家飾",
+  "ipa": "ˈsilɪŋ ˈlaɪt",
+  "ex": "The ceiling light is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "chandelier",
+  "zh": "吊燈",
+  "cat": "家具家飾",
+  "ipa": "ʃændəˈlɪr",
+  "ex": "There is a chandelier in the room.",
+  "rec": 1
+ },
+ {
+  "en": "curtain",
+  "zh": "窗簾",
+  "cat": "家具家飾",
+  "ipa": "ˈkɝtən",
+  "ex": "The curtain is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "blinds",
+  "zh": "百葉窗",
+  "cat": "家具家飾",
+  "ipa": "ˈblaɪndz",
+  "ex": "The blinds look nice in this room.",
+  "rec": 1
+ },
+ {
+  "en": "rug",
+  "zh": "地毯",
+  "cat": "家具家飾",
+  "ipa": "ˈrʌɡ",
+  "ex": "The rug is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "carpet",
+  "zh": "地毯",
+  "cat": "家具家飾",
+  "ipa": "ˈkɑrpət",
+  "ex": "This carpet makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "mirror",
+  "zh": "鏡子",
+  "cat": "家具家飾",
+  "ipa": "ˈmɪrɚ",
+  "ex": "The mirror is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "clock",
+  "zh": "時鐘",
+  "cat": "家具家飾",
+  "ipa": "ˈklɑk",
+  "ex": "The clock is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "wall clock",
+  "zh": "掛鐘",
+  "cat": "家具家飾",
+  "ipa": "ˈwɔl ˈklɑk",
+  "ex": "There is a wall clock in the room.",
+  "rec": 1
+ },
+ {
+  "en": "alarm clock",
+  "zh": "鬧鐘",
+  "cat": "家具家飾",
+  "ipa": "əˈlɑrm ˈklɑk",
+  "ex": "There is an alarm clock in the room.",
+  "rec": 1
+ },
+ {
+  "en": "picture frame",
+  "zh": "相框",
+  "cat": "家具家飾",
+  "ipa": "ˈpɪktʃɚ ˈfreɪm",
+  "ex": "There is a picture frame in the room.",
+  "rec": 1
+ },
+ {
+  "en": "painting",
+  "zh": "畫作",
+  "cat": "家具家飾",
+  "ipa": "ˈpeɪntɪŋ",
+  "ex": "A small painting by Picasso.",
+  "rec": 1
+ },
+ {
+  "en": "poster",
+  "zh": "海報",
+  "cat": "家具家飾",
+  "ipa": "ˈpoʊstɚ",
+  "ex": "A poster advertised the coming attractions.",
+  "rec": 0
+ },
+ {
+  "en": "vase",
+  "zh": "花瓶",
+  "cat": "家具家飾",
+  "ipa": "ˈveɪs",
+  "ex": "This vase makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "flower pot",
+  "zh": "花盆",
+  "cat": "家具家飾",
+  "ipa": "ˈflaʊɚ ˈpɑt",
+  "ex": "There is a flower pot in the room.",
+  "rec": 1
+ },
+ {
+  "en": "plant",
+  "zh": "盆栽",
+  "cat": "家具家飾",
+  "ipa": "ˈplænt",
+  "ex": "This plant makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "cactus",
+  "zh": "仙人掌",
+  "cat": "家具家飾",
+  "ipa": "ˈkæktəs",
+  "ex": "There is a cactus in the room.",
+  "rec": 1
+ },
+ {
+  "en": "fan",
+  "zh": "電風扇",
+  "cat": "家電清潔",
+  "ipa": "ˈfæn",
+  "ex": "We use the fan every day.",
+  "rec": 1
+ },
+ {
+  "en": "ceiling fan",
+  "zh": "吊扇",
+  "cat": "家電清潔",
+  "ipa": "ˈsilɪŋ ˈfæn",
+  "ex": "We use the ceiling fan every day.",
+  "rec": 1
+ },
+ {
+  "en": "air conditioner",
+  "zh": "冷氣",
+  "cat": "家電清潔",
+  "ipa": "ˈɛr kənˈdɪʃənɚ",
+  "ex": "We use the air conditioner every day.",
+  "rec": 1
+ },
+ {
+  "en": "heater",
+  "zh": "暖爐",
+  "cat": "家電清潔",
+  "ipa": "ˈhitɚ",
+  "ex": "The heater is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "humidifier",
+  "zh": "加濕器",
+  "cat": "家電清潔",
+  "ipa": "hjuˈmɪdəˌfaɪɚ",
+  "ex": "The humidifier is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "dehumidifier",
+  "zh": "除濕機",
+  "cat": "家電清潔",
+  "ipa": "dihjuˈmɪdəfaɪɚ",
+  "ex": "Please turn on the dehumidifier.",
+  "rec": 1
+ },
+ {
+  "en": "air purifier",
+  "zh": "空氣清淨機",
+  "cat": "家電清潔",
+  "ipa": "ˈɛr ˈpjʊrəˌfaɪɚ",
+  "ex": "The air purifier is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "vacuum cleaner",
+  "zh": "吸塵器",
+  "cat": "家電清潔",
+  "ipa": "ˈvækjum ˈklinɚ",
+  "ex": "We use the vacuum cleaner every day.",
+  "rec": 1
+ },
+ {
+  "en": "robot vacuum",
+  "zh": "掃地機器人",
+  "cat": "家電清潔",
+  "ipa": "ˈroʊˌbɑt ˈvækjum",
+  "ex": "We use the robot vacuum every day.",
+  "rec": 1
+ },
+ {
+  "en": "washing machine",
+  "zh": "洗衣機",
+  "cat": "家電清潔",
+  "ipa": "ˈwɑʃɪŋ məˈʃin",
+  "ex": "Please turn on the washing machine.",
+  "rec": 1
+ },
+ {
+  "en": "dryer",
+  "zh": "烘衣機",
+  "cat": "家電清潔",
+  "ipa": "ˈdraɪɚ",
+  "ex": "The dryer is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "iron",
+  "zh": "熨斗",
+  "cat": "家電清潔",
+  "ipa": "ˈaɪɚn",
+  "ex": "Please turn on the iron.",
+  "rec": 1
+ },
+ {
+  "en": "ironing board",
+  "zh": "燙衣板",
+  "cat": "家電清潔",
+  "ipa": "ˈaɪɚnɪŋ ˈbɔrd",
+  "ex": "The ironing board is in the corner.",
+  "rec": 1
+ },
+ {
+  "en": "broom",
+  "zh": "掃把",
+  "cat": "家電清潔",
+  "ipa": "ˈbrum",
+  "ex": "The broom is in the corner.",
+  "rec": 1
+ },
+ {
+  "en": "dustpan",
+  "zh": "畚箕",
+  "cat": "家電清潔",
+  "ipa": "",
+  "ex": "She used a dustpan to clean the room.",
+  "rec": 1
+ },
+ {
+  "en": "mop",
+  "zh": "拖把",
+  "cat": "家電清潔",
+  "ipa": "ˈmɑp",
+  "ex": "The mop is in the corner.",
+  "rec": 1
+ },
+ {
+  "en": "bucket",
+  "zh": "水桶",
+  "cat": "家電清潔",
+  "ipa": "ˈbʌkət",
+  "ex": "She used a bucket to clean the room.",
+  "rec": 1
+ },
+ {
+  "en": "ladder",
+  "zh": "梯子",
+  "cat": "工具園藝",
+  "ipa": "ˈlædɚ",
+  "ex": "He used a ladder to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "stool",
+  "zh": "凳子",
+  "cat": "家具家飾",
+  "ipa": "ˈstul",
+  "ex": "This stool makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "bench",
+  "zh": "長椅",
+  "cat": "家具家飾",
+  "ipa": "ˈbɛntʃ",
+  "ex": "This bench makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "rocking chair",
+  "zh": "搖椅",
+  "cat": "家具家飾",
+  "ipa": "ˈrɑkɪŋ ˈtʃɛr",
+  "ex": "The rocking chair is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "office chair",
+  "zh": "辦公椅",
+  "cat": "家具家飾",
+  "ipa": "ˈɔfɪs ˈtʃɛr",
+  "ex": "The office chair is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "bean bag",
+  "zh": "懶骨頭",
+  "cat": "家具家飾",
+  "ipa": "ˈbin ˈbæɡ",
+  "ex": "There is a bean bag in the room.",
+  "rec": 1
+ },
+ {
+  "en": "hammock",
+  "zh": "吊床",
+  "cat": "運動健身",
+  "ipa": "ˈhæmək",
+  "ex": "He is resting in a hammock.",
+  "rec": 1
+ },
+ {
+  "en": "tent",
+  "zh": "帳篷",
+  "cat": "運動健身",
+  "ipa": "ˈtɛnt",
+  "ex": "He pitched his tent near the creek.",
+  "rec": 1
+ },
+ {
+  "en": "sleeping bag",
+  "zh": "睡袋",
+  "cat": "運動健身",
+  "ipa": "ˈslipɪŋ ˈbæɡ",
+  "ex": "He slept in a sleeping bag last night.",
+  "rec": 1
+ },
+ {
+  "en": "cushion",
+  "zh": "靠墊",
+  "cat": "家具家飾",
+  "ipa": "ˈkʊʃən",
+  "ex": "The cushion is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "ottoman",
+  "zh": "腳凳",
+  "cat": "家具家飾",
+  "ipa": "ˈɑtəmən",
+  "ex": "The ottoman is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "tv stand",
+  "zh": "電視櫃",
+  "cat": "家具家飾",
+  "ipa": "ˈtiˈvi ˈstænd",
+  "ex": "There is a TV stand in the room.",
+  "rec": 1
+ },
+ {
+  "en": "shoe rack",
+  "zh": "鞋櫃",
+  "cat": "家具家飾",
+  "ipa": "ˈʃu ˈræk",
+  "ex": "There is a shoe rack in the room.",
+  "rec": 1
+ },
+ {
+  "en": "coat rack",
+  "zh": "衣帽架",
+  "cat": "家具家飾",
+  "ipa": "ˈkoʊt ˈræk",
+  "ex": "There is a coat rack in the room.",
+  "rec": 1
+ },
+ {
+  "en": "umbrella stand",
+  "zh": "傘架",
+  "cat": "家具家飾",
+  "ipa": "əmˈbrɛlə ˈstænd",
+  "ex": "The umbrella stand is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "key holder",
+  "zh": "鑰匙架",
+  "cat": "家具家飾",
+  "ipa": "ˈki ˈhoʊldɚ",
+  "ex": "There is a key holder in the room.",
+  "rec": 1
+ },
+ {
+  "en": "doormat",
+  "zh": "門墊",
+  "cat": "家具家飾",
+  "ipa": "ˈdɔrˌmæt",
+  "ex": "There is a doormat in the room.",
+  "rec": 1
+ },
+ {
+  "en": "door",
+  "zh": "門",
+  "cat": "建築街道",
+  "ipa": "ˈdɔr",
+  "ex": "He knocked on the door.",
+  "rec": 1
+ },
+ {
+  "en": "window",
+  "zh": "窗戶",
+  "cat": "建築街道",
+  "ipa": "ˈwɪndoʊ",
+  "ex": "The window is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "stairs",
+  "zh": "樓梯",
+  "cat": "建築街道",
+  "ipa": "ˈstɛrz",
+  "ex": "The stairs are near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "balcony",
+  "zh": "陽台",
+  "cat": "建築街道",
+  "ipa": "ˈbælkəni",
+  "ex": "I can see the balcony from here.",
+  "rec": 1
+ },
+ {
+  "en": "fireplace",
+  "zh": "壁爐",
+  "cat": "建築街道",
+  "ipa": "ˈfaɪɚˌpleɪs",
+  "ex": "The fireplace was so large you could walk inside it.",
+  "rec": 1
+ },
+ {
+  "en": "candle",
+  "zh": "蠟燭",
+  "cat": "家具家飾",
+  "ipa": "ˈkændəl",
+  "ex": "There is a candle in the room.",
+  "rec": 1
+ },
+ {
+  "en": "candlestick",
+  "zh": "燭台",
+  "cat": "家具家飾",
+  "ipa": "ˈkændəlˌstɪk",
+  "ex": "The candlestick is next to the wall.",
+  "rec": 1
+ },
+ {
+  "en": "lantern",
+  "zh": "燈籠",
+  "cat": "家電清潔",
+  "ipa": "ˈlæntɚn",
+  "ex": "The lantern is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "flashlight",
+  "zh": "手電筒",
+  "cat": "家電清潔",
+  "ipa": "ˈflæˌʃlaɪt",
+  "ex": "The flashlight is turned on.",
+  "rec": 1
+ },
+ {
+  "en": "light bulb",
+  "zh": "燈泡",
+  "cat": "家電清潔",
+  "ipa": "ˈlaɪt ˈbʌlb",
+  "ex": "Please check the light bulb.",
+  "rec": 1
+ },
+ {
+  "en": "extension cord",
+  "zh": "延長線",
+  "cat": "家電清潔",
+  "ipa": "ɪkˈstɛnʃən ˈkɔrd",
+  "ex": "Please check the extension cord.",
+  "rec": 1
+ },
+ {
+  "en": "power outlet",
+  "zh": "插座",
+  "cat": "家電清潔",
+  "ipa": "ˈpaʊɚ ˈaʊˌtlɛt",
+  "ex": "The power outlet is on the wall.",
+  "rec": 1
+ },
+ {
+  "en": "switch",
+  "zh": "開關",
+  "cat": "家電清潔",
+  "ipa": "ˈswɪtʃ",
+  "ex": "The switch is on the wall.",
+  "rec": 1
+ },
+ {
+  "en": "remote control",
+  "zh": "遙控器",
+  "cat": "電子產品",
+  "ipa": "rɪˈmoʊt kənˈtroʊl",
+  "ex": "I use my remote control every day.",
+  "rec": 1
+ },
+ {
+  "en": "telephone",
+  "zh": "電話",
+  "cat": "電子產品",
+  "ipa": "ˈtɛləˌfoʊn",
+  "ex": "I talked to him on the telephone.",
+  "rec": 1
+ },
+ {
+  "en": "doorbell",
+  "zh": "門鈴",
+  "cat": "建築街道",
+  "ipa": "ˈdɔrˌbɛl",
+  "ex": "There is a doorbell by the door.",
+  "rec": 1
+ },
+ {
+  "en": "mailbox",
+  "zh": "信箱",
+  "cat": "建築街道",
+  "ipa": "ˈmeɪlˌbɑks",
+  "ex": "The mailbox is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "package",
+  "zh": "包裹",
+  "cat": "家具家飾",
+  "ipa": "ˈpækədʒ",
+  "ex": "There is a package in the room.",
+  "rec": 1
+ },
+ {
+  "en": "box",
+  "zh": "箱子",
+  "cat": "家具家飾",
+  "ipa": "ˈbɑks",
+  "ex": "He rummaged through a box of spare parts.",
+  "rec": 1
+ },
+ {
+  "en": "suitcase",
+  "zh": "行李箱",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsutˌkeɪs",
+  "ex": "She packed her suitcase for the trip.",
+  "rec": 1
+ },
+ {
+  "en": "backpack",
+  "zh": "背包",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbækˌpæk",
+  "ex": "She carries a backpack every day.",
+  "rec": 1
+ },
+ {
+  "en": "handbag",
+  "zh": "手提包",
+  "cat": "衣物鞋包",
+  "ipa": "ˈhændˌbæɡ",
+  "ex": "I bought a new handbag yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "wallet",
+  "zh": "錢包",
+  "cat": "衣物鞋包",
+  "ipa": "ˈwɔlət",
+  "ex": "She carries a wallet every day.",
+  "rec": 1
+ },
+ {
+  "en": "purse",
+  "zh": "皮夾",
+  "cat": "衣物鞋包",
+  "ipa": "ˈpɝs",
+  "ex": "I bought a new purse yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "key",
+  "zh": "鑰匙",
+  "cat": "工具園藝",
+  "ipa": "ˈki",
+  "ex": "She keeps the key in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "padlock",
+  "zh": "掛鎖",
+  "cat": "工具園藝",
+  "ipa": "ˈpæˌdlɑk",
+  "ex": "He used a padlock to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "safe",
+  "zh": "保險箱",
+  "cat": "工具園藝",
+  "ipa": "ˈseɪf",
+  "ex": "She keeps the safe in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "toolbox",
+  "zh": "工具箱",
+  "cat": "工具園藝",
+  "ipa": "ˈtulˌbɔks",
+  "ex": "She keeps the toolbox in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "storage box",
+  "zh": "收納盒",
+  "cat": "家具家飾",
+  "ipa": "ˈstɔrədʒ ˈbɑks",
+  "ex": "This storage box makes the room look nice.",
+  "rec": 1
+ },
+ {
+  "en": "laundry basket",
+  "zh": "洗衣籃",
+  "cat": "家電清潔",
+  "ipa": "ˈlɔndri ˈbæskət",
+  "ex": "She used a laundry basket to clean the room.",
+  "rec": 1
+ },
+ {
+  "en": "clothes hanger",
+  "zh": "衣架",
+  "cat": "家電清潔",
+  "ipa": "ˈkloʊðz ˈhæŋɚ",
+  "ex": "The clothes hanger is in the corner.",
+  "rec": 1
+ },
+ {
+  "en": "drying rack",
+  "zh": "曬衣架",
+  "cat": "家電清潔",
+  "ipa": "ˈdraɪɪŋ ˈræk",
+  "ex": "The drying rack is in the corner.",
+  "rec": 1
+ },
+ {
+  "en": "sewing machine",
+  "zh": "縫紉機",
+  "cat": "工具園藝",
+  "ipa": "ˈsoʊɪŋ məˈʃin",
+  "ex": "She used the sewing machine for sewing.",
+  "rec": 1
+ },
+ {
+  "en": "needle",
+  "zh": "針",
+  "cat": "工具園藝",
+  "ipa": "ˈnidəl",
+  "ex": "The needle is on the table.",
+  "rec": 1
+ },
+ {
+  "en": "thread",
+  "zh": "線",
+  "cat": "工具園藝",
+  "ipa": "ˈθrɛd",
+  "ex": "She used the thread for sewing.",
+  "rec": 1
+ },
+ {
+  "en": "button",
+  "zh": "鈕扣",
+  "cat": "工具園藝",
+  "ipa": "ˈbʌtən",
+  "ex": "She used the button for sewing.",
+  "rec": 0
+ },
+ {
+  "en": "scissors",
+  "zh": "剪刀",
+  "cat": "工具園藝",
+  "ipa": "ˈsɪzɚz",
+  "ex": "She keeps the scissors in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "tape",
+  "zh": "膠帶",
+  "cat": "工具園藝",
+  "ipa": "ˈteɪp",
+  "ex": "He used some tape to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "glue",
+  "zh": "膠水",
+  "cat": "工具園藝",
+  "ipa": "ˈɡlu",
+  "ex": "He used some glue to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "rope",
+  "zh": "繩子",
+  "cat": "工具園藝",
+  "ipa": "ˈroʊp",
+  "ex": "He used some rope to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "string",
+  "zh": "細繩",
+  "cat": "工具園藝",
+  "ipa": "ˈstrɪŋ",
+  "ex": "The string is in the toolbox.",
+  "rec": 1
+ },
+ {
+  "en": "chain",
+  "zh": "鏈子",
+  "cat": "工具園藝",
+  "ipa": "ˈtʃeɪn",
+  "ex": "He used a chain to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "nail",
+  "zh": "釘子",
+  "cat": "工具園藝",
+  "ipa": "ˈneɪl",
+  "ex": "He used a nail to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "screw",
+  "zh": "螺絲",
+  "cat": "工具園藝",
+  "ipa": "ˈskru",
+  "ex": "He used a screw to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "hammer",
+  "zh": "槌子",
+  "cat": "工具園藝",
+  "ipa": "ˈhæmɚ",
+  "ex": "He used a hammer to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "screwdriver",
+  "zh": "螺絲起子",
+  "cat": "工具園藝",
+  "ipa": "ˈskruˌdraɪvɚ",
+  "ex": "He used a screwdriver to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "wrench",
+  "zh": "扳手",
+  "cat": "工具園藝",
+  "ipa": "ˈrɛntʃ",
+  "ex": "He used a wrench to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "pliers",
+  "zh": "鉗子",
+  "cat": "工具園藝",
+  "ipa": "ˈplaɪɚz",
+  "ex": "He used the pliers to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "drill",
+  "zh": "電鑽",
+  "cat": "工具園藝",
+  "ipa": "ˈdrɪl",
+  "ex": "She keeps the drill in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "saw",
+  "zh": "鋸子",
+  "cat": "工具園藝",
+  "ipa": "ˈsɔ",
+  "ex": "She keeps the saw in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "tape measure",
+  "zh": "捲尺",
+  "cat": "工具園藝",
+  "ipa": "ˈteɪp ˈmɛʒɚ",
+  "ex": "The carpenter should have used his tape measure.",
+  "rec": 1
+ },
+ {
+  "en": "level tool",
+  "zh": "水平儀",
+  "cat": "工具園藝",
+  "ipa": "ˈlɛvəl ˈtul",
+  "ex": "He used a level tool to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "paintbrush",
+  "zh": "油漆刷",
+  "cat": "工具園藝",
+  "ipa": "ˈpeɪntˌbrʌʃ",
+  "ex": "He used a paintbrush to fix it.",
+  "rec": 1
+ },
+ {
+  "en": "paint roller",
+  "zh": "油漆滾筒",
+  "cat": "工具園藝",
+  "ipa": "ˈpeɪnt ˈroʊlɚ",
+  "ex": "She keeps the paint roller in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "paint can",
+  "zh": "油漆桶",
+  "cat": "工具園藝",
+  "ipa": "ˈpeɪnt ˈkæn",
+  "ex": "She keeps the paint can in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "sandpaper",
+  "zh": "砂紙",
+  "cat": "工具園藝",
+  "ipa": "ˈsændˌpeɪpɚ",
+  "ex": "She keeps the sandpaper in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "shovel",
+  "zh": "鏟子",
+  "cat": "工具園藝",
+  "ipa": "ˈʃʌvəl",
+  "ex": "He used a shovel in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "rake",
+  "zh": "耙子",
+  "cat": "工具園藝",
+  "ipa": "ˈreɪk",
+  "ex": "The rake is in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "garden hose",
+  "zh": "水管",
+  "cat": "工具園藝",
+  "ipa": "ˈɡɑrdən ˈhoʊz",
+  "ex": "The garden hose is in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "watering can",
+  "zh": "澆水壺",
+  "cat": "工具園藝",
+  "ipa": "ˈwɔtɚɪŋ ˈkæn",
+  "ex": "He used a watering can in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "wheelbarrow",
+  "zh": "手推車",
+  "cat": "工具園藝",
+  "ipa": "ˈwilˌbɛroʊ",
+  "ex": "He used a wheelbarrow in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "lawn mower",
+  "zh": "割草機",
+  "cat": "工具園藝",
+  "ipa": "ˈlɔn ˈmoʊɚ",
+  "ex": "The lawn mower is in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "hedge trimmer",
+  "zh": "修籬機",
+  "cat": "工具園藝",
+  "ipa": "ˈhɛdʒ ˈtrɪmɚ",
+  "ex": "He used a hedge trimmer in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "axe",
+  "zh": "斧頭",
+  "cat": "工具園藝",
+  "ipa": "ˈæks",
+  "ex": "The axe is in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "chainsaw",
+  "zh": "電鋸",
+  "cat": "工具園藝",
+  "ipa": "ˈtʃeɪnˌsɔ",
+  "ex": "The chainsaw is in the garage.",
+  "rec": 1
+ },
+ {
+  "en": "toothbrush",
+  "zh": "牙刷",
+  "cat": "浴室用品",
+  "ipa": "ˈtuθbrəʃ",
+  "ex": "Please put the toothbrush back in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "toothpaste",
+  "zh": "牙膏",
+  "cat": "浴室用品",
+  "ipa": "ˈtuθˌpeɪst",
+  "ex": "We need more toothpaste in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "dental floss",
+  "zh": "牙線",
+  "cat": "浴室用品",
+  "ipa": "ˈdɛntəl ˈflɑs",
+  "ex": "We need more dental floss in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "mouthwash",
+  "zh": "漱口水",
+  "cat": "浴室用品",
+  "ipa": "ˈmaʊˌθwɑʃ",
+  "ex": "The mouthwash is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "soap",
+  "zh": "肥皂",
+  "cat": "浴室用品",
+  "ipa": "ˈsoʊp",
+  "ex": "We need more soap in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "shampoo",
+  "zh": "洗髮精",
+  "cat": "浴室用品",
+  "ipa": "ʃæmˈpu",
+  "ex": "We need more shampoo in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "conditioner",
+  "zh": "潤髮乳",
+  "cat": "浴室用品",
+  "ipa": "kənˈdɪʃənɚ",
+  "ex": "We need more conditioner in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "body wash",
+  "zh": "沐浴乳",
+  "cat": "浴室用品",
+  "ipa": "ˈbɑdi ˈwɑʃ",
+  "ex": "The body wash is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "towel",
+  "zh": "毛巾",
+  "cat": "浴室用品",
+  "ipa": "ˈtaʊəl",
+  "ex": "Please put the towel back in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "bath towel",
+  "zh": "浴巾",
+  "cat": "浴室用品",
+  "ipa": "ˈbæθ ˈtaʊəl",
+  "ex": "The bath towel is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "toilet paper",
+  "zh": "衛生紙",
+  "cat": "浴室用品",
+  "ipa": "ˈtɔɪlət ˈpeɪpɚ",
+  "ex": "We need more toilet paper in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "tissue",
+  "zh": "面紙",
+  "cat": "浴室用品",
+  "ipa": "ˈtɪˌsju",
+  "ex": "We need more tissue in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "toilet",
+  "zh": "馬桶",
+  "cat": "浴室用品",
+  "ipa": "ˈtɔɪlət",
+  "ex": "The toilet is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "bathtub",
+  "zh": "浴缸",
+  "cat": "浴室用品",
+  "ipa": "ˈbæθtəb",
+  "ex": "The bathtub is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "shower",
+  "zh": "淋浴",
+  "cat": "浴室用品",
+  "ipa": "ˈʃaʊɚ",
+  "ex": "They installed a shower in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "shower head",
+  "zh": "蓮蓬頭",
+  "cat": "浴室用品",
+  "ipa": "ˈʃaʊɚ ˈhɛd",
+  "ex": "The shower head is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "sink",
+  "zh": "洗手台",
+  "cat": "浴室用品",
+  "ipa": "ˈsɪŋk",
+  "ex": "The sink is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "faucet",
+  "zh": "水龍頭",
+  "cat": "浴室用品",
+  "ipa": "ˈfɔsət",
+  "ex": "The faucet is in the bathroom.",
+  "rec": 1
+ },
+ {
+  "en": "hair dryer",
+  "zh": "吹風機",
+  "cat": "個人用品",
+  "ipa": "ˈhɛr ˈdraɪɚ",
+  "ex": "I bought a new hair dryer yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "comb",
+  "zh": "梳子",
+  "cat": "個人用品",
+  "ipa": "ˈkoʊm",
+  "ex": "She keeps her comb in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "hairbrush",
+  "zh": "髮刷",
+  "cat": "個人用品",
+  "ipa": "",
+  "ex": "This hairbrush is mine.",
+  "rec": 1
+ },
+ {
+  "en": "razor",
+  "zh": "刮鬍刀",
+  "cat": "個人用品",
+  "ipa": "ˈreɪzɚ",
+  "ex": "She keeps her razor in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "electric shaver",
+  "zh": "電動刮鬍刀",
+  "cat": "個人用品",
+  "ipa": "ɪˈlɛktrɪk ˈʃeɪvɚ",
+  "ex": "This electric shaver is mine.",
+  "rec": 1
+ },
+ {
+  "en": "shaving cream",
+  "zh": "刮鬍泡",
+  "cat": "個人用品",
+  "ipa": "ˈʃeɪvɪŋ ˈkrim",
+  "ex": "I bought some new shaving cream yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "perfume",
+  "zh": "香水",
+  "cat": "個人用品",
+  "ipa": "pɚˈfjum",
+  "ex": "I bought some new perfume yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "cologne",
+  "zh": "古龍水",
+  "cat": "個人用品",
+  "ipa": "kəˈloʊn",
+  "ex": "I bought some new cologne yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "deodorant",
+  "zh": "體香劑",
+  "cat": "個人用品",
+  "ipa": "diˈoʊdɚənt",
+  "ex": "She keeps her deodorant in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "lotion",
+  "zh": "乳液",
+  "cat": "個人用品",
+  "ipa": "ˈloʊʃən",
+  "ex": "I bought some new lotion yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "sunscreen",
+  "zh": "防曬乳",
+  "cat": "個人用品",
+  "ipa": "sənsˈkrin",
+  "ex": "I bought some new sunscreen yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "lip balm",
+  "zh": "護唇膏",
+  "cat": "個人用品",
+  "ipa": "ˈlɪp ˈbɑm",
+  "ex": "I bought some new lip balm yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "lipstick",
+  "zh": "口紅",
+  "cat": "個人用品",
+  "ipa": "ˈlɪpˌstɪk",
+  "ex": "She keeps her lipstick in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "foundation",
+  "zh": "粉底",
+  "cat": "個人用品",
+  "ipa": "faʊnˈdeɪʃən",
+  "ex": "She keeps her foundation in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "mascara",
+  "zh": "睫毛膏",
+  "cat": "個人用品",
+  "ipa": "mæˈskɛrə",
+  "ex": "She keeps her mascara in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "eyeshadow",
+  "zh": "眼影",
+  "cat": "個人用品",
+  "ipa": "ˈaɪˈʃædoʊ",
+  "ex": "I bought some new eyeshadow yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "blush",
+  "zh": "腮紅",
+  "cat": "個人用品",
+  "ipa": "ˈblʌʃ",
+  "ex": "She keeps her blush in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "nail polish",
+  "zh": "指甲油",
+  "cat": "個人用品",
+  "ipa": "ˈneɪl ˈpɑlɪʃ",
+  "ex": "She keeps her nail polish in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "nail clippers",
+  "zh": "指甲剪",
+  "cat": "個人用品",
+  "ipa": "ˈneɪl ˈklɪpɚz",
+  "ex": "I bought a new nail clippers yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "tweezers",
+  "zh": "鑷子",
+  "cat": "個人用品",
+  "ipa": "ˈtwizɚz",
+  "ex": "She keeps her tweezers in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "cotton swab",
+  "zh": "棉花棒",
+  "cat": "個人用品",
+  "ipa": "ˈkɑtən ˈswɑb",
+  "ex": "I bought a new cotton swab yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "cotton pads",
+  "zh": "化妝棉",
+  "cat": "個人用品",
+  "ipa": "ˈkɑtən ˈpædz",
+  "ex": "She keeps her cotton pads in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "face mask",
+  "zh": "面膜",
+  "cat": "個人用品",
+  "ipa": "ˈfeɪs ˈmæsk",
+  "ex": "This face mask is mine.",
+  "rec": 1
+ },
+ {
+  "en": "hand sanitizer",
+  "zh": "乾洗手",
+  "cat": "個人用品",
+  "ipa": "",
+  "ex": "I bought some new hand sanitizer yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "wet wipes",
+  "zh": "濕紙巾",
+  "cat": "個人用品",
+  "ipa": "ˈwɛt ˈwaɪps",
+  "ex": "These wet wipes are mine.",
+  "rec": 1
+ },
+ {
+  "en": "diaper",
+  "zh": "尿布",
+  "cat": "個人用品",
+  "ipa": "ˈdaɪpɚ",
+  "ex": "She keeps her diaper in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "baby bottle",
+  "zh": "奶瓶",
+  "cat": "個人用品",
+  "ipa": "ˈbeɪbi ˈbɑtəl",
+  "ex": "She keeps her baby bottle in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "pacifier",
+  "zh": "奶嘴",
+  "cat": "個人用品",
+  "ipa": "ˈpæsəˌfaɪɚ",
+  "ex": "She keeps her pacifier in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "scale",
+  "zh": "體重計",
+  "cat": "個人用品",
+  "ipa": "ˈskeɪl",
+  "ex": "She keeps her scale in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "bandage",
+  "zh": "OK繃",
+  "cat": "個人用品",
+  "ipa": "ˈbændɪdʒ",
+  "ex": "She keeps her bandage in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "medicine",
+  "zh": "藥",
+  "cat": "個人用品",
+  "ipa": "ˈmɛdəsən",
+  "ex": "I bought some new medicine yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "pill",
+  "zh": "藥丸",
+  "cat": "個人用品",
+  "ipa": "ˈpɪl",
+  "ex": "She keeps her pill in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "vitamins",
+  "zh": "維他命",
+  "cat": "個人用品",
+  "ipa": "ˈvaɪtəmənz",
+  "ex": "These vitamins are mine.",
+  "rec": 1
+ },
+ {
+  "en": "first aid kit",
+  "zh": "急救箱",
+  "cat": "個人用品",
+  "ipa": "ˈfɝst ˈeɪd ˈkɪt",
+  "ex": "She keeps her first aid kit in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "glasses",
+  "zh": "眼鏡",
+  "cat": "個人用品",
+  "ipa": "ˈɡlæsəz",
+  "ex": "These glasses are mine.",
+  "rec": 1
+ },
+ {
+  "en": "sunglasses",
+  "zh": "太陽眼鏡",
+  "cat": "個人用品",
+  "ipa": "ˈsʌnˌɡlæsɪz",
+  "ex": "She keeps her sunglasses in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "contact lenses",
+  "zh": "隱形眼鏡",
+  "cat": "個人用品",
+  "ipa": "ˈkɑnˌtækt ˈlɛnzəz",
+  "ex": "These contact lenses are mine.",
+  "rec": 1
+ },
+ {
+  "en": "watch",
+  "zh": "手錶",
+  "cat": "個人用品",
+  "ipa": "ˈwɑtʃ",
+  "ex": "She keeps her watch in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "smartwatch",
+  "zh": "智慧手錶",
+  "cat": "個人用品",
+  "ipa": "",
+  "ex": "This smartwatch is mine.",
+  "rec": 1
+ },
+ {
+  "en": "necklace",
+  "zh": "項鍊",
+  "cat": "個人用品",
+  "ipa": "ˈnɛkləs",
+  "ex": "I bought a new necklace yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "earrings",
+  "zh": "耳環",
+  "cat": "個人用品",
+  "ipa": "ˈɪrɪŋz",
+  "ex": "These earrings are mine.",
+  "rec": 1
+ },
+ {
+  "en": "ring",
+  "zh": "戒指",
+  "cat": "個人用品",
+  "ipa": "ˈrɪŋ",
+  "ex": "I bought a new ring yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "bracelet",
+  "zh": "手環",
+  "cat": "個人用品",
+  "ipa": "ˈbreɪslət",
+  "ex": "This bracelet is mine.",
+  "rec": 1
+ },
+ {
+  "en": "brooch",
+  "zh": "胸針",
+  "cat": "個人用品",
+  "ipa": "ˈbrutʃ",
+  "ex": "This brooch is mine.",
+  "rec": 1
+ },
+ {
+  "en": "hair clip",
+  "zh": "髮夾",
+  "cat": "個人用品",
+  "ipa": "ˈhɛr ˈklɪp",
+  "ex": "This hair clip is mine.",
+  "rec": 1
+ },
+ {
+  "en": "hair tie",
+  "zh": "髮圈",
+  "cat": "個人用品",
+  "ipa": "ˈhɛr ˈtaɪ",
+  "ex": "I bought a new hair tie yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "wig",
+  "zh": "假髮",
+  "cat": "個人用品",
+  "ipa": "ˈwɪɡ",
+  "ex": "She keeps her wig in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "makeup brush",
+  "zh": "化妝刷",
+  "cat": "個人用品",
+  "ipa": "ˈmeɪˌkʌp ˈbrʌʃ",
+  "ex": "This makeup brush is mine.",
+  "rec": 1
+ },
+ {
+  "en": "mirror compact",
+  "zh": "隨身鏡",
+  "cat": "個人用品",
+  "ipa": "ˈmɪrɚ ˈkɑmpækt",
+  "ex": "This mirror compact is mine.",
+  "rec": 1
+ },
+ {
+  "en": "toiletries bag",
+  "zh": "盥洗包",
+  "cat": "個人用品",
+  "ipa": "ˈtɔɪlətriz ˈbæɡ",
+  "ex": "She keeps her toiletries bag in her bag.",
+  "rec": 1
+ },
+ {
+  "en": "shower cap",
+  "zh": "浴帽",
+  "cat": "個人用品",
+  "ipa": "ˈʃaʊɚ ˈkæp",
+  "ex": "I bought a new shower cap yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "bathrobe",
+  "zh": "浴袍",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbæˌθroʊb",
+  "ex": "She is wearing a bathrobe today.",
+  "rec": 1
+ },
+ {
+  "en": "slippers",
+  "zh": "拖鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈslɪpɚz",
+  "ex": "She is wearing slippers today.",
+  "rec": 1
+ },
+ {
+  "en": "flip flops",
+  "zh": "夾腳拖",
+  "cat": "衣物鞋包",
+  "ipa": "ˈflɪp ˈflɑps",
+  "ex": "She is wearing flip flops today.",
+  "rec": 1
+ },
+ {
+  "en": "sandals",
+  "zh": "涼鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsændəlz",
+  "ex": "These sandals are new.",
+  "rec": 1
+ },
+ {
+  "en": "sneakers",
+  "zh": "運動鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsnikɚz",
+  "ex": "She is wearing sneakers today.",
+  "rec": 1
+ },
+ {
+  "en": "shoes",
+  "zh": "鞋子",
+  "cat": "衣物鞋包",
+  "ipa": "ˈʃuz",
+  "ex": "These shoes are new.",
+  "rec": 1
+ },
+ {
+  "en": "boots",
+  "zh": "靴子",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbuts",
+  "ex": "These boots are new.",
+  "rec": 1
+ },
+ {
+  "en": "high heels",
+  "zh": "高跟鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈhaɪ ˈhilz",
+  "ex": "These high heels are new.",
+  "rec": 1
+ },
+ {
+  "en": "loafers",
+  "zh": "樂福鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈloʊfɚz",
+  "ex": "She is wearing loafers today.",
+  "rec": 1
+ },
+ {
+  "en": "socks",
+  "zh": "襪子",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsɑks",
+  "ex": "These socks are new.",
+  "rec": 1
+ },
+ {
+  "en": "stockings",
+  "zh": "絲襪",
+  "cat": "衣物鞋包",
+  "ipa": "ˈstɑkɪŋz",
+  "ex": "These stockings are new.",
+  "rec": 1
+ },
+ {
+  "en": "underwear",
+  "zh": "內褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈʌndɚˌwɛr",
+  "ex": "I bought some new underwear.",
+  "rec": 1
+ },
+ {
+  "en": "bra",
+  "zh": "內衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbrɑ",
+  "ex": "This bra looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "pajamas",
+  "zh": "睡衣",
+  "cat": "衣物鞋包",
+  "ipa": "pəˈdʒɑməz",
+  "ex": "She is wearing pajamas today.",
+  "rec": 1
+ },
+ {
+  "en": "t-shirt",
+  "zh": "T恤",
+  "cat": "衣物鞋包",
+  "ipa": "ˈti ˈʃɝt",
+  "ex": "This t-shirt looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "shirt",
+  "zh": "襯衫",
+  "cat": "衣物鞋包",
+  "ipa": "ˈʃɝt",
+  "ex": "She is wearing a shirt today.",
+  "rec": 1
+ },
+ {
+  "en": "blouse",
+  "zh": "女式襯衫",
+  "cat": "衣物鞋包",
+  "ipa": "ˈblaʊs",
+  "ex": "I bought a new blouse yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "sweater",
+  "zh": "毛衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈswɛtɚ",
+  "ex": "She is wearing a sweater today.",
+  "rec": 1
+ },
+ {
+  "en": "hoodie",
+  "zh": "連帽上衣",
+  "cat": "衣物鞋包",
+  "ipa": "",
+  "ex": "I bought a new hoodie yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "jacket",
+  "zh": "夾克",
+  "cat": "衣物鞋包",
+  "ipa": "ˈdʒækət",
+  "ex": "She is wearing a jacket today.",
+  "rec": 1
+ },
+ {
+  "en": "coat",
+  "zh": "大衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈkoʊt",
+  "ex": "She is wearing a coat today.",
+  "rec": 1
+ },
+ {
+  "en": "down jacket",
+  "zh": "羽絨外套",
+  "cat": "衣物鞋包",
+  "ipa": "ˈdaʊn ˈdʒækət",
+  "ex": "This down jacket looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "raincoat",
+  "zh": "雨衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈreɪnˌkoʊt",
+  "ex": "She is wearing a raincoat today.",
+  "rec": 1
+ },
+ {
+  "en": "dress",
+  "zh": "洋裝",
+  "cat": "衣物鞋包",
+  "ipa": "ˈdrɛs",
+  "ex": "She is wearing a dress today.",
+  "rec": 1
+ },
+ {
+  "en": "skirt",
+  "zh": "裙子",
+  "cat": "衣物鞋包",
+  "ipa": "ˈskɝt",
+  "ex": "I bought a new skirt yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "pants",
+  "zh": "長褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈpænts",
+  "ex": "These pants are new.",
+  "rec": 1
+ },
+ {
+  "en": "jeans",
+  "zh": "牛仔褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈdʒinz",
+  "ex": "These jeans are new.",
+  "rec": 1
+ },
+ {
+  "en": "shorts",
+  "zh": "短褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈʃɔrts",
+  "ex": "These shorts are new.",
+  "rec": 1
+ },
+ {
+  "en": "leggings",
+  "zh": "內搭褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈlɛɡɪŋz",
+  "ex": "She is wearing leggings today.",
+  "rec": 1
+ },
+ {
+  "en": "suit",
+  "zh": "西裝",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsut",
+  "ex": "They buried him in his best suit.",
+  "rec": 1
+ },
+ {
+  "en": "tie",
+  "zh": "領帶",
+  "cat": "衣物鞋包",
+  "ipa": "ˈtaɪ",
+  "ex": "He wore a vest and tie.",
+  "rec": 1
+ },
+ {
+  "en": "bow tie",
+  "zh": "領結",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbaʊ ˈtaɪ",
+  "ex": "I bought a new bow tie yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "scarf",
+  "zh": "圍巾",
+  "cat": "衣物鞋包",
+  "ipa": "ˈskɑrf",
+  "ex": "This scarf looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "gloves",
+  "zh": "手套",
+  "cat": "衣物鞋包",
+  "ipa": "ˈɡlʌvz",
+  "ex": "She is wearing gloves today.",
+  "rec": 1
+ },
+ {
+  "en": "hat",
+  "zh": "帽子",
+  "cat": "衣物鞋包",
+  "ipa": "ˈhæt",
+  "ex": "I bought a new hat yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "cap",
+  "zh": "棒球帽",
+  "cat": "衣物鞋包",
+  "ipa": "ˈkæp",
+  "ex": "She is wearing a cap today.",
+  "rec": 1
+ },
+ {
+  "en": "beanie",
+  "zh": "毛帽",
+  "cat": "衣物鞋包",
+  "ipa": "",
+  "ex": "This beanie looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "umbrella",
+  "zh": "雨傘",
+  "cat": "衣物鞋包",
+  "ipa": "əmˈbrɛlə",
+  "ex": "I bought a new umbrella yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "belt",
+  "zh": "皮帶",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbɛlt",
+  "ex": "I bought a new belt yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "swimsuit",
+  "zh": "泳衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈswɪmˌsut",
+  "ex": "She is wearing a swimsuit today.",
+  "rec": 1
+ },
+ {
+  "en": "bikini",
+  "zh": "比基尼",
+  "cat": "衣物鞋包",
+  "ipa": "bɪˈkini",
+  "ex": "She is wearing a bikini today.",
+  "rec": 1
+ },
+ {
+  "en": "uniform",
+  "zh": "制服",
+  "cat": "衣物鞋包",
+  "ipa": "ˈjunəˌfɔrm",
+  "ex": "She is wearing an uniform today.",
+  "rec": 1
+ },
+ {
+  "en": "vest",
+  "zh": "背心",
+  "cat": "衣物鞋包",
+  "ipa": "ˈvɛst",
+  "ex": "This vest looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "cardigan",
+  "zh": "開襟毛衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈkɑrdɪɡən",
+  "ex": "This cardigan looks good on her.",
+  "rec": 1
+ },
+ {
+  "en": "turtleneck",
+  "zh": "高領上衣",
+  "cat": "衣物鞋包",
+  "ipa": "ˈtɝtəlˌnɛk",
+  "ex": "I bought a new turtleneck yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "tank top",
+  "zh": "背心",
+  "cat": "衣物鞋包",
+  "ipa": "ˈtæŋk ˈtɑp",
+  "ex": "She is wearing a tank top today.",
+  "rec": 1
+ },
+ {
+  "en": "overalls",
+  "zh": "吊帶褲",
+  "cat": "衣物鞋包",
+  "ipa": "ˈoʊvɚˌɔlz",
+  "ex": "She is wearing overalls today.",
+  "rec": 1
+ },
+ {
+  "en": "rain boots",
+  "zh": "雨鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈreɪn ˈbuts",
+  "ex": "She is wearing rain boots today.",
+  "rec": 1
+ },
+ {
+  "en": "snow boots",
+  "zh": "雪靴",
+  "cat": "衣物鞋包",
+  "ipa": "ˈsnoʊ ˈbuts",
+  "ex": "She is wearing snow boots today.",
+  "rec": 1
+ },
+ {
+  "en": "hiking boots",
+  "zh": "登山鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈhaɪkɪŋ ˈbuts",
+  "ex": "These hiking boots are new.",
+  "rec": 1
+ },
+ {
+  "en": "running shoes",
+  "zh": "跑鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈrʌnɪŋ ˈʃuz",
+  "ex": "She is wearing running shoes today.",
+  "rec": 1
+ },
+ {
+  "en": "basketball shoes",
+  "zh": "籃球鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈbæskətˌbɔl ˈʃuz",
+  "ex": "She is wearing basketball shoes today.",
+  "rec": 1
+ },
+ {
+  "en": "dress shoes",
+  "zh": "皮鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈdrɛs ˈʃuz",
+  "ex": "She is wearing dress shoes today.",
+  "rec": 1
+ },
+ {
+  "en": "heels",
+  "zh": "高跟鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈhilz",
+  "ex": "These heels are new.",
+  "rec": 1
+ },
+ {
+  "en": "wedges",
+  "zh": "楔型鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈwɛdʒəz",
+  "ex": "These wedges are new.",
+  "rec": 1
+ },
+ {
+  "en": "mules",
+  "zh": "穆勒鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈmjulz",
+  "ex": "She is wearing mules today.",
+  "rec": 1
+ },
+ {
+  "en": "clogs",
+  "zh": "木屐",
+  "cat": "衣物鞋包",
+  "ipa": "ˈklɑɡz",
+  "ex": "These clogs are new.",
+  "rec": 1
+ },
+ {
+  "en": "slip-ons",
+  "zh": "懶人鞋",
+  "cat": "衣物鞋包",
+  "ipa": "ˈslɪp ˈɑnz",
+  "ex": "She is wearing slip-ons today.",
+  "rec": 1
+ },
+ {
+  "en": "computer",
+  "zh": "電腦",
+  "cat": "電子產品",
+  "ipa": "kəmˈpjutɚ",
+  "ex": "I use my computer every day.",
+  "rec": 1
+ },
+ {
+  "en": "laptop",
+  "zh": "筆記型電腦",
+  "cat": "電子產品",
+  "ipa": "ˈlæpˌtɑp",
+  "ex": "I use my laptop every day.",
+  "rec": 1
+ },
+ {
+  "en": "desktop computer",
+  "zh": "桌上型電腦",
+  "cat": "電子產品",
+  "ipa": "ˈdɛskˌtɑp kəmˈpjutɚ",
+  "ex": "He bought a new desktop computer.",
+  "rec": 1
+ },
+ {
+  "en": "monitor",
+  "zh": "螢幕",
+  "cat": "電子產品",
+  "ipa": "ˈmɑnətɚ",
+  "ex": "He bought a new monitor.",
+  "rec": 1
+ },
+ {
+  "en": "keyboard",
+  "zh": "鍵盤",
+  "cat": "電子產品",
+  "ipa": "ˈkiˌbɔrd",
+  "ex": "He bought a new keyboard.",
+  "rec": 1
+ },
+ {
+  "en": "mouse",
+  "zh": "滑鼠",
+  "cat": "電子產品",
+  "ipa": "ˈmaʊs",
+  "ex": "This mouse is new.",
+  "rec": 1
+ },
+ {
+  "en": "mousepad",
+  "zh": "滑鼠墊",
+  "cat": "電子產品",
+  "ipa": "ˈmaʊspæd",
+  "ex": "He bought a new mousepad.",
+  "rec": 1
+ },
+ {
+  "en": "printer",
+  "zh": "印表機",
+  "cat": "電子產品",
+  "ipa": "ˈprɪntɚ",
+  "ex": "He bought a new printer.",
+  "rec": 1
+ },
+ {
+  "en": "scanner",
+  "zh": "掃描器",
+  "cat": "電子產品",
+  "ipa": "ˈskænɚ",
+  "ex": "I use my scanner every day.",
+  "rec": 1
+ },
+ {
+  "en": "tablet",
+  "zh": "平板電腦",
+  "cat": "電子產品",
+  "ipa": "ˈtæblət",
+  "ex": "I use my tablet every day.",
+  "rec": 1
+ },
+ {
+  "en": "smartphone",
+  "zh": "智慧型手機",
+  "cat": "電子產品",
+  "ipa": "ˈsmɑrtˌfoʊn",
+  "ex": "This smartphone is new.",
+  "rec": 1
+ },
+ {
+  "en": "cellphone",
+  "zh": "手機",
+  "cat": "電子產品",
+  "ipa": "ˈsɛlfoʊn",
+  "ex": "I use my cellphone every day.",
+  "rec": 1
+ },
+ {
+  "en": "headphones",
+  "zh": "耳機",
+  "cat": "電子產品",
+  "ipa": "ˈhɛdˌfoʊnz",
+  "ex": "These headphones are new.",
+  "rec": 1
+ },
+ {
+  "en": "earbuds",
+  "zh": "耳塞式耳機",
+  "cat": "電子產品",
+  "ipa": "",
+  "ex": "I use my earbuds every day.",
+  "rec": 1
+ },
+ {
+  "en": "speaker",
+  "zh": "喇叭",
+  "cat": "電子產品",
+  "ipa": "ˈspikɚ",
+  "ex": "This speaker is new.",
+  "rec": 1
+ },
+ {
+  "en": "microphone",
+  "zh": "麥克風",
+  "cat": "電子產品",
+  "ipa": "ˈmaɪkrəˌfoʊn",
+  "ex": "I use my microphone every day.",
+  "rec": 1
+ },
+ {
+  "en": "webcam",
+  "zh": "網路攝影機",
+  "cat": "電子產品",
+  "ipa": "",
+  "ex": "He bought a new webcam.",
+  "rec": 1
+ },
+ {
+  "en": "camera",
+  "zh": "相機",
+  "cat": "電子產品",
+  "ipa": "ˈkæmɚə",
+  "ex": "This camera is new.",
+  "rec": 1
+ },
+ {
+  "en": "video camera",
+  "zh": "攝影機",
+  "cat": "電子產品",
+  "ipa": "ˈvɪdioʊ ˈkæmɚə",
+  "ex": "I use my video camera every day.",
+  "rec": 1
+ },
+ {
+  "en": "tripod",
+  "zh": "三腳架",
+  "cat": "電子產品",
+  "ipa": "ˈtraɪˌpɑd",
+  "ex": "He bought a new tripod.",
+  "rec": 1
+ },
+ {
+  "en": "usb drive",
+  "zh": "隨身碟",
+  "cat": "電子產品",
+  "ipa": "ˈjuˈɛsˈbi ˈdraɪv",
+  "ex": "He bought a new USB drive.",
+  "rec": 1
+ },
+ {
+  "en": "hard drive",
+  "zh": "硬碟",
+  "cat": "電子產品",
+  "ipa": "ˈhɑrd ˈdraɪv",
+  "ex": "This hard drive is new.",
+  "rec": 1
+ },
+ {
+  "en": "ssd",
+  "zh": "固態硬碟",
+  "cat": "電子產品",
+  "ipa": "",
+  "ex": "He bought a new SSD.",
+  "rec": 1
+ },
+ {
+  "en": "memory card",
+  "zh": "記憶卡",
+  "cat": "電子產品",
+  "ipa": "ˈmɛmɚi ˈkɑrd",
+  "ex": "This memory card is new.",
+  "rec": 1
+ },
+ {
+  "en": "charger",
+  "zh": "充電器",
+  "cat": "電子產品",
+  "ipa": "ˈtʃɑrdʒɚ",
+  "ex": "He bought a new charger.",
+  "rec": 1
+ },
+ {
+  "en": "charging cable",
+  "zh": "充電線",
+  "cat": "電子產品",
+  "ipa": "ˈtʃɑrdʒɪŋ ˈkeɪbəl",
+  "ex": "This charging cable is new.",
+  "rec": 1
+ },
+ {
+  "en": "power bank",
+  "zh": "行動電源",
+  "cat": "電子產品",
+  "ipa": "ˈpaʊɚ ˈbæŋk",
+  "ex": "I use my power bank every day.",
+  "rec": 1
+ },
+ {
+  "en": "battery",
+  "zh": "電池",
+  "cat": "電子產品",
+  "ipa": "ˈbætɚi",
+  "ex": "This battery is new.",
+  "rec": 1
+ },
+ {
+  "en": "router",
+  "zh": "路由器",
+  "cat": "電子產品",
+  "ipa": "ˈrutɚ",
+  "ex": "This router is new.",
+  "rec": 1
+ },
+ {
+  "en": "modem",
+  "zh": "數據機",
+  "cat": "電子產品",
+  "ipa": "ˈmoʊdəm",
+  "ex": "This modem is new.",
+  "rec": 1
+ },
+ {
+  "en": "projector",
+  "zh": "投影機",
+  "cat": "電子產品",
+  "ipa": "prəˈdʒɛktɚ",
+  "ex": "He bought a new projector.",
+  "rec": 1
+ },
+ {
+  "en": "whiteboard",
+  "zh": "白板",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "There is a whiteboard in the classroom.",
+  "rec": 1
+ },
+ {
+  "en": "blackboard",
+  "zh": "黑板",
+  "cat": "辦公文具",
+  "ipa": "ˈblækˌbɔrd",
+  "ex": "There is a blackboard in the classroom.",
+  "rec": 1
+ },
+ {
+  "en": "chalk",
+  "zh": "粉筆",
+  "cat": "辦公文具",
+  "ipa": "ˈtʃɑk",
+  "ex": "There is some chalk on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "marker",
+  "zh": "白板筆",
+  "cat": "辦公文具",
+  "ipa": "ˈmɑrkɚ",
+  "ex": "I use a marker at work.",
+  "rec": 1
+ },
+ {
+  "en": "pen",
+  "zh": "原子筆",
+  "cat": "辦公文具",
+  "ipa": "ˈpɛn",
+  "ex": "Please put the pen on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "pencil",
+  "zh": "鉛筆",
+  "cat": "辦公文具",
+  "ipa": "ˈpɛnsəl",
+  "ex": "The pencil is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "fountain pen",
+  "zh": "鋼筆",
+  "cat": "辦公文具",
+  "ipa": "ˈfaʊntən ˈpɛn",
+  "ex": "I use a fountain pen at work.",
+  "rec": 1
+ },
+ {
+  "en": "ballpoint pen",
+  "zh": "原子筆",
+  "cat": "辦公文具",
+  "ipa": "ˈbɔlpɔɪnt ˈpɛn",
+  "ex": "The ballpoint pen is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "highlighter",
+  "zh": "螢光筆",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "The highlighter is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "eraser",
+  "zh": "橡皮擦",
+  "cat": "辦公文具",
+  "ipa": "ɪˈreɪsɚ",
+  "ex": "I use an eraser at work.",
+  "rec": 1
+ },
+ {
+  "en": "pencil sharpener",
+  "zh": "削鉛筆機",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "The pencil sharpener is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "ruler",
+  "zh": "尺",
+  "cat": "辦公文具",
+  "ipa": "ˈrulɚ",
+  "ex": "The ruler is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "compass",
+  "zh": "圓規",
+  "cat": "辦公文具",
+  "ipa": "ˈkʌmpəs",
+  "ex": "The compass is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "protractor",
+  "zh": "量角器",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "I use a protractor at work.",
+  "rec": 1
+ },
+ {
+  "en": "calculator",
+  "zh": "計算機",
+  "cat": "辦公文具",
+  "ipa": "ˈkælkjəˌleɪtɚ",
+  "ex": "I use a calculator at work.",
+  "rec": 1
+ },
+ {
+  "en": "notebook",
+  "zh": "筆記本",
+  "cat": "辦公文具",
+  "ipa": "ˈnoʊtˌbʊk",
+  "ex": "The notebook is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "textbook",
+  "zh": "教科書",
+  "cat": "書籍學校",
+  "ipa": "ˈtɛkstˌbʊk",
+  "ex": "His economics textbook is in its tenth edition.",
+  "rec": 1
+ },
+ {
+  "en": "dictionary",
+  "zh": "字典",
+  "cat": "書籍學校",
+  "ipa": "ˈdɪkʃəˌnɛri",
+  "ex": "She bought a dictionary yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "encyclopedia",
+  "zh": "百科全書",
+  "cat": "書籍學校",
+  "ipa": "ɪnˌsaɪkləˈpidiə",
+  "ex": "I am reading an encyclopedia.",
+  "rec": 1
+ },
+ {
+  "en": "magazine",
+  "zh": "雜誌",
+  "cat": "書籍學校",
+  "ipa": "ˈmæɡəˌzin",
+  "ex": "She bought a magazine yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "newspaper",
+  "zh": "報紙",
+  "cat": "書籍學校",
+  "ipa": "ˈnuzˌpeɪpɚ",
+  "ex": "He read his newspaper at breakfast.",
+  "rec": 1
+ },
+ {
+  "en": "envelope",
+  "zh": "信封",
+  "cat": "證件金錢",
+  "ipa": "ˈɛnvəˌloʊp",
+  "ex": "Please show me your envelope.",
+  "rec": 0
+ },
+ {
+  "en": "letter",
+  "zh": "信",
+  "cat": "證件金錢",
+  "ipa": "ˈlɛtɚ",
+  "ex": "Mailed an indignant letter to the editor.",
+  "rec": 0
+ },
+ {
+  "en": "stamp",
+  "zh": "郵票",
+  "cat": "證件金錢",
+  "ipa": "ˈstæmp",
+  "ex": "This stamp is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "postcard",
+  "zh": "明信片",
+  "cat": "證件金錢",
+  "ipa": "ˈpoʊstˌkɑrd",
+  "ex": "This postcard is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "paper",
+  "zh": "紙",
+  "cat": "辦公文具",
+  "ipa": "ˈpeɪpɚ",
+  "ex": "There is some paper on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "folder",
+  "zh": "資料夾",
+  "cat": "辦公文具",
+  "ipa": "ˈfoʊldɚ",
+  "ex": "Please put the folder on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "binder",
+  "zh": "活頁夾",
+  "cat": "辦公文具",
+  "ipa": "ˈbaɪndɚ",
+  "ex": "The binder is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "clipboard",
+  "zh": "夾板",
+  "cat": "辦公文具",
+  "ipa": "ˈklɪpˌbɔrd",
+  "ex": "Please put the clipboard on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "stapler",
+  "zh": "釘書機",
+  "cat": "辦公文具",
+  "ipa": "ˈsteɪpəlɚ",
+  "ex": "Please put the stapler on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "staple remover",
+  "zh": "除釘器",
+  "cat": "辦公文具",
+  "ipa": "ˈsteɪpəl rɪˈmuvɚ",
+  "ex": "Please put the staple remover on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "paper clip",
+  "zh": "迴紋針",
+  "cat": "辦公文具",
+  "ipa": "ˈpeɪpɚ ˈklɪp",
+  "ex": "The paper clip was invented in 1900.",
+  "rec": 1
+ },
+ {
+  "en": "push pin",
+  "zh": "圖釘",
+  "cat": "辦公文具",
+  "ipa": "ˈpʊʃ ˈpɪn",
+  "ex": "Please put the push pin on the desk.",
+  "rec": 1
+ },
+ {
+  "en": "thumbtack",
+  "zh": "圖釘",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "The thumbtack is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "rubber band",
+  "zh": "橡皮筋",
+  "cat": "辦公文具",
+  "ipa": "ˈrʌbɚ ˈbænd",
+  "ex": "I use a rubber band at work.",
+  "rec": 1
+ },
+ {
+  "en": "sticky notes",
+  "zh": "便利貼",
+  "cat": "辦公文具",
+  "ipa": "ˈstɪki ˈnoʊts",
+  "ex": "The sticky notes are on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "calendar",
+  "zh": "日曆",
+  "cat": "辦公文具",
+  "ipa": "ˈkæləndɚ",
+  "ex": "The calendar is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "planner",
+  "zh": "行事曆",
+  "cat": "辦公文具",
+  "ipa": "ˈplænɚ",
+  "ex": "The planner is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "globe",
+  "zh": "地球儀",
+  "cat": "書籍學校",
+  "ipa": "ˈɡloʊb",
+  "ex": "The globe is in the classroom.",
+  "rec": 1
+ },
+ {
+  "en": "map",
+  "zh": "地圖",
+  "cat": "書籍學校",
+  "ipa": "ˈmæp",
+  "ex": "The map is in the classroom.",
+  "rec": 1
+ },
+ {
+  "en": "atlas",
+  "zh": "地圖集",
+  "cat": "書籍學校",
+  "ipa": "ˈætləs",
+  "ex": "She bought an atlas yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "pencil case",
+  "zh": "鉛筆盒",
+  "cat": "辦公文具",
+  "ipa": "ˈpɛnsəl ˈkeɪs",
+  "ex": "The pencil case is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "school bag",
+  "zh": "書包",
+  "cat": "書籍學校",
+  "ipa": "ˈskul ˈbæɡ",
+  "ex": "Her school bag is on the chair.",
+  "rec": 1
+ },
+ {
+  "en": "lunchbox",
+  "zh": "便當盒",
+  "cat": "辦公文具",
+  "ipa": "",
+  "ex": "The lunchbox is on my desk.",
+  "rec": 1
+ },
+ {
+  "en": "desk lamp",
+  "zh": "檯燈",
+  "cat": "辦公文具",
+  "ipa": "ˈdɛsk ˈlæmp",
+  "ex": "I use a desk lamp at work.",
+  "rec": 1
+ },
+ {
+  "en": "filing cabinet",
+  "zh": "檔案櫃",
+  "cat": "辦公文具",
+  "ipa": "ˈfaɪlɪŋ ˈkæbənət",
+  "ex": "The filing cabinet is in the office.",
+  "rec": 1
+ },
+ {
+  "en": "book",
+  "zh": "書",
+  "cat": "書籍學校",
+  "ipa": "ˈbʊk",
+  "ex": "I am reading a good book on economics.",
+  "rec": 1
+ },
+ {
+  "en": "novel",
+  "zh": "小說",
+  "cat": "書籍學校",
+  "ipa": "ˈnɑvəl",
+  "ex": "I am reading a novel.",
+  "rec": 1
+ },
+ {
+  "en": "comic book",
+  "zh": "漫畫書",
+  "cat": "書籍學校",
+  "ipa": "ˈkɑmɪk ˈbʊk",
+  "ex": "This comic book is very interesting.",
+  "rec": 1
+ },
+ {
+  "en": "picture book",
+  "zh": "繪本",
+  "cat": "書籍學校",
+  "ipa": "ˈpɪktʃɚ ˈbʊk",
+  "ex": "She bought a picture book yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "coloring book",
+  "zh": "著色本",
+  "cat": "書籍學校",
+  "ipa": "ˈkʌlɚɪŋ ˈbʊk",
+  "ex": "She bought a coloring book yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "crayons",
+  "zh": "蠟筆",
+  "cat": "書籍學校",
+  "ipa": "ˈkreɪˌɑnz",
+  "ex": "She bought new crayons for her art class.",
+  "rec": 1
+ },
+ {
+  "en": "colored pencils",
+  "zh": "色鉛筆",
+  "cat": "書籍學校",
+  "ipa": "ˈkʌlɚd ˈpɛnsəlz",
+  "ex": "She bought new colored pencils for her art class.",
+  "rec": 1
+ },
+ {
+  "en": "watercolor paints",
+  "zh": "水彩",
+  "cat": "書籍學校",
+  "ipa": "ˈwɔtɚˌkʌlɚ ˈpeɪnts",
+  "ex": "These watercolor paints are for drawing.",
+  "rec": 1
+ },
+ {
+  "en": "canvas",
+  "zh": "畫布",
+  "cat": "書籍學校",
+  "ipa": "ˈkænvəs",
+  "ex": "She bought a new canvas for school.",
+  "rec": 1
+ },
+ {
+  "en": "easel",
+  "zh": "畫架",
+  "cat": "書籍學校",
+  "ipa": "ˈizəl",
+  "ex": "She bought a new easel for school.",
+  "rec": 1
+ },
+ {
+  "en": "palette",
+  "zh": "調色盤",
+  "cat": "書籍學校",
+  "ipa": "ˈpælət",
+  "ex": "The palette is in her school bag.",
+  "rec": 1
+ },
+ {
+  "en": "sketchbook",
+  "zh": "素描本",
+  "cat": "書籍學校",
+  "ipa": "ˈskɛtʃˌbʊk",
+  "ex": "This sketchbook is very interesting.",
+  "rec": 1
+ },
+ {
+  "en": "glue stick",
+  "zh": "口紅膠",
+  "cat": "書籍學校",
+  "ipa": "ˈɡlu ˈstɪk",
+  "ex": "The glue stick is in her school bag.",
+  "rec": 1
+ },
+ {
+  "en": "craft paper",
+  "zh": "色紙",
+  "cat": "書籍學校",
+  "ipa": "ˈkræft ˈpeɪpɚ",
+  "ex": "She uses craft paper in her art class.",
+  "rec": 1
+ },
+ {
+  "en": "origami paper",
+  "zh": "摺紙",
+  "cat": "書籍學校",
+  "ipa": "ˌɔriˈɡɑˌmi ˈpeɪpɚ",
+  "ex": "She uses origami paper in her art class.",
+  "rec": 1
+ },
+ {
+  "en": "yarn",
+  "zh": "毛線",
+  "cat": "書籍學校",
+  "ipa": "ˈjɑrn",
+  "ex": "I bought some yarn for school.",
+  "rec": 1
+ },
+ {
+  "en": "knitting needles",
+  "zh": "棒針",
+  "cat": "書籍學校",
+  "ipa": "ˈnɪtɪŋ ˈnidəlz",
+  "ex": "She bought new knitting needles for her art class.",
+  "rec": 1
+ },
+ {
+  "en": "sewing kit",
+  "zh": "針線包",
+  "cat": "書籍學校",
+  "ipa": "ˈsoʊɪŋ ˈkɪt",
+  "ex": "She bought a new sewing kit for school.",
+  "rec": 1
+ },
+ {
+  "en": "zipper",
+  "zh": "拉鍊",
+  "cat": "書籍學校",
+  "ipa": "ˈzɪpɚ",
+  "ex": "The zipper is in her school bag.",
+  "rec": 1
+ },
+ {
+  "en": "velcro",
+  "zh": "魔鬼氈",
+  "cat": "書籍學校",
+  "ipa": "ˈvɛlkroʊ",
+  "ex": "She uses velcro in her art class.",
+  "rec": 1
+ },
+ {
+  "en": "ribbon",
+  "zh": "緞帶",
+  "cat": "玩具遊戲",
+  "ipa": "ˈrɪbən",
+  "ex": "She bought a ribbon for the party.",
+  "rec": 0
+ },
+ {
+  "en": "gift box",
+  "zh": "禮物盒",
+  "cat": "玩具遊戲",
+  "ipa": "ˈɡɪft ˈbɑks",
+  "ex": "There is a gift box at the party.",
+  "rec": 1
+ },
+ {
+  "en": "gift bag",
+  "zh": "禮物袋",
+  "cat": "玩具遊戲",
+  "ipa": "ˈɡɪft ˈbæɡ",
+  "ex": "There is a gift bag at the party.",
+  "rec": 1
+ },
+ {
+  "en": "wrapping paper",
+  "zh": "包裝紙",
+  "cat": "玩具遊戲",
+  "ipa": "ˈræpɪŋ ˈpeɪpɚ",
+  "ex": "She bought some wrapping paper for the party.",
+  "rec": 1
+ },
+ {
+  "en": "balloon",
+  "zh": "氣球",
+  "cat": "玩具遊戲",
+  "ipa": "bəˈlun",
+  "ex": "There is a balloon at the party.",
+  "rec": 1
+ },
+ {
+  "en": "party hat",
+  "zh": "派對帽",
+  "cat": "玩具遊戲",
+  "ipa": "ˈpɑrti ˈhæt",
+  "ex": "There is a party hat at the party.",
+  "rec": 1
+ },
+ {
+  "en": "confetti",
+  "zh": "五彩紙屑",
+  "cat": "玩具遊戲",
+  "ipa": "kənˈfɛti",
+  "ex": "She bought some confetti for the party.",
+  "rec": 1
+ },
+ {
+  "en": "birthday card",
+  "zh": "生日卡",
+  "cat": "證件金錢",
+  "ipa": "ˈbɝθˌdeɪ ˈkɑrd",
+  "ex": "This birthday card is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "greeting card",
+  "zh": "賀卡",
+  "cat": "證件金錢",
+  "ipa": "ˈɡritɪŋ ˈkɑrd",
+  "ex": "This greeting card is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "invitation",
+  "zh": "邀請函",
+  "cat": "證件金錢",
+  "ipa": "ˌɪnvɪˈteɪʃən",
+  "ex": "An invitation to lunch.",
+  "rec": 0
+ },
+ {
+  "en": "certificate",
+  "zh": "證書",
+  "cat": "證件金錢",
+  "ipa": "sɚˈtɪfɪkət",
+  "ex": "Please show me your certificate.",
+  "rec": 0
+ },
+ {
+  "en": "diploma",
+  "zh": "畢業證書",
+  "cat": "證件金錢",
+  "ipa": "dɪˈploʊmɑ",
+  "ex": "Please show me your diploma.",
+  "rec": 0
+ },
+ {
+  "en": "trophy",
+  "zh": "獎盃",
+  "cat": "證件金錢",
+  "ipa": "ˈtroʊfi",
+  "ex": "This trophy is his.",
+  "rec": 0
+ },
+ {
+  "en": "medal",
+  "zh": "獎牌",
+  "cat": "證件金錢",
+  "ipa": "ˈmɛdəl",
+  "ex": "He won a medal in the contest.",
+  "rec": 0
+ },
+ {
+  "en": "ribbon award",
+  "zh": "獎狀",
+  "cat": "證件金錢",
+  "ipa": "ˈrɪbən əˈwɔrd",
+  "ex": "This ribbon award is his.",
+  "rec": 0
+ },
+ {
+  "en": "flag",
+  "zh": "旗子",
+  "cat": "證件金錢",
+  "ipa": "ˈflæɡ",
+  "ex": "I can see a flag on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "banner",
+  "zh": "橫幅",
+  "cat": "證件金錢",
+  "ipa": "ˈbænɚ",
+  "ex": "I can see a banner on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "sign",
+  "zh": "招牌",
+  "cat": "證件金錢",
+  "ipa": "ˈsaɪn",
+  "ex": "Look at the sign over there.",
+  "rec": 0
+ },
+ {
+  "en": "name tag",
+  "zh": "名牌",
+  "cat": "證件金錢",
+  "ipa": "ˈneɪm ˈtæɡ",
+  "ex": "Look at the name tag over there.",
+  "rec": 0
+ },
+ {
+  "en": "id card",
+  "zh": "身分證",
+  "cat": "證件金錢",
+  "ipa": "ˈɪd ˈkɑrd",
+  "ex": "Please show me your ID card.",
+  "rec": 0
+ },
+ {
+  "en": "passport",
+  "zh": "護照",
+  "cat": "證件金錢",
+  "ipa": "ˈpæˌspɔrt",
+  "ex": "This passport is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "driver license",
+  "zh": "駕照",
+  "cat": "證件金錢",
+  "ipa": "ˈdraɪvɚ ˈlaɪsəns",
+  "ex": "Please show me your driver license.",
+  "rec": 0
+ },
+ {
+  "en": "credit card",
+  "zh": "信用卡",
+  "cat": "證件金錢",
+  "ipa": "ˈkrɛdət ˈkɑrd",
+  "ex": "Please pay with your credit card.",
+  "rec": 0
+ },
+ {
+  "en": "debit card",
+  "zh": "簽帳卡",
+  "cat": "證件金錢",
+  "ipa": "ˈdɛbɪt ˈkɑrd",
+  "ex": "Please pay with your debit card.",
+  "rec": 0
+ },
+ {
+  "en": "cash",
+  "zh": "現金",
+  "cat": "證件金錢",
+  "ipa": "ˈkæʃ",
+  "ex": "There is a desperate shortage of hard cash.",
+  "rec": 0
+ },
+ {
+  "en": "coins",
+  "zh": "硬幣",
+  "cat": "證件金錢",
+  "ipa": "ˈkɔɪnz",
+  "ex": "He keeps his coins in his wallet.",
+  "rec": 0
+ },
+ {
+  "en": "banknote",
+  "zh": "紙鈔",
+  "cat": "證件金錢",
+  "ipa": "ˈbæŋkˌnoʊt",
+  "ex": "He keeps his banknote in his wallet.",
+  "rec": 0
+ },
+ {
+  "en": "check",
+  "zh": "支票",
+  "cat": "證件金錢",
+  "ipa": "ˈtʃɛk",
+  "ex": "He paid all his bills by check.",
+  "rec": 0
+ },
+ {
+  "en": "receipt",
+  "zh": "收據",
+  "cat": "證件金錢",
+  "ipa": "rɪˈsit",
+  "ex": "This receipt is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "invoice",
+  "zh": "發票",
+  "cat": "證件金錢",
+  "ipa": "ˈɪnvɔɪs",
+  "ex": "This invoice is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "ticket",
+  "zh": "票",
+  "cat": "證件金錢",
+  "ipa": "ˈtɪkət",
+  "ex": "Please show me your ticket.",
+  "rec": 0
+ },
+ {
+  "en": "boarding pass",
+  "zh": "登機證",
+  "cat": "證件金錢",
+  "ipa": "ˈbɔrdɪŋ ˈpæs",
+  "ex": "Please show me your boarding pass.",
+  "rec": 0
+ },
+ {
+  "en": "luggage tag",
+  "zh": "行李吊牌",
+  "cat": "證件金錢",
+  "ipa": "ˈlʌɡədʒ ˈtæɡ",
+  "ex": "This luggage tag is important, so keep it safe.",
+  "rec": 0
+ },
+ {
+  "en": "travel guide",
+  "zh": "旅遊指南",
+  "cat": "證件金錢",
+  "ipa": "ˈtrævəl ˈɡaɪd",
+  "ex": "This travel guide is important, so keep it safe.",
+  "rec": 1
+ },
+ {
+  "en": "phrasebook",
+  "zh": "會話手冊",
+  "cat": "證件金錢",
+  "ipa": "",
+  "ex": "Please show me your phrasebook.",
+  "rec": 1
+ },
+ {
+  "en": "souvenir",
+  "zh": "紀念品",
+  "cat": "證件金錢",
+  "ipa": "ˌsuvəˈnɪr",
+  "ex": "She bought a souvenir on her trip.",
+  "rec": 0
+ },
+ {
+  "en": "keychain",
+  "zh": "鑰匙圈",
+  "cat": "證件金錢",
+  "ipa": "",
+  "ex": "This keychain is a nice souvenir.",
+  "rec": 0
+ },
+ {
+  "en": "magnet",
+  "zh": "磁鐵",
+  "cat": "證件金錢",
+  "ipa": "ˈmæɡnət",
+  "ex": "This magnet is a nice souvenir.",
+  "rec": 0
+ },
+ {
+  "en": "sticker",
+  "zh": "貼紙",
+  "cat": "證件金錢",
+  "ipa": "ˈstɪkɚ",
+  "ex": "Look at the sticker over there.",
+  "rec": 0
+ },
+ {
+  "en": "badge",
+  "zh": "徽章",
+  "cat": "證件金錢",
+  "ipa": "ˈbædʒ",
+  "ex": "They checked everyone's badge before letting them in.",
+  "rec": 0
+ },
+ {
+  "en": "pin",
+  "zh": "別針",
+  "cat": "證件金錢",
+  "ipa": "ˈpɪn",
+  "ex": "This pin is his.",
+  "rec": 0
+ },
+ {
+  "en": "patch",
+  "zh": "布章",
+  "cat": "證件金錢",
+  "ipa": "ˈpætʃ",
+  "ex": "This patch is his.",
+  "rec": 0
+ },
+ {
+  "en": "emblem",
+  "zh": "徽章",
+  "cat": "證件金錢",
+  "ipa": "ˈɛmbləm",
+  "ex": "Look at the emblem over there.",
+  "rec": 0
+ },
+ {
+  "en": "logo",
+  "zh": "商標",
+  "cat": "證件金錢",
+  "ipa": "ˈloʊɡoʊ",
+  "ex": "I can see a logo on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "barcode",
+  "zh": "條碼",
+  "cat": "證件金錢",
+  "ipa": "",
+  "ex": "I can see a barcode on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "qr code",
+  "zh": "QR碼",
+  "cat": "證件金錢",
+  "ipa": "",
+  "ex": "I can see a QR code on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "label",
+  "zh": "標籤",
+  "cat": "證件金錢",
+  "ipa": "ˈleɪbəl",
+  "ex": "I can see a label on the wall.",
+  "rec": 0
+ },
+ {
+  "en": "price tag",
+  "zh": "價格標籤",
+  "cat": "證件金錢",
+  "ipa": "ˈpraɪs ˈtæɡ",
+  "ex": "Look at the price tag over there.",
+  "rec": 0
+ },
+ {
+  "en": "shopping cart",
+  "zh": "購物車",
+  "cat": "建築街道",
+  "ipa": "ˈʃɑpɪŋ ˈkɑrt",
+  "ex": "There is a shopping cart by the door.",
+  "rec": 1
+ },
+ {
+  "en": "shopping basket",
+  "zh": "購物籃",
+  "cat": "建築街道",
+  "ipa": "ˈʃɑpɪŋ ˈbæskət",
+  "ex": "There is a shopping basket by the door.",
+  "rec": 1
+ },
+ {
+  "en": "cash register",
+  "zh": "收銀機",
+  "cat": "建築街道",
+  "ipa": "ˈkæʃ ˈrɛdʒɪstɚ",
+  "ex": "The cash register is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "atm",
+  "zh": "自動提款機",
+  "cat": "建築街道",
+  "ipa": "ˈeɪˌtiˈɛm",
+  "ex": "The ATM is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "vending machine",
+  "zh": "自動販賣機",
+  "cat": "建築街道",
+  "ipa": "ˈvɛndɪŋ məˈʃin",
+  "ex": "The vending machine is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "ticket machine",
+  "zh": "售票機",
+  "cat": "建築街道",
+  "ipa": "ˈtɪkət məˈʃin",
+  "ex": "The ticket machine is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "turnstile",
+  "zh": "閘門",
+  "cat": "建築街道",
+  "ipa": "ˈtɝnˌstaɪl",
+  "ex": "There is a turnstile by the door.",
+  "rec": 1
+ },
+ {
+  "en": "escalator",
+  "zh": "手扶梯",
+  "cat": "建築街道",
+  "ipa": "ˈɛskəˌleɪtɚ",
+  "ex": "There is an escalator by the door.",
+  "rec": 1
+ },
+ {
+  "en": "elevator",
+  "zh": "電梯",
+  "cat": "建築街道",
+  "ipa": "ˈɛləˌveɪtɚ",
+  "ex": "The elevator is near the entrance.",
+  "rec": 1
+ },
+ {
+  "en": "bicycle",
+  "zh": "腳踏車",
+  "cat": "交通工具",
+  "ipa": "ˈbaɪsɪkəl",
+  "ex": "The bicycle is moving.",
+  "rec": 1
+ },
+ {
+  "en": "motorcycle",
+  "zh": "機車",
+  "cat": "交通工具",
+  "ipa": "ˈmoʊtɚˌsaɪkəl",
+  "ex": "I saw a motorcycle yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "scooter",
+  "zh": "速克達",
+  "cat": "交通工具",
+  "ipa": "ˈskutɚ",
+  "ex": "Look at that scooter over there.",
+  "rec": 1
+ },
+ {
+  "en": "electric scooter",
+  "zh": "電動滑板車",
+  "cat": "交通工具",
+  "ipa": "ɪˈlɛktrɪk ˈskutɚ",
+  "ex": "The electric scooter is moving.",
+  "rec": 1
+ },
+ {
+  "en": "car",
+  "zh": "汽車",
+  "cat": "交通工具",
+  "ipa": "ˈkɑr",
+  "ex": "He needs a car to get to work.",
+  "rec": 1
+ },
+ {
+  "en": "taxi",
+  "zh": "計程車",
+  "cat": "交通工具",
+  "ipa": "ˈtæksi",
+  "ex": "I saw a taxi yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "bus",
+  "zh": "公車",
+  "cat": "交通工具",
+  "ipa": "ˈbʌs",
+  "ex": "He always rode the bus to work.",
+  "rec": 1
+ },
+ {
+  "en": "truck",
+  "zh": "卡車",
+  "cat": "交通工具",
+  "ipa": "ˈtrʌk",
+  "ex": "I saw a truck yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "van",
+  "zh": "廂型車",
+  "cat": "交通工具",
+  "ipa": "ˈvæn",
+  "ex": "Look at that van over there.",
+  "rec": 1
+ },
+ {
+  "en": "pickup truck",
+  "zh": "皮卡車",
+  "cat": "交通工具",
+  "ipa": "ˈpɪˌkʌp ˈtrʌk",
+  "ex": "The pickup truck is moving.",
+  "rec": 1
+ },
+ {
+  "en": "ambulance",
+  "zh": "救護車",
+  "cat": "交通工具",
+  "ipa": "ˈæmbjələns",
+  "ex": "I saw an ambulance yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "fire truck",
+  "zh": "消防車",
+  "cat": "交通工具",
+  "ipa": "ˈfaɪɚ ˈtrʌk",
+  "ex": "Look at that fire truck over there.",
+  "rec": 1
+ },
+ {
+  "en": "police car",
+  "zh": "警車",
+  "cat": "交通工具",
+  "ipa": "pəˈlis ˈkɑr",
+  "ex": "Look at that police car over there.",
+  "rec": 1
+ },
+ {
+  "en": "garbage truck",
+  "zh": "垃圾車",
+  "cat": "交通工具",
+  "ipa": "ˈɡɑrbɪdʒ ˈtrʌk",
+  "ex": "In Britain a garbage truck is called a dustcart.",
+  "rec": 1
+ },
+ {
+  "en": "cement mixer",
+  "zh": "水泥車",
+  "cat": "交通工具",
+  "ipa": "səˈmɛnt ˈmɪksɚ",
+  "ex": "Look at that cement mixer over there.",
+  "rec": 1
+ },
+ {
+  "en": "excavator",
+  "zh": "挖土機",
+  "cat": "交通工具",
+  "ipa": "ˈɛkskəˌveɪtɚ",
+  "ex": "The excavator is moving.",
+  "rec": 1
+ },
+ {
+  "en": "bulldozer",
+  "zh": "推土機",
+  "cat": "交通工具",
+  "ipa": "ˈbʊlˌdoʊzɚ",
+  "ex": "Look at that bulldozer over there.",
+  "rec": 1
+ },
+ {
+  "en": "crane",
+  "zh": "起重機",
+  "cat": "交通工具",
+  "ipa": "ˈkreɪn",
+  "ex": "I saw a crane yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "forklift",
+  "zh": "堆高機",
+  "cat": "交通工具",
+  "ipa": "ˈfɔrˌklɪft",
+  "ex": "Look at that forklift over there.",
+  "rec": 1
+ },
+ {
+  "en": "tractor",
+  "zh": "拖拉機",
+  "cat": "交通工具",
+  "ipa": "ˈtræktɚ",
+  "ex": "The tractor is moving.",
+  "rec": 1
+ },
+ {
+  "en": "train",
+  "zh": "火車",
+  "cat": "交通工具",
+  "ipa": "ˈtreɪn",
+  "ex": "Express trains don't stop at Princeton Junction.",
+  "rec": 1
+ },
+ {
+  "en": "subway train",
+  "zh": "捷運",
+  "cat": "交通工具",
+  "ipa": "ˈsʌˌbweɪ ˈtreɪn",
+  "ex": "I saw a subway train yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "high speed train",
+  "zh": "高鐵",
+  "cat": "交通工具",
+  "ipa": "ˈhaɪ ˈspid ˈtreɪn",
+  "ex": "The high speed train is moving.",
+  "rec": 1
+ },
+ {
+  "en": "tram",
+  "zh": "路面電車",
+  "cat": "交通工具",
+  "ipa": "ˈtræm",
+  "ex": "Look at that tram over there.",
+  "rec": 1
+ },
+ {
+  "en": "airplane",
+  "zh": "飛機",
+  "cat": "交通工具",
+  "ipa": "ˈɛrˌpleɪn",
+  "ex": "The flight was delayed due to trouble with the airplane.",
+  "rec": 1
+ },
+ {
+  "en": "helicopter",
+  "zh": "直升機",
+  "cat": "交通工具",
+  "ipa": "ˈhɛlɪˌkɑptɚ",
+  "ex": "The helicopter is moving.",
+  "rec": 1
+ },
+ {
+  "en": "hot air balloon",
+  "zh": "熱氣球",
+  "cat": "交通工具",
+  "ipa": "ˈhɑt ˈɛr bəˈlun",
+  "ex": "Look at that hot air balloon over there.",
+  "rec": 1
+ },
+ {
+  "en": "rocket",
+  "zh": "火箭",
+  "cat": "交通工具",
+  "ipa": "ˈrɑkət",
+  "ex": "The rocket is moving.",
+  "rec": 1
+ },
+ {
+  "en": "satellite",
+  "zh": "人造衛星",
+  "cat": "交通工具",
+  "ipa": "ˈsætəˌlaɪt",
+  "ex": "The satellite is moving.",
+  "rec": 1
+ },
+ {
+  "en": "ship",
+  "zh": "船",
+  "cat": "交通工具",
+  "ipa": "ˈʃɪp",
+  "ex": "The ship is moving.",
+  "rec": 1
+ },
+ {
+  "en": "boat",
+  "zh": "小船",
+  "cat": "交通工具",
+  "ipa": "ˈboʊt",
+  "ex": "Look at that boat over there.",
+  "rec": 1
+ },
+ {
+  "en": "sailboat",
+  "zh": "帆船",
+  "cat": "交通工具",
+  "ipa": "ˈseɪlˌboʊt",
+  "ex": "Look at that sailboat over there.",
+  "rec": 1
+ },
+ {
+  "en": "yacht",
+  "zh": "遊艇",
+  "cat": "交通工具",
+  "ipa": "ˈjɑt",
+  "ex": "Look at that yacht over there.",
+  "rec": 1
+ },
+ {
+  "en": "canoe",
+  "zh": "獨木舟",
+  "cat": "交通工具",
+  "ipa": "kəˈnu",
+  "ex": "The canoe is moving.",
+  "rec": 1
+ },
+ {
+  "en": "kayak",
+  "zh": "皮艇",
+  "cat": "交通工具",
+  "ipa": "ˈkaɪæk",
+  "ex": "Look at that kayak over there.",
+  "rec": 1
+ },
+ {
+  "en": "submarine",
+  "zh": "潛水艇",
+  "cat": "交通工具",
+  "ipa": "ˈsʌbmɚˌin",
+  "ex": "The submarine is moving.",
+  "rec": 1
+ },
+ {
+  "en": "ferry",
+  "zh": "渡輪",
+  "cat": "交通工具",
+  "ipa": "ˈfɛri",
+  "ex": "The ferry is moving.",
+  "rec": 1
+ },
+ {
+  "en": "cargo ship",
+  "zh": "貨船",
+  "cat": "交通工具",
+  "ipa": "ˈkɑrˌɡoʊ ˈʃɪp",
+  "ex": "Look at that cargo ship over there.",
+  "rec": 1
+ },
+ {
+  "en": "fishing boat",
+  "zh": "漁船",
+  "cat": "交通工具",
+  "ipa": "ˈfɪʃɪŋ ˈboʊt",
+  "ex": "The fishing boat is moving.",
+  "rec": 1
+ },
+ {
+  "en": "lifeboat",
+  "zh": "救生艇",
+  "cat": "交通工具",
+  "ipa": "ˈlaɪfˌboʊt",
+  "ex": "The lifeboat is moving.",
+  "rec": 1
+ },
+ {
+  "en": "raft",
+  "zh": "木筏",
+  "cat": "交通工具",
+  "ipa": "ˈræft",
+  "ex": "The raft is moving.",
+  "rec": 1
+ },
+ {
+  "en": "jet ski",
+  "zh": "水上摩托車",
+  "cat": "交通工具",
+  "ipa": "ˈdʒɛt ˈski",
+  "ex": "Look at that jet ski over there.",
+  "rec": 1
+ },
+ {
+  "en": "parachute",
+  "zh": "降落傘",
+  "cat": "交通工具",
+  "ipa": "ˈpɛrəˌʃut",
+  "ex": "Look at that parachute over there.",
+  "rec": 1
+ },
+ {
+  "en": "hang glider",
+  "zh": "滑翔翼",
+  "cat": "交通工具",
+  "ipa": "ˈhæŋ ˈɡlaɪdɚ",
+  "ex": "Look at that hang glider over there.",
+  "rec": 1
+ },
+ {
+  "en": "drone",
+  "zh": "無人機",
+  "cat": "交通工具",
+  "ipa": "ˈdroʊn",
+  "ex": "I saw a drone yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "kite",
+  "zh": "風箏",
+  "cat": "交通工具",
+  "ipa": "ˈkaɪt",
+  "ex": "I saw a kite yesterday.",
+  "rec": 1
+ },
+ {
+  "en": "toy car",
+  "zh": "玩具車",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtɔɪ ˈkɑr",
+  "ex": "This toy car is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "toy train",
+  "zh": "玩具火車",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtɔɪ ˈtreɪn",
+  "ex": "This toy train is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "doll",
+  "zh": "娃娃",
+  "cat": "玩具遊戲",
+  "ipa": "ˈdɑl",
+  "ex": "This doll is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "teddy bear",
+  "zh": "泰迪熊",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtɛdi ˈbɛr",
+  "ex": "The children are playing with a teddy bear.",
+  "rec": 1
+ },
+ {
+  "en": "stuffed animal",
+  "zh": "絨毛娃娃",
+  "cat": "玩具遊戲",
+  "ipa": "ˈstʌft ˈænəməl",
+  "ex": "The children are playing with a stuffed animal.",
+  "rec": 1
+ },
+ {
+  "en": "lego blocks",
+  "zh": "樂高積木",
+  "cat": "玩具遊戲",
+  "ipa": "ˈlɛɡoʊ ˈblɑks",
+  "ex": "The children are playing with the lego blocks.",
+  "rec": 1
+ },
+ {
+  "en": "puzzle",
+  "zh": "拼圖",
+  "cat": "玩具遊戲",
+  "ipa": "ˈpʌzəl",
+  "ex": "We did a puzzle together last night.",
+  "rec": 1
+ },
+ {
+  "en": "board game",
+  "zh": "桌遊",
+  "cat": "玩具遊戲",
+  "ipa": "ˈbɔrd ˈɡeɪm",
+  "ex": "This board game is fun for the whole family.",
+  "rec": 1
+ },
+ {
+  "en": "playing cards",
+  "zh": "撲克牌",
+  "cat": "玩具遊戲",
+  "ipa": "ˈpleɪɪŋ ˈkɑrdz",
+  "ex": "These playing cards are fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "dice",
+  "zh": "骰子",
+  "cat": "玩具遊戲",
+  "ipa": "ˈdaɪs",
+  "ex": "These dice are fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "chess",
+  "zh": "西洋棋",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtʃɛs",
+  "ex": "We played chess together last night.",
+  "rec": 1
+ },
+ {
+  "en": "checkers",
+  "zh": "跳棋",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtʃɛkɚz",
+  "ex": "We played checkers together last night.",
+  "rec": 1
+ },
+ {
+  "en": "go board",
+  "zh": "圍棋",
+  "cat": "玩具遊戲",
+  "ipa": "ˈɡoʊ ˈbɔrd",
+  "ex": "We played a go board together last night.",
+  "rec": 1
+ },
+ {
+  "en": "mahjong",
+  "zh": "麻將",
+  "cat": "玩具遊戲",
+  "ipa": "",
+  "ex": "We played mahjong together last night.",
+  "rec": 1
+ },
+ {
+  "en": "dominoes",
+  "zh": "骨牌",
+  "cat": "玩具遊戲",
+  "ipa": "ˈdɑməˌnoʊz",
+  "ex": "We played dominoes together last night.",
+  "rec": 1
+ },
+ {
+  "en": "yo-yo",
+  "zh": "溜溜球",
+  "cat": "玩具遊戲",
+  "ipa": "ˈjoʊ ˈjoʊ",
+  "ex": "This yo-yo is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "spinning top",
+  "zh": "陀螺",
+  "cat": "玩具遊戲",
+  "ipa": "ˈspɪnɪŋ ˈtɑp",
+  "ex": "This spinning top is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "jump rope",
+  "zh": "跳繩",
+  "cat": "玩具遊戲",
+  "ipa": "ˈdʒʌmp ˈroʊp",
+  "ex": "This jump rope is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "hula hoop",
+  "zh": "呼拉圈",
+  "cat": "玩具遊戲",
+  "ipa": "ˈhulə ˈhup",
+  "ex": "The children are playing with a hula hoop.",
+  "rec": 1
+ },
+ {
+  "en": "frisbee",
+  "zh": "飛盤",
+  "cat": "玩具遊戲",
+  "ipa": "ˈfrɪsbi",
+  "ex": "The children are playing with a frisbee.",
+  "rec": 1
+ },
+ {
+  "en": "water gun",
+  "zh": "水槍",
+  "cat": "玩具遊戲",
+  "ipa": "ˈwɔtɚ ˈɡʌn",
+  "ex": "This water gun is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "toy gun",
+  "zh": "玩具槍",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtɔɪ ˈɡʌn",
+  "ex": "The children are playing with a toy gun.",
+  "rec": 1
+ },
+ {
+  "en": "action figure",
+  "zh": "公仔",
+  "cat": "玩具遊戲",
+  "ipa": "ˈækʃən ˈfɪɡjɚ",
+  "ex": "The children are playing with an action figure.",
+  "rec": 1
+ },
+ {
+  "en": "robot toy",
+  "zh": "機器人玩具",
+  "cat": "玩具遊戲",
+  "ipa": "ˈroʊˌbɑt ˈtɔɪ",
+  "ex": "This robot toy is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "remote control car",
+  "zh": "遙控車",
+  "cat": "玩具遊戲",
+  "ipa": "rɪˈmoʊt kənˈtroʊl ˈkɑr",
+  "ex": "This remote control car is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "model airplane",
+  "zh": "模型飛機",
+  "cat": "玩具遊戲",
+  "ipa": "ˈmɑdəl ˈɛrˌpleɪn",
+  "ex": "This model airplane is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "train set",
+  "zh": "火車模型",
+  "cat": "玩具遊戲",
+  "ipa": "ˈtreɪn ˈsɛt",
+  "ex": "The children are playing with a train set.",
+  "rec": 1
+ },
+ {
+  "en": "dollhouse",
+  "zh": "娃娃屋",
+  "cat": "玩具遊戲",
+  "ipa": "ˈdɑlˌhaʊs",
+  "ex": "The children are playing with a dollhouse.",
+  "rec": 1
+ },
+ {
+  "en": "play tent",
+  "zh": "遊戲帳篷",
+  "cat": "玩具遊戲",
+  "ipa": "ˈpleɪ ˈtɛnt",
+  "ex": "The children are playing with a play tent.",
+  "rec": 1
+ },
+ {
+  "en": "sandbox",
+  "zh": "沙坑",
+  "cat": "玩具遊戲",
+  "ipa": "ˈsændˌbɑks",
+  "ex": "This sandbox is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "bucket and spade",
+  "zh": "沙灘桶鏟",
+  "cat": "玩具遊戲",
+  "ipa": "ˈbʌkət ənd ˈspeɪd",
+  "ex": "This bucket and spade is fun to play with.",
+  "rec": 1
+ },
+ {
+  "en": "beach ball",
+  "zh": "沙灘球",
+  "cat": "運動健身",
+  "ipa": "ˈbitʃ ˈbɔl",
+  "ex": "This beach ball is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "soccer ball",
+  "zh": "足球",
+  "cat": "運動健身",
+  "ipa": "ˈsɑkɚ ˈbɔl",
+  "ex": "I bought a new soccer ball for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "basketball",
+  "zh": "籃球",
+  "cat": "運動健身",
+  "ipa": "ˈbæskətˌbɔl",
+  "ex": "This basketball is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "baseball",
+  "zh": "棒球",
+  "cat": "運動健身",
+  "ipa": "ˈbeɪsˈbɔl",
+  "ex": "He uses a baseball when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "baseball bat",
+  "zh": "棒球棒",
+  "cat": "運動健身",
+  "ipa": "ˈbeɪsˈbɔl ˈbæt",
+  "ex": "He uses a baseball bat when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "baseball glove",
+  "zh": "棒球手套",
+  "cat": "運動健身",
+  "ipa": "ˈbeɪsˈbɔl ˈɡlʌv",
+  "ex": "This baseball glove is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "tennis ball",
+  "zh": "網球",
+  "cat": "運動健身",
+  "ipa": "ˈtɛnəs ˈbɔl",
+  "ex": "I bought a new tennis ball for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "tennis racket",
+  "zh": "網球拍",
+  "cat": "運動健身",
+  "ipa": "ˈtɛnəs ˈrækɪt",
+  "ex": "I bought a new tennis racket for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "badminton racket",
+  "zh": "羽球拍",
+  "cat": "運動健身",
+  "ipa": "ˈbædˌmɪntən ˈrækɪt",
+  "ex": "I bought a new badminton racket for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "shuttlecock",
+  "zh": "羽球",
+  "cat": "運動健身",
+  "ipa": "",
+  "ex": "I bought a new shuttlecock for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "table tennis paddle",
+  "zh": "桌球拍",
+  "cat": "運動健身",
+  "ipa": "ˈteɪbəl ˈtɛnəs ˈpædəl",
+  "ex": "He uses a table tennis paddle when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "ping pong ball",
+  "zh": "桌球",
+  "cat": "運動健身",
+  "ipa": "ˈpɪŋ ˈpɔŋ ˈbɔl",
+  "ex": "He uses a ping pong ball when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "golf ball",
+  "zh": "高爾夫球",
+  "cat": "運動健身",
+  "ipa": "ˈɡɑlf ˈbɔl",
+  "ex": "I bought a new golf ball for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "golf club",
+  "zh": "高爾夫球桿",
+  "cat": "運動健身",
+  "ipa": "ˈɡɑlf ˈklʌb",
+  "ex": "He uses a golf club when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "bowling ball",
+  "zh": "保齡球",
+  "cat": "運動健身",
+  "ipa": "ˈboʊlɪŋ ˈbɔl",
+  "ex": "He uses a bowling ball when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "bowling pins",
+  "zh": "保齡球瓶",
+  "cat": "運動健身",
+  "ipa": "ˈboʊlɪŋ ˈpɪnz",
+  "ex": "I bought new bowling pins for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "volleyball",
+  "zh": "排球",
+  "cat": "運動健身",
+  "ipa": "ˈvɑliˌbɔl",
+  "ex": "This volleyball is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "football",
+  "zh": "美式足球",
+  "cat": "運動健身",
+  "ipa": "ˈfʊtˌbɔl",
+  "ex": "I bought a new football for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "rugby ball",
+  "zh": "橄欖球",
+  "cat": "運動健身",
+  "ipa": "ˈrʌɡbi ˈbɔl",
+  "ex": "He uses a rugby ball when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "hockey stick",
+  "zh": "曲棍球桿",
+  "cat": "運動健身",
+  "ipa": "ˈhɑki ˈstɪk",
+  "ex": "He uses a hockey stick when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "ice hockey puck",
+  "zh": "冰球",
+  "cat": "運動健身",
+  "ipa": "ˈaɪs ˈhɑki ˈpʌk",
+  "ex": "I bought a new ice hockey puck for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "boxing gloves",
+  "zh": "拳擊手套",
+  "cat": "運動健身",
+  "ipa": "ˈbɑksɪŋ ˈɡlʌvz",
+  "ex": "I bought new boxing gloves for exercise.",
+  "rec": 1
+ },
+ {
+  "en": "punching bag",
+  "zh": "沙包",
+  "cat": "運動健身",
+  "ipa": "ˈpʌntʃɪŋ ˈbæɡ",
+  "ex": "This punching bag is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "dumbbell",
+  "zh": "啞鈴",
+  "cat": "運動健身",
+  "ipa": "ˈdʌmˌbɛl",
+  "ex": "This dumbbell is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "barbell",
+  "zh": "槓鈴",
+  "cat": "運動健身",
+  "ipa": "ˈbɑrˌbɛl",
+  "ex": "This barbell is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "kettlebell",
+  "zh": "壺鈴",
+  "cat": "運動健身",
+  "ipa": "",
+  "ex": "He uses a kettlebell when he exercises.",
+  "rec": 1
+ },
+ {
+  "en": "yoga mat",
+  "zh": "瑜珈墊",
+  "cat": "運動健身",
+  "ipa": "ˈjoʊɡə ˈmæt",
+  "ex": "This yoga mat is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "exercise bike",
+  "zh": "健身車",
+  "cat": "運動健身",
+  "ipa": "ˈɛksɚˌsaɪz ˈbaɪk",
+  "ex": "This exercise bike is for playing sports.",
+  "rec": 1
+ },
+ {
+  "en": "tree",
+  "zh": "樹",
+  "cat": "自然天氣",
+  "ipa": "ˈtri",
+  "ex": "There is a tree in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "pine tree",
+  "zh": "松樹",
+  "cat": "自然天氣",
+  "ipa": "ˈpaɪn ˈtri",
+  "ex": "There is a pine tree in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "palm tree",
+  "zh": "棕櫚樹",
+  "cat": "自然天氣",
+  "ipa": "ˈpɑm ˈtri",
+  "ex": "There is a palm tree in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "bamboo",
+  "zh": "竹子",
+  "cat": "自然天氣",
+  "ipa": "bæmˈbu",
+  "ex": "There is some bamboo in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "rose",
+  "zh": "玫瑰",
+  "cat": "自然天氣",
+  "ipa": "ˈroʊz",
+  "ex": "There is a rose in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "tulip",
+  "zh": "鬱金香",
+  "cat": "自然天氣",
+  "ipa": "ˈtuləp",
+  "ex": "I saw a tulip in the park.",
+  "rec": 1
+ },
+ {
+  "en": "sunflower",
+  "zh": "向日葵",
+  "cat": "自然天氣",
+  "ipa": "ˈsʌnˌflaʊɚ",
+  "ex": "I saw a sunflower in the park.",
+  "rec": 1
+ },
+ {
+  "en": "daisy",
+  "zh": "雛菊",
+  "cat": "自然天氣",
+  "ipa": "ˈdeɪzi",
+  "ex": "I saw a daisy in the park.",
+  "rec": 1
+ },
+ {
+  "en": "lily",
+  "zh": "百合",
+  "cat": "自然天氣",
+  "ipa": "ˈlɪli",
+  "ex": "There is a lily in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "orchid",
+  "zh": "蘭花",
+  "cat": "自然天氣",
+  "ipa": "ˈɔrkəd",
+  "ex": "I saw an orchid in the park.",
+  "rec": 1
+ },
+ {
+  "en": "lotus",
+  "zh": "蓮花",
+  "cat": "自然天氣",
+  "ipa": "ˈloʊtəs",
+  "ex": "There is a lotus in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "cherry blossom",
+  "zh": "櫻花",
+  "cat": "自然天氣",
+  "ipa": "ˈtʃɛri ˈblɑsəm",
+  "ex": "There is a cherry blossom in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "lavender",
+  "zh": "薰衣草",
+  "cat": "自然天氣",
+  "ipa": "ˈlævəndɚ",
+  "ex": "There is some lavender in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "dandelion",
+  "zh": "蒲公英",
+  "cat": "自然天氣",
+  "ipa": "ˈdændəˌlaɪən",
+  "ex": "There is a dandelion in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "grass",
+  "zh": "草",
+  "cat": "自然天氣",
+  "ipa": "ˈɡræs",
+  "ex": "Look at the grass over there.",
+  "rec": 1
+ },
+ {
+  "en": "leaf",
+  "zh": "葉子",
+  "cat": "自然天氣",
+  "ipa": "ˈlif",
+  "ex": "I took a photo of the leaf.",
+  "rec": 1
+ },
+ {
+  "en": "branch",
+  "zh": "樹枝",
+  "cat": "自然天氣",
+  "ipa": "ˈbræntʃ",
+  "ex": "Look at the branch over there.",
+  "rec": 1
+ },
+ {
+  "en": "root",
+  "zh": "樹根",
+  "cat": "自然天氣",
+  "ipa": "ˈrut",
+  "ex": "I took a photo of the root.",
+  "rec": 1
+ },
+ {
+  "en": "seed",
+  "zh": "種子",
+  "cat": "自然天氣",
+  "ipa": "ˈsid",
+  "ex": "The seed is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "sprout",
+  "zh": "幼苗",
+  "cat": "自然天氣",
+  "ipa": "ˈspraʊt",
+  "ex": "Look at the sprout over there.",
+  "rec": 1
+ },
+ {
+  "en": "fern",
+  "zh": "蕨類",
+  "cat": "自然天氣",
+  "ipa": "ˈfɝn",
+  "ex": "I saw a fern in the park.",
+  "rec": 1
+ },
+ {
+  "en": "moss",
+  "zh": "苔蘚",
+  "cat": "自然天氣",
+  "ipa": "ˈmɔs",
+  "ex": "Look at the moss over there.",
+  "rec": 1
+ },
+ {
+  "en": "succulent",
+  "zh": "多肉植物",
+  "cat": "自然天氣",
+  "ipa": "ˈsʌkjəlɪnt",
+  "ex": "I saw a succulent in the park.",
+  "rec": 1
+ },
+ {
+  "en": "bonsai",
+  "zh": "盆景",
+  "cat": "自然天氣",
+  "ipa": "bɑnˈsaɪ",
+  "ex": "There is a bonsai in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "bouquet",
+  "zh": "花束",
+  "cat": "自然天氣",
+  "ipa": "buˈkeɪ",
+  "ex": "I saw a bouquet in the park.",
+  "rec": 1
+ },
+ {
+  "en": "wreath",
+  "zh": "花圈",
+  "cat": "自然天氣",
+  "ipa": "ˈriθ",
+  "ex": "There is a wreath in the garden.",
+  "rec": 1
+ },
+ {
+  "en": "garland",
+  "zh": "花環",
+  "cat": "自然天氣",
+  "ipa": "ˈɡɑrlənd",
+  "ex": "I saw a garland in the park.",
+  "rec": 1
+ },
+ {
+  "en": "christmas tree",
+  "zh": "聖誕樹",
+  "cat": "自然天氣",
+  "ipa": "ˈkrɪsməs ˈtri",
+  "ex": "I saw a christmas tree in the park.",
+  "rec": 1
+ },
+ {
+  "en": "christmas wreath",
+  "zh": "聖誕花圈",
+  "cat": "自然天氣",
+  "ipa": "ˈkrɪsməs ˈriθ",
+  "ex": "I saw a christmas wreath in the park.",
+  "rec": 1
+ },
+ {
+  "en": "pumpkin lantern",
+  "zh": "南瓜燈",
+  "cat": "自然天氣",
+  "ipa": "ˈpʌmpkɪn ˈlæntɚn",
+  "ex": "I took a photo of the pumpkin lantern.",
+  "rec": 1
+ },
+ {
+  "en": "snowman",
+  "zh": "雪人",
+  "cat": "自然天氣",
+  "ipa": "ˈsnoʊˌmæn",
+  "ex": "Look at the snowman over there.",
+  "rec": 1
+ },
+ {
+  "en": "snowflake",
+  "zh": "雪花",
+  "cat": "自然天氣",
+  "ipa": "ˈsnoʊˌfleɪk",
+  "ex": "The snowflake is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "icicle",
+  "zh": "冰柱",
+  "cat": "自然天氣",
+  "ipa": "ˈaɪsɪkəl",
+  "ex": "The icicle is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "rainbow",
+  "zh": "彩虹",
+  "cat": "自然天氣",
+  "ipa": "ˈreɪnˌboʊ",
+  "ex": "The rainbow is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "cloud",
+  "zh": "雲",
+  "cat": "自然天氣",
+  "ipa": "ˈklaʊd",
+  "ex": "Look at the cloud over there.",
+  "rec": 1
+ },
+ {
+  "en": "sun",
+  "zh": "太陽",
+  "cat": "自然天氣",
+  "ipa": "ˈsʌn",
+  "ex": "The sun contains 99.85% of the mass in the solar system.",
+  "rec": 1
+ },
+ {
+  "en": "moon",
+  "zh": "月亮",
+  "cat": "自然天氣",
+  "ipa": "ˈmun",
+  "ex": "The average distance to the Moon is 384,400 kilometers.",
+  "rec": 1
+ },
+ {
+  "en": "star",
+  "zh": "星星",
+  "cat": "自然天氣",
+  "ipa": "ˈstɑr",
+  "ex": "The star is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "planet",
+  "zh": "行星",
+  "cat": "自然天氣",
+  "ipa": "ˈplænət",
+  "ex": "Look at the planet over there.",
+  "rec": 1
+ },
+ {
+  "en": "earth",
+  "zh": "地球",
+  "cat": "自然天氣",
+  "ipa": "ˈɝθ",
+  "ex": "The Earth moves around the sun.",
+  "rec": 1
+ },
+ {
+  "en": "mountain",
+  "zh": "山",
+  "cat": "自然天氣",
+  "ipa": "ˈmaʊntən",
+  "ex": "The mountain is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "hill",
+  "zh": "丘陵",
+  "cat": "自然天氣",
+  "ipa": "ˈhɪl",
+  "ex": "They loved to roam the hills of West Virginia.",
+  "rec": 1
+ },
+ {
+  "en": "valley",
+  "zh": "山谷",
+  "cat": "自然天氣",
+  "ipa": "ˈvæli",
+  "ex": "I took a photo of the valley.",
+  "rec": 1
+ },
+ {
+  "en": "river",
+  "zh": "河流",
+  "cat": "自然天氣",
+  "ipa": "ˈrɪvɚ",
+  "ex": "The river was navigable for 50 miles.",
+  "rec": 1
+ },
+ {
+  "en": "lake",
+  "zh": "湖泊",
+  "cat": "自然天氣",
+  "ipa": "ˈleɪk",
+  "ex": "The lake is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "pond",
+  "zh": "池塘",
+  "cat": "自然天氣",
+  "ipa": "ˈpɑnd",
+  "ex": "The pond was too small for sailing.",
+  "rec": 1
+ },
+ {
+  "en": "waterfall",
+  "zh": "瀑布",
+  "cat": "自然天氣",
+  "ipa": "ˈwɔtɚˌfɔl",
+  "ex": "I took a photo of the waterfall.",
+  "rec": 1
+ },
+ {
+  "en": "ocean",
+  "zh": "海洋",
+  "cat": "自然天氣",
+  "ipa": "ˈoʊʃən",
+  "ex": "The ocean is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "beach",
+  "zh": "海灘",
+  "cat": "自然天氣",
+  "ipa": "ˈbitʃ",
+  "ex": "Look at the beach over there.",
+  "rec": 1
+ },
+ {
+  "en": "island",
+  "zh": "島嶼",
+  "cat": "自然天氣",
+  "ipa": "ˈaɪlənd",
+  "ex": "I took a photo of the island.",
+  "rec": 1
+ },
+ {
+  "en": "desert",
+  "zh": "沙漠",
+  "cat": "自然天氣",
+  "ipa": "ˈdɛzɚt",
+  "ex": "Look at the desert over there.",
+  "rec": 1
+ },
+ {
+  "en": "forest",
+  "zh": "森林",
+  "cat": "自然天氣",
+  "ipa": "ˈfɔrəst",
+  "ex": "I took a photo of the forest.",
+  "rec": 1
+ },
+ {
+  "en": "jungle",
+  "zh": "叢林",
+  "cat": "自然天氣",
+  "ipa": "ˈdʒʌŋɡəl",
+  "ex": "Look at the jungle over there.",
+  "rec": 1
+ },
+ {
+  "en": "cave",
+  "zh": "洞穴",
+  "cat": "自然天氣",
+  "ipa": "ˈkeɪv",
+  "ex": "The cave is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "volcano",
+  "zh": "火山",
+  "cat": "自然天氣",
+  "ipa": "vɑlˈkeɪnoʊ",
+  "ex": "The volcano is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "glacier",
+  "zh": "冰河",
+  "cat": "自然天氣",
+  "ipa": "ˈɡleɪʃɚ",
+  "ex": "Look at the glacier over there.",
+  "rec": 1
+ },
+ {
+  "en": "cliff",
+  "zh": "懸崖",
+  "cat": "自然天氣",
+  "ipa": "ˈklɪf",
+  "ex": "He stood on a high cliff overlooking the town.",
+  "rec": 1
+ },
+ {
+  "en": "canyon",
+  "zh": "峽谷",
+  "cat": "自然天氣",
+  "ipa": "ˈkænjən",
+  "ex": "Look at the canyon over there.",
+  "rec": 1
+ },
+ {
+  "en": "meadow",
+  "zh": "草原",
+  "cat": "自然天氣",
+  "ipa": "ˈmɛˌdoʊ",
+  "ex": "Look at the meadow over there.",
+  "rec": 1
+ },
+ {
+  "en": "field",
+  "zh": "田野",
+  "cat": "自然天氣",
+  "ipa": "ˈfild",
+  "ex": "He planted a field of wheat.",
+  "rec": 1
+ },
+ {
+  "en": "rice field",
+  "zh": "稻田",
+  "cat": "自然天氣",
+  "ipa": "ˈraɪs ˈfild",
+  "ex": "I took a photo of the rice field.",
+  "rec": 1
+ },
+ {
+  "en": "vineyard",
+  "zh": "葡萄園",
+  "cat": "自然天氣",
+  "ipa": "ˈvɪnjɚd",
+  "ex": "The vineyard is beautiful.",
+  "rec": 1
+ },
+ {
+  "en": "orchard",
+  "zh": "果園",
+  "cat": "自然天氣",
+  "ipa": "ˈɔrtʃɚd",
+  "ex": "I took a photo of the orchard.",
+  "rec": 1
+ },
+ {
+  "en": "greenhouse",
+  "zh": "溫室",
+  "cat": "自然天氣",
+  "ipa": "ˈɡrinˌhaʊs",
+  "ex": "Look at the greenhouse over there.",
+  "rec": 1
+ },
+ {
+  "en": "aquarium",
+  "zh": "水族箱",
+  "cat": "動物寵物",
+  "ipa": "əˈkwɛriəm",
+  "ex": "The aquarium is in the living room.",
+  "rec": 1
+ },
+ {
+  "en": "fish tank",
+  "zh": "魚缸",
+  "cat": "動物寵物",
+  "ipa": "ˈfɪʃ ˈtæŋk",
+  "ex": "This fish tank is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "bird cage",
+  "zh": "鳥籠",
+  "cat": "動物寵物",
+  "ipa": "ˈbɝd ˈkeɪdʒ",
+  "ex": "The bird cage is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "dog house",
+  "zh": "狗屋",
+  "cat": "動物寵物",
+  "ipa": "ˈdɔɡ ˈhaʊs",
+  "ex": "The dog house is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "cat tree",
+  "zh": "貓跳台",
+  "cat": "動物寵物",
+  "ipa": "ˈkæt ˈtri",
+  "ex": "The cat tree is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "litter box",
+  "zh": "貓砂盆",
+  "cat": "動物寵物",
+  "ipa": "ˈlɪtɚ ˈbɑks",
+  "ex": "The litter box is for our cat.",
+  "rec": 1
+ },
+ {
+  "en": "pet bowl",
+  "zh": "寵物碗",
+  "cat": "動物寵物",
+  "ipa": "ˈpɛt ˈboʊl",
+  "ex": "The pet bowl is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "leash",
+  "zh": "牽繩",
+  "cat": "動物寵物",
+  "ipa": "ˈliʃ",
+  "ex": "This leash is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "collar",
+  "zh": "項圈",
+  "cat": "動物寵物",
+  "ipa": "ˈkɑlɚ",
+  "ex": "The collar is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "aquarium filter",
+  "zh": "水族過濾器",
+  "cat": "動物寵物",
+  "ipa": "əˈkwɛriəm ˈfɪltɚ",
+  "ex": "The aquarium filter is in the living room.",
+  "rec": 1
+ },
+ {
+  "en": "fish food",
+  "zh": "魚飼料",
+  "cat": "動物寵物",
+  "ipa": "ˈfɪʃ ˈfud",
+  "ex": "This fish food is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "cat food",
+  "zh": "貓飼料",
+  "cat": "動物寵物",
+  "ipa": "ˈkæt ˈfud",
+  "ex": "The cat food is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "dog food",
+  "zh": "狗飼料",
+  "cat": "動物寵物",
+  "ipa": "ˈdɔɡ ˈfud",
+  "ex": "The dog food is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "pet carrier",
+  "zh": "寵物提籠",
+  "cat": "動物寵物",
+  "ipa": "ˈpɛt ˈkæriɚ",
+  "ex": "This pet carrier is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "hamster wheel",
+  "zh": "倉鼠滾輪",
+  "cat": "動物寵物",
+  "ipa": "ˈhæmstɚ ˈwil",
+  "ex": "This hamster wheel is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "rabbit hutch",
+  "zh": "兔籠",
+  "cat": "動物寵物",
+  "ipa": "ˈræbət ˈhʌtʃ",
+  "ex": "This rabbit hutch is for our pet.",
+  "rec": 1
+ },
+ {
+  "en": "chicken coop",
+  "zh": "雞舍",
+  "cat": "動物寵物",
+  "ipa": "ˈtʃɪkən ˈkup",
+  "ex": "The chicken coop is in the yard.",
+  "rec": 1
+ },
+ {
+  "en": "beehive",
+  "zh": "蜂巢",
+  "cat": "動物寵物",
+  "ipa": "ˈbiˌhaɪv",
+  "ex": "There is a beehive near the tree.",
+  "rec": 1
+ },
+ {
+  "en": "bird nest",
+  "zh": "鳥巢",
+  "cat": "動物寵物",
+  "ipa": "ˈbɝd ˈnɛst",
+  "ex": "I found a bird nest outside.",
+  "rec": 1
+ },
+ {
+  "en": "spider web",
+  "zh": "蜘蛛網",
+  "cat": "動物寵物",
+  "ipa": "ˈspaɪdɚ ˈwɛb",
+  "ex": "There is a spider web near the tree.",
+  "rec": 1
+ },
+ {
+  "en": "ant hill",
+  "zh": "蟻丘",
+  "cat": "動物寵物",
+  "ipa": "ˈænt ˈhɪl",
+  "ex": "There is an ant hill near the tree.",
+  "rec": 1
+ },
+ {
+  "en": "dog",
+  "zh": "狗",
+  "cat": "動物寵物",
+  "ipa": "ˈdɔɡ",
+  "ex": "The dog barked all night.",
+  "rec": 1
+ },
+ {
+  "en": "cat",
+  "zh": "貓",
+  "cat": "動物寵物",
+  "ipa": "ˈkæt",
+  "ex": "Look at that cat over there.",
+  "rec": 1
+ },
+ {
+  "en": "puppy",
+  "zh": "小狗",
+  "cat": "動物寵物",
+  "ipa": "ˈpʌpi",
+  "ex": "I saw a puppy in the park.",
+  "rec": 1
+ },
+ {
+  "en": "kitten",
+  "zh": "小貓",
+  "cat": "動物寵物",
+  "ipa": "ˈkɪtən",
+  "ex": "Look at that kitten over there.",
+  "rec": 1
+ },
+ {
+  "en": "rabbit",
+  "zh": "兔子",
+  "cat": "動物寵物",
+  "ipa": "ˈræbət",
+  "ex": "The rabbit is very cute.",
+  "rec": 1
+ },
+ {
+  "en": "hamster",
+  "zh": "倉鼠",
+  "cat": "動物寵物",
+  "ipa": "ˈhæmstɚ",
+  "ex": "The hamster is very cute.",
+  "rec": 1
+ },
+ {
+  "en": "rat",
+  "zh": "大鼠",
+  "cat": "動物寵物",
+  "ipa": "ˈræt",
+  "ex": "Look at that rat over there.",
+  "rec": 1
+ },
+ {
+  "en": "squirrel",
+  "zh": "松鼠",
+  "cat": "動物寵物",
+  "ipa": "ˈskwɝəl",
+  "ex": "I saw a squirrel in the park.",
+  "rec": 1
+ },
+ {
+  "en": "fox",
+  "zh": "狐狸",
+  "cat": "動物寵物",
+  "ipa": "ˈfɑks",
+  "ex": "I saw a fox in the park.",
+  "rec": 1
+ },
+ {
+  "en": "wolf",
+  "zh": "狼",
+  "cat": "動物寵物",
+  "ipa": "ˈwʊlf",
+  "ex": "Look at that wolf over there.",
+  "rec": 1
+ },
+ {
+  "en": "bear",
+  "zh": "熊",
+  "cat": "動物寵物",
+  "ipa": "ˈbɛr",
+  "ex": "The bear is very cute.",
+  "rec": 1
+ },
+ {
+  "en": "panda",
+  "zh": "熊貓",
+  "cat": "動物寵物",
+  "ipa": "ˈpændə",
+  "ex": "The panda is very cute.",
+  "rec": 1
+ },
+ {
+  "en": "koala",
+  "zh": "無尾熊",
+  "cat": "動物寵物",
+  "ipa": "koʊˈɑlə",
+  "ex": "I saw a koala in the park.",
+  "rec": 1
+ },
+ {
+  "en": "bibimbap",
+  "zh": "韓式拌飯",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "She ordered a bibimbap at the restaurant.",
+  "rec": 1
+ },
+ {
+  "en": "churros",
+  "zh": "吉拿棒",
+  "cat": "食物",
+  "ipa": "",
+  "ex": "She ordered a churros at the restaurant.",
+  "rec": 1
+ }
+]

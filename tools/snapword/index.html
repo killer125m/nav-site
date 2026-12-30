@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>免費拍照學英文｜拍物品認單字、每天複習</title>
+<meta name="description" content="拍下身邊的物品，馬上知道英文怎麼說：971 個生活單字、發音、例句，收進單字庫每天複習。免費、免登入，照片只在你的手機裡辨識，不上傳。">
+<link rel="canonical" href="https://iiuume.com/tools/snapword/">
+<link rel="icon" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f1e3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="免費拍照學英文｜拍物品認單字、每天複習">
+<meta property="og:description" content="拍下身邊的物品，馬上知道英文怎麼說。971 個生活單字、發音、例句，每天複習。免費免登入，照片不上傳。">
+<meta property="og:url" content="https://iiuume.com/tools/snapword/">
+<meta property="og:image" content="https://iiuume.com/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"拍照學英文","url":"https://iiuume.com/tools/snapword/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"zh-Hant","description":"拍下身邊的物品認英文單字，971 個生活單字含發音與例句，收進單字庫每天複習。免費、免登入，照片不上傳。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}
+</script>
+<style>
+*{box-sizing:border-box}
+html{background:#f6f1e3}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#26221a;
+background:#f6f1e3;background-image:radial-gradient(#ddd2b8 1.1px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{text-decoration:none;font-weight:700;font-size:14px;border:2px solid #26221a;padding:7px 12px;background:#fffdf4;box-shadow:3px 3px 0 #26221a}
+.back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #26221a}
+.stamp{color:#c23b2a;border:2px solid #c23b2a;padding:4px 10px;font-weight:900;letter-spacing:.14em;transform:rotate(2deg);font-size:13px;background:#fffdf4}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.12;margin:24px 0 6px;letter-spacing:.01em}
+h1 .hl{background:linear-gradient(transparent 58%,#f3cf6b 58%,#f3cf6b 92%,transparent 92%);padding:0 2px}
+.lead{margin:0 0 14px;font-size:16px;line-height:1.75;color:#4c4636}
+.note{border:2px solid #26221a;background:#fff3d6;padding:11px 14px;line-height:1.75;font-size:15px;margin:0 0 20px;box-shadow:4px 4px 0 #26221a;transform:rotate(-.4deg)}
+.note b{color:#c23b2a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.stat{background:#fffdf4;border:2px solid #26221a;padding:10px 8px 8px;text-align:center;box-shadow:3px 3px 0 #26221a}
+.stat:nth-child(1){transform:rotate(-1deg)}
+.stat:nth-child(2){transform:rotate(.8deg);background:#e7f0e4}
+.stat:nth-child(3){transform:rotate(-.6deg);background:#fdeeda}
+.stat .num{display:block;font-size:26px;font-weight:900;line-height:1.15}
+.stat .num small{font-size:14px;font-weight:700;color:#8a8064}
+.stat .lab{font-size:13px;color:#6d6450;font-weight:700}
+h2{font-size:21px;margin:30px 0 12px}
+h2 .tape{display:inline-block;background:#f3cf6b;border:2px solid #26221a;padding:2px 12px;transform:rotate(-1deg);box-shadow:2px 2px 0 #26221a}
+.shoot{background:#fffdf4;border:2px solid #26221a;box-shadow:5px 5px 0 #26221a;padding:14px}
+.frame{border:2.5px dashed #b3a888;background:#fbf7ea;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#8a8064;line-height:1.8;font-size:15px}
+.frame img{max-width:100%;max-height:340px;display:block;border:2px solid #26221a}
+.frame.has{border-style:solid;border-color:#26221a;padding:8px;background:#fff}
+.shootbtns{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid #26221a;background:#fffdf4;color:#26221a;font-weight:900;font-size:16px;padding:13px 10px;box-shadow:3px 3px 0 #26221a;min-height:52px;white-space:nowrap}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #26221a}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.red{background:#d64533;color:#fffdf4;font-size:18px}
+.btn.green{background:#2e7d6b;color:#fffdf4}
+.btn.yellow{background:#f3cf6b}
+.btn.wide{width:100%}
+.status{margin:12px 2px 0;font-size:15px;line-height:1.7;color:#4c4636;min-height:1.2em}
+.status.err{color:#c23b2a;font-weight:700}
+.dlbar{height:16px;border:2px solid #26221a;background:#fff;margin-top:10px;display:none}
+.dlbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f3cf6b 0 10px,#e9b44c 10px 20px)}
+.hidden{display:none!important}
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.cands{grid-template-columns:1fr}}
+.cand{position:relative;text-align:left;background:#fffdf4;border:2px solid #26221a;padding:16px 12px 12px;box-shadow:3px 3px 0 #26221a;color:#26221a}
+.cand:nth-child(1){transform:rotate(-1.1deg)}
+.cand:nth-child(2){transform:rotate(.7deg)}
+.cand:nth-child(3){transform:rotate(-.5deg)}
+.cand:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #26221a}
+.cand .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:64px;height:20px;background:rgba(243,207,107,.75);border-left:2px dashed rgba(38,34,26,.25);border-right:2px dashed rgba(38,34,26,.25)}
+.cand .en{display:block;font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.cand .zh{display:block;margin-top:4px;font-size:16px;color:#4c4636}
+.cand .got{position:absolute;top:8px;right:10px;color:#2e7d6b;font-weight:900;font-size:13px}
+.searchbox{margin-top:14px;background:#fffdf4;border:2px solid #26221a;box-shadow:4px 4px 0 #26221a;padding:14px}
+.searchbox label{display:block;font-weight:800;font-size:14px;margin:0 0 8px}
+.searchbox input{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid #26221a;background:#fff;border-radius:0;min-height:50px}
+.hits{display:grid;gap:8px;margin-top:12px}
+.hit{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;background:#fff;border:2px solid #26221a;padding:10px 12px;color:#26221a}
+.hit .en{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.hit .zh{color:#4c4636;font-size:15px;white-space:nowrap}
+.hit .got{color:#2e7d6b;font-weight:900;font-size:13px;white-space:nowrap}
+.card{position:relative;background:#fffdf4;border:2.5px solid #26221a;box-shadow:6px 6px 0 #26221a;padding:26px 18px 18px;margin-top:6px}
+.card .tape{position:absolute;top:-13px;left:34px;transform:rotate(-3deg);width:92px;height:24px;background:rgba(168,213,186,.8);border-left:2px dashed rgba(38,34,26,.25);border-right:2px dashed rgba(38,34,26,.25)}
+.card .cat{display:inline-block;font-size:13px;font-weight:900;border:2px solid #26221a;padding:2px 10px;background:#fdeeda;transform:rotate(-1deg)}
+.card .en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,11vw,56px);font-weight:700;line-height:1.15;margin:12px 0 2px;overflow-wrap:anywhere}
+.card .zh{font-size:22px;font-weight:900;margin:0 0 4px}
+.card .ipa{color:#8a8064;font-size:16px;margin:0 0 12px;font-family:Georgia,"Times New Roman",serif}
+.card .ex{border-left:5px solid #f3cf6b;background:#fbf7ea;padding:10px 12px;line-height:1.75;font-size:16px;margin:0 0 16px}
+.voiceRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.vbtn{border:2px solid #26221a;background:#fff;font-weight:800;font-size:15px;padding:9px 14px;box-shadow:2px 2px 0 #26221a;min-height:44px}
+.vbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #26221a}
+.seg{display:inline-flex;border:2px solid #26221a;background:#fff}
+.seg button{border:0;background:transparent;font-weight:800;font-size:14px;padding:9px 12px;min-height:42px;color:#8a8064}
+.seg button.on{background:#26221a;color:#fffdf4}
+.cardbtns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.gotline{margin:12px 2px 0;color:#2e7d6b;font-weight:900;font-size:15px}
+.review .prog{font-size:14px;color:#6d6450;font-weight:700;margin:0 0 10px}
+.review .ans{margin-top:4px}
+.reviewbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.donebox{background:#e7f0e4;border:2px solid #26221a;box-shadow:4px 4px 0 #26221a;padding:18px;line-height:1.8;font-size:16px}
+.donebox b{font-size:19px}
+.cats{display:grid;gap:10px}
+.catrow{background:#fffdf4;border:2px solid #26221a;box-shadow:3px 3px 0 #26221a}
+.cathead{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:11px 12px;text-align:left;color:#26221a}
+.cathead .dot{flex:none;width:16px;height:16px;border:2px solid #26221a}
+.cathead .name{font-weight:900;font-size:16px;white-space:nowrap}
+.cathead .bar{flex:1;height:12px;border:2px solid #26221a;background:#fff;min-width:40px}
+.cathead .bar i{display:block;height:100%;width:0}
+.cathead .cnt{font-size:14px;font-weight:800;color:#6d6450;white-space:nowrap}
+.cathead .arr{font-weight:900;color:#8a8064}
+.wordgrid{display:none;flex-wrap:wrap;gap:7px;padding:2px 12px 13px}
+.catrow.open .wordgrid{display:flex}
+.wchip{border:2px solid #c9bd9c;background:#fbf7ea;color:#a99e7e;font-size:14px;font-weight:700;padding:6px 10px;min-height:38px}
+.wchip.got{border-color:#26221a;color:#26221a;background:#fff;box-shadow:2px 2px 0 #26221a}
+.lib{display:grid;gap:8px}
+.libitem{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;background:#fffdf4;border:2px solid #26221a;box-shadow:3px 3px 0 #26221a;padding:11px 13px;color:#26221a;width:100%}
+.libitem .en{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;overflow-wrap:anywhere}
+.libitem .zh{color:#4c4636;font-size:15px}
+.libitem .due{margin-left:auto;font-size:13px;color:#8a8064;font-weight:700;white-space:nowrap}
+.empty{color:#6d6450;line-height:1.8;font-size:15px;margin:0}
+.faq{margin-top:36px}
+.faq details{background:#fffdf4;border:2px solid #26221a;box-shadow:3px 3px 0 #26221a;padding:12px 14px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;font-size:15px}
+.faq p{margin:10px 0 2px;line-height:1.75;font-size:15px;color:#4c4636}
+footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d6450;font-size:13px;line-height:1.8}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="back" href="/">← 回導航站</a><span class="stamp">971 個單字</span></div>
+<h1>拍照<span class="hl">學英文</span></h1>
+<p class="lead">拍下身邊的東西，馬上知道英文怎麼說，順手收進單字庫，明天再複習一次。</p>
+<p class="note"><b>免費、免登入，照片不上傳</b>，辨識全在你的手機裡跑。第一次拍照要先下載約 61MB 的辨識模型，建議連 Wi-Fi 再開；下過一次就存在手機裡，之後不用再等。</p>
+
+<div class="stats">
+<div class="stat"><span class="num"><span id="stGot">0</span><small> / <span id="stTotal">971</span></small></span><span class="lab">已收集</span></div>
+<div class="stat"><span class="num"><span id="stStreak">0</span><small> 天</small></span><span class="lab">連續學習</span></div>
+<div class="stat"><span class="num" id="stDue">0</span><span class="lab">今日待複習</span></div>
+</div>
+
+<section class="shoot" id="shootSec">
+<div class="frame" id="frame"><span>把鏡頭對準一個東西拍下來<br>杯子、椅子、貓、路邊的樹都可以</span></div>
+<div class="shootbtns">
+<button class="btn red" id="btnCam" type="button">拍照認單字</button>
+<button class="btn" id="btnPick" type="button">從相簿選照片</button>
+</div>
+<input class="hidden" id="inCam" type="file" accept="image/*" capture="environment">
+<input class="hidden" id="inPick" type="file" accept="image/*">
+<div class="dlbar" id="dlbar"><i id="dlfill"></i></div>
+<p class="status" id="status"></p>
+<button class="btn yellow wide hidden" id="btnRetry" type="button">再試一次</button>
+</section>
+
+<section id="candSec" class="hidden">
+<h2><span class="tape">是這個嗎？</span></h2>
+<div class="cands" id="cands"></div>
+<button class="btn wide" id="btnNone" type="button" style="margin-top:12px">都不是，我自己找</button>
+<div class="searchbox hidden" id="searchBox">
+<label for="q">打英文或中文，馬上找</label>
+<input id="q" type="search" placeholder="例如：apple、蘋果" autocomplete="off">
+<div class="hits" id="hits"></div>
+</div>
+</section>
+
+<section id="cardSec" class="hidden">
+<h2><span class="tape">單字卡</span></h2>
+<div class="card">
+<span class="tape"></span>
+<span class="cat" id="cCat"></span>
+<div class="en" id="cEn"></div>
+<p class="zh" id="cZh"></p>
+<p class="ipa" id="cIpa"></p>
+<p class="ex" id="cEx"></p>
+<div class="voiceRow">
+<button class="vbtn" id="btnSay" type="button">唸給我聽</button>
+<button class="vbtn" id="btnSayEx" type="button">唸例句</button>
+<span class="seg" role="group" aria-label="口音">
+<button type="button" id="vUS">美式</button><button type="button" id="vGB">英式</button>
+</span>
+</div>
+<div class="cardbtns">
+<button class="btn green" id="btnCollect" type="button">收進單字庫</button>
+<button class="btn" id="btnAgain" type="button">再拍一張</button>
+</div>
+<p class="gotline hidden" id="gotLine">已收進單字庫，明天會出現在複習裡。</p>
+</div>
+</section>
+
+<section class="review" id="reviewSec">
+<h2><span class="tape">今日複習</span></h2>
+<div id="reviewHome">
+<p class="empty" id="reviewHint">還沒有到期的單字，先去拍幾張收進來。</p>
+<button class="btn yellow wide hidden" id="btnReview" type="button" style="margin-top:10px">開始複習</button>
+</div>
+<div id="reviewPlay" class="hidden">
+<p class="prog" id="rProg"></p>
+<div class="card">
+<span class="tape"></span>
+<span class="cat" id="rCat"></span>
+<div class="en" id="rEn"></div>
+<div class="voiceRow" style="margin-top:10px">
+<button class="vbtn" id="btnSayR" type="button">唸給我聽</button>
+</div>
+<div class="ans hidden" id="rAns">
+<p class="zh" id="rZh"></p>
+<p class="ipa" id="rIpa"></p>
+<p class="ex" id="rEx"></p>
+</div>
+<button class="btn wide" id="btnShowAns" type="button">想好了，看答案</button>
+<div class="reviewbtns hidden" id="rBtns">
+<button class="btn green" id="btnKnow" type="button">記得</button>
+<button class="btn" id="btnForget" type="button">不記得</button>
+</div>
+</div>
+</div>
+<div id="reviewDone" class="donebox hidden"></div>
+</section>
+
+<section>
+<h2><span class="tape">單字圖鑑</span></h2>
+<p class="empty" style="margin-bottom:12px">21 個分類，點開看還缺哪些。亮起來的是你收集到的，灰色的是還沒遇到的，點了也能先看單字卡。</p>
+<div class="cats" id="cats"></div>
+</section>
+
+<section>
+<h2><span class="tape">我的單字庫</span></h2>
+<div class="lib" id="lib"></div>
+</section>
+
+<section class="faq">
+<h2><span class="tape">FAQ</span></h2>
+<details><summary>Are my photos uploaded anywhere?</summary><p>No. Recognition runs entirely in your browser on your device. Your photos never leave your phone, and there is no account or sign-in.</p></details>
+<details><summary>Why is there a 61 MB download the first time?</summary><p>The first photo downloads the on-device recognition model (about 61 MB), so Wi-Fi is recommended. After that it is cached on your device and the tool works offline, including daily review.</p></details>
+<details><summary>What if it cannot recognize something?</summary><p>The word list covers 971 everyday words. If your photo shows something outside the list, tap “none of these” and search by English or Chinese to collect the word manually. Getting the whole object in frame, in good light, helps a lot.</p></details>
+<details><summary>Where is my word collection stored?</summary><p>Only in this browser on this device. There is no cloud sync, so switching phones or clearing browser data starts a fresh collection.</p></details>
+<details><summary>Where do the example sentences and phonetics come from?</summary><p>Example sentences are drawn from WordNet, and phonetic transcriptions from the CMU Pronouncing Dictionary (CMUdict). A few words still show “phonetics pending” and will be filled in over time.</p></details>
+</section>
+
+<footer>Snap a photo, learn the word, review it tomorrow. Free, no sign-in, photos never leave your device.<br>© 2026 iiuume. All rights reserved.</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const MODEL_URL="https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/onnx/vision_model_q4.onnx";
+const MODEL_CACHE="iiuume-snapword-model-v1";
+const MEAN=[0.48145466,0.4578275,0.40821073],STD=[0.26862954,0.26130258,0.27577711];
+const INTERVALS=[1,2,4,7,15];
+const CAT_COLORS=["#f3cf6b","#a8d5ba","#f6b8a0","#a9c6e8","#e3b7d8","#b5ddc8","#f9d976","#f2a9a2"];
+
+let words=[],byEn=new Map(),cats=[];
+let collected=new Map();          // en -> {en,box,due,added,reviews}
+let emb=null;                     // Float32Array, row-normalized, words.length x 512
+let session=null,modelPromise=null;
+let curWord=null;                 // word shown on the card
+let lastPhotoURL=null;
+
+/* ---------- dates & streak ---------- */
+function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function today(){return dstr(new Date());}
+function addDays(base,n){const d=new Date(base+"T00:00:00");d.setDate(d.getDate()+n);return dstr(d);}
+function readStreak(){try{return JSON.parse(localStorage.getItem("snapword-streak")||"null")||{last:"",count:0};}catch(e){return{last:"",count:0};}}
+function streakNow(){const s=readStreak();return (s.last===today()||s.last===addDays(today(),-1))?s.count:0;}
+function touchStreak(){
+  const s=readStreak(),t=today();
+  if(s.last===t)return;
+  s.count=(s.last===addDays(t,-1))?s.count+1:1;
+  s.last=t;
+  try{localStorage.setItem("snapword-streak",JSON.stringify(s));}catch(e){}
+}
+
+/* ---------- IndexedDB ---------- */
+function idb(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open("snapword",1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore("cards",{keyPath:"en"});};
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+  });
+}
+async function idbAll(){
+  const db=await idb();
+  return new Promise((res,rej)=>{
+    const q=db.transaction("cards").objectStore("cards").getAll();
+    q.onsuccess=()=>res(q.result||[]);
+    q.onerror=()=>rej(q.error);
+  });
+}
+async function idbPut(card){
+  const db=await idb();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction("cards","readwrite");
+    tx.objectStore("cards").put(card);
+    tx.oncomplete=()=>res();
+    tx.onerror=()=>rej(tx.error);
+  });
+}
+
+/* ---------- voice ---------- */
+let voiceLang=localStorage.getItem("snapword-voice")||"en-US";
+function paintVoice(){$("vUS").classList.toggle("on",voiceLang==="en-US");$("vGB").classList.toggle("on",voiceLang==="en-GB");}
+function setVoice(v){voiceLang=v;try{localStorage.setItem("snapword-voice",v);}catch(e){}paintVoice();}
+function speak(text){
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=voiceLang;u.rate=0.92;
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(voiceLang.toLowerCase()));
+  if(vs.length)u.voice=vs[0];
+  speechSynthesis.speak(u);
+}
+$("vUS").onclick=()=>setVoice("en-US");
+$("vGB").onclick=()=>setVoice("en-GB");
+paintVoice();
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+
+/* ---------- data ---------- */
+async function loadWords(){
+  const r=await fetch("words.json");
+  if(!r.ok)throw new Error("words "+r.status);
+  words=await r.json();
+  byEn=new Map(words.map(w=>[w.en,w]));
+  const seen=new Map();
+  for(const w of words){if(!seen.has(w.cat))seen.set(w.cat,[]);seen.get(w.cat).push(w);}
+  cats=[...seen.entries()].map(([name,list],i)=>({name,list,color:CAT_COLORS[i%CAT_COLORS.length]}));
+}
+async function loadEmb(){
+  if(emb)return emb;
+  const r=await fetch("emb.txt");
+  if(!r.ok)throw new Error("emb "+r.status);
+  const b64=(await r.text()).trim();
+  const bin=atob(b64);
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const q=new Int8Array(bytes.buffer);
+  const rows=Math.min(words.length,Math.floor(q.length/512));
+  const out=new Float32Array(rows*512);
+  for(let i=0;i<rows;i++){
+    let norm=0;
+    for(let j=0;j<512;j++){const v=q[i*512+j]/512;out[i*512+j]=v;norm+=v*v;}
+    norm=Math.sqrt(norm)||1;
+    for(let j=0;j<512;j++)out[i*512+j]/=norm;
+  }
+  emb=out;
+  return emb;
+}
+
+/* ---------- model ---------- */
+function setStatus(msg,isErr){
+  const s=$("status");s.textContent=msg||"";s.classList.toggle("err",!!isErr);
+}
+async function fetchModelBuffer(){
+  if("caches" in window){
+    try{
+      const cache=await caches.open(MODEL_CACHE);
+      const hit=await cache.match(MODEL_URL);
+      if(hit)return await hit.arrayBuffer();
+    }catch(e){}
+  }
+  const r=await fetch(MODEL_URL);
+  if(!r.ok)throw new Error("model "+r.status);
+  const total=Number(r.headers.get("content-length"))||0;
+  const reader=r.body.getReader();
+  const chunks=[];let got=0;
+  $("dlbar").style.display="block";
+  for(;;){
+    const{done,value}=await reader.read();
+    if(done)break;
+    chunks.push(value);got+=value.length;
+    const mb=(got/1048576).toFixed(1);
+    if(total>0){
+      const pct=Math.min(99,Math.round(got/total*100));
+      $("dlfill").style.width=pct+"%";
+      setStatus("第一次使用，下載辨識模型中… "+mb+" MB（"+pct+"%）");
+    }else{
+      $("dlfill").style.width="40%";
+      setStatus("第一次使用，下載辨識模型中… "+mb+" MB");
+    }
+  }
+  const buf=new Uint8Array(got);let off=0;
+  for(const c of chunks){buf.set(c,off);off+=c.length;}
+  $("dlfill").style.width="100%";
+  if("caches" in window){
+    try{
+      const cache=await caches.open(MODEL_CACHE);
+      await cache.put(MODEL_URL,new Response(buf.slice().buffer,{headers:{"Content-Type":"application/octet-stream"}}));
+    }catch(e){}
+  }
+  return buf.buffer;
+}
+function loadOrt(){
+  if(typeof ort!=="undefined")return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
+    s.onload=()=>res();
+    s.onerror=()=>rej(new Error("ort load failed"));
+    document.head.append(s);
+  });
+}
+async function ensureModel(){
+  if(session)return session;
+  if(modelPromise)return modelPromise;
+  modelPromise=(async()=>{
+    await loadOrt();
+    ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+    ort.env.wasm.numThreads=1;
+    const buf=await fetchModelBuffer();
+    setStatus("模型下載好了，正在準備辨識…");
+    session=await ort.InferenceSession.create(buf,{executionProviders:["wasm"]});
+    $("dlbar").style.display="none";
+    return session;
+  })();
+  try{return await modelPromise;}
+  catch(e){modelPromise=null;$("dlbar").style.display="none";throw e;}
+}
+
+/* ---------- inference ---------- */
+function photoToTensor(img){
+  const side=Math.min(img.naturalWidth,img.naturalHeight);
+  const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
+  const cv=document.createElement("canvas");cv.width=224;cv.height=224;
+  const ctx=cv.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(img,sx,sy,side,side,0,0,224,224);
+  const px=ctx.getImageData(0,0,224,224).data;
+  const arr=new Float32Array(3*224*224);
+  for(let i=0;i<224*224;i++){
+    for(let c=0;c<3;c++){
+      arr[c*224*224+i]=(px[i*4+c]/255-MEAN[c])/STD[c];
+    }
+  }
+  return new ort.Tensor("float32",arr,[1,3,224,224]);
+}
+async function recognize(img){
+  const [sess,embData]=await Promise.all([ensureModel(),loadEmb()]);
+  setStatus("辨識中，看它最像哪個單字…");
+  const out=await sess.run({pixel_values:photoToTensor(img)});
+  const feat=Object.values(out)[0].data;   // 512-dim image embedding
+  let norm=0;for(let j=0;j<512;j++)norm+=feat[j]*feat[j];
+  norm=Math.sqrt(norm)||1;
+  const rows=Math.floor(embData.length/512);
+  const scored=[];
+  for(let i=0;i<rows;i++){
+    if(!words[i]||words[i].rec!==1)continue;
+    let dot=0;const base=i*512;
+    for(let j=0;j<512;j++)dot+=embData[base+j]*(feat[j]/norm);
+    scored.push({i,dot});
+  }
+  scored.sort((a,b)=>b.dot-a.dot);
+  return scored.slice(0,3).map(s=>words[s.i]);
+}
+
+/* ---------- collect ---------- */
+async function collect(word){
+  if(collected.has(word.en))return false;
+  const card={en:word.en,box:0,due:addDays(today(),1),added:today(),reviews:0};
+  await idbPut(card);
+  collected.set(word.en,card);
+  touchStreak();
+  renderAll();
+  return true;
+}
+
+/* ---------- rendering ---------- */
+function dueList(){
+  const t=today();
+  return [...collected.values()].filter(c=>c.due<=t).sort((a,b)=>a.due<b.due?-1:1);
+}
+function renderStats(){
+  $("stGot").textContent=collected.size;
+  $("stTotal").textContent=words.length||971;
+  $("stStreak").textContent=streakNow();
+  $("stDue").textContent=dueList().length;
+}
+function renderCats(){
+  const box=$("cats");box.replaceChildren();
+  for(const cat of cats){
+    const got=cat.list.filter(w=>collected.has(w.en)).length;
+    const row=document.createElement("div");row.className="catrow";
+    const head=document.createElement("button");head.type="button";head.className="cathead";
+    head.innerHTML='<span class="dot"></span><span class="name"></span><span class="bar"><i></i></span><span class="cnt"></span><span class="arr">▾</span>';
+    head.querySelector(".dot").style.background=cat.color;
+    head.querySelector(".name").textContent=cat.name;
+    const fill=head.querySelector(".bar i");
+    fill.style.background=cat.color;
+    fill.style.width=(cat.list.length?Math.round(got/cat.list.length*100):0)+"%";
+    head.querySelector(".cnt").textContent=got+" / "+cat.list.length;
+    head.onclick=()=>row.classList.toggle("open");
+    const grid=document.createElement("div");grid.className="wordgrid";
+    for(const w of cat.list){
+      const chip=document.createElement("button");chip.type="button";
+      chip.className="wchip"+(collected.has(w.en)?" got":"");
+      chip.textContent=collected.has(w.en)?w.en+" · "+w.zh:w.en;
+      chip.onclick=()=>showCard(w,true);
+      grid.append(chip);
+    }
+    row.append(head,grid);
+    box.append(row);
+  }
+}
+function renderLib(){
+  const box=$("lib");box.replaceChildren();
+  if(!collected.size){
+    box.innerHTML='<p class="empty">還沒收集到單字。拍一張照片，認出來的單字就會住進來。</p>';
+    return;
+  }
+  const t=today();
+  const list=[...collected.values()].sort((a,b)=>a.added<b.added?1:-1);
+  for(const c of list){
+    const w=byEn.get(c.en);if(!w)continue;
+    const b=document.createElement("button");b.type="button";b.className="libitem";
+    b.innerHTML='<span class="en"></span><span class="zh"></span><span class="due"></span>';
+    b.querySelector(".en").textContent=w.en;
+    b.querySelector(".zh").textContent=w.zh;
+    b.querySelector(".due").textContent=c.due<=t?"今天複習":"下次 "+c.due.slice(5).replace("-","/");
+    b.onclick=()=>showCard(w,true);
+    box.append(b);
+  }
+}
+function renderReviewHome(){
+  const due=dueList();
+  $("btnReview").classList.toggle("hidden",due.length===0);
+  $("reviewHint").textContent=due.length
+    ?"今天有 "+due.length+" 個單字到期，複習上限一次 20 張，幾分鐘就好。"
+    :(collected.size?"今天的複習都完成了，明天再來。":"還沒有到期的單字，先去拍幾張收進來。");
+}
+function renderAll(){renderStats();renderCats();renderLib();renderReviewHome();}
+
+/* ---------- word card ---------- */
+function showCard(word,scroll){
+  curWord=word;
+  $("cCat").textContent=word.cat;
+  $("cEn").textContent=word.en;
+  $("cZh").textContent=word.zh;
+  $("cIpa").textContent=word.ipa?"/"+word.ipa+"/":"音標待補";
+  $("cEx").textContent=word.ex||"";
+  const got=collected.has(word.en);
+  $("btnCollect").textContent=got?"已在單字庫裡":"收進單字庫";
+  $("btnCollect").disabled=got;
+  $("gotLine").classList.toggle("hidden",!got);
+  $("cardSec").classList.remove("hidden");
+  if(scroll)$("cardSec").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnSay").onclick=()=>{if(curWord)speak(curWord.en);};
+$("btnSayEx").onclick=()=>{if(curWord&&curWord.ex)speak(curWord.ex);};
+$("btnCollect").onclick=async()=>{
+  if(!curWord)return;
+  await collect(curWord);
+  showCard(curWord,false);
+};
+$("btnAgain").onclick=()=>{
+  $("cardSec").classList.add("hidden");
+  $("candSec").classList.add("hidden");
+  setStatus("");
+  $("shootSec").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+/* ---------- candidates & search ---------- */
+function showCandidates(list){
+  const box=$("cands");box.replaceChildren();
+  for(const w of list){
+    const b=document.createElement("button");b.type="button";b.className="cand";
+    b.innerHTML='<span class="tape"></span><span class="en"></span><span class="zh"></span>'+(collected.has(w.en)?'<span class="got">已收集</span>':"");
+    b.querySelector(".en").textContent=w.en;
+    b.querySelector(".zh").textContent=w.zh;
+    b.onclick=async()=>{await collect(w);showCard(w,true);};
+    box.append(b);
+  }
+  $("searchBox").classList.add("hidden");
+  $("candSec").classList.remove("hidden");
+  $("candSec").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnNone").onclick=()=>{
+  $("searchBox").classList.remove("hidden");
+  $("q").focus();
+  renderHits();
+};
+function renderHits(){
+  const q=$("q").value.trim().toLowerCase();
+  const box=$("hits");box.replaceChildren();
+  if(!q){box.innerHTML='<p class="empty">打幾個字母或中文字，下面就會出現。</p>';return;}
+  const hits=words.filter(w=>w.en.toLowerCase().includes(q)||w.zh.includes(q)).slice(0,30);
+  if(!hits.length){box.innerHTML='<p class="empty">971 個單字裡找不到這個，換個說法試試。</p>';return;}
+  for(const w of hits){
+    const b=document.createElement("button");b.type="button";b.className="hit";
+    b.innerHTML='<span class="en"></span><span class="zh"></span>'+(collected.has(w.en)?'<span class="got">已收集</span>':"");
+    b.querySelector(".en").textContent=w.en;
+    b.querySelector(".zh").textContent=w.zh;
+    b.onclick=async()=>{await collect(w);showCard(w,true);};
+    box.append(b);
+  }
+}
+$("q").addEventListener("input",renderHits);
+
+/* ---------- photo flow ---------- */
+let busy=false,pendingFile=null;
+async function handleFile(file){
+  if(!file||busy)return;
+  busy=true;pendingFile=file;
+  $("btnRetry").classList.add("hidden");
+  $("candSec").classList.add("hidden");
+  $("cardSec").classList.add("hidden");
+  if(lastPhotoURL)URL.revokeObjectURL(lastPhotoURL);
+  lastPhotoURL=URL.createObjectURL(file);
+  const frame=$("frame");
+  frame.classList.add("has");
+  frame.replaceChildren();
+  const img=document.createElement("img");
+  img.alt="你拍的照片";
+  img.src=lastPhotoURL;
+  frame.append(img);
+  try{
+    await img.decode();
+    if(!words.length)await loadWords();
+    setStatus(session?"辨識中…":"第一次使用，要先下載約 61MB 辨識模型，建議連 Wi-Fi。");
+    const top3=await recognize(img);
+    setStatus("認好了，看看是不是這三個其中一個。");
+    showCandidates(top3);
+  }catch(e){
+    setStatus("辨識沒成功，可能是網路不穩或模型下載中斷。照片還在，連上 Wi-Fi 再按一次就好。",true);
+    $("btnRetry").classList.remove("hidden");
+  }finally{busy=false;}
+}
+$("btnCam").onclick=()=>$("inCam").click();
+$("btnPick").onclick=()=>$("inPick").click();
+$("inCam").addEventListener("change",e=>{handleFile(e.target.files[0]);e.target.value="";});
+$("inPick").addEventListener("change",e=>{handleFile(e.target.files[0]);e.target.value="";});
+$("btnRetry").onclick=()=>{if(pendingFile)handleFile(pendingFile);};
+
+/* ---------- review ---------- */
+let queue=[],qIdx=0,qDone=0;
+$("btnReview").onclick=()=>{
+  queue=dueList().slice(0,20).map(c=>byEn.get(c.en)).filter(Boolean);
+  qIdx=0;qDone=0;
+  if(!queue.length){renderReviewHome();return;}
+  $("reviewHome").classList.add("hidden");
+  $("reviewDone").classList.add("hidden");
+  $("reviewPlay").classList.remove("hidden");
+  showReviewCard();
+};
+function showReviewCard(){
+  const w=queue[qIdx];
+  $("rProg").textContent="第 "+(qIdx+1)+" / "+queue.length+" 張，先想中文意思";
+  $("rCat").textContent=w.cat;
+  $("rEn").textContent=w.en;
+  $("rZh").textContent=w.zh;
+  $("rIpa").textContent=w.ipa?"/"+w.ipa+"/":"音標待補";
+  $("rEx").textContent=w.ex||"";
+  $("rAns").classList.add("hidden");
+  $("rBtns").classList.add("hidden");
+  $("btnShowAns").classList.remove("hidden");
+}
+$("btnSayR").onclick=()=>{const w=queue[qIdx];if(w)speak(w.en);};
+$("btnShowAns").onclick=()=>{
+  $("rAns").classList.remove("hidden");
+  $("rBtns").classList.remove("hidden");
+  $("btnShowAns").classList.add("hidden");
+};
+async function answer(remembered){
+  const w=queue[qIdx];if(!w)return;
+  const card=collected.get(w.en);if(!card)return;
+  card.reviews=(card.reviews||0)+1;
+  if(remembered){
+    card.box=Math.min(4,(card.box||0)+1);
+    card.due=addDays(today(),INTERVALS[card.box]);
+  }else{
+    card.box=0;
+    card.due=addDays(today(),1);
+  }
+  await idbPut(card);
+  touchStreak();
+  qDone++;qIdx++;
+  if(qIdx<queue.length){showReviewCard();}
+  else{
+    $("reviewPlay").classList.add("hidden");
+    const done=$("reviewDone");
+    done.innerHTML="<b>今日複習完成</b><br>剛剛複習了 "+qDone+" 張。記得的會隔久一點再出現，不記得的明天再見一次。";
+    done.classList.remove("hidden");
+    $("reviewHome").classList.remove("hidden");
+  }
+  renderAll();
+}
+$("btnKnow").onclick=()=>answer(true);
+$("btnForget").onclick=()=>answer(false);
+
+/* ---------- init ---------- */
+(async()=>{
+  try{
+    const cards=await idbAll();
+    for(const c of cards)collected.set(c.en,c);
+  }catch(e){}
+  try{
+    await loadWords();
+  }catch(e){
+    setStatus("單字資料載入失敗，檢查一下網路，重新整理頁面再試。",true);
+  }
+  renderAll();
+})();
+</script>
+<script src="/pwa.js" defer></script>
+</body></html>

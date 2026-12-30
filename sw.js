@@ -1,13 +1,13 @@
 /* iiuume.com service worker
    靜態殼 cache-first；data/*.json 與外部 API network-first；POST 不攔截不快取。 */
-const CACHE = 'iiuume-pwa-v42-20261230';
+const CACHE = 'iiuume-pwa-v43-20261230';
 const SHELL = [
   '/', '/manifest.webmanifest', '/pwa.js', '/icon-maskable.svg',
   '/favicon.svg', '/favicon.ico', '/favicon-180.png', '/favicon-192.png', '/favicon-512.png',
   '/filter-sheet.css', '/filter-sheet.js',
   '/tools/assets/style.css', '/tools/assets/style-v2.css', '/tools/assets/tools.js',
   '/kou-dai-ming-dan/', '/jin-tian-chi-shen-me/', '/tools/',
-  '/tools/comic/', '/tools/comic/manifest.webmanifest', '/tools/bg/', '/tools/pdf/', '/tools/apng/', '/tools/appstore/'
+  '/tools/comic/', '/tools/comic/manifest.webmanifest', '/tools/bg/', '/tools/pdf/', '/tools/apng/', '/tools/appstore/', '/tools/snapword/', '/tools/snapword/manifest.webmanifest'
 ];
 
 self.addEventListener('install', (e) => {
@@ -21,7 +21,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'iiuume-snapword-model-v1' && k !== 'iiuume-bg-models-v1' && k !== 'comic-share-v1').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
