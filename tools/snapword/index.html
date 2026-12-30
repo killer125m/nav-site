@@ -309,7 +309,13 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 
 <section>
 <h2><span class="tape">進度備份</span></h2>
-<p class="empty" style="margin-bottom:12px">進度只存在這台裝置。匯出 JSON 備份，換手機再匯入，不會歸零。</p>
+<p class="empty" style="margin-bottom:12px">進度預設只存在這台裝置，不用登入也能用。想換手機接著學，可以登入你自己的 Google，進度存在你自己的 Google Drive 專用空間，本站不保存你的資料。也可以匯出 JSON 手動備份。</p>
+<div class="backupbtns" style="margin-bottom:10px">
+<button class="btn green" id="btnDrive" type="button">登入 Google 同步進度</button>
+<button class="btn hidden" id="btnDriveSync" type="button">立即同步</button>
+<button class="btn hidden" id="btnDriveOut" type="button">登出同步</button>
+</div>
+<p class="status" id="driveStatus"></p>
 <div class="backupbtns">
 <button class="btn" id="btnExport" type="button">匯出進度</button>
 <button class="btn" id="btnImport" type="button">匯入進度</button>
@@ -323,11 +329,11 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 <details><summary>Are my photos uploaded anywhere?</summary><p>No. Recognition runs entirely in your browser on your device. Your photos never leave your phone, and there is no account or sign-in.</p></details>
 <details><summary>Why is there a 61 MB download the first time?</summary><p>The first photo downloads the on-device recognition model (about 61 MB), so Wi-Fi is recommended. After that it is cached on your device and the tool works offline, including daily review.</p></details>
 <details><summary>What if it cannot recognize something?</summary><p>Photo recognition covers 3,125 everyday objects. The full library holds 9,733 words for daily learning, lookup and review. If your photo shows something outside the list, tap “none of these” and search by English or Chinese. Getting the whole object in frame, in good light, helps a lot.</p></details>
-<details><summary>Where is my word collection stored?</summary><p>Only in this browser on this device. There is no cloud sync, so switching phones or clearing browser data starts a fresh collection.</p></details>
+<details><summary>Where is my word collection stored?</summary><p>By default, only in this browser on this device. Optionally, you can sign in with your own Google account to sync progress through the app-only folder in your own Google Drive. This site stores none of your data, and photos are never synced.</p></details>
 <details><summary>Where do the example sentences and phonetics come from?</summary><p>Learning-layer entries are adapted from the Word Atlas open vocabulary dataset (CC BY 4.0), converted to Traditional Chinese with Taiwan wording. Photo-layer examples draw on WordNet and phonetics on CMUdict. Review scheduling uses a clean-room FSRS implementation.</p></details>
 </section>
 
-<footer>Snap a photo, learn the word, review it tomorrow. Free, no sign-in, photos never leave your device.<br>
+<footer>Snap a photo, learn the word, review it tomorrow. Free, sign-in optional for Drive sync, photos never leave your device.<br>
 詞彙資料來源：學習層改編自 <a href="https://github.com/designfuchen/word-atlas" rel="noopener">Word Atlas</a> 開放詞庫（Word Atlas contributors），依 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> 授權使用；本站修改：簡體轉繁體與台灣用語、與拍照詞去重、欄位精簡分段載入。非 IELTS 官方資料。<br>
 © 2026 iiuume. All rights reserved.</footer>
 </div>
@@ -364,7 +370,8 @@ function touchStreak(){
   const s=readStreak(),t=today();
   if(s.last===t)return;
   s.count=(s.last===addDays(t,-1))?s.count+1:1;
-  s.last=t;
+  s.last=t;s.updatedAt=Date.now();
+  if(typeof scheduleDrivePush==="function")scheduleDrivePush();
   try{localStorage.setItem("snapword-streak",JSON.stringify(s));}catch(e){}
 }
 
@@ -390,7 +397,7 @@ async function idbPut(card){
   return new Promise((res,rej)=>{
     const tx=db.transaction("cards","readwrite");
     tx.objectStore("cards").put(card);
-    tx.oncomplete=()=>res();
+    tx.oncomplete=()=>{res();if(typeof scheduleDrivePush==="function")scheduleDrivePush();};
     tx.onerror=()=>rej(tx.error);
   });
 }
@@ -599,13 +606,14 @@ function fsrsRate(card,grade){ // grade 1 Again 2 Hard 3 Good 4 Easy
   card.due=addDays(today(),interval);
   card.box=grade===1?0:Math.min(4,(card.box||0)+1);
   card.reviews=(card.reviews||0)+1;
+  card.updatedAt=Date.now();
   return card;
 }
 
 /* ---------- collect ---------- */
 async function collect(word){
   if(collected.has(word.en))return false;
-  const card={en:word.en,box:0,due:addDays(today(),1),added:today(),reviews:0,fsrs:{s:2.4,d:4.93,reps:0,lapses:0,last:today()}};
+  const card={en:word.en,box:0,due:addDays(today(),1),added:today(),reviews:0,updatedAt:Date.now(),fsrs:{s:2.4,d:4.93,reps:0,lapses:0,last:today()}};
   await idbPut(card);
   collected.set(word.en,card);
   touchStreak();
@@ -969,6 +977,149 @@ $("inImport").addEventListener("change",async e=>{
     $("backupStatus").textContent="匯入失敗，這個檔案不是拍照學英文的進度備份。";
   }
 });
+
+
+/* ---------- Google Drive sync (optional, user's own Drive appDataFolder) ---------- */
+/* TODO(Chuang): 填入 Google Cloud OAuth Web Client ID 後同步即啟用。Client ID 是公開值，可放前端。 */
+const GOOGLE_CLIENT_ID="";
+const DRIVE_SCOPE="https://www.googleapis.com/auth/drive.appdata";
+const DRIVE_FILE="snapword-progress.json";
+let driveToken=null,driveTokenExp=0,driveFileId=null,drivePushTimer=null,driveBusy=false,driveSuppress=false;
+function driveStatus(t){const el=$("driveStatus");if(el)el.textContent=t;}
+function drivePaint(){
+  const on=!!driveToken;
+  $("btnDrive").classList.toggle("hidden",on);
+  $("btnDriveSync").classList.toggle("hidden",!on);
+  $("btnDriveOut").classList.toggle("hidden",!on);
+  if(!GOOGLE_CLIENT_ID){
+    $("btnDrive").disabled=true;
+    $("btnDrive").textContent="Google 同步準備中";
+    driveStatus("同步功能已做好，等站長填入 Google 授權編號後開啟。現在先用本機進度或匯出備份。");
+  }
+}
+function loadGIS(){
+  return new Promise((res,rej)=>{
+    if(window.google&&google.accounts&&google.accounts.oauth2)return res();
+    const sc=document.createElement("script");
+    sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+    sc.onload=()=>res();sc.onerror=()=>rej(new Error("gis"));
+    document.head.append(sc);
+  });
+}
+async function driveAuth(interactive){
+  if(!GOOGLE_CLIENT_ID)throw new Error("no-client");
+  if(driveToken&&Date.now()<driveTokenExp-60000)return driveToken;
+  await loadGIS();
+  return new Promise((res,rej)=>{
+    const tc=google.accounts.oauth2.initTokenClient({
+      client_id:GOOGLE_CLIENT_ID,scope:DRIVE_SCOPE,
+      callback:r=>{
+        if(r&&r.access_token){driveToken=r.access_token;driveTokenExp=Date.now()+((r.expires_in||3600)*1000);
+          try{localStorage.setItem("snapword-drive","1");}catch(e){}
+          drivePaint();res(driveToken);}
+        else rej(new Error("auth"));
+      },
+      error_callback:e=>rej(e||new Error("auth"))
+    });
+    tc.requestAccessToken({prompt:interactive?"consent":""});
+  });
+}
+async function driveFetch(url,opt){
+  opt=opt||{};opt.headers=Object.assign({},opt.headers,{Authorization:"Bearer "+driveToken});
+  let r=await fetch(url,opt);
+  if(r.status===401){driveToken=null;await driveAuth(false);
+    opt.headers.Authorization="Bearer "+driveToken;r=await fetch(url,opt);}
+  return r;
+}
+async function driveFind(){
+  const q=encodeURIComponent("name='"+DRIVE_FILE+"'");
+  const r=await driveFetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id,name,modifiedTime)");
+  if(!r.ok)throw new Error("list "+r.status);
+  const j=await r.json();
+  driveFileId=(j.files&&j.files[0]&&j.files[0].id)||null;
+  return driveFileId;
+}
+function progressData(){
+  return {app:"snapword",version:3,exportedAt:new Date().toISOString(),
+    cards:[...collected.values()],streak:readStreak()};
+}
+function cardScore(c){return [c.updatedAt||0,c.reviews||0];}
+async function mergeProgress(data){
+  if(!data||!Array.isArray(data.cards))return 0;
+  let changed=0;driveSuppress=true;
+  try{
+    for(const c of data.cards){
+      if(!c||!c.en)continue;
+      const old=collected.get(c.en);
+      if(!old){fsrsInit(c);await idbPut(c);collected.set(c.en,c);changed++;}
+      else{
+        const a=cardScore(c),b=cardScore(old);
+        if(a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1])){fsrsInit(c);await idbPut(c);collected.set(c.en,c);changed++;}
+      }
+    }
+    const rs=data.streak,ls=readStreak();
+    if(rs&&((rs.last||"")>(ls.last||"")||((rs.last||"")===(ls.last||"")&&(rs.count||0)>(ls.count||0)))){
+      try{localStorage.setItem("snapword-streak",JSON.stringify(rs));}catch(e){}
+    }
+  }finally{driveSuppress=false;}
+  if(changed)renderAll();
+  return changed;
+}
+async function drivePull(){
+  const id=await driveFind();
+  if(!id)return 0;
+  const r=await driveFetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media");
+  if(!r.ok)throw new Error("download "+r.status);
+  return mergeProgress(await r.json());
+}
+async function drivePush(){
+  const body=JSON.stringify(progressData());
+  if(!driveFileId)await driveFind();
+  let r;
+  if(driveFileId){
+    r=await driveFetch("https://www.googleapis.com/upload/drive/v3/files/"+driveFileId+"?uploadType=media",
+      {method:"PATCH",headers:{"Content-Type":"application/json"},body});
+  }else{
+    const boundary="snapword"+Date.now();
+    const meta=JSON.stringify({name:DRIVE_FILE,parents:["appDataFolder"],mimeType:"application/json"});
+    const payload="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+meta+
+      "\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+boundary+"--";
+    r=await driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",
+      {method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body:payload});
+    if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.id)driveFileId=j.id;}
+  }
+  if(!r.ok)throw new Error("upload "+r.status);
+}
+async function driveSync(interactive){
+  if(driveBusy||!GOOGLE_CLIENT_ID)return;
+  driveBusy=true;
+  try{
+    driveStatus("同步中…");
+    await driveAuth(interactive);
+    const changed=await drivePull();   /* 先拉雲端逐詞合併，不歸零 */
+    await drivePush();                 /* 再把合併結果推回去 */
+    const t=new Date();
+    driveStatus("已同步到你的 Google Drive（"+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+"），共 "+collected.size+" 張卡"+(changed?"，從雲端合併 "+changed+" 張":"")+"。");
+  }catch(e){
+    driveStatus(navigator.onLine?"同步沒成功，進度還在本機，稍後再按立即同步。":"現在離線，進度存在本機，連上網路會再同步。");
+  }finally{driveBusy=false;drivePaint();}
+}
+function scheduleDrivePush(){
+  if(driveSuppress||!GOOGLE_CLIENT_ID||!driveToken)return;
+  clearTimeout(drivePushTimer);
+  drivePushTimer=setTimeout(()=>{driveSync(false);},3000);
+}
+$("btnDrive").onclick=()=>driveSync(true);
+$("btnDriveSync").onclick=()=>driveSync(true);
+$("btnDriveOut").onclick=()=>{
+  if(driveToken&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(driveToken,()=>{});
+  driveToken=null;driveFileId=null;
+  try{localStorage.removeItem("snapword-drive");}catch(e){}
+  drivePaint();driveStatus("已登出同步。進度留在本機，雲端那份還在你的 Google Drive。");
+};
+window.addEventListener("online",()=>{if(driveToken)driveSync(false);});
+drivePaint();
+if(GOOGLE_CLIENT_ID){try{if(localStorage.getItem("snapword-drive")==="1")setTimeout(()=>driveSync(false),1200);}catch(e){}}
 
 /* ---------- daily task ---------- */
 let task=null;
