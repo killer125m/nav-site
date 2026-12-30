@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>免費拍照學英文｜拍物品認單字、每天複習</title>
-<meta name="description" content="拍下身邊的物品，馬上知道英文怎麼說：971 個生活單字、發音、例句，收進單字庫每天複習。免費、免登入，照片只在你的手機裡辨識，不上傳。">
+<meta name="description" content="拍下身邊的物品，馬上知道英文怎麼說：總詞庫 9,700+、可拍收集 3,125 個生活單字，發音、例句，收進單字庫每天複習。免費、免登入，照片只在你的手機裡辨識，不上傳。">
 <link rel="canonical" href="https://iiuume.com/tools/snapword/">
 <link rel="icon" href="/favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f1e3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="免費拍照學英文｜拍物品認單字、每天複習">
-<meta property="og:description" content="拍下身邊的物品，馬上知道英文怎麼說。971 個生活單字、發音、例句，每天複習。免費免登入，照片不上傳。">
+<meta property="og:description" content="拍下身邊的物品，馬上知道英文怎麼說。總詞庫 9,700+、可拍收集 3,125 個，每天複習。免費免登入，照片不上傳。">
 <meta property="og:url" content="https://iiuume.com/tools/snapword/">
 <meta property="og:image" content="https://iiuume.com/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"拍照學英文","url":"https://iiuume.com/tools/snapword/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"zh-Hant","description":"拍下身邊的物品認英文單字，971 個生活單字含發音與例句，收進單字庫每天複習。免費、免登入，照片不上傳。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"拍照學英文","url":"https://iiuume.com/tools/snapword/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"zh-Hant","description":"拍下身邊的物品認英文單字，總詞庫 9,700+ 詞、可拍收集 3,125 個生活單字含發音與例句，收進單字庫每天複習。免費、免登入，照片不上傳。","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}
 </script>
 <style>
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ button{font:inherit;cursor:pointer}
 .card .en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,11vw,56px);font-weight:700;line-height:1.15;margin:12px 0 2px;overflow-wrap:anywhere}
 .card .zh{font-size:22px;font-weight:900;margin:0 0 4px}
 .card .ipa{color:#8a8064;font-size:16px;margin:0 0 12px;font-family:Georgia,"Times New Roman",serif}
-.card .ex{border-left:5px solid #f3cf6b;background:#fbf7ea;padding:10px 12px;line-height:1.75;font-size:16px;margin:0 0 16px}
+.card .ex{white-space:pre-line;border-left:5px solid #f3cf6b;background:#fbf7ea;padding:10px 12px;line-height:1.75;font-size:16px;margin:0 0 16px}
 .voiceRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .vbtn{border:2px solid #26221a;background:#fff;font-weight:800;font-size:15px;padding:9px 14px;box-shadow:2px 2px 0 #26221a;min-height:44px}
 .vbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #26221a}
@@ -123,20 +123,59 @@ button{font:inherit;cursor:pointer}
 .faq details{background:#fffdf4;border:2px solid #26221a;box-shadow:3px 3px 0 #26221a;padding:12px 14px;margin-bottom:10px}
 .faq summary{font-weight:800;cursor:pointer;font-size:15px}
 .faq p{margin:10px 0 2px;line-height:1.75;font-size:15px;color:#4c4636}
+.taskbox{background:#fffdf4;border:2px solid #26221a;box-shadow:5px 5px 0 #26221a;padding:16px}
+.tasksteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tstep{font-size:13px;font-weight:900;border:2px solid #26221a;padding:4px 10px;background:#fbf7ea;color:#8a8064}
+.tstep.on{background:#f3cf6b;color:#26221a}
+.tstep.done{background:#a8d5ba;color:#26221a}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{border:2px solid #26221a;background:#fff;font-weight:800;font-size:17px;padding:13px;box-shadow:3px 3px 0 #26221a;text-align:left;color:#26221a;min-height:52px}
+.opt.right{background:#a8d5ba}
+.opt.wrong{background:#f6b8a0}
+.spell{width:100%;font:inherit;font-size:20px;padding:13px;border:2px solid #26221a;background:#fff;min-height:54px}
+.ratebtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:520px){.ratebtns{grid-template-columns:repeat(2,1fr)}}
+.prow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px;font-weight:800}
+.prow .pname{width:86px;flex:none}
+.prow .bar{flex:1;height:12px;border:2px solid #26221a;background:#fff}
+.prow .bar i{display:block;height:100%;background:#a8d5ba;width:0}
+.prow .pcnt{color:#6d6450;white-space:nowrap}
+.backupbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d6450;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body><div class="wrap">
-<div class="top"><a class="back" href="/">← 回導航站</a><span class="stamp">971 個單字</span></div>
+<div class="top"><a class="back" href="/">← 回導航站</a><span class="stamp">總詞庫 9,700+</span></div>
 <h1>拍照<span class="hl">學英文</span></h1>
-<p class="lead">拍下身邊的東西，馬上知道英文怎麼說，順手收進單字庫，明天再複習一次。</p>
+<p class="lead">拍下身邊的東西，馬上知道英文怎麼說。可拍收集 3,125 個、學習詞庫共 9,733 詞，每天做任務、複習，黏住不忘。</p>
 <p class="note"><b>免費、免登入，照片不上傳</b>，辨識全在你的手機裡跑。第一次拍照要先下載約 61MB 的辨識模型，建議連 Wi-Fi 再開；下過一次就存在手機裡，之後不用再等。</p>
 
 <div class="stats">
-<div class="stat"><span class="num"><span id="stGot">0</span><small> / <span id="stTotal">971</span></small></span><span class="lab">已收集</span></div>
+<div class="stat"><span class="num"><span id="stGot">0</span><small> / <span id="stTotal">9733</span></small></span><span class="lab">已收集（總詞庫）</span></div>
 <div class="stat"><span class="num"><span id="stStreak">0</span><small> 天</small></span><span class="lab">連續學習</span></div>
 <div class="stat"><span class="num" id="stDue">0</span><span class="lab">今日待複習</span></div>
 </div>
+
+<section id="taskSec">
+<h2><span class="tape">今日任務</span></h2>
+<div class="taskbox">
+<div class="tasksteps" id="taskSteps">
+<span class="tstep" data-ph="review">1 到期複習</span>
+<span class="tstep" data-ph="new">2 新詞 5 個</span>
+<span class="tstep" data-ph="quiz">3 主動回憶</span>
+<span class="tstep" data-ph="done">4 結算</span>
+</div>
+<div id="taskHome">
+<p class="empty" id="taskHint">到期複習、新詞、回憶測驗一次做完，幾分鐘就好。</p>
+<button class="btn red wide" id="btnTask" type="button" style="margin-top:12px">開始今日任務</button>
+</div>
+<div id="taskPlay" class="hidden">
+<p class="prog" id="tProg" style="font-size:14px;color:#6d6450;font-weight:700;margin:0 0 10px"></p>
+<div id="tBody"></div>
+</div>
+<div id="taskDone" class="donebox hidden"></div>
+</div>
+</section>
 
 <section class="shoot" id="shootSec">
 <div class="frame" id="frame"><span>把鏡頭對準一個東西拍下來<br>杯子、椅子、貓、路邊的樹都可以</span></div>
@@ -207,9 +246,11 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 <p class="ex" id="rEx"></p>
 </div>
 <button class="btn wide" id="btnShowAns" type="button">想好了，看答案</button>
-<div class="reviewbtns hidden" id="rBtns">
-<button class="btn green" id="btnKnow" type="button">記得</button>
-<button class="btn" id="btnForget" type="button">不記得</button>
+<div class="ratebtns hidden" id="rBtns">
+<button class="btn" data-rate="1" type="button">忘記</button>
+<button class="btn yellow" data-rate="2" type="button">困難</button>
+<button class="btn green" data-rate="3" type="button">記得</button>
+<button class="btn" data-rate="4" type="button">簡單</button>
 </div>
 </div>
 </div>
@@ -218,7 +259,7 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 
 <section>
 <h2><span class="tape">單字圖鑑</span></h2>
-<p class="empty" style="margin-bottom:12px">21 個分類，點開看還缺哪些。亮起來的是你收集到的，灰色的是還沒遇到的，點了也能先看單字卡。</p>
+<p class="empty" style="margin-bottom:12px">21 個分類共 3,125 個可拍單字，點開看還缺哪些。亮起來的是你收集到的，灰色的是還沒遇到的，點了也能先看單字卡。</p>
 <div class="cats" id="cats"></div>
 </section>
 
@@ -227,16 +268,43 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 <div class="lib" id="lib"></div>
 </section>
 
+<section>
+<h2><span class="tape">學習進度</span></h2>
+<p class="empty" style="margin-bottom:10px">拍照收集之外，學習詞庫依 CEFR 分級與主題看進度。查詞可搜全部 9,733 詞。</p>
+<div class="searchbox" style="margin:0 0 16px">
+<label for="qAll">查詞（英文或中文）</label>
+<input id="qAll" type="search" placeholder="例如：environment、環境" autocomplete="off">
+<div class="hits" id="hitsAll"></div>
+</div>
+<h2 style="font-size:17px;margin:18px 0 6px">CEFR 分級</h2>
+<div id="cefrProg"><p class="empty">學習詞庫載入中…</p></div>
+<h2 style="font-size:17px;margin:18px 0 6px">主題</h2>
+<div id="topicProg"></div>
+</section>
+
+<section>
+<h2><span class="tape">進度備份</span></h2>
+<p class="empty" style="margin-bottom:12px">進度只存在這台裝置。匯出 JSON 備份，換手機再匯入，不會歸零。</p>
+<div class="backupbtns">
+<button class="btn" id="btnExport" type="button">匯出進度</button>
+<button class="btn" id="btnImport" type="button">匯入進度</button>
+</div>
+<input class="hidden" id="inImport" type="file" accept="application/json,.json">
+<p class="status" id="backupStatus"></p>
+</section>
+
 <section class="faq">
 <h2><span class="tape">FAQ</span></h2>
 <details><summary>Are my photos uploaded anywhere?</summary><p>No. Recognition runs entirely in your browser on your device. Your photos never leave your phone, and there is no account or sign-in.</p></details>
 <details><summary>Why is there a 61 MB download the first time?</summary><p>The first photo downloads the on-device recognition model (about 61 MB), so Wi-Fi is recommended. After that it is cached on your device and the tool works offline, including daily review.</p></details>
-<details><summary>What if it cannot recognize something?</summary><p>The word list covers 971 everyday words. If your photo shows something outside the list, tap “none of these” and search by English or Chinese to collect the word manually. Getting the whole object in frame, in good light, helps a lot.</p></details>
+<details><summary>What if it cannot recognize something?</summary><p>Photo recognition covers 3,125 everyday objects. The full library holds 9,733 words for daily learning, lookup and review. If your photo shows something outside the list, tap “none of these” and search by English or Chinese. Getting the whole object in frame, in good light, helps a lot.</p></details>
 <details><summary>Where is my word collection stored?</summary><p>Only in this browser on this device. There is no cloud sync, so switching phones or clearing browser data starts a fresh collection.</p></details>
-<details><summary>Where do the example sentences and phonetics come from?</summary><p>Example sentences are drawn from WordNet, and phonetic transcriptions from the CMU Pronouncing Dictionary (CMUdict). A few words still show “phonetics pending” and will be filled in over time.</p></details>
+<details><summary>Where do the example sentences and phonetics come from?</summary><p>Learning-layer entries are adapted from the Word Atlas open vocabulary dataset (CC BY 4.0), converted to Traditional Chinese with Taiwan wording. Photo-layer examples draw on WordNet and phonetics on CMUdict. Review scheduling uses a clean-room FSRS implementation.</p></details>
 </section>
 
-<footer>Snap a photo, learn the word, review it tomorrow. Free, no sign-in, photos never leave your device.<br>© 2026 iiuume. All rights reserved.</footer>
+<footer>Snap a photo, learn the word, review it tomorrow. Free, no sign-in, photos never leave your device.<br>
+詞彙資料來源：學習層改編自 <a href="https://github.com/designfuchen/word-atlas" rel="noopener">Word Atlas</a> 開放詞庫（Word Atlas contributors），依 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> 授權使用；本站修改：簡體轉繁體與台灣用語、與拍照詞去重、欄位精簡分段載入。非 IELTS 官方資料。<br>
+© 2026 iiuume. All rights reserved.</footer>
 </div>
 
 <script>
@@ -248,7 +316,7 @@ const MEAN=[0.48145466,0.4578275,0.40821073],STD=[0.26862954,0.26130258,0.275777
 const INTERVALS=[1,2,4,7,15];
 const CAT_COLORS=["#f3cf6b","#a8d5ba","#f6b8a0","#a9c6e8","#e3b7d8","#b5ddc8","#f9d976","#f2a9a2"];
 
-let words=[],byEn=new Map(),cats=[];
+let words=[],learnWords=[],allWords=[],byEn=new Map(),cats=[],learnPromise=null;
 let collected=new Map();          // en -> {en,box,due,added,reviews}
 let emb=null;                     // Float32Array, row-normalized, words.length x 512
 let session=null,modelPromise=null;
@@ -319,10 +387,27 @@ async function loadWords(){
   const r=await fetch("words.json");
   if(!r.ok)throw new Error("words "+r.status);
   words=await r.json();
-  byEn=new Map(words.map(w=>[w.en,w]));
+  rebuildIndex();
   const seen=new Map();
   for(const w of words){if(!seen.has(w.cat))seen.set(w.cat,[]);seen.get(w.cat).push(w);}
   cats=[...seen.entries()].map(([name,list],i)=>({name,list,color:CAT_COLORS[i%CAT_COLORS.length]}));
+}
+function rebuildIndex(){
+  allWords=words.concat(learnWords);
+  byEn=new Map(allWords.map(w=>[w.en,w]));
+}
+function loadLearn(){
+  if(learnWords.length)return Promise.resolve(learnWords);
+  if(learnPromise)return learnPromise;
+  learnPromise=(async()=>{
+    const parts=await Promise.all(["learn-a.json","learn-b.json","learn-c.json"].map(async f=>{
+      const r=await fetch(f); if(!r.ok)throw new Error(f+" "+r.status); return r.json();
+    }));
+    learnWords=parts.flat().map(w=>({...w,cat:(w.cefr||"")+" 學習詞",rec:0}));
+    rebuildIndex(); renderAll();
+    return learnWords;
+  })();
+  return learnPromise;
 }
 async function loadEmb(){
   if(emb)return emb;
@@ -444,16 +529,52 @@ async function recognize(img){
     if(!words[i]||words[i].rec!==1)continue;
     let dot=0;const base=i*512;
     for(let j=0;j<512;j++)dot+=embData[base+j]*(feat[j]/norm);
-    scored.push({i,dot});
+    scored.push({i,dot:dot+(i<971?0.01:0)});
   }
   scored.sort((a,b)=>b.dot-a.dot);
   return scored.slice(0,3).map(s=>words[s.i]);
 }
 
+/* ---------- FSRS (clean-room implementation, FSRS-4.5 weights) ---------- */
+const FSRS_W=[0.4,0.6,2.4,5.8,4.93,0.94,0.86,0.01,1.49,0.14,0.94,2.18,0.05,0.34,1.26,0.29,2.61];
+function fsrsInit(card){
+  if(card.fsrs)return card;
+  const box=Math.min(4,Math.max(0,card.box||0));
+  card.fsrs={s:INTERVALS[box],d:5,reps:card.reviews||0,lapses:0,last:card.added||today()};
+  return card;
+}
+function fsrsRate(card,grade){ // grade 1 Again 2 Hard 3 Good 4 Easy
+  fsrsInit(card);
+  const f=card.fsrs,w=FSRS_W;
+  const elapsed=Math.max(0,Math.round((new Date(today())-new Date(f.last||today()))/86400000));
+  if(!f.reps){
+    f.s=w[grade-1];
+    f.d=Math.min(10,Math.max(1,w[4]-(grade-3)*w[5]));
+  }else{
+    const R=Math.pow(1+elapsed/(9*f.s),-1);
+    if(grade===1){
+      f.s=Math.max(0.1,w[11]*Math.pow(f.d,-w[12])*(Math.pow(f.s+1,w[13])-1)*Math.exp(w[14]*(1-R)));
+      f.lapses=(f.lapses||0)+1;
+    }else{
+      let bonus=grade===2?w[15]:(grade===4?w[16]:1);
+      f.s=f.s*(1+Math.exp(w[8])*(11-f.d)*Math.pow(f.s,-w[9])*(Math.exp(w[10]*(1-R))-1)*bonus);
+    }
+    let d=f.d-w[6]*(grade-3);
+    d=w[7]*(w[4]-w[5])+(1-w[7])*d;
+    f.d=Math.min(10,Math.max(1,d));
+  }
+  f.reps=(f.reps||0)+1; f.last=today();
+  const interval=grade===1?1:Math.max(1,Math.round(f.s));
+  card.due=addDays(today(),interval);
+  card.box=grade===1?0:Math.min(4,(card.box||0)+1);
+  card.reviews=(card.reviews||0)+1;
+  return card;
+}
+
 /* ---------- collect ---------- */
 async function collect(word){
   if(collected.has(word.en))return false;
-  const card={en:word.en,box:0,due:addDays(today(),1),added:today(),reviews:0};
+  const card={en:word.en,box:0,due:addDays(today(),1),added:today(),reviews:0,fsrs:{s:2.4,d:4.93,reps:0,lapses:0,last:today()}};
   await idbPut(card);
   collected.set(word.en,card);
   touchStreak();
@@ -468,7 +589,7 @@ function dueList(){
 }
 function renderStats(){
   $("stGot").textContent=collected.size;
-  $("stTotal").textContent=words.length||971;
+  $("stTotal").textContent=allWords.length||9733;
   $("stStreak").textContent=streakNow();
   $("stDue").textContent=dueList().length;
 }
@@ -524,16 +645,16 @@ function renderReviewHome(){
     ?"今天有 "+due.length+" 個單字到期，複習上限一次 20 張，幾分鐘就好。"
     :(collected.size?"今天的複習都完成了，明天再來。":"還沒有到期的單字，先去拍幾張收進來。");
 }
-function renderAll(){renderStats();renderCats();renderLib();renderReviewHome();}
+function renderAll(){renderStats();renderCats();renderLib();renderReviewHome();renderProgress();}
 
 /* ---------- word card ---------- */
 function showCard(word,scroll){
   curWord=word;
-  $("cCat").textContent=word.cat;
+  $("cCat").textContent=word.cat+(word.cefr&&word.rec===1?" · "+word.cefr:"")+(word.pos?" · "+word.pos+".":"");
   $("cEn").textContent=word.en;
   $("cZh").textContent=word.zh;
   $("cIpa").textContent=word.ipa?"/"+word.ipa+"/":"音標待補";
-  $("cEx").textContent=word.ex||"";
+  $("cEx").textContent=(word.ex||"")+(word.exzh?"\n"+word.exzh:"")+(word.tip?"\n小提醒："+word.tip:"")+(word.col&&word.col.length?"\n搭配："+word.col.join("、"):"");
   const got=collected.has(word.en);
   $("btnCollect").textContent=got?"已在單字庫裡":"收進單字庫";
   $("btnCollect").disabled=got;
@@ -579,8 +700,8 @@ function renderHits(){
   const q=$("q").value.trim().toLowerCase();
   const box=$("hits");box.replaceChildren();
   if(!q){box.innerHTML='<p class="empty">打幾個字母或中文字，下面就會出現。</p>';return;}
-  const hits=words.filter(w=>w.en.toLowerCase().includes(q)||w.zh.includes(q)).slice(0,30);
-  if(!hits.length){box.innerHTML='<p class="empty">971 個單字裡找不到這個，換個說法試試。</p>';return;}
+  const hits=allWords.filter(w=>w.en.toLowerCase().includes(q)||w.zh.includes(q)).slice(0,30);
+  if(!hits.length){box.innerHTML='<p class="empty">詞庫裡找不到這個，換個說法試試。</p>';return;}
   for(const w of hits){
     const b=document.createElement("button");b.type="button";b.className="hit";
     b.innerHTML='<span class="en"></span><span class="zh"></span>'+(collected.has(w.en)?'<span class="got">已收集</span>':"");
@@ -641,11 +762,11 @@ $("btnReview").onclick=()=>{
 function showReviewCard(){
   const w=queue[qIdx];
   $("rProg").textContent="第 "+(qIdx+1)+" / "+queue.length+" 張，先想中文意思";
-  $("rCat").textContent=w.cat;
+  $("rCat").textContent=w.cat+(w.cefr&&w.rec===1?" · "+w.cefr:"");
   $("rEn").textContent=w.en;
   $("rZh").textContent=w.zh;
   $("rIpa").textContent=w.ipa?"/"+w.ipa+"/":"音標待補";
-  $("rEx").textContent=w.ex||"";
+  $("rEx").textContent=(w.ex||"")+(w.exzh?"\n"+w.exzh:"");
   $("rAns").classList.add("hidden");
   $("rBtns").classList.add("hidden");
   $("btnShowAns").classList.remove("hidden");
@@ -656,17 +777,10 @@ $("btnShowAns").onclick=()=>{
   $("rBtns").classList.remove("hidden");
   $("btnShowAns").classList.add("hidden");
 };
-async function answer(remembered){
+async function answer(grade){
   const w=queue[qIdx];if(!w)return;
   const card=collected.get(w.en);if(!card)return;
-  card.reviews=(card.reviews||0)+1;
-  if(remembered){
-    card.box=Math.min(4,(card.box||0)+1);
-    card.due=addDays(today(),INTERVALS[card.box]);
-  }else{
-    card.box=0;
-    card.due=addDays(today(),1);
-  }
+  fsrsRate(card,grade);
   await idbPut(card);
   touchStreak();
   qDone++;qIdx++;
@@ -674,14 +788,13 @@ async function answer(remembered){
   else{
     $("reviewPlay").classList.add("hidden");
     const done=$("reviewDone");
-    done.innerHTML="<b>今日複習完成</b><br>剛剛複習了 "+qDone+" 張。記得的會隔久一點再出現，不記得的明天再見一次。";
+    done.innerHTML="<b>今日複習完成</b><br>剛剛複習了 "+qDone+" 張。FSRS 會依你的評分安排下次複習，忘記的明天再見一次。";
     done.classList.remove("hidden");
     $("reviewHome").classList.remove("hidden");
   }
   renderAll();
 }
-$("btnKnow").onclick=()=>answer(true);
-$("btnForget").onclick=()=>answer(false);
+document.querySelectorAll("#rBtns [data-rate]").forEach(b=>b.onclick=()=>answer(Number(b.dataset.rate)));
 
 /* ---------- init ---------- */
 (async()=>{
@@ -695,7 +808,230 @@ $("btnForget").onclick=()=>answer(false);
     setStatus("單字資料載入失敗，檢查一下網路，重新整理頁面再試。",true);
   }
   renderAll();
+  const lazy=()=>loadLearn().catch(()=>{});
+  if("requestIdleCallback" in window)requestIdleCallback(lazy,{timeout:4000});else setTimeout(lazy,1500);
 })();
+
+/* ---------- progress / search all / backup ---------- */
+const TOPIC_ZH={daily:"日常生活",society:"社會",thinking:"思考",nature:"自然",work:"工作",health:"健康",education:"教育",emotion:"情緒",science:"科學",travel:"旅行",economy:"經濟",arts:"藝術",technology:"科技",government:"政府",city:"城市",environment:"環境",history:"歷史",sport:"運動",media:"媒體"};
+function progRows(el,groups){
+  el.replaceChildren();
+  for(const [name,list] of groups){
+    const got=list.filter(w=>collected.has(w.en)).length;
+    const row=document.createElement("div");row.className="prow";
+    row.innerHTML='<span class="pname"></span><span class="bar"><i></i></span><span class="pcnt"></span>';
+    row.querySelector(".pname").textContent=name;
+    row.querySelector(".bar i").style.width=(list.length?Math.round(got/list.length*100):0)+"%";
+    row.querySelector(".pcnt").textContent=got+" / "+list.length;
+    el.append(row);
+  }
+}
+function renderProgress(){
+  const cefrEl=$("cefrProg"),topicEl=$("topicProg");
+  if(!cefrEl)return;
+  if(!learnWords.length){cefrEl.innerHTML='<p class="empty">學習詞庫載入中…</p>';topicEl.replaceChildren();return;}
+  const byCefr=new Map(),byTopic=new Map();
+  for(const w of allWords){
+    if(w.cefr){if(!byCefr.has(w.cefr))byCefr.set(w.cefr,[]);byCefr.get(w.cefr).push(w);}
+    if(w.topic){if(!byTopic.has(w.topic))byTopic.set(w.topic,[]);byTopic.get(w.topic).push(w);}
+  }
+  progRows(cefrEl,["A1","A2","B1","B2","C1","C2"].filter(k=>byCefr.has(k)).map(k=>[k,byCefr.get(k)]));
+  progRows(topicEl,[...byTopic.entries()].sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>[TOPIC_ZH[k]||k,v]));
+}
+let qAllTimer=null;
+$("qAll").addEventListener("input",()=>{
+  clearTimeout(qAllTimer);
+  qAllTimer=setTimeout(async()=>{
+    const q=$("qAll").value.trim().toLowerCase(),box=$("hitsAll");
+    box.replaceChildren();
+    if(!q)return;
+    if(!learnWords.length){box.innerHTML='<p class="empty">載入學習詞庫中…</p>';try{await loadLearn();}catch(e){box.innerHTML='<p class="empty">載入失敗，檢查網路再試。</p>';return;}}
+    const hits=allWords.filter(w=>w.en.toLowerCase().includes(q)||w.zh.includes(q)).slice(0,30);
+    if(!hits.length){box.innerHTML='<p class="empty">9,733 詞裡找不到這個，換個說法試試。</p>';return;}
+    for(const w of hits){
+      const b=document.createElement("button");b.type="button";b.className="hit";
+      b.innerHTML='<span class="en"></span><span class="zh"></span>'+(collected.has(w.en)?'<span class="got">已收集</span>':"");
+      b.querySelector(".en").textContent=w.en+(w.cefr?" · "+w.cefr:"");
+      b.querySelector(".zh").textContent=w.zh;
+      b.onclick=async()=>{await collect(w);showCard(w,true);};
+      box.append(b);
+    }
+  },250);
+});
+$("btnExport").onclick=()=>{
+  const data={app:"snapword",version:2,exportedAt:new Date().toISOString(),
+    cards:[...collected.values()],streak:readStreak()};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="snapword-progress-"+today()+".json";
+  a.click();URL.revokeObjectURL(a.href);
+  $("backupStatus").textContent="已匯出 "+collected.size+" 張卡片進度。";
+};
+$("btnImport").onclick=()=>$("inImport").click();
+$("inImport").addEventListener("change",async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    const cards=Array.isArray(data)?data:(data.cards||[]);
+    let added=0,updated=0;
+    for(const c of cards){
+      if(!c||!c.en)continue;
+      const old=collected.get(c.en);
+      if(!old){fsrsInit(c);await idbPut(c);collected.set(c.en,c);added++;}
+      else if((c.reviews||0)>(old.reviews||0)){fsrsInit(c);await idbPut(c);collected.set(c.en,c);updated++;}
+    }
+    if(data.streak&&data.streak.count>streakNow()){
+      try{localStorage.setItem("snapword-streak",JSON.stringify(data.streak));}catch(err){}
+    }
+    $("backupStatus").textContent="匯入完成：新增 "+added+" 張、更新 "+updated+" 張，進度保留不歸零。";
+    renderAll();
+  }catch(err){
+    $("backupStatus").textContent="匯入失敗，這個檔案不是拍照學英文的進度備份。";
+  }
+});
+
+/* ---------- daily task ---------- */
+let task=null;
+function setPhase(ph){
+  document.querySelectorAll("#taskSteps .tstep").forEach(el=>{
+    const order=["review","new","quiz","done"];
+    el.classList.toggle("on",el.dataset.ph===ph);
+    el.classList.toggle("done",order.indexOf(el.dataset.ph)<order.indexOf(ph));
+  });
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+$("btnTask").onclick=async()=>{
+  $("btnTask").disabled=true;
+  try{await loadLearn();}catch(e){}
+  const due=dueList().slice(0,20).map(c=>byEn.get(c.en)).filter(Boolean);
+  const cefrOrder={A1:0,A2:1,B1:2,B2:3,C1:4,C2:5};
+  const pool=learnWords.filter(w=>!collected.has(w.en))
+    .sort((a,b)=>(cefrOrder[a.cefr]-cefrOrder[b.cefr])||a.en.localeCompare(b.en));
+  const fresh=pool.slice(0,5); // CEFR 由淺入深，收集後自動往下推進
+  task={due,fresh,quiz:[],idx:0,phase:due.length?"review":"new",correct:0,total:0};
+  $("taskHome").classList.add("hidden");
+  $("taskDone").classList.add("hidden");
+  $("taskPlay").classList.remove("hidden");
+  taskStep();
+  $("btnTask").disabled=false;
+};
+function taskStep(){
+  if(!task)return;
+  setPhase(task.phase);
+  if(task.phase==="review"){
+    if(task.idx>=task.due.length){task.phase="new";task.idx=0;return taskStep();}
+    const w=task.due[task.idx];
+    $("tProg").textContent="到期複習 "+(task.idx+1)+" / "+task.due.length+"，先想中文意思";
+    $("tBody").innerHTML='<div class="card" style="margin:0"><span class="cat">'+esc(w.cat)+'</span>'+
+      '<div class="en">'+esc(w.en)+'</div>'+
+      '<div class="voiceRow"><button class="vbtn" id="tSay" type="button">唸給我聽</button></div>'+
+      '<div class="ans hidden" id="tAns"><p class="zh">'+esc(w.zh)+'</p><p class="ipa">'+(w.ipa?"/"+esc(w.ipa)+"/":"音標待補")+'</p><p class="ex">'+esc(w.ex||"")+'</p></div>'+
+      '<button class="btn wide" id="tShow" type="button">想好了，看答案</button>'+
+      '<div class="ratebtns hidden" id="tRates">'+
+      '<button class="btn" data-r="1" type="button">忘記</button><button class="btn yellow" data-r="2" type="button">困難</button>'+
+      '<button class="btn green" data-r="3" type="button">記得</button><button class="btn" data-r="4" type="button">簡單</button></div></div>';
+    $("tSay").onclick=()=>speak(w.en);
+    $("tShow").onclick=()=>{$("tAns").classList.remove("hidden");$("tRates").classList.remove("hidden");$("tShow").classList.add("hidden");};
+    document.querySelectorAll("#tRates [data-r]").forEach(b=>b.onclick=async()=>{
+      const card=collected.get(w.en);
+      if(card){fsrsRate(card,Number(b.dataset.r));await idbPut(card);}
+      touchStreak();task.idx++;renderAll();taskStep();
+    });
+    return;
+  }
+  if(task.phase==="new"){
+    if(task.idx>=task.fresh.length){
+      task.quiz=shuffle(task.fresh.concat(task.due.slice(0,5)));
+      task.phase="quiz";task.idx=0;return taskStep();
+    }
+    const w=task.fresh[task.idx];
+    $("tProg").textContent="新詞 "+(task.idx+1)+" / "+task.fresh.length+"（"+esc(w.cefr||"")+"），唸一次、看例句";
+    $("tBody").innerHTML='<div class="card" style="margin:0"><span class="cat">'+esc(w.cat)+(w.pos?" · "+esc(w.pos)+".":"")+'</span>'+
+      '<div class="en">'+esc(w.en)+'</div><p class="zh">'+esc(w.zh)+'</p>'+
+      '<p class="ipa">'+(w.ipa?"/"+esc(w.ipa)+"/":"音標待補")+'</p>'+
+      '<p class="ex">'+esc(w.ex||"")+(w.exzh?"\n"+esc(w.exzh):"")+(w.tip?"\n小提醒："+esc(w.tip):"")+'</p>'+
+      '<div class="voiceRow"><button class="vbtn" id="tSay" type="button">唸給我聽</button>'+
+      '<button class="vbtn" id="tSayEx" type="button">唸例句</button></div>'+
+      '<button class="btn green wide" id="tNext" type="button">收進單字庫，下一個</button></div>';
+    $("tSay").onclick=()=>speak(w.en);
+    $("tSayEx").onclick=()=>speak(w.ex||w.en);
+    speak(w.en);
+    $("tNext").onclick=async()=>{await collect(w);task.idx++;taskStep();};
+    return;
+  }
+  if(task.phase==="quiz"){
+    if(task.idx>=task.quiz.length){task.phase="done";return taskStep();}
+    const w=task.quiz[task.idx];
+    const types=["listen","spell","cloze","hint"];
+    const type=types[task.idx%types.length];
+    task.total++;
+    const others=shuffle((learnWords.length?learnWords:allWords).filter(x=>x.en!==w.en&&x.zh!==w.zh&&(!w.cefr||x.cefr===w.cefr))).slice(0,3);
+    let head="",opts=null;
+    if(type==="listen"){
+      head='<p class="empty">聽音辨詞：按播放，選出聽到的單字意思。</p>'+
+        '<button class="btn yellow wide" id="tPlay" type="button" style="margin-top:10px">播放發音</button>';
+      opts=shuffle([w].concat(others)).map(x=>({label:x.zh,ok:x.en===w.en}));
+    }else if(type==="spell"){
+      head='<p class="empty">拼字：打出「'+esc(w.zh)+'」的英文。</p>'+
+        '<input class="spell" id="tSpell" type="text" autocomplete="off" autocapitalize="none" placeholder="在這裡打英文" style="margin-top:10px">'+
+        '<button class="btn green wide" id="tCheck" type="button" style="margin-top:10px">檢查</button>';
+    }else if(type==="cloze"&&w.ex&&new RegExp("\\b"+w.en.slice(0,Math.max(4,w.en.length-2)),"i").test(w.ex)){
+      const stem=w.en.slice(0,Math.max(4,w.en.length-2)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      const blank=w.ex.replace(new RegExp("\\b"+stem+"\\w*","i"),"_____");
+      head='<p class="empty">例句挖空，選出空格的單字。</p><p class="ex" style="border-left:5px solid #f3cf6b;background:#fbf7ea;padding:10px 12px;line-height:1.75;margin-top:10px">'+esc(blank)+'</p>';
+      opts=shuffle([w].concat(others)).map(x=>({label:x.en,ok:x.en===w.en}));
+    }else{
+      head='<p class="empty">看提示選字：分類「'+esc(w.cat)+'」，意思是「'+esc(w.zh)+'」。</p>';
+      opts=shuffle([w].concat(others)).map(x=>({label:x.en,ok:x.en===w.en}));
+    }
+    $("tProg").textContent="主動回憶 "+(task.idx+1)+" / "+task.quiz.length;
+    $("tBody").innerHTML=head+(opts?'<div class="opts" id="tOpts"></div>':"")+
+      '<p class="status" id="tFeed"></p>'+
+      '<button class="btn wide hidden" id="tGo" type="button">下一題</button>';
+    const finish=ok=>{
+      if(ok)task.correct++;
+      const card=collected.get(w.en);
+      if(card){fsrsRate(card,ok?3:1);idbPut(card);}
+      $("tFeed").textContent=ok?"答對了，"+w.en+" 是「"+w.zh+"」。":"正確答案是 "+w.en+"，意思是「"+w.zh+"」，明天會再複習。";
+      $("tGo").classList.remove("hidden");
+      touchStreak();
+    };
+    if(type==="listen"){$("tPlay").onclick=()=>speak(w.en);speak(w.en);}
+    if(opts){
+      const box=$("tOpts");
+      for(const o of opts){
+        const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=o.label;
+        b.onclick=()=>{
+          box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+          b.classList.add(o.ok?"right":"wrong");
+          finish(o.ok);
+        };
+        box.append(b);
+      }
+    }else{
+      $("tCheck").onclick=()=>{
+        const v=$("tSpell").value.trim().toLowerCase();
+        $("tCheck").disabled=true;$("tSpell").disabled=true;
+        finish(v===w.en.toLowerCase());
+      };
+    }
+    $("tGo").onclick=()=>{task.idx++;renderAll();taskStep();};
+    return;
+  }
+  // done
+  setPhase("done");
+  $("taskPlay").classList.add("hidden");
+  const done=$("taskDone");
+  done.innerHTML="<b>今日任務完成</b><br>複習 "+task.due.length+" 張、新詞 "+task.fresh.length+
+    " 個、回憶測驗答對 "+task.correct+" / "+task.total+"。連續學習 "+streakNow()+" 天，明天見。";
+  done.classList.remove("hidden");
+  $("taskHome").classList.remove("hidden");
+  $("taskHint").textContent="今天做完了。想多學一點，可以再開始一次任務，或去拍照收集。";
+  renderAll();
+}
 </script>
 <script src="/pwa.js" defer></script>
 </body></html>
