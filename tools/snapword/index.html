@@ -423,19 +423,75 @@ async function idbPut(card){
 let voiceLang=localStorage.getItem("snapword-voice")||"en-US";
 function paintVoice(){$("vUS").classList.toggle("on",voiceLang==="en-US");$("vGB").classList.toggle("on",voiceLang==="en-GB");}
 function setVoice(v){voiceLang=v;try{localStorage.setItem("snapword-voice",v);}catch(e){}paintVoice();}
-function speak(text){
-  if(!("speechSynthesis" in window))return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=voiceLang;u.rate=0.92;
-  const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(voiceLang.toLowerCase()));
-  if(vs.length)u.voice=vs[0];
-  speechSynthesis.speak(u);
+/* iOS Safari TTS 注意事項（2026-12-30 真機沒聲音後修）：
+   1. 第一次 speak 必須在使用者點擊的同步呼叫裡，非手勢的自動播放會被擋，
+      被擋的 utterance 還可能卡住佇列，之後按鈕也沒聲音。
+   2. cancel() 後同一個 tick 立刻 speak，新句子常被一起取消。
+   3. utterance 沒留參照會被 Safari 回收，聲音播一半或完全沒聲。
+   4. voices 非同步載入，第一次 getVoices() 常是空的。 */
+let curUtter=null;        // 留住參照，避免被回收
+let speakUnlocked=false;  // 使用者按過發音鈕後，才允許自動播放
+let voiceCache=[];
+function loadVoices(){if("speechSynthesis" in window)voiceCache=speechSynthesis.getVoices()||[];}
+function pickVoice(){
+  const want=voiceLang.toLowerCase();
+  const norm=v=>(v.lang||"").replace("_","-").toLowerCase();
+  return voiceCache.find(v=>norm(v)===want&&v.default)
+      || voiceCache.find(v=>norm(v)===want)
+      || voiceCache.find(v=>norm(v).startsWith(want.split("-")[0]))
+      || null;
 }
+function speak(text,btn){
+  if(!text)return;
+  if(!("speechSynthesis" in window)){flashBtn(btn,"這台裝置不支援發音");return;}
+  speakUnlocked=true;
+  const synth=speechSynthesis;
+  const start=(useVoice)=>{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=voiceLang;u.rate=0.92;u.volume=1;u.pitch=1;
+    if(useVoice){const v=pickVoice();if(v)u.voice=v;}
+    curUtter=u;
+    let started=false;
+    u.onstart=()=>{started=true;flashBtn(btn,"唸著…",true);};
+    u.onend=()=>{if(curUtter===u)curUtter=null;restoreBtn(btn);};
+    u.onerror=e=>{
+      if(curUtter===u)curUtter=null;
+      if(e&&e.error&&e.error!=="interrupted"&&e.error!=="canceled")
+        flashBtn(btn,"唸不出來，檢查音量再按一次");
+      else restoreBtn(btn);
+    };
+    try{if(synth.paused)synth.resume();}catch(e){}
+    synth.speak(u);
+    /* iOS 有時第一句默默吞掉：700ms 沒開始且沒在播，就不用指定 voice 重唸一次 */
+    setTimeout(()=>{
+      if(!started&&curUtter===u&&!synth.speaking&&!synth.pending){
+        try{synth.cancel();}catch(e){}
+        setTimeout(()=>{if(curUtter===u)start(false);},60);
+      }
+    },700);
+  };
+  if(synth.speaking||synth.pending){
+    /* 正在唸才需要 cancel，而且要等一下再唸，不然新句子被一起取消 */
+    try{synth.cancel();}catch(e){}
+    setTimeout(()=>start(true),120);
+  }else{
+    start(true); // 同步在點擊手勢裡呼叫，iOS 才放行
+  }
+}
+function speakAuto(text){if(speakUnlocked)speak(text);}
+function flashBtn(btn,label,hold){
+  if(!btn)return;
+  if(!btn.dataset.orig)btn.dataset.orig=btn.textContent;
+  btn.textContent=label;
+  if(!hold)setTimeout(()=>restoreBtn(btn),1600);
+}
+function restoreBtn(btn){if(btn&&btn.dataset.orig)btn.textContent=btn.dataset.orig;}
 $("vUS").onclick=()=>setVoice("en-US");
 $("vGB").onclick=()=>setVoice("en-GB");
 paintVoice();
-if("speechSynthesis" in window)speechSynthesis.getVoices();
+loadVoices();
+if("speechSynthesis" in window&&speechSynthesis.addEventListener)
+  speechSynthesis.addEventListener("voiceschanged",loadVoices);
 
 /* ---------- data ---------- */
 async function loadWords(){
@@ -759,8 +815,8 @@ function showCard(word,scroll){
   $("cardSec").classList.remove("hidden");
   if(scroll)$("cardSec").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("btnSay").onclick=()=>{if(curWord)speak(curWord.en);};
-$("btnSayEx").onclick=()=>{if(curWord&&curWord.ex)speak(curWord.ex);};
+$("btnSay").onclick=e=>{if(curWord)speak(curWord.en,e.currentTarget);};
+$("btnSayEx").onclick=e=>{if(curWord&&curWord.ex)speak(curWord.ex,e.currentTarget);};
 $("btnCollect").onclick=async()=>{
   if(!curWord)return;
   await collect(curWord);
@@ -874,7 +930,7 @@ function showReviewCard(){
   $("rBtns").classList.add("hidden");
   $("btnShowAns").classList.remove("hidden");
 }
-$("btnSayR").onclick=()=>{const w=queue[qIdx];if(w)speak(w.en);};
+$("btnSayR").onclick=e=>{const w=queue[qIdx];if(w)speak(w.en,e.currentTarget);};
 $("btnShowAns").onclick=()=>{
   $("rAns").classList.remove("hidden");
   $("rBtns").classList.remove("hidden");
@@ -1183,7 +1239,7 @@ function taskStep(){
       '<div class="ratebtns hidden" id="tRates">'+
       '<button class="btn" data-r="1" type="button">忘記</button><button class="btn yellow" data-r="2" type="button">困難</button>'+
       '<button class="btn green" data-r="3" type="button">記得</button><button class="btn" data-r="4" type="button">簡單</button></div></div>';
-    $("tSay").onclick=()=>speak(w.en);
+    $("tSay").onclick=e=>speak(w.en,e.currentTarget);
     $("tShow").onclick=()=>{$("tAns").classList.remove("hidden");$("tRates").classList.remove("hidden");$("tShow").classList.add("hidden");};
     document.querySelectorAll("#tRates [data-r]").forEach(b=>b.onclick=async()=>{
       const card=collected.get(w.en);
@@ -1206,9 +1262,9 @@ function taskStep(){
       '<div class="voiceRow"><button class="vbtn" id="tSay" type="button">唸給我聽</button>'+
       '<button class="vbtn" id="tSayEx" type="button">唸例句</button></div>'+
       '<button class="btn green wide" id="tNext" type="button">收進單字庫，下一個</button></div>';
-    $("tSay").onclick=()=>speak(w.en);
-    $("tSayEx").onclick=()=>speak(w.ex||w.en);
-    speak(w.en);
+    $("tSay").onclick=e=>speak(w.en,e.currentTarget);
+    $("tSayEx").onclick=e=>speak(w.ex||w.en,e.currentTarget);
+    speakAuto(w.en);
     $("tNext").onclick=async()=>{await collect(w);task.idx++;taskStep();};
     return;
   }
@@ -1249,7 +1305,7 @@ function taskStep(){
       $("tGo").classList.remove("hidden");
       touchStreak();
     };
-    if(type==="listen"){$("tPlay").onclick=()=>speak(w.en);speak(w.en);}
+    if(type==="listen"){$("tPlay").onclick=e=>speak(w.en,e.currentTarget);speakAuto(w.en);}
     if(opts){
       const box=$("tOpts");
       for(const o of opts){
