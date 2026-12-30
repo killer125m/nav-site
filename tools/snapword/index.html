@@ -141,6 +141,21 @@ button{font:inherit;cursor:pointer}
 .prow .bar i{display:block;height:100%;background:#a8d5ba;width:0}
 .prow .pcnt{color:#6d6450;white-space:nowrap}
 .backupbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:18px 0 14px}
+.hero .btn{min-height:76px;font-size:20px;line-height:1.35;white-space:normal}
+.hero .btn small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.progbox{background:#fffdf4;border:2px solid #26221a;box-shadow:4px 4px 0 #26221a;padding:12px 14px;margin:0 0 18px;transform:rotate(-.3deg)}
+.progbox .prow{margin:6px 0}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;background:#fffdf4;border-top:2.5px solid #26221a;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.bottombar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bottombar button{border:2px solid #26221a;background:#fbf7ea;font-weight:900;font-size:15px;min-height:52px;box-shadow:2px 2px 0 #26221a;color:#26221a}
+.bottombar button.main{background:#d64533;color:#fffdf4}
+@media(max-width:720px){.bottombar{display:block}body{padding-bottom:86px}}
+.starmap{background:#26221a;border:2.5px solid #26221a;box-shadow:5px 5px 0 #b3a888;padding:10px;margin:0 0 16px}
+.starmap svg{display:block;width:100%;height:auto}
+.starmap .cap{color:#f6f1e3;font-size:13px;font-weight:700;margin:6px 2px 0;line-height:1.6}
+.card .zh{font-size:25px}
+.btn{min-height:56px}
 footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d6450;font-size:13px;line-height:1.8}
 </style>
 </head>
@@ -148,10 +163,18 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 <div class="top"><a class="back" href="/">← 回導航站</a><span class="stamp">總詞庫 9,700+</span></div>
 <h1>拍照<span class="hl">學英文</span></h1>
 <p class="lead">拍下身邊的東西，馬上知道英文怎麼說。可拍收集 3,125 個、學習詞庫共 9,733 詞，每天做任務、複習，黏住不忘。</p>
-<p class="note"><b>免費、免登入，照片不上傳</b>，辨識全在你的手機裡跑。第一次拍照要先下載約 61MB 的辨識模型，建議連 Wi-Fi 再開；下過一次就存在手機裡，之後不用再等。</p>
+<div class="hero">
+<button class="btn red" id="heroCam" type="button">拍照認單字<small>拍東西，馬上知道英文</small></button>
+<button class="btn yellow" id="heroTask" type="button">今日任務<small>複習＋新詞 5 個</small></button>
+</div>
+<div class="progbox" aria-label="收集進度">
+<div class="prow"><span class="pname">可拍收集</span><span class="bar"><i id="snapBar"></i></span><span class="pcnt" id="snapCnt">0 / 3,125</span></div>
+<div class="prow"><span class="pname">總詞庫</span><span class="bar"><i id="allBar"></i></span><span class="pcnt" id="allCnt">0 / 9,733</span></div>
+</div>
+<p class="note"><b>免費、免登入，照片不上傳</b>。第一次拍照先下載約 61MB 辨識模型，建議連 Wi-Fi；之後存在手機裡不用再等。</p>
 
 <div class="stats">
-<div class="stat"><span class="num"><span id="stGot">0</span><small> / <span id="stTotal">9733</span></small></span><span class="lab">已收集（總詞庫）</span></div>
+<div class="stat"><span class="num"><span id="stGot">0</span><small> / <span id="stTotal">9733</span></small></span><span class="lab">已收集</span></div>
 <div class="stat"><span class="num"><span id="stStreak">0</span><small> 天</small></span><span class="lab">連續學習</span></div>
 <div class="stat"><span class="num" id="stDue">0</span><span class="lab">今日待複習</span></div>
 </div>
@@ -257,9 +280,11 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 <div id="reviewDone" class="donebox hidden"></div>
 </section>
 
-<section>
+<section id="atlasSec">
 <h2><span class="tape">單字圖鑑</span></h2>
 <p class="empty" style="margin-bottom:12px">21 個分類共 3,125 個可拍單字，點開看還缺哪些。亮起來的是你收集到的，灰色的是還沒遇到的，點了也能先看單字卡。</p>
+<div class="starmap"><svg id="starSvg" viewBox="0 0 640 430" role="img" aria-label="單字星圖進度"></svg>
+<p class="cap">星圖：每一顆星是一個分類，亮起來的部分是你收集到的比例。集滿一類，那顆星就全亮。</p></div>
 <div class="cats" id="cats"></div>
 </section>
 
@@ -307,6 +332,12 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 © 2026 iiuume. All rights reserved.</footer>
 </div>
 
+<nav class="bottombar" aria-label="快速操作"><div class="in">
+<button type="button" class="main" id="bbCam">拍照</button>
+<button type="button" id="bbTask">今日任務</button>
+<button type="button" id="bbReview">複習</button>
+<button type="button" id="bbAtlas">圖鑑</button>
+</div></nav>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -587,6 +618,47 @@ function dueList(){
   const t=today();
   return [...collected.values()].filter(c=>c.due<=t).sort((a,b)=>a.due<b.due?-1:1);
 }
+function renderHeroProg(){
+  const snapGot=words.filter(w=>collected.has(w.en)).length;
+  $("snapCnt").textContent=snapGot+" / "+words.length.toLocaleString();
+  $("snapBar").style.width=(words.length?snapGot/words.length*100:0)+"%";
+  $("allCnt").textContent=collected.size+" / "+(allWords.length||9733).toLocaleString();
+  $("allBar").style.width=(allWords.length?collected.size/allWords.length*100:0)+"%";
+}
+function renderStarMap(){
+  const svg=$("starSvg");if(!svg||!cats.length)return;
+  const NS="http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+  const pts=cats.map((cat,i)=>{
+    const col=i%7,row=Math.floor(i/7);
+    const x=55+col*88+((i*37)%29)-14, y=58+row*128+((i*53)%25)-12;
+    const got=cat.list.filter(w=>collected.has(w.en)).length;
+    return {cat,x,y,got,ratio:cat.list.length?got/cat.list.length:0};
+  });
+  for(let i=0;i<pts.length-1;i++){
+    const ln=document.createElementNS(NS,"line");
+    ln.setAttribute("x1",pts[i].x);ln.setAttribute("y1",pts[i].y);
+    ln.setAttribute("x2",pts[i+1].x);ln.setAttribute("y2",pts[i+1].y);
+    ln.setAttribute("stroke","rgba(246,241,227,.28)");ln.setAttribute("stroke-width","1.5");
+    ln.setAttribute("stroke-dasharray","4 5");svg.append(ln);
+  }
+  for(const pt of pts){
+    const halo=document.createElementNS(NS,"circle");
+    halo.setAttribute("cx",pt.x);halo.setAttribute("cy",pt.y);
+    halo.setAttribute("r",10+pt.ratio*10);halo.setAttribute("fill",pt.cat.color);
+    halo.setAttribute("opacity",0.18+pt.ratio*0.5);svg.append(halo);
+    const c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);
+    c.setAttribute("r",4+pt.ratio*7);
+    c.setAttribute("fill",pt.ratio>0?"#f3cf6b":"#8a8064");
+    c.setAttribute("stroke","#fffdf4");c.setAttribute("stroke-width","1.6");svg.append(c);
+    const t=document.createElementNS(NS,"text");
+    t.setAttribute("x",pt.x);t.setAttribute("y",pt.y+36);
+    t.setAttribute("text-anchor","middle");t.setAttribute("fill","#f6f1e3");
+    t.setAttribute("font-size","17");t.setAttribute("font-weight","700");
+    t.textContent=pt.cat.name;svg.append(t);
+  }
+}
 function renderStats(){
   $("stGot").textContent=collected.size;
   $("stTotal").textContent=allWords.length||9733;
@@ -645,7 +717,7 @@ function renderReviewHome(){
     ?"今天有 "+due.length+" 個單字到期，複習上限一次 20 張，幾分鐘就好。"
     :(collected.size?"今天的複習都完成了，明天再來。":"還沒有到期的單字，先去拍幾張收進來。");
 }
-function renderAll(){renderStats();renderCats();renderLib();renderReviewHome();renderProgress();}
+function renderAll(){renderStats();renderHeroProg();renderCats();renderStarMap();renderLib();renderReviewHome();renderProgress();}
 
 /* ---------- word card ---------- */
 function showCard(word,scroll){
@@ -743,6 +815,12 @@ async function handleFile(file){
   }finally{busy=false;}
 }
 $("btnCam").onclick=()=>$("inCam").click();
+$("heroCam").onclick=()=>{$("shootSec").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("inCam").click(),450);};
+$("heroTask").onclick=()=>{$("taskSec").scrollIntoView({behavior:"smooth"});setTimeout(()=>{if(!$("btnTask").disabled)$("btnTask").click();},450);};
+$("bbCam").onclick=()=>$("heroCam").click();
+$("bbTask").onclick=()=>$("taskSec").scrollIntoView({behavior:"smooth"});
+$("bbReview").onclick=()=>$("reviewSec").scrollIntoView({behavior:"smooth"});
+$("bbAtlas").onclick=()=>$("atlasSec").scrollIntoView({behavior:"smooth"});
 $("btnPick").onclick=()=>$("inPick").click();
 $("inCam").addEventListener("change",e=>{handleFile(e.target.files[0]);e.target.value="";});
 $("inPick").addEventListener("change",e=>{handleFile(e.target.files[0]);e.target.value="";});
