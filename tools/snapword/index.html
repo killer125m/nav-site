@@ -28,6 +28,17 @@ a{color:inherit}
 .back{text-decoration:none;font-weight:700;font-size:14px;border:2px solid #26221a;padding:7px 12px;background:#fffdf4;box-shadow:3px 3px 0 #26221a}
 .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #26221a}
 .stamp{color:#c23b2a;border:2px solid #c23b2a;padding:4px 10px;font-weight:900;letter-spacing:.14em;transform:rotate(2deg);font-size:13px;background:#fffdf4}
+.syncbar{margin-top:14px;background:#fffdf4;border:2px solid #26221a;box-shadow:4px 4px 0 #26221a;padding:10px 12px}
+.syncrow{display:flex;align-items:center;gap:10px}
+.syncdot{flex:none;width:12px;height:12px;border:2px solid #26221a;border-radius:50%;background:#d8cdb0}
+.syncbar.on .syncdot{background:#2e7d6b}
+.syncstate{flex:1;min-width:0;font-size:14px;font-weight:900;line-height:1.45}
+.syncstate small{display:block;font-size:12.5px;font-weight:700;color:#6d6450}
+.syncbtns{display:flex;gap:8px;flex:none}
+.syncbtns .btn{min-height:44px;padding:8px 14px;font-size:14.5px;box-shadow:2px 2px 0 #26221a}
+.syncbar .status{margin:8px 0 0;font-size:13.5px;min-height:0}
+.syncbar .status:empty{display:none}
+@media(max-width:520px){.syncrow{flex-wrap:wrap}.syncstate{flex:1 1 150px}.syncbtns{flex:1 1 auto}.syncbtns .btn{flex:1;padding:8px 6px}}
 h1{font-size:clamp(34px,9vw,52px);line-height:1.12;margin:24px 0 6px;letter-spacing:.01em}
 h1 .hl{background:linear-gradient(transparent 58%,#f3cf6b 58%,#f3cf6b 92%,transparent 92%);padding:0 2px}
 .lead{margin:0 0 14px;font-size:16px;line-height:1.75;color:#4c4636}
@@ -161,6 +172,18 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 </head>
 <body><div class="wrap">
 <div class="top"><a class="back" href="/">← 回導航站</a><span class="stamp">總詞庫 9,700+</span></div>
+<div class="syncbar" id="syncBar">
+<div class="syncrow">
+<span class="syncdot" aria-hidden="true"></span>
+<span class="syncstate"><span id="driveState">尚未登入 Google</span><small id="driveStateSub">進度只存在這台裝置，登入後換手機也能接著學</small></span>
+<span class="syncbtns">
+<button class="btn green" id="btnDrive" type="button">登入 Google 同步</button>
+<button class="btn green hidden" id="btnDriveSync" type="button">立即同步</button>
+<button class="btn hidden" id="btnDriveOut" type="button">登出</button>
+</span>
+</div>
+<p class="status" id="driveStatus" aria-live="polite"></p>
+</div>
 <h1>拍照<span class="hl">學英文</span></h1>
 <p class="lead">拍下身邊的東西，馬上知道英文怎麼說。可拍收集 3,125 個、學習詞庫共 9,733 詞，每天做任務、複習，黏住不忘。</p>
 <div class="hero">
@@ -309,13 +332,7 @@ footer{margin-top:34px;border-top:2px solid #26221a;padding-top:14px;color:#6d64
 
 <section>
 <h2><span class="tape">進度備份</span></h2>
-<p class="empty" style="margin-bottom:12px">進度預設只存在這台裝置，不用登入也能用。想換手機接著學，可以登入你自己的 Google，進度存在你自己的 Google Drive 專用空間，本站不保存你的資料。也可以匯出 JSON 手動備份。</p>
-<div class="backupbtns" style="margin-bottom:10px">
-<button class="btn green" id="btnDrive" type="button">登入 Google 同步進度</button>
-<button class="btn hidden" id="btnDriveSync" type="button">立即同步</button>
-<button class="btn hidden" id="btnDriveOut" type="button">登出同步</button>
-</div>
-<p class="status" id="driveStatus"></p>
+<p class="empty" style="margin-bottom:12px">進度預設只存在這台裝置，不用登入也能用。想換手機接著學，用頁面最上面的「登入 Google 同步」，進度存在你自己的 Google Drive 專用空間，本站不保存你的資料。也可以匯出 JSON 手動備份。</p>
 <div class="backupbtns">
 <button class="btn" id="btnExport" type="button">匯出進度</button>
 <button class="btn" id="btnImport" type="button">匯入進度</button>
@@ -991,6 +1008,10 @@ function drivePaint(){
   $("btnDrive").classList.toggle("hidden",on);
   $("btnDriveSync").classList.toggle("hidden",!on);
   $("btnDriveOut").classList.toggle("hidden",!on);
+  $("syncBar").classList.toggle("on",on);
+  let remembered=false;try{remembered=localStorage.getItem("snapword-drive")==="1";}catch(e){}
+  $("driveState").textContent=on?"已登入 Google，進度同步中":(remembered?"已登入 Google，正在恢復同步…":"尚未登入 Google");
+  $("driveStateSub").textContent=on?"進度存在你自己的 Google Drive，換手機登入就接得回來":(remembered?"稍等一下，正在把雲端進度拉回來":"進度只存在這台裝置，登入後換手機也能接著學");
   if(!GOOGLE_CLIENT_ID){
     $("btnDrive").disabled=true;
     $("btnDrive").textContent="Google 同步準備中";
